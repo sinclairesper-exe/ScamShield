@@ -4,15 +4,8 @@ import android.content.Context
 import kotlin.math.roundToInt
 
 /**
- * Decides how risky a call is.
+ * Decides how risky a message or typed text is.
  *
- *  Calls  -> analyzeCall():  "story + ask". The AI model and the red-flag rules must AGREE:
- *            - fewer than MIN_WORDS words and no red flag      -> waiting (no score yet)
- *            - no red flag                                     -> AI only, capped at 35 % (LOW)
- *                                                                 (55 % = MEDIUM if the AI is very sure on a long call)
- *            - red flags heard                                 -> ½ AI + ½ red-flag points;
- *                                                                 AI ≥ 70 % plus a flag = AI's score;
- *                                                                 an ask (OTP / money / app / fee) with AI ≥ 30 % = at least MEDIUM
  *  Messages / typed text -> analyze(): the AI model gives the score, the rules explain it.
  *  (If the AI model file is missing, the rules' points are used as the score instead.)
  */
@@ -150,58 +143,6 @@ object ScamDetector {
             "लॉटरी", "इनाम", "ईनाम", "inaam", "घर बैठे", "ghar baithe"
         )),
     )
-
-    // ---------------- Calls: AI + red flags must agree ----------------
-    private const val MIN_WORDS = 12        // below this, with no red flag, we wait instead of guessing
-    private const val FULL_WORDS = 25       // the AI gets full weight from this many words on
-    private val ASKS = setOf(
-        "Asks for OTP / PIN / password", "Asks you to send or move money",
-        "Asks to install an app / share screen", "Asks for a fee to withdraw / unlock profit",
-    )
-
-    private fun levelOf(score: Int) = when {
-        score >= 70 -> "HIGH"
-        score >= 40 -> "MEDIUM"
-        else -> "LOW"
-    }
-
-    /** Red flags heard in [text]: total points, their names and the explanation lines. */
-    private fun redFlags(text: String): Triple<Int, List<String>, List<String>> {
-        var points = 0
-        val names = mutableListOf<String>()
-        val reasons = mutableListOf<String>()
-        for (rule in rules) {
-            val match = rule.patterns.firstNotNullOfOrNull { it.find(text) } ?: continue
-            points += rule.weight
-            names += rule.redFlag
-            reasons += "${rule.redFlag}  (heard: \"${match.value}\")"
-        }
-        return Triple(points, names, reasons)
-    }
-
-    /** Risk of a phone call from its transcript so far (live listening and demo calls). */
-    fun analyzeCall(text: String): ScamResult {
-        if (text.isBlank()) return ScamResult(0, "LOW", emptyList(), model != null, waiting = true)
-        val words = text.trim().split(Regex("\\s+")).size
-        val (points, names, reasons) = redFlags(text)
-        if (names.isEmpty() && words < MIN_WORDS) return ScamResult(0, "LOW", emptyList(), model != null, waiting = true)
-
-        val ai = model ?: return analyze(text)   // no AI model: rules-only score
-        val raw = ai.predict(text) * 100                       // AI's opinion, 0–100
-        val value: Double = if (names.isEmpty()) {
-            // No scam trick heard: the AI alone may not raise an alarm, and short talk counts less
-            val weighted = raw * minOf(1.0, words.toDouble() / FULL_WORDS)
-            val cap = if (weighted >= 85 && words >= FULL_WORDS) 55.0 else 35.0
-            minOf(weighted, cap)
-        } else {
-            var s = 0.5 * raw + 0.5 * minOf(points, 100)       // AI and red flags together
-            if (raw >= 70) s = maxOf(s, raw)                   // both agree it is a scam
-            if (names.any { it in ASKS } && raw >= 30) s = maxOf(s, 40.0)  // an ask in a suspicious call
-            s
-        }
-        val score = value.roundToInt().coerceIn(0, 99)
-        return ScamResult(score, levelOf(score), reasons, usedAi = true)
-    }
 
     // ---------------- Messages / typed text ----------------
     fun analyze(text: String): ScamResult {

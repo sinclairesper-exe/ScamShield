@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- No ActionBar: on Android 15+ (edge-to-edge) it would be drawn under the status bar.
+         Screens pad themselves with EdgeToEdge.kt instead. -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <!-- dark status-bar icons on the light background (the bar is transparent on Android 15+) -->
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

@@ -78,7 +78,7 @@ object NumberCheck {
         return if (n.any { it.isLetter() }) n else OfficialLookup.last10(n).ifBlank { n }
     }
 
-    private fun prefs(c: Context) = c.getSharedPreferences(CallGuardService.PREFS, Context.MODE_PRIVATE)
+    private fun prefs(c: Context) = c.getSharedPreferences(AppPrefs.NAME, Context.MODE_PRIVATE)
 
     fun reported(c: Context): Set<String> = prefs(c).getStringSet(PREFS_KEY, emptySet()).orEmpty()
 

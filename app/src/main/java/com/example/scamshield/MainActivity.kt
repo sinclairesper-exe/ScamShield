@@ -5,15 +5,10 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.provider.Settings
 import android.view.View
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
-import android.widget.Spinner
 import android.widget.Switch
 import android.widget.Toast
 import android.widget.TextView
@@ -39,11 +34,11 @@ class MainActivity : Activity() {
     private var shownOfficial: List<String> = emptyList()
     /** Numbers / names already looked up for the demo or typed text shown on screen. */
     private val screenLookedUp = HashSet<String>()
-    private val handler = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        EdgeToEdge.pad(findViewById(R.id.rootScroll))   // Android 15+ draws edge-to-edge
         ScamDetector.init(this)
 
         statusText = findViewById(R.id.statusText)
@@ -74,37 +69,12 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.radarBtn).setOnClickListener { startActivity(Intent(this, ScamRadarActivity::class.java)) }
         Thread { try { TrendAlerts.check(this) } catch (e: Exception) { } ; runOnUiThread { refreshRadarSummary() } }.start()
 
-        findViewById<Button>(R.id.startBtn).setOnClickListener {
-            startGuard(CallGuardService.ACTION_PROTECT)
-        }
-        findViewById<Button>(R.id.listenBtn).setOnClickListener {
-            startGuard(CallGuardService.ACTION_LISTEN_NOW)
-        }
-        findViewById<Button>(R.id.stopBtn).setOnClickListener {
-            handler.removeCallbacksAndMessages(null)
-            startService(Intent(this, CallGuardService::class.java).setAction(CallGuardService.ACTION_STOP))
-        }
-        findViewById<Button>(R.id.a11yBtn).setOnClickListener {
-            Toast.makeText(this, "Find \"ScamShield call audio access\" (under Downloaded apps) and turn it on.",
-                Toast.LENGTH_LONG).show()
-            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-        }
-        setupSpeechLanguage()
-
-        val spinner = findViewById<Spinner>(R.id.scenarioSpinner)
-        val names = DemoScripts.all.keys.toList()
-        spinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, names)
-        findViewById<Button>(R.id.playScenarioBtn).setOnClickListener {
-            val name = names[spinner.selectedItemPosition]
-            playScript(name, DemoScripts.all.getValue(name))
-        }
         findViewById<Button>(R.id.msgAccessBtn).setOnClickListener {
             // Opens the system screen where the user allows ScamShield to read notifications
             startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
         }
         findViewById<Button>(R.id.analyzeBtn).setOnClickListener {
             val text = findViewById<EditText>(R.id.manualInput).text.toString()
-            handler.removeCallbacksAndMessages(null)
             shownCaller = ""
             shownOfficial = emptyList()
             screenLookedUp.clear()
@@ -197,7 +167,6 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        refreshA11yButton()
         GuardBus.listener = { runOnUiThread { renderFromBus() } }
         renderFromBus()
         refreshCallerCheck()
@@ -205,67 +174,12 @@ class MainActivity : Activity() {
         handleAlertIntent(intent)
     }
 
-    private fun refreshA11yButton() {
-        findViewById<Button>(R.id.a11yBtn).text =
-            if (CallAudioService.isEnabled(this)) "✅ Call audio access is ON" else "Turn on call audio access (needed to hear calls)"
-    }
-
     override fun onPause() {
         GuardBus.listener = null
         super.onPause()
     }
 
-    private fun startGuard(action: String) {
-        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            Toast.makeText(this, "Microphone permission is needed – please allow it.", Toast.LENGTH_LONG).show()
-            requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), REQ_MIC)
-            return
-        }
-        // Without this permission the "running in the background" notification stays hidden
-        if (Build.VERSION.SDK_INT >= 33 &&
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            Toast.makeText(this, "Allow notifications to see that ScamShield is running in the background.", Toast.LENGTH_LONG).show()
-            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 6)
-        }
-        startForegroundService(Intent(this, CallGuardService::class.java).setAction(action))
-    }
-
-    /** Opens this app's page in Settings (used when Android has blocked a permission). */
-    private fun openAppSettings() {
-        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-            android.net.Uri.fromParts("package", packageName, null)))
-    }
-
-    /** Offline demo: feeds a pre-written call line by line, like live speech-to-text. */
-    private fun playScript(name: String, lines: List<String>) {
-        handler.removeCallbacksAndMessages(null)
-        val caller = DemoScripts.callerFor(name)
-        statusText.text = "▶ Playing demo: $name\n📞 Caller (demo): $caller"
-        shownCaller = caller
-        shownOfficial = emptyList()
-        screenLookedUp.clear()
-        var transcript = ""
-        var peak = ScamResult(0, "LOW", emptyList(), waiting = true)
-        lines.forEachIndexed { i, line ->
-            handler.postDelayed({
-                transcript = (transcript + " " + line).trim()
-                val now = TrendAlerts.boost(this,
-                    NumberCheck.adjust(this, ScamDetector.analyzeCall(transcript), caller, transcript), transcript)
-                // same as a live call: the risk only goes up during a call
-                peak = if (now.score >= peak.score) now else peak.copy(reasons = (peak.reasons + now.reasons).distinct())
-                show(transcript, peak)
-                lookupForScreen(transcript, caller)
-            }, i * 1800L)
-        }
-    }
-
     private fun renderFromBus() {
-        statusText.text = GuardBus.status
-        if (GuardBus.status != "Protection is OFF" || GuardBus.transcript.isNotBlank()) {
-            shownCaller = GuardBus.callerNumber
-            shownOfficial = GuardBus.official
-        }
-        show(GuardBus.transcript, GuardBus.result)
         renderMessages()
     }
 
@@ -311,8 +225,7 @@ class MainActivity : Activity() {
     private fun show(transcript: String, r: ScamResult) {
         lastShown = r
         riskText.text = when {
-            transcript.isBlank() -> "Scam risk: –\nNothing heard or analysed yet"
-            r.waiting && r.score == 0 -> "Scam risk: –\n🎙 Listening… need a few more words to judge"
+            transcript.isBlank() -> "Scam risk: –\nNothing checked yet"
             r.usedAi && r.level == "HIGH" -> "Scam risk: HIGH\n🚨 ${r.score}% – likely a scam"
             r.usedAi && r.level == "MEDIUM" -> "Scam risk: MEDIUM\n⚠️ ${r.score}% – be careful"
             r.usedAi -> "Scam risk: LOW\n✅ ${r.score}% – looks normal"
@@ -323,15 +236,14 @@ class MainActivity : Activity() {
         // SEBI / RERA checks and the report button appear only for MEDIUM / HIGH risk
         val risky = r.level != "LOW"
         val callerLine = if (shownCaller.isBlank()) emptyList() else
-            listOf("📞 Caller: ${NumberCheck.classify(shownCaller).number} – ${NumberCheck.classify(shownCaller).label}" +
-                if (statusText.text.startsWith("▶")) " (demo)" else "")
+            listOf("📞 Caller: ${NumberCheck.classify(shownCaller).number} – ${NumberCheck.classify(shownCaller).label}")
         val checks = callerLine + (if (risky) Verifier.check(transcript) else emptyList()) +
             (if (shownOfficial.isEmpty()) emptyList() else listOf("Official registers (live):") + shownOfficial)
         verifyText.text = checks.joinToString("\n")
         verifyText.visibility = if (checks.isEmpty()) View.GONE else View.VISIBLE
         reportNowBtn.visibility = if (risky) View.VISIBLE else View.GONE
         if (risky) {
-            currentReport = Report.buildText("Phone call", shownCaller, r, transcript)
+            currentReport = Report.buildText("Typed text", shownCaller, r, transcript)
             currentReportTime = System.currentTimeMillis()
         }
         transcriptText.text = transcript
@@ -614,56 +526,25 @@ class MainActivity : Activity() {
         Toast.makeText(this, "Report details copied – paste them into the reporting form", Toast.LENGTH_LONG).show()
     }
 
-    /**
-     * Which language the phone's speech-to-text should expect during calls.
-     * Hindi also handles Hinglish calls (Hindi words come out in देवनागरी, English words often in English).
-     * Messages don't need this: the AI reads English, Hindi and Hinglish text automatically.
-     */
-    private fun setupSpeechLanguage() {
-        val options = listOf(
-            "English (India)" to "en-IN",
-            "हिन्दी – Hindi / Hinglish" to "hi-IN",
-        )
-        val prefs = getSharedPreferences(CallGuardService.PREFS, MODE_PRIVATE)
-        val current = prefs.getString(CallGuardService.KEY_SPEECH_LANG, "en-IN")
-        val spinner = findViewById<Spinner>(R.id.speechLangSpinner)
-        spinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, options.map { it.first })
-        spinner.setSelection(options.indexOfFirst { it.second == current }.coerceAtLeast(0))
-        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                prefs.edit().putString(CallGuardService.KEY_SPEECH_LANG, options[position].second).apply()
-            }
-            override fun onNothingSelected(parent: AdapterView<*>?) {}
-        }
-    }
-
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         refreshFamilyStatus()
         if (requestCode == REQ_CONTACTS) findViewById<Button>(R.id.contactsBtn).text =
             if (UnknownSender.hasContactsPermission(this)) "✅ Contacts check is ON (unknown senders are confirmed in your contacts)"
             else "Allow contacts check (optional – confirms a sender is not saved)"
-        // Android stops showing the popup after a permission was denied ("blocked").
-        // Then the request returns "denied" at once – send the user to Settings instead of doing nothing.
-        val micIndex = permissions.indexOf(Manifest.permission.RECORD_AUDIO)
-        if (requestCode == REQ_MIC && micIndex >= 0 && grantResults.getOrNull(micIndex) != android.content.pm.PackageManager.PERMISSION_GRANTED
-            && !shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO)) {
-            Toast.makeText(this, "Microphone is blocked for ScamShield. Opening settings: tap Permissions → Microphone → Allow.",
-                Toast.LENGTH_LONG).show()
-            openAppSettings()
-        }
     }
 
     companion object {
         const val EXTRA_FOCUS_CHECK = "focus_check"
-        private const val REQ_MIC = 3
         private const val REQ_ROLE = 4
         private const val REQ_CONTACTS = 5
     }
 
     private fun askPermissions() {
-        val perms = mutableListOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.READ_PHONE_STATE)
-        if (Build.VERSION.SDK_INT >= 33) perms += Manifest.permission.POST_NOTIFICATIONS
-        requestPermissions(perms.toTypedArray(), 1)
+        // Only needed on Android 13+ (API 33); older versions show notifications without asking.
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+        }
     }
 }

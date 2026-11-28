@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootScroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -28,7 +29,7 @@
             android:id="@+id/statusText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Protection is OFF"
+            android:text="Check a message or text"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -67,79 +68,24 @@
             android:text="🚨 Report this scam"
             android:visibility="gone" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Call language (speech-to-text) / कॉल की भाषा"
-            android:textStyle="bold" />
-
-        <Spinner
-            android:id="@+id/speechLangSpinner"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <Button
-            android:id="@+id/startBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Start protection (auto-listen on calls)" />
-
-        <Button
-            android:id="@+id/listenBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Listen now (live demo)" />
-
-        <Button
-            android:id="@+id/stopBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Stop" />
-
-        <Button
-            android:id="@+id/a11yBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Turn on call audio access" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Demo call scenarios (offline)"
-            android:textStyle="bold" />
-
-        <Spinner
-            android:id="@+id/scenarioSpinner"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <Button
-            android:id="@+id/playScenarioBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="▶ Play selected scenario" />
-
         <EditText
             android:id="@+id/manualInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Or type what the caller said…"
+            android:hint="Paste or type a message to check…"
             android:inputType="textMultiLine" />
 
         <Button
             android:id="@+id/analyzeBtn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Analyze typed text" />
+            android:text="Check this text" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Live transcript"
+            android:text="Text checked"
             android:textStyle="bold" />
 
         <TextView

@@ -8,6 +8,7 @@ import android.app.job.JobInfo
 import android.app.job.JobParameters
 import android.app.job.JobScheduler
 import android.app.job.JobService
+import android.os.Build
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -699,15 +700,24 @@ object TrendAlerts {
 
 /** Collects news every ~2 hours (Android decides the exact time) and sends any new calm alerts. */
 class TrendJobService : JobService() {
+    @Volatile private var worker: Thread? = null
+
     override fun onStartJob(params: JobParameters): Boolean {
-        Thread {
+        // Android 16 gives jobs a runtime quota by app-standby bucket: keep the work short, always call
+        // jobFinished(), and keep `params` referenced until then (a forgotten job counts as "abandoned").
+        worker = Thread {
             try { TrendRepo.refresh(this); TrendAlerts.check(this) } catch (e: Exception) { }
-            jobFinished(params, false)
-        }.start()
+            finally { jobFinished(params, false) }
+        }.also { it.start() }
         return true
     }
 
-    override fun onStopJob(params: JobParameters) = true
+    override fun onStopJob(params: JobParameters): Boolean {
+        // Stopped early by Android (quota / battery / network lost): try again at the next period.
+        worker?.interrupt()
+        if (Build.VERSION.SDK_INT >= 31) android.util.Log.i("ScamShield", "Trend job stopped, reason ${params.stopReason}")
+        return true
+    }
 
     companion object {
         private const val JOB_ID = 4242

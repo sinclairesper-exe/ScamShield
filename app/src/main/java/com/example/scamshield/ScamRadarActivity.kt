@@ -219,7 +219,7 @@ class ScamRadarActivity : Activity() {
                 isChecked = TrendRepo.useSamples(this@ScamRadarActivity)
                 setOnCheckedChangeListener { _, on -> TrendRepo.setUseSamples(this@ScamRadarActivity, on); render() }
             })
-            setContentView(ScrollView(this@ScamRadarActivity).apply { addView(root); setBackgroundColor(0xFFF7FAFD.toInt()) })
+            setContentView(ScrollView(this@ScamRadarActivity).apply { addView(root); setBackgroundColor(0xFFF7FAFD.toInt()); EdgeToEdge.pad(this) })
         }
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 11)
@@ -377,7 +377,7 @@ class SafetyCardActivity : Activity() {
                 }
             }
             root.addView(text("Advice follows RBI, I4C (cybercrime.gov.in, 1930) and police guidance.", 12f, color = 0xFF90A4AE.toInt()).apply { setPadding(0, dp(16), 0, 0) })
-            setContentView(ScrollView(this@SafetyCardActivity).apply { addView(root); setBackgroundColor(Color.WHITE) })
+            setContentView(ScrollView(this@SafetyCardActivity).apply { addView(root); setBackgroundColor(Color.WHITE); EdgeToEdge.pad(this) })
         }
     }
 

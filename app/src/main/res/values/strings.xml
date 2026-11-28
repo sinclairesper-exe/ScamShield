@@ -1,5 +1,3 @@
 <resources>
     <string name="app_name">ScamShield (Demo)</string>
-    <string name="a11y_label">ScamShield call audio access</string>
-    <string name="a11y_desc">Lets ScamShield use the microphone during phone calls on speaker, so it can warn you about scam calls. It does not read your screen.</string>
 </resources>

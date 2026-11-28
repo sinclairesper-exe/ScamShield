@@ -73,7 +73,7 @@ object UnknownSender {
     fun firstContact(c: Context, appPackage: String, sender: String): Boolean {
         val key = MessageDigest.getInstance("SHA-256").digest("$appPackage|$sender".toByteArray())
             .take(8).joinToString("") { "%02x".format(it) }
-        val p = c.getSharedPreferences(CallGuardService.PREFS, Context.MODE_PRIVATE)
+        val p = c.getSharedPreferences(AppPrefs.NAME, Context.MODE_PRIVATE)
         val seen = p.getStringSet("seen_senders", emptySet()).orEmpty()
         if (key in seen) return false
         p.edit().putStringSet("seen_senders", (seen + key).toList().takeLast(2000).toSet()).apply()

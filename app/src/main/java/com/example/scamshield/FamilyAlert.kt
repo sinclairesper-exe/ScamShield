@@ -23,7 +23,7 @@ object FamilyAlert {
 
     private val lastSent = HashMap<String, Long>()
 
-    private fun prefs(c: Context) = c.getSharedPreferences(CallGuardService.PREFS, Context.MODE_PRIVATE)
+    private fun prefs(c: Context) = c.getSharedPreferences(AppPrefs.NAME, Context.MODE_PRIVATE)
 
     fun name(c: Context) = prefs(c).getString(KEY_NAME, "").orEmpty()
     fun phone(c: Context) = prefs(c).getString(KEY_PHONE, "").orEmpty()

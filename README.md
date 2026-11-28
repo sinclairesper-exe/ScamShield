@@ -1,30 +1,40 @@
-# ScamShield – Scam Call Detector (Demo Prototype)
+# ScamShield – Scam Message & Number Checker (Demo Prototype)
 
-A demo Android app that runs in the background, notices when a call starts, turns
-the speech it hears into text, and warns you if the call sounds like a digital scam
-(digital arrest, fake police/customs, OTP requests, "safe account" transfers, AnyDesk, and so on).
+A demo Android app that warns you about scams **in messages and from unknown numbers**: it reads incoming
+notifications (WhatsApp, SMS, Telegram, Instagram, Gmail…), scores them with an offline AI model plus
+red-flag rules, checks SEBI / RERA registrations live, checks incoming caller numbers, and can alert a family member.
+
+Works on **Android 8.0 (API 26) up to Android 16 (API 36)**.
+
+> **No live call listening.** An earlier version tried to listen to phone calls through the microphone
+> (speech-to-text). Android does not let normal apps hear call audio, so that feature was **removed**
+> (together with its accessibility service and the microphone / phone-state permissions).
+> The app still checks the **number** of incoming calls (it never records or blocks calls).
 
 ## How it works
 
 ```
-Call starts ──► CallGuardService (background, foreground notification)
-                   │
-                   ├─ TelephonyCallback  → knows RINGING / IN CALL / ENDED
-                   ├─ SpeechRecognizer   → speech → text (en-IN)
-                   └─ ScamDetector
+Notification arrives (WhatsApp / SMS / Telegram …) ──► NotificationScanService
+                                                           │
+                                  last 5 messages of the chat + sender checks (contacts, number type, community list)
+                                                           ▼
+                                                      ScamDetector
                         ├─ ScamModel (AI) → % chance of scam (runs on the phone, offline)
-                        └─ red-flag rules → explains WHY (which scam tricks were heard)
+                        └─ red-flag rules → explains WHY (which scam tricks were seen)
                                             LOW <40% / MEDIUM 40–69% / HIGH ≥70%
-                                            HIGH → alert notification + vibration
+                                            MEDIUM → quiet warning, HIGH → alert notification + vibration
+
+Incoming call ──► ScamCallScreeningService (only if you pick ScamShield as "Caller ID & spam app")
+                     └─ NumberCheck: number type, your reported list, community list. Calls are never blocked.
 ```
 
 ## The AI model
 
 * **Type:** character-chunk TF-IDF + Logistic Regression text classifier (classic NLP, small and fast).
   Each word is cut into 2–4 letter chunks, so the same model reads **English, Hindi (देवनागरी) and Hinglish**
-  and copes with spelling variants (batao / bataao / बताइए) and speech-to-text mistakes.
+  and copes with spelling variants (batao / bataao / बताइए) and typing mistakes.
 * **Trained in Python** with `ml/train_model.py` on the train split of `ml/data/raw/*.txt`
-  (English, Hindi, Hinglish sentences combined into fake call transcripts). See `ml/README.md`
+  (English, Hindi, Hinglish sentences combined into short fake conversations). See `ml/README.md`
   for the full ML pipeline, the frozen test set, metrics, and the transformer comparison notebook.
 * **Exported** to `app/src/main/assets/scam_model.json` (about 325 KB). `ScamModel.kt` repeats the
   same maths on the phone, so no internet or server is needed.
@@ -41,10 +51,27 @@ Call starts ──► CallGuardService (background, foreground notification)
 
 | File | What it does |
 |---|---|
-| `ScamDetector.kt` | The "brain": 10 red-flag rules with weights. Add rules or swap in an ML model here. |
-| `CallGuardService.kt` | Background service: watches calls, runs speech-to-text in a loop, raises alerts. |
-| `MainActivity.kt` | Screen with buttons, risk meter, red flags and live transcript. |
-| `AndroidManifest.xml` | Permissions (mic, phone state, notifications) and the service. |
+| `ScamDetector.kt` | The "brain": red-flag rules with weights + the AI score for a message or typed text. |
+| `NotificationScanService.kt` | Reads notifications and checks them (messages). |
+| `ScamCallScreeningService.kt`, `NumberCheck.kt` | Caller-number checks (no audio, never blocks calls). |
+| `MainActivity.kt` | Main screen: check typed text, message demo, SEBI/RERA box, family alert, reporting. |
+| `EdgeToEdge.kt` | Keeps screens clear of the status / navigation bars on Android 15+. |
+| `AndroidManifest.xml` | Permissions (notifications, SMS for family alert, contacts, location, internet) and services. |
+
+## Android versions
+
+| | |
+|---|---|
+| `minSdk` | 26 (Android 8.0) |
+| `compileSdk` / `targetSdk` | 36 (Android 16) |
+| Build tools | Android Gradle Plugin 8.13, Gradle 8.13, Kotlin 2.1 |
+
+* Android 13+ asks permission to show notifications; older versions don't.
+* Android 15+ draws apps edge-to-edge; `EdgeToEdge.kt` adds the padding.
+* Android 15+ **hides notifications that contain a one-time password (OTP) code** from apps with notification
+  access. Real OTP messages therefore may not be seen by message scanning (scam messages that *ask* for an OTP are still seen).
+* Android 16 gives background jobs a runtime quota, so the Scam radar news refresh can run less often on phones
+  where ScamShield is rarely opened.
 
 ## Run it on your phone
 
@@ -54,8 +81,9 @@ Call starts ──► CallGuardService (background, foreground notification)
    If it offers to upgrade AGP/Gradle, you can accept.
 3. On your phone: **Settings → About phone → tap "Build number" 7 times** to turn on Developer options,
    then **Developer options → USB debugging = ON**.
+   Or build from a terminal: `./gradlew assembleDebug` (needs JDK 17 and the Android SDK, platform 36).
 4. Connect the phone by USB, pick it in the device dropdown at the top, and press the green **▶ Run**.
-5. Allow microphone, phone and notification permissions when asked.
+5. Allow notifications when asked (Android 13+).
 
 ## Turn it into an APK file (to install or share)
 
@@ -65,26 +93,18 @@ Call starts ──► CallGuardService (background, foreground notification)
 
 ## Demo script (for your presentation)
 
-1. **Offline demo (always works):** pick a scenario from the **Demo call scenarios** dropdown and tap
-   **▶ Play selected scenario**. There are 8 scam types (digital arrest, guaranteed returns, withdrawal fee,
-   recruiting friends, urgency, private group / unofficial app, fake proof, too-cheap plot) and 3 normal
-   calls. The risk meter climbs to red for scams and stays green for normal calls.
-2. **Live demo:** tap **Listen now (live demo)**, then play a scam-call recording from a
-   laptop or a friend's phone near the mic. Watch the transcript and risk update live, and the
-   alert notification pop up.
-3. **Background demo:** tap **Start protection**, press Home, then take a real call **on speaker**.
-   The app starts listening when the call connects.
+1. **Offline demo (always works):** tap one of the three **message demo buttons** (investment plot, VIP stock group,
+   normal friend message). The risk meter turns red for the scams and stays green for the friend's message.
+2. **Type or paste any text** into the box and tap **Check this text**.
+3. **Real demo:** turn on message scanning, then ask a friend to WhatsApp you a scam-style message.
 
 ## Honest limitations (good to mention to examiners)
 
-* **Android does not let normal apps record call audio** (blocked since Android 9/10 for privacy).
-  This demo listens through the **microphone**, so the call must be on **speaker**. On some phones
-  the mic is also muted for other apps during a call. If that happens, use demo 1 or 2.
-* Real products (like the scam detection built into some phones' dialer apps) run inside the
-  **phone's own system dialer**, where this access is allowed.
-* Speech-to-text uses Google's recogniser and usually needs internet. Pick **English** or **हिन्दी – Hindi / Hinglish**
-  in the "Call language" dropdown. For offline Hindi, download the Hindi voice pack in
-  Settings → Google → Voice / Speech (menu names vary by phone).
+* **Android does not let normal apps hear phone calls** (call audio is blocked for privacy), so ScamShield does **not**
+  analyse what is said on a call. It only checks the caller's **number**. Real products (like the scam detection built
+  into some phones' dialer apps) run inside the **phone's own system dialer**, where this access is allowed.
+* Message scanning only sees what the notification shows (long messages may be cut, muted chats and chats you are
+  already viewing don't create notifications, OTP notifications are hidden on Android 15+).
 * The model was trained on small hand-written English, Hindi and Hinglish data. Next steps: more real data,
   or a small transformer model (e.g. DistilBERT / MobileBERT converted to TensorFlow Lite).
 
@@ -114,24 +134,21 @@ SIPs, bank FDs, RERA-registered site visits). New red-flag rules explain the war
 
 * **Messages:** nothing to set. The AI reads English, Hindi and Hinglish text automatically
   (WhatsApp "Bhai 50k lagao, 30 din mein double" is caught just like English).
-* **Calls:** choose **हिन्दी – Hindi / Hinglish** in the *Call language* dropdown so speech-to-text expects Hindi.
-* **Demo scenarios:** 4 new ones: Hindi digital arrest, Hindi money-double scheme, Hinglish WhatsApp
-  trading group, Hinglish cheap plot. Plus normal Hindi and Hinglish calls for comparison.
 * **Alerts** are shown in English and Hindi.
 * **Red flags** include Hindi and Hinglish phrases (ओटीपी, डिजिटल अरेस्ट, गिरफ्तार, "otp batao", "paisa double"…).
 * A LOW result that mentions a red-flag word (e.g. a delivery OTP) is shown as "✅ Looks normal", because the
-  AI judges the whole conversation, not single words.
+  AI judges the whole message, not single words.
 
 ## Features Google's scam detection doesn't have
 
 ### 👪 Family alert (`FamilyAlert.kt`)
 * Save a family member's name and number in the **Family alert** section.
-* With **Send SMS automatically** on (needs the SMS permission), a HIGH-risk call or message sends them:
-  *"ScamShield alert: my phone detected a likely SCAM phone call (AI 92%). Signs: … Please call me now."* (English + Hindi).
-* The SMS has only the score and warning signs, **never the conversation**. At most one SMS per call/chat every 15 minutes.
+* With **Send SMS automatically** on (needs the SMS permission), a HIGH-risk message sends them:
+  *"ScamShield alert: my phone detected a likely SCAM WhatsApp message (AI 92%). Signs: … Please call me now."* (English + Hindi).
+* The SMS has only the score and warning signs, **never the conversation**. At most one SMS per chat every 15 minutes.
 * With automatic SMS off, every HIGH alert gets a **Tell family** button that opens the SMS app with the message ready.
 * **Send test SMS** to check it works. (Normal SMS charges apply.)
-* Why: digital-arrest scammers keep victims isolated on a call for hours or days; a family member calling breaks that.
+* Why: scammers keep victims isolated for hours or days; a family member calling breaks that.
 
 ### 🔎 SEBI / RERA check – LIVE official registers (`Verifier.kt`, `OfficialLookup.kt`)  *(v8)*
 * Finds registration numbers and company names in calls and messages:
@@ -156,10 +173,9 @@ SIPs, bank FDs, RERA-registered site visits). New red-flag rules explain the war
   or "…calls from abroad" → raises the scam score and adds the reason.
 * **Mark as scam**: your own list of reported numbers – a call or message from one is always HIGH risk.
 * **Caller check**: choose ScamShield as *Caller ID & spam app* (Android asks you). Then incoming numbers are checked
-  the moment the phone rings (never blocked) and used during the live call check.
+  the moment the phone rings (never blocked).
 * **Search cybercrime.gov.in**: copies the number and opens the government's suspect search (it needs a captcha, so the
   tool can't search it automatically). **Report number** opens the suspect-reporting page.
-* Demo scenarios show a pretend caller number marked "(demo)".
 
 ### 🌐 Community scam list (`CommunityList.kt`, folder `community/`)  *(v9)*
 * **Report to everyone** / **Not a scam** buttons for phone numbers, companies, SEBI and RERA numbers.
@@ -175,5 +191,5 @@ SIPs, bank FDs, RERA-registered site visits). New red-flag rules explain the war
 * **Copy report details**: date and time, medium, sender, AI score, warning signs and what was said, ready to paste into the form.
 * Alert notifications have **Call 1930**, **Report** and **Tell family** buttons.
 
-**Demo idea:** save your own second number as the family contact, turn on automatic SMS, play the
-"Digital arrest" scenario with *Listen now* (or get a friend to WhatsApp you a scam-style message), and show the SMS arriving.
+**Demo idea:** save your own second number as the family contact, turn on automatic SMS, tap a
+message demo button (or get a friend to WhatsApp you a scam-style message), and show the SMS arriving.
