@@ -9,6 +9,8 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Family alert: automatic SMS to a family member on HIGH risk (only if the user turns it on) -->
     <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- SMS is optional (family alert), so phones/tablets without telephony can still install the app -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
     <!-- Live checks in the official SEBI and MahaRERA registers -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Optional: confirm that a message sender is not a saved contact (only looked up on the phone) -->

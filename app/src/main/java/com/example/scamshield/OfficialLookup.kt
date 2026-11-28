@@ -155,7 +155,7 @@ object OfficialLookup {
         val html = http(SEBI_URL, post = body)
         if (html.contains("No record(s) available")) return emptyList()
         val category = SEBI_CATEGORIES[intmId].orEmpty()
-        return html.split("card-table-left").drop(1).mapNotNull { block ->
+        val records = html.split("card-table-left").drop(1).mapNotNull { block ->
             val fields = Regex("<div class='title'><span>(.*?)</span></div><div class='value[^']*'><span>(.*?)</span>",
                 RegexOption.DOT_MATCHES_ALL).findAll(block)
                 .associate { unescape(it.groupValues[1]).trim() to unescape(it.groupValues[2]).trim() }
@@ -163,6 +163,10 @@ object OfficialLookup {
             SebiRecord(fields["Name"].orEmpty(), reg, fields["Telephone"].orEmpty(), fields["E-mail"].orEmpty(),
                 fields["Validity"].orEmpty(), category)
         }
+        // Neither "no records" nor any readable record: the page changed or is an error page.
+        // Report "couldn't check" instead of wrongly saying the number is NOT registered.
+        if (records.isEmpty()) throw java.io.IOException("Unrecognised SEBI response")
+        return records
     }
 
     // ------------------------------------------------------------------ MahaRERA
@@ -173,18 +177,24 @@ object OfficialLookup {
         // Searching a revoked project by its number shows a notice instead of a result list
         if (revoked && html.contains("This project is revoked"))
             return listOf(ReraRecord(query.trim().uppercase(), "", "", "", "", revoked = true))
-        if (!html.contains("Showing Final")) return emptyList()   // "Unable to find records"
+        if (!html.contains("Showing Final")) {
+            if (html.contains("Unable to find", ignoreCase = true)) return emptyList()   // genuine "no records"
+            throw java.io.IOException("Unrecognised MahaRERA response")              // error / changed page
+        }
         val rec = Regex(
             "<p class=\"p-0\"># (P\\d{11})</p>\\s*<h4 class=\"title4\"><strong>(.*?)</strong></h4>\\s*" +
                 "<p class=\"darkBlue bold \">(.*?)</p>(.*?)(?=<p class=\"p-0\"># P\\d{11}|</section>)",
             RegexOption.DOT_MATCHES_ALL)
-        return rec.findAll(html).map { m ->
+        val found = rec.findAll(html).map { m ->
             val rest = m.groupValues[4]
             fun field(label: String) = Regex("<div class=\"greyColor\">$label</div>\\s*<p>(.*?)</p>")
                 .find(rest)?.groupValues?.get(1)?.let { unescape(it).trim() }.orEmpty()
             ReraRecord(m.groupValues[1], unescape(m.groupValues[2]).trim(), unescape(m.groupValues[3]).trim(),
                 field("District"), field("Last Modified"), revoked)
         }.toList()
+        // Results were shown but none could be read: the page layout changed.
+        if (found.isEmpty()) throw java.io.IOException("Unrecognised MahaRERA result list")
+        return found
     }
 
     // ------------------------------------------------------------------ helpers

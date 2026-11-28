@@ -58,6 +58,9 @@ object MessageScanner {
     /** SEBI / RERA numbers, company names and senders already checked online. */
     private val lookedUp = HashSet<String>()
 
+    private const val MAX_CHATS = 200
+    private const val MAX_LOOKED_UP = 500
+
     const val EXTRA_REPORT_NUMBER = "report_number"
     const val EXTRA_CHECK_TEXT = "check_text"
 
@@ -85,6 +88,9 @@ object MessageScanner {
         if (text.length < 15) return                             // too short to judge
         val app = appLabel ?: knownApps[pkg] ?: pkg
         val chatKey = "$pkg|$sender"
+        // The listener runs for days: forget old chats so memory doesn't grow without limit.
+        if (history.size > MAX_CHATS && chatKey !in history) { history.clear(); alertedLevel.clear() }
+        if (lookedUp.size > MAX_LOOKED_UP) lookedUp.clear()
 
         val chat = history.getOrPut(chatKey) { ArrayDeque() }
         if (chat.lastOrNull() == text) return                    // same message re-posted

@@ -125,7 +125,14 @@ class CallGuardService : Service() {
                 return START_NOT_STICKY
             }
             ACTION_LISTEN_NOW -> {
-                goForeground("Listening (demo mode)…")
+                if (!goForeground("Listening (demo mode)…")) {
+                    // Android refused the microphone foreground service (e.g. mic permission missing):
+                    // stop cleanly instead of carrying on without a foreground notification.
+                    GuardBus.status = "Could not start listening – allow the microphone and try again"
+                    GuardBus.publish()
+                    stopSelf()
+                    return START_NOT_STICKY
+                }
                 manualMode = true
                 resetSession()
                 startRecognizer()
@@ -603,7 +610,7 @@ class CallGuardService : Service() {
     private fun goForeground(text: String): Boolean {
         val n = ongoingNotification(text)
         return try {
-            if (Build.VERSION.SDK_INT >= 29) {
+            if (Build.VERSION.SDK_INT >= 30) {   // FOREGROUND_SERVICE_TYPE_MICROPHONE exists from Android 11 (API 30)
                 startForeground(ID_ONGOING, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
             } else {
                 startForeground(ID_ONGOING, n)

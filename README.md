@@ -26,10 +26,11 @@ Call starts ──► CallGuardService (background, foreground notification)
 * **Trained in Python** with `ml/train_model.py` on the train split of `ml/data/raw/*.txt`
   (English, Hindi, Hinglish sentences combined into fake call transcripts). See `ml/README.md`
   for the full ML pipeline, the frozen test set, metrics, and the transformer comparison notebook.
-* **Exported** to `app/src/main/assets/scam_model.json` (about 110 KB). `ScamModel.kt` repeats the
+* **Exported** to `app/src/main/assets/scam_model.json` (about 325 KB). `ScamModel.kt` repeats the
   same maths on the phone, so no internet or server is needed.
-* **Test result** on the frozen test set (`ml/results/baseline_report.md`): F1 0.936, AUC 0.983,
-  false alarms 5.6%; F1 English 0.96, Hindi 0.93, Hinglish 0.92; scams reach HIGH after ~1.9 sentences.
+* **Test result** on the frozen test set (`ml/results/baseline_report.md`): F1 0.956, AUC 0.990,
+  false alarms 2.2%; F1 English 0.98, Hindi 0.96, Hinglish 0.92; scams reach HIGH after ~1.6 sentences
+  (re-measured with `python evaluate.py` on the current model).
 * **To make it smarter:** add lines to the `.txt` files in `ml/data/raw/`, then run
   `python build_dataset.py`, `python train_model.py`, `python evaluate.py` (needs scikit-learn, pandas, numpy),
   then rebuild the app.
@@ -84,7 +85,7 @@ Call starts ──► CallGuardService (background, foreground notification)
 * Speech-to-text uses Google's recogniser and usually needs internet. Pick **English** or **हिन्दी – Hindi / Hinglish**
   in the "Call language" dropdown. For offline Hindi, download the Hindi voice pack in
   Settings → Google → Voice / Speech (menu names vary by phone).
-* The model only knows English text. Next steps: more real data, Hindi/Hinglish examples,
+* The model was trained on small hand-written English, Hindi and Hinglish data. Next steps: more real data,
   or a small transformer model (e.g. DistilBERT / MobileBERT converted to TensorFlow Lite).
 
 ## Message scanning (WhatsApp, SMS, Telegram, Instagram, Gmail…)
