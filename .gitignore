@@ -1,0 +1,42 @@
+# Gradle / Android build output
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+bin/
+gen/
+out/
+
+# Local machine config (never commit)
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Secrets / signing
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
+.env.*
+
+# Archives and backups
+*.zip
+*.tgz
+*_backup.kt.txt
+backup_before_*/
+ScamShield_new/
+
+# Python / ML
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+ml/results/

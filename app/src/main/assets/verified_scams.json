@@ -1,0 +1,33 @@
+{
+  "version": "2026-11-19",
+  "entries": [
+    {
+      "id": "n_ed85576a6c4acc3032c064e1",
+      "type": "number",
+      "label": "DEMO: fake police / 'guaranteed returns' caller",
+      "note": "Demo entry for testing – not a real number",
+      "added": "2026-11-19"
+    },
+    {
+      "id": "n_03715f595998a4b63d60eaae",
+      "type": "number",
+      "label": "DEMO: WhatsApp 'stock tips' trading group number",
+      "note": "Demo entry for testing",
+      "added": "2026-11-19"
+    },
+    {
+      "id": "s_4ebcc04d565bccaa252cba8c",
+      "type": "sebi",
+      "label": "DEMO: fake SEBI adviser number used by 'Zentrix Wealth Advisors'",
+      "note": "Not in SEBI's register",
+      "added": "2026-11-19"
+    },
+    {
+      "id": "c_82a2d53b323d937c28f7efa4",
+      "type": "company",
+      "label": "DEMO: fictional 'guaranteed returns' investment company",
+      "note": "Demo entry for testing",
+      "added": "2026-11-19"
+    }
+  ]
+}

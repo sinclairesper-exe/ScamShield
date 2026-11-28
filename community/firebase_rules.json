@@ -1,0 +1,33 @@
+{
+  "rules": {
+    "reports": {
+      ".read": true,
+      "$id": {
+        ".validate": "$id.matches(/^[ncsr]_[0-9a-f]{24}$/)",
+        "type": {
+          ".write": "auth != null && !data.exists()",
+          ".validate": "newData.isString() && newData.val().matches(/^(number|company|sebi|rera)$/)"
+        },
+        "scam": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.isNumber() && newData.val() <= now"
+          }
+        },
+        "wrong": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.isNumber() && newData.val() <= now"
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    },
+    "values": {
+      "$id": {
+        ".write": "auth != null && !data.exists() && $id.matches(/^[ncsr]_[0-9a-f]{24}$/)",
+        ".validate": "newData.isString() && newData.val().length <= 80"
+      }
+    }
+  }
+}

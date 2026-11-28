@@ -1,0 +1,12 @@
+{
+  "note": "DEMO DATA ONLY. Fictional entries with impossible numbers (999… / state code 99) for testing the checker. Not real registrations. For real checks use sebi.gov.in and the state RERA website.",
+  "sebi": [
+    {"reg": "INA999999901", "name": "Demo Wealth Advisors", "type": "Investment Adviser"},
+    {"reg": "INH999999902", "name": "Demo Research Analysts", "type": "Research Analyst"},
+    {"reg": "INZ999999903", "name": "Demo Securities", "type": "Stock Broker"}
+  ],
+  "rera": [
+    {"reg": "P99999999901", "name": "Demo Heights, Thane", "type": "Registered project"},
+    {"reg": "P99999999902", "name": "Demo Greens, Pune", "type": "Registered project"}
+  ]
+}

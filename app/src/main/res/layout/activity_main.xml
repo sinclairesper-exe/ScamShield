@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <Button
+            android:id="@+id/radarBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📡 Scam radar near you"
+            android:textAllCaps="false"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/radarSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Protection is OFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/riskText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#388E3C"
+            android:padding="16dp"
+            android:text="Scam risk: LOW (0/100)"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/reasonsText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="No warning signs yet."
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/verifyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/reportNowBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🚨 Report this scam"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Call language (speech-to-text) / कॉल की भाषा"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/speechLangSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/startBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Start protection (auto-listen on calls)" />
+
+        <Button
+            android:id="@+id/listenBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Listen now (live demo)" />
+
+        <Button
+            android:id="@+id/stopBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Stop" />
+
+        <Button
+            android:id="@+id/a11yBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Turn on call audio access" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Demo call scenarios (offline)"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/scenarioSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/playScenarioBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="▶ Play selected scenario" />
+
+        <EditText
+            android:id="@+id/manualInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Or type what the caller said…"
+            android:inputType="textMultiLine" />
+
+        <Button
+            android:id="@+id/analyzeBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Analyze typed text" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Live transcript"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/transcriptText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#EEEEEE"
+            android:minHeight="120dp"
+            android:padding="8dp"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Message scanning (WhatsApp, SMS, Telegram…)"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/msgStatusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Message scanning is OFF" />
+
+        <Button
+            android:id="@+id/msgAccessBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Turn on message scanning" />
+
+        <TextView
+            android:id="@+id/msgRiskText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#388E3C"
+            android:padding="12dp"
+            android:text="Last message risk: –"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/msgText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#EEEEEE"
+            android:minHeight="80dp"
+            android:padding="8dp"
+            android:text="No messages scanned yet."
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Try a demo message (pretends to arrive on WhatsApp):"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/msgDemoPlotBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="11sp"
+                android:text="Plot ad from unknown no." />
+            <Button
+                android:id="@+id/msgDemoGroupBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="11sp"
+                android:text="VIP group invite (+44)" />
+            <Button
+                android:id="@+id/msgDemoFriendBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="11sp"
+                android:text="Normal msg from a friend" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/contactsBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:text="Allow contacts check (optional)" />
+
+        <!-- ================= Family alert ================= -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="👪 Family alert"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="On a HIGH-risk call or message, a family member gets an SMS so they can call and stop the scam. The SMS has only the risk score and warning signs, never your conversation." />
+
+        <EditText
+            android:id="@+id/familyName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Family member's name (e.g. Mom)"
+            android:inputType="textPersonName" />
+
+        <EditText
+            android:id="@+id/familyPhone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Their mobile number"
+            android:inputType="phone" />
+
+        <Switch
+            android:id="@+id/familySwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Send SMS automatically on HIGH risk" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/familySaveBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Save" />
+
+            <Button
+                android:id="@+id/familyTestBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Send test SMS" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/familyStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="14sp" />
+
+        <!-- ================= SEBI / RERA check (live, official registers) ================= -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="🔎 Check a company, SEBI or RERA number (live)"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Checks the OFFICIAL registers on sebi.gov.in and maharera.maharashtra.gov.in (needs internet)."
+            android:textSize="13sp" />
+        <EditText
+            android:id="@+id/verifyInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="e.g. INA000017523, P52100011522 or a company name"
+            android:inputType="text" />
+        <Button
+            android:id="@+id/verifyBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Check in official registers" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Try an example:"
+            android:textSize="13sp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/exSebiReal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Real broker INZ000031633" />
+            <Button
+                android:id="@+id/exReraReal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Real project P52100011522" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/exSebiFake"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Fake adviser INA999999901" />
+            <Button
+                android:id="@+id/exReraRevoked"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Revoked project P51800007086" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/verifyShareBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="🌐 Report to everyone" />
+            <Button
+                android:id="@+id/verifyWrongBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Not a scam" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/verifyResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:background="#EEEEEE"
+            android:padding="8dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/sebiBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="SEBI website" />
+            <Button
+                android:id="@+id/reraBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="MahaRERA website" />
+        </LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Results come live from the official websites. \'Not found\' can also mean a typo – always confirm on the website."
+            android:textSize="12sp" />
+
+        <!-- ================= Scam-number check ================= -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="📵 Check a phone number"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Banks and government offices now call from 1600 / 1601-series numbers. A \'bank\' or \'police\' call from an ordinary mobile or a foreign number is a warning sign."
+            android:textSize="13sp" />
+        <TextView
+            android:id="@+id/callerCheckStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="14sp" />
+        <Button
+            android:id="@+id/callerCheckBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Turn on caller check (incoming numbers)" />
+        <TextView
+            android:id="@+id/lastCallerText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="14sp" />
+        <EditText
+            android:id="@+id/numberInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Phone number, e.g. +91 98xxxxxxxx or 1601xxxxxx"
+            android:inputType="phone" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/numberCheckBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Check" />
+            <Button
+                android:id="@+id/numberReportBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Mark as scam" />
+            <Button
+                android:id="@+id/numberUnreportBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Unmark" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/numberShareBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="🌐 Report to everyone" />
+            <Button
+                android:id="@+id/numberWrongBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Not a scam" />
+        </LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Try an example:"
+            android:textSize="13sp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/exNumBank"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Bank 1601000001" />
+            <Button
+                android:id="@+id/exNumMobile"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Mobile +91 9000000001" />
+            <Button
+                android:id="@+id/exNumForeign"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Foreign +855…" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/numberResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:background="#EEEEEE"
+            android:padding="8dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/suspectSearchBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Search cybercrime.gov.in" />
+            <Button
+                android:id="@+id/suspectReportBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Report number (cybercrime)" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/reportedList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp" />
+
+        <!-- ================= Community scam list ================= -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="🌐 Community scam list"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="When you tap \'Report to everyone\', every ScamShield user is warned about that number or company. A warning appears only after 3 different users report it. Numbers are shared as secret codes (hashes), never as plain numbers. Confirmed scams go into a reviewed list."
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/communityStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/communityRefreshBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Update reviewed scam list" />
+
+        <!-- ================= Report ================= -->
+        <TextView
+            android:id="@+id/reportSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="🚨 Report a scam"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Lost money? Call 1930 immediately or use cybercrime.gov.in. Only got a fraud call / SMS / WhatsApp? Report it on Sanchar Saathi (Chakshu)." />
+
+        <Button
+            android:id="@+id/call1930Btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📞 Call 1930 (Cyber Crime Helpline)" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/cybercrimeBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="cybercrime.gov.in" />
+
+            <Button
+                android:id="@+id/chakshuBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Sanchar Saathi (Chakshu)" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/copyReportBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📋 Copy report details (to paste in the form)" />
+
+        <TextView
+            android:id="@+id/reportPreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#EEEEEE"
+            android:padding="8dp"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

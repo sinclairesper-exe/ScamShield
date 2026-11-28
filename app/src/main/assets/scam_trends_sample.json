@@ -1,0 +1,103 @@
+{
+  "note": "Offline sample stories for the Scam radar demo. @home = user's city, @near = another city in the user's state, @state = user's state. Shown with an 'offline sample' label; live news is added on top when the phone is online.",
+  "incidents": [
+    {
+      "id": "s1", "kind": "digital_arrest", "city": "@home", "state": "@state",
+      "title": "Retired teacher in @home kept under 'digital arrest' for 3 days, loses Rs 48 lakh to fake CBI officers",
+      "headlines": [
+        "Retired teacher in @home kept under 'digital arrest' for 3 days, loses Rs 48 lakh to fake CBI officers",
+        "@home cyber police warn senior citizens about fake CBI video calls after 9 complaints"
+      ],
+      "ageHours": 20, "updatedHoursAgo": 2, "victims": 9, "victimsYesterday": 4,
+      "totalLoss": 8200000, "maxSingleLoss": 4800000,
+      "vulnerable": true, "impersonates": true, "official": true, "newMethod": false,
+      "trick": "Callers posing as CBI officers say a parcel in the victim's name had drugs, keep them on video call and make them transfer savings to a 'safe account'.",
+      "sources": [
+        {"name": "Lokmat", "url": "https://www.lokmat.com", "tv": false},
+        {"name": "ABP Majha", "url": "https://marathi.abplive.com", "tv": true},
+        {"name": "@home City Police", "url": "https://cybercrime.gov.in", "official": true}
+      ]
+    },
+    {
+      "id": "s2", "kind": "kyc_otp", "city": "@home", "state": "@state",
+      "title": "Fake KYC update calls hit @home: 6 people lose money after sharing OTP",
+      "headlines": ["Fake KYC update calls hit @home: 6 people lose money after sharing OTP"],
+      "ageHours": 30, "updatedHoursAgo": 5, "victims": 6, "victimsYesterday": 5,
+      "totalLoss": 310000, "maxSingleLoss": 95000,
+      "vulnerable": false, "impersonates": false, "official": false, "newMethod": false,
+      "trick": "SMS says the bank account will be blocked today unless KYC is updated; caller then asks for the OTP.",
+      "sources": [{"name": "Times of India", "url": "https://timesofindia.indiatimes.com", "tv": false}]
+    },
+    {
+      "id": "s3", "kind": "remote_app", "city": "@home", "state": "@state",
+      "title": "@home cyber cell holds awareness session on AnyDesk misuse at college",
+      "headlines": ["@home cyber cell holds awareness session on AnyDesk misuse at college"],
+      "ageHours": 50, "updatedHoursAgo": 50, "victims": 1, "victimsYesterday": 1,
+      "totalLoss": 0, "maxSingleLoss": 0,
+      "vulnerable": false, "impersonates": false, "official": false, "newMethod": false,
+      "trick": "Fraudsters posing as customer care ask people to install AnyDesk to 'process a refund'.",
+      "sources": [{"name": "Hindustan Times", "url": "https://www.hindustantimes.com", "tv": false}]
+    },
+    {
+      "id": "s4", "kind": "job_task", "city": "@near", "state": "@state",
+      "title": "@near: 21 youths duped of Rs 38 lakh in 'like YouTube videos' part-time job scam",
+      "headlines": ["@near: 21 youths duped of Rs 38 lakh in 'like YouTube videos' part-time job scam"],
+      "ageHours": 40, "updatedHoursAgo": 10, "victims": 21, "victimsYesterday": 14,
+      "totalLoss": 3800000, "maxSingleLoss": 600000,
+      "vulnerable": true, "impersonates": false, "official": false, "newMethod": false,
+      "trick": "Students are paid small amounts for liking videos on Telegram, then asked to deposit money for 'prepaid tasks'.",
+      "sources": [{"name": "Indian Express", "url": "https://indianexpress.com", "tv": false}]
+    },
+    {
+      "id": "s5", "kind": "bill_challan", "city": "Delhi", "state": "Delhi",
+      "title": "Fake e-challan APK messages spread across states; 230 victims lose Rs 2.1 crore, police issue advisory",
+      "headlines": [
+        "Fake e-challan APK messages spread across states; 230 victims lose Rs 2.1 crore, police issue advisory",
+        "New trick: 'traffic challan' APK on WhatsApp takes over phones, reads OTPs"
+      ],
+      "ageHours": 26, "updatedHoursAgo": 3, "victims": 230, "victimsYesterday": 140,
+      "totalLoss": 21000000, "maxSingleLoss": 900000,
+      "vulnerable": false, "impersonates": true, "official": true, "newMethod": true,
+      "trick": "WhatsApp message with an 'e-challan' APK; once installed it forwards OTPs to fraudsters.",
+      "sources": [
+        {"name": "NDTV", "url": "https://www.ndtv.com", "tv": true},
+        {"name": "PIB Fact Check", "url": "https://pib.gov.in", "official": true}
+      ]
+    },
+    {
+      "id": "s6", "kind": "bill_challan", "city": "Bengaluru", "state": "Karnataka",
+      "title": "Bengaluru: 40 people lose money to fake electricity bill 'power cut tonight' SMS",
+      "headlines": ["Bengaluru: 40 people lose money to fake electricity bill 'power cut tonight' SMS"],
+      "ageHours": 60, "updatedHoursAgo": 12, "victims": 40, "victimsYesterday": 35,
+      "totalLoss": 2600000, "maxSingleLoss": 300000,
+      "vulnerable": true, "impersonates": false, "official": false, "newMethod": false,
+      "trick": "SMS from a personal number says the power will be cut tonight; the 'officer' asks to install an app to pay.",
+      "sources": [{"name": "Deccan Herald", "url": "https://www.deccanherald.com", "tv": false}]
+    },
+    {
+      "id": "s7", "kind": "investment", "city": "Hyderabad", "state": "Telangana",
+      "title": "Fake stock trading app cons 400 investors of Rs 36 crore; gang posed as SEBI-registered advisers",
+      "headlines": ["Fake stock trading app cons 400 investors of Rs 36 crore; gang posed as SEBI-registered advisers"],
+      "ageHours": 72, "updatedHoursAgo": 20, "victims": 400, "victimsYesterday": 380,
+      "totalLoss": 360000000, "maxSingleLoss": 21000000,
+      "vulnerable": false, "impersonates": false, "official": true, "newMethod": false,
+      "trick": "WhatsApp 'VIP stock tips' group shows fake profits in an app that isn't on any exchange; withdrawals are blocked.",
+      "sources": [{"name": "The Hindu", "url": "https://www.thehindu.com", "tv": false}, {"name": "India Today", "url": "https://www.indiatoday.in", "tv": true}]
+    },
+    {
+      "id": "s8", "kind": "other", "city": "Jaipur", "state": "Rajasthan",
+      "title": "New 'wrong UPI transfer' trick: scammers send Rs 2,000, then ask victims to return it via a payment link",
+      "headlines": ["New 'wrong UPI transfer' trick: scammers send Rs 2,000, then ask victims to return it via a payment link"],
+      "ageHours": 30, "updatedHoursAgo": 8, "victims": 12, "victimsYesterday": 4,
+      "totalLoss": 450000, "maxSingleLoss": 80000,
+      "vulnerable": false, "impersonates": false, "official": false, "newMethod": true,
+      "trick": "A small amount is sent 'by mistake', then the caller sends a UPI collect request or link to 'return' it, which takes much more money.",
+      "sources": [{"name": "Dainik Bhaskar", "url": "https://www.bhaskar.com", "tv": false}]
+    }
+  ],
+  "userSignals": [
+    {"kind": "kyc_otp", "city": "@home", "state": "@state", "users": 14, "avgScore": 78, "highRisk": 9, "hoursAgo": 1},
+    {"kind": "digital_arrest", "city": "@home", "state": "@state", "users": 11, "avgScore": 88, "highRisk": 10, "hoursAgo": 2},
+    {"kind": "job_task", "city": "@near", "state": "@state", "users": 6, "avgScore": 62, "highRisk": 2, "hoursAgo": 6}
+  ]
+}

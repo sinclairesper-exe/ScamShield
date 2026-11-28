@@ -1,0 +1,289 @@
+Hey, are we still meeting at the library at four?
+I finished the physics assignment, I will send you my notes on WhatsApp.
+Bring your calculator, we have the calculus test tomorrow.
+Okay, see you at the canteen, bye.
+Hi beta, have you eaten lunch? Come home early today.
+Can you pick up milk and bread on the way back?
+Hello, I am the delivery boy from Amazon, I am standing outside your building with your parcel.
+Please come down to the gate, I cannot find your wing.
+Sir, please tell me the delivery OTP so I can mark the order as delivered.
+Your Swiggy order is on the way, I will reach in ten minutes.
+Hi, this is the reminder call from the clinic, your appointment with the doctor is tomorrow at eleven.
+Please bring your old reports when you come for the check up.
+Hello, this is a reminder from your bank that your credit card bill is due on the fifteenth.
+You can pay through the official app, remember the bank will never ask for your OTP or PIN.
+Bro, did you watch the cricket match yesterday, what a last over!
+Let us go for a movie this weekend, I will book the tickets.
+The professor said the lab exam is postponed to next Monday.
+Can you share the PDF of the data structures notes?
+Hello, I am calling from the police station regarding your passport verification, please come with your documents on Saturday.
+The verification will be done at the station, bring your Aadhaar and address proof.
+Hi, I am the plumber, I will come at five to fix the leaking tap.
+Your cab is arriving, I am near the signal, please come to the main road.
+Uncle, the society meeting is on Sunday at six in the evening.
+The water supply will be off tomorrow morning for tank cleaning.
+Happy birthday! We are planning a small party tonight, come by eight.
+Mom said dinner is ready, come downstairs.
+Did you submit the project report on the portal?
+Our group presentation is on Friday, let us practise on Thursday.
+Hello, I am calling from the college office, your fee receipt is ready, collect it from the counter.
+The internship interview is scheduled online at three, I will send the meeting link by email.
+I transferred the money for the trip, please check and confirm.
+Thanks for returning my book, I got it.
+Hi, this is the customer support team, your laptop repair is complete, you can collect it from the service centre.
+The warranty covers the battery, so there is no charge for the replacement.
+Hello, I am calling from the gym, your membership renews next week, you can renew at the front desk.
+Let us order pizza tonight, what toppings do you want?
+The train is late by twenty minutes, I will reach Ghatkopar by seven.
+Can you send me your location? I will come to pick you up.
+I lost my charger, can I borrow yours for an hour?
+Grandma wants to talk to you, I am giving her the phone.
+The electrician fixed the fan, I paid him in cash.
+Hello sir, I am calling from the courier office, your parcel will be delivered tomorrow between ten and one.
+Your package was delivered at the security cabin, please collect it.
+Can we postpone the meeting to tomorrow? I have a doctor appointment.
+Please email me the updated slides before the class.
+Hi, this is the tuition teacher, today's class is cancelled because I am unwell.
+I am stuck in traffic, start the meeting without me.
+The bank branch said the new debit card will arrive by post in a week.
+I went to the bank and updated my KYC at the counter, it is done.
+My OTP for the exam portal login is not coming, did yours come?
+I got a weird call saying my SIM will be blocked, I just cut it, it was a scam.
+Never share your OTP with anyone, the bank told us that in the awareness session.
+Hello, the shopkeeper says the shoes are available in your size, should I buy them?
+The hostel warden said lights off at eleven.
+We are going to Lonavala on Saturday, are you coming?
+Dad, the car service is done, the bill was four thousand rupees.
+Can you help me with the Python assignment? My loop is not working.
+I will call you back after my lecture ends.
+Hello, I am calling from the hospital, your father's test results are normal, you can collect the report.
+The insurance agent explained the policy premium, we will decide next week.
+Please water the plants while I am away.
+The landlord said the rent is due on the fifth, I will transfer it through the usual account.
+Our flight is at six in the morning, we need to leave by three.
+Hi, is this the right number for the bakery? I want to order a cake.
+Your cake will be ready by evening, you can pay when you pick it up.
+The football practice is at the ground at seven tomorrow.
+I got my results, I passed all subjects!
+Let us study together for the end semester exams.
+Can you recharge my phone? I will give you the money tomorrow.
+The new phone I ordered arrived today, it looks great.
+Hello, this is the society secretary, maintenance charges for this quarter are due, pay by cheque at the office.
+I am calling to confirm your table booking for four people at eight tonight.
+Did the Amazon refund come into your account? Mine came after five days.
+The power went out in our area, I will call you when it comes back.
+Mom, I reached college safely, will call in the evening.
+The meeting link is on the class group, join at ten.
+Thank you for calling, have a nice day.
+Your grocery order will be delivered tomorrow morning between seven and nine.
+Hello, I am calling from your mutual fund distributor, your SIP of five thousand rupees will be debited on the tenth.
+Mutual fund investments are subject to market risks, please read all scheme related documents carefully.
+Returns are not guaranteed, the fund has given around twelve percent over the last five years, but past performance may not continue.
+You can check the fund details on the AMC website or the AMFI website before investing.
+Sir, I am your bank relationship manager, would you like to visit the branch to discuss fixed deposit rates?
+The current fixed deposit rate is seven percent per year for senior citizens, you can book it in the bank app.
+Please do not share your OTP or PIN with anyone, we will never ask for it on a call.
+Your LIC premium is due next week, you can pay at the branch or on the official LIC website.
+Dad, I started an SIP in an index fund through the official app, it is long term so I am not worried about daily ups and downs.
+The stock market fell today, but my financial advisor said not to panic and stay invested.
+Hello, this is the builder's office, the project RERA number is printed on the brochure, you can verify it on the MahaRERA website.
+You can come for a site visit on Saturday and check all the documents with your lawyer before booking.
+The agreement will be registered at the sub registrar office and all payments will be made by cheque to the company account.
+Our CA said we should file the income tax return before the thirty first of July.
+I bought a few shares of a big company through my Zerodha account, it is a small amount to learn.
+Beta, keep some money in the PPF account, it is safe and gives steady interest.
+The insurance advisor explained the term plan, there is no return, it is only for protection.
+Your demat account statement for this quarter has been sent to your registered email.
+The broker said the IPO allotment will be decided by lottery, we will know on Friday.
+Uncle invested in gold bonds issued by the RBI, he said they are safe.
+The bank manager said the home loan interest rate is eight and a half percent, we will compare with other banks.
+Hello madam, your mutual fund KYC is complete, you can now invest through the app.
+I lost some money in crypto last year, now I only invest in mutual funds.
+The real estate agent showed us three flats, we will check the title documents before deciding.
+The company's annual report is on the stock exchange website, you can read it before buying the shares.
+Your fixed deposit has matured, the amount has been credited to your savings account.
+We discussed the budget at home, we will save twenty percent of the salary every month.
+The financial literacy session in college taught us that if returns sound too good to be true, they usually are.
+My cousin works at a stock broking firm, he says always check if an advisor is SEBI registered.
+The post office monthly income scheme interest rate is announced every quarter by the government.
+Hello, are you free this evening? Let us go for a walk in the garden.
+I am at the station, the local train is very crowded today.
+Can you tell aunty that we will reach by eight for dinner?
+Your appointment at the dental clinic is confirmed for Tuesday at four.
+I paid the electricity bill on the official website, the receipt came by email.
+The teacher gave us a project on renewable energy, we have to submit it next month.
+I will transfer your share of the pizza money on UPI tonight.
+Hello sir, this is the school calling, the parent teacher meeting is on Saturday morning.
+The mechanic said the bike needs a new chain, it will cost eight hundred rupees.
+Did you get the notes for the chemistry practical? I missed the class.
+Let us meet at the cafe near college after the lecture.
+The cricket practice is cancelled because of the rain.
+Your order has been shipped and will arrive in three to five days.
+I just reached home, I will call you after dinner.
+Hello, I am calling from the hospital billing desk, your insurance claim has been approved.
+Please bring two passport size photos for the college ID card.
+The society will collect money for the Ganpati celebration this weekend.
+I booked the train tickets for the trip, the PNR is on the group.
+Mom is asking if you want tea or coffee.
+The company sent my offer letter, the joining date is next month.
+Hi, I am the new neighbour on the third floor, nice to meet you.
+Can you help me move the table on Sunday?
+The library will be closed on Monday for maintenance.
+The doctor said to take rest and drink plenty of water.
+Thank you for the birthday wishes, I had a great day.
+Our internet is not working, I have raised a complaint with the provider.
+Hello, I am calling from the courier company, nobody was home so we will try delivery again tomorrow.
+Please share the photos from the trip on the group.
+I am learning Python on YouTube, it is very interesting.
+The exam timetable has been uploaded on the college website.
+We are planning to buy a new fridge, let us check prices online first.
+I sold my old phone to a friend, he paid me in cash.
+The salary will be credited on the last working day of the month.
+Hello, this is the HR department, please submit your documents by Friday.
+My grandfather invests only in fixed deposits and post office schemes, he likes safe options.
+The property dealer showed us the documents, our lawyer will check them next week.
+I read that you should never invest in schemes that promise guaranteed high returns.
+My friend got a message promising double money, we reported it on the cyber crime portal.
+I attended a webinar on personal finance, they said to build an emergency fund first.
+The bank sent an SMS that my credit card statement is ready, I will check it in the app.
+Our family discussed buying a small flat, we will take a home loan from a known bank.
+The stock market news said the Sensex closed higher today.
+I asked my father before investing, he told me to start small with an index fund.
+Beta, do not invest in anything your friends forward on WhatsApp without checking.
+The financial advisor charged a fixed fee and gave us a written plan.
+We visited the site of the housing project and met the builder at the office.
+The gym trainer said consistency matters more than heavy weights.
+Please bring your laptop tomorrow, we will work on the presentation together.
+The bus is late, I will be ten minutes late for the meeting.
+Okay, I will check and get back to you tomorrow.
+The shop has a sale that ends tonight, should we go and see the shoes?
+Hurry up, the movie starts in ten minutes and we are still in the auto.
+The college admission form closes on Friday, please fill it today.
+Last date for the scholarship application is tomorrow, do not forget.
+Refer a friend to the gym and both of you get one month free, the receptionist said.
+The coaching class gives a small discount if two friends join together.
+I joined the class WhatsApp group, the professor posts assignments there.
+Please join the society WhatsApp group for notices about water supply.
+Join the Telegram channel of the college placement cell for internship updates.
+Download the official college app from the Play Store to see your attendance.
+The bank said to install their app only from the Play Store and never from links in messages.
+I sent you the screenshot of the payment, please check if you received it.
+Here is the screenshot of my exam result, I got first class.
+My cousin showed me his salary slip, he got a good hike this year.
+The teacher showed us a video of a SEBI awareness programme about fake tips.
+Check the advisor's SEBI registration number on the SEBI website before taking advice.
+The fund factsheet shows returns of eleven percent last year, but it can go up or down.
+The fixed deposit interest is fixed at seven percent for one year as per the bank's rate chart.
+There is no guarantee in the stock market, prices go up and down.
+We booked a flat after checking the RERA registration and the bank approved the home loan.
+The builder gave us the allotment letter and all payments went to the company's escrow account.
+Our lawyer checked the seven twelve extract and the title search report for the land.
+The plot rate in that area is around the market rate, we compared three brokers.
+Let us visit the site with dad on Sunday before we decide anything.
+The registration of the flat will be done at the sub registrar office next week with all the papers.
+The broker charges one percent brokerage, which is normal in our area.
+My father sold our old plot through a known agent, the buyer paid by cheque.
+Grandpa says never buy land without visiting it and checking the documents.
+The housing society needs our share certificate for the transfer.
+The real estate exhibition is this weekend, we will just go and compare projects.
+The bank manager said FD interest is credited every quarter.
+I am saving for a bike, I put two thousand every month in a recurring deposit.
+Our team leader asked us to finish the project before the deadline tonight.
+The online sale on the shopping app ends at midnight, I added the headphones to my cart.
+My uncle is a SEBI registered investment advisor, he charges a fixed fee for planning.
+The company sent the dividend directly to my bank account.
+The share price fell after the results, but I am holding for the long term.
+The insurance company sent the policy documents to my email, I will read them before paying.
+My sister earns from freelancing, she gets paid after finishing each project.
+We discussed the referral program at the startup event, it gives coupons, not money.
+Hello?
+Hello, hello, can you hear me?
+Hi, how are you?
+Hi, how are you doing today?
+Where are you right now?
+What are you doing?
+Are you there?
+Are you free tomorrow evening?
+Did you eat?
+Did you reach home safely?
+What is your name?
+How was your day?
+How was your exam?
+Your mother is calling you, pick up the phone.
+Call your father when you get time.
+You forgot your bag at my place.
+Your result is out, check it on the website.
+Are you coming to the party tonight?
+Can you call me back later?
+No problem, take your time.
+Thank you so much.
+Okay, bye, talk to you later.
+Yes, yes, I am listening.
+Testing, testing, one two three.
+This is a test, I am just checking if the app is working.
+I am speaking something random to check the microphone.
+The network is very bad here, your voice is breaking.
+Sorry, I could not hear you, can you say that again?
+I will call you back in five minutes.
+Where did you keep the keys?
+Have you finished your homework?
+Can you send me your notes?
+Did you watch the new episode?
+Do you want to come for lunch?
+What time does your class start?
+Is your phone charging?
+Your voice is not clear, I will message you.
+Tell your brother to come home early.
+Did you buy the tickets?
+Are you feeling better now?
+Did you take your medicine?
+Can you help me with the assignment?
+When is your birthday party?
+How much did you pay for the shoes?
+Do you need anything from the market?
+Send me your location, I am coming.
+Your friend is waiting outside.
+Wish you a very happy birthday!
+Congratulations on your result!
+Good morning, did you sleep well?
+Good night, sleep well.
+What do you want for dinner?
+Can you pick up the parcel from the gate for me, I am not home.
+Did your order arrive?
+Your cousin is coming on Sunday.
+How is your grandmother now?
+Which movie do you want to watch?
+Can you lend me your charger?
+I lost my phone, can you call it?
+Your teacher called, the class is cancelled.
+What did you say?
+I did not understand, please repeat.
+Okay, fine.
+Sure, no worries.
+Alright, see you soon.
+Hmm, let me think about it.
+Hello, who is speaking?
+Sorry, wrong number.
+Are you driving? Call me when you stop.
+Can you hear me now? Is this better?
+You are on speaker, everyone is here.
+Just checking if you are awake.
+Let me know when you are free.
+Will you be home for dinner?
+Your package is with the watchman downstairs.
+How are your preparations going?
+Did you pay the electricity bill?
+I will transfer your share of the dinner money on Google Pay tonight.
+Can you send me the money for the movie tickets, I paid for both of us.
+My bank sent an OTP for my own login, I am entering it on the app myself.
+Don't tell anyone about the surprise party for mom.
+Keep it secret, it is a surprise for your sister.
+Call me immediately when you reach the station.
+Come right now, the food is getting cold.
+This is urgent, we need the slides before the class.
+My account got locked because I typed the wrong password, I will reset it at the branch.
+I forgot my password again, can you remind me what email I used?
+Your account on the college portal is created, log in with your roll number.
+Did you install the app the professor told us about from the Play Store?
+I am at the police station for my passport verification, it will take one hour.
+The courier guy is asking for the delivery OTP, I will tell him at the door.

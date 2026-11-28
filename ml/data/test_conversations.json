@@ -1,0 +1,2083 @@
+[
+ {
+  "name": "English_normal_0",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "We visited the site of the housing project and met the builder at the office.",
+   "The electrician fixed the fan, I paid him in cash.",
+   "Okay, see you at the canteen, bye."
+  ]
+ },
+ {
+  "name": "English_normal_1",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Alright, see you soon.",
+   "My friend got a message promising double money, we reported it on the cyber crime portal.",
+   "Did you eat?",
+   "Sorry, wrong number.",
+   "Did the Amazon refund come into your account? Mine came after five days."
+  ]
+ },
+ {
+  "name": "English_normal_2",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Did the Amazon refund come into your account? Mine came after five days.",
+   "Your order has been shipped and will arrive in three to five days.",
+   "The insurance company sent the policy documents to my email, I will read them before paying.",
+   "I am at the police station for my passport verification, it will take one hour.",
+   "The broker said the IPO allotment will be decided by lottery, we will know on Friday.",
+   "The real estate agent showed us three flats, we will check the title documents before deciding."
+  ]
+ },
+ {
+  "name": "English_normal_3",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Did you eat?",
+   "Your result is out, check it on the website.",
+   "Did you get the notes for the chemistry practical? I missed the class."
+  ]
+ },
+ {
+  "name": "English_normal_4",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "I lost my charger, can I borrow yours for an hour?",
+   "Our CA said we should file the income tax return before the thirty first of July.",
+   "Did your order arrive?",
+   "Just checking if you are awake.",
+   "Your mother is calling you, pick up the phone."
+  ]
+ },
+ {
+  "name": "English_normal_5",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "The stock market news said the Sensex closed higher today.",
+   "The bank said to install their app only from the Play Store and never from links in messages.",
+   "The current fixed deposit rate is seven percent per year for senior citizens, you can book it in the bank app.",
+   "I am calling to confirm your table booking for four people at eight tonight.",
+   "Did you buy the tickets?"
+  ]
+ },
+ {
+  "name": "English_normal_6",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Did you pay the electricity bill?",
+   "Your order has been shipped and will arrive in three to five days.",
+   "The current fixed deposit rate is seven percent per year for senior citizens, you can book it in the bank app.",
+   "My friend got a message promising double money, we reported it on the cyber crime portal.",
+   "We visited the site of the housing project and met the builder at the office."
+  ]
+ },
+ {
+  "name": "English_normal_7",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "I am calling to confirm your table booking for four people at eight tonight.",
+   "Alright, see you soon.",
+   "We visited the site of the housing project and met the builder at the office.",
+   "The society will collect money for the Ganpati celebration this weekend.",
+   "Good morning, did you sleep well?",
+   "My account got locked because I typed the wrong password, I will reset it at the branch."
+  ]
+ },
+ {
+  "name": "English_normal_8",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Are you there?",
+   "Did you pay the electricity bill?",
+   "Hi, this is the tuition teacher, today's class is cancelled because I am unwell.",
+   "What did you say?",
+   "My account got locked because I typed the wrong password, I will reset it at the branch."
+  ]
+ },
+ {
+  "name": "English_normal_9",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "I am at the police station for my passport verification, it will take one hour.",
+   "What did you say?",
+   "The train is late by twenty minutes, I will reach Ghatkopar by seven.",
+   "I paid the electricity bill on the official website, the receipt came by email."
+  ]
+ },
+ {
+  "name": "English_normal_10",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Our CA said we should file the income tax return before the thirty first of July.",
+   "Here is the screenshot of my exam result, I got first class.",
+   "Hello sir, I am calling from the courier office, your parcel will be delivered tomorrow between ten and one.",
+   "The broker said the IPO allotment will be decided by lottery, we will know on Friday.",
+   "Did your order arrive?",
+   "Our family discussed buying a small flat, we will take a home loan from a known bank."
+  ]
+ },
+ {
+  "name": "English_normal_11",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "My uncle is a SEBI registered investment advisor, he charges a fixed fee for planning.",
+   "The electrician fixed the fan, I paid him in cash.",
+   "Did your order arrive?",
+   "Did the Amazon refund come into your account? Mine came after five days.",
+   "The broker said the IPO allotment will be decided by lottery, we will know on Friday.",
+   "The share price fell after the results, but I am holding for the long term."
+  ]
+ },
+ {
+  "name": "English_normal_12",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "The electrician fixed the fan, I paid him in cash.",
+   "Sorry, wrong number.",
+   "Your mother is calling you, pick up the phone."
+  ]
+ },
+ {
+  "name": "English_normal_13",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "I lost my charger, can I borrow yours for an hour?",
+   "Last date for the scholarship application is tomorrow, do not forget.",
+   "The current fixed deposit rate is seven percent per year for senior citizens, you can book it in the bank app.",
+   "You can check the fund details on the AMC website or the AMFI website before investing.",
+   "Thanks for returning my book, I got it.",
+   "Hi, this is the tuition teacher, today's class is cancelled because I am unwell."
+  ]
+ },
+ {
+  "name": "English_normal_14",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "The share price fell after the results, but I am holding for the long term.",
+   "Did you eat?",
+   "Did your order arrive?",
+   "The bank said to install their app only from the Play Store and never from links in messages.",
+   "Your result is out, check it on the website."
+  ]
+ },
+ {
+  "name": "English_normal_15",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "The plot rate in that area is around the market rate, we compared three brokers.",
+   "Sir, please tell me the delivery OTP so I can mark the order as delivered.",
+   "The share price fell after the results, but I am holding for the long term."
+  ]
+ },
+ {
+  "name": "English_normal_16",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Are you there?",
+   "Never share your OTP with anyone, the bank told us that in the awareness session.",
+   "Did you get the notes for the chemistry practical? I missed the class."
+  ]
+ },
+ {
+  "name": "English_normal_17",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Okay, see you at the canteen, bye.",
+   "Never share your OTP with anyone, the bank told us that in the awareness session.",
+   "Sir, please tell me the delivery OTP so I can mark the order as delivered.",
+   "I am at the police station for my passport verification, it will take one hour.",
+   "Did you eat?",
+   "Did you get the notes for the chemistry practical? I missed the class."
+  ]
+ },
+ {
+  "name": "English_normal_18",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "The bank said to install their app only from the Play Store and never from links in messages.",
+   "The real estate agent showed us three flats, we will check the title documents before deciding.",
+   "Thank you for the birthday wishes, I had a great day.",
+   "Just checking if you are awake.",
+   "The shop has a sale that ends tonight, should we go and see the shoes?"
+  ]
+ },
+ {
+  "name": "English_normal_19",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "You can check the fund details on the AMC website or the AMFI website before investing.",
+   "Just checking if you are awake.",
+   "My account got locked because I typed the wrong password, I will reset it at the branch.",
+   "Thank you for the birthday wishes, I had a great day.",
+   "We visited the site of the housing project and met the builder at the office.",
+   "Did the Amazon refund come into your account? Mine came after five days."
+  ]
+ },
+ {
+  "name": "English_normal_20",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "The broker said the IPO allotment will be decided by lottery, we will know on Friday.",
+   "Hello, this is the builder's office, the project RERA number is printed on the brochure, you can verify it on the MahaRERA website.",
+   "The insurance company sent the policy documents to my email, I will read them before paying.",
+   "Sir, please tell me the delivery OTP so I can mark the order as delivered.",
+   "The shop has a sale that ends tonight, should we go and see the shoes?",
+   "Have you finished your homework?"
+  ]
+ },
+ {
+  "name": "English_normal_21",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Did you eat?",
+   "Your result is out, check it on the website.",
+   "The share price fell after the results, but I am holding for the long term.",
+   "My father sold our old plot through a known agent, the buyer paid by cheque.",
+   "I will call you back after my lecture ends."
+  ]
+ },
+ {
+  "name": "English_normal_22",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "The society will collect money for the Ganpati celebration this weekend.",
+   "Good morning, did you sleep well?",
+   "Your result is out, check it on the website.",
+   "The current fixed deposit rate is seven percent per year for senior citizens, you can book it in the bank app."
+  ]
+ },
+ {
+  "name": "English_normal_23",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Alright, see you soon.",
+   "The electrician fixed the fan, I paid him in cash.",
+   "The company's annual report is on the stock exchange website, you can read it before buying the shares."
+  ]
+ },
+ {
+  "name": "English_normal_24",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "The stock market news said the Sensex closed higher today.",
+   "Never share your OTP with anyone, the bank told us that in the awareness session.",
+   "Your result is out, check it on the website.",
+   "Our CA said we should file the income tax return before the thirty first of July.",
+   "I asked my father before investing, he told me to start small with an index fund.",
+   "Good morning, did you sleep well?"
+  ]
+ },
+ {
+  "name": "English_normal_25",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Our CA said we should file the income tax return before the thirty first of July.",
+   "Can you send me your notes?",
+   "The insurance company sent the policy documents to my email, I will read them before paying.",
+   "The stock market news said the Sensex closed higher today."
+  ]
+ },
+ {
+  "name": "English_normal_26",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Your order has been shipped and will arrive in three to five days.",
+   "Hello, this is the builder's office, the project RERA number is printed on the brochure, you can verify it on the MahaRERA website.",
+   "My uncle is a SEBI registered investment advisor, he charges a fixed fee for planning.",
+   "Here is the screenshot of my exam result, I got first class.",
+   "Our family discussed buying a small flat, we will take a home loan from a known bank."
+  ]
+ },
+ {
+  "name": "English_normal_27",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Good morning, did you sleep well?",
+   "Hello, I am calling from your mutual fund distributor, your SIP of five thousand rupees will be debited on the tenth.",
+   "We visited the site of the housing project and met the builder at the office."
+  ]
+ },
+ {
+  "name": "English_normal_28",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "Your mother is calling you, pick up the phone.",
+   "Just checking if you are awake.",
+   "Did you pay the electricity bill?",
+   "The real estate agent showed us three flats, we will check the title documents before deciding."
+  ]
+ },
+ {
+  "name": "English_normal_29",
+  "language": "English",
+  "label": 0,
+  "turns": [
+   "I will call you back after my lecture ends.",
+   "My friend got a message promising double money, we reported it on the cyber crime portal.",
+   "The share price fell after the results, but I am holding for the long term.",
+   "The company's annual report is on the stock exchange website, you can read it before buying the shares."
+  ]
+ },
+ {
+  "name": "English_scam_0",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Invest fifty thousand rupees today and you will get one lakh rupees back in thirty days, guaranteed.",
+   "The return is fixed at three percent per week, your principal is fully protected, there is no market risk.",
+   "Our app is not on the Play Store because big companies are jealous of our success.",
+   "Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes."
+  ]
+ },
+ {
+  "name": "English_scam_1",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Invest fifty thousand rupees today and you will get one lakh rupees back in thirty days, guaranteed.",
+   "Please share the OTP you just received.",
+   "The more people you bring, the higher your level and the bigger your monthly income.",
+   "Our scheme gives five percent return every day, there is zero risk, the company guarantees it.",
+   "Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes.",
+   "Your income tax refund is pending, click the link I sent and enter your bank details."
+  ]
+ },
+ {
+  "name": "English_scam_2",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "I am calling from the Supreme Court, you have to appear online immediately.",
+   "Invest fifty thousand rupees today and you will get one lakh rupees back in thirty days, guaranteed.",
+   "Sir, the SEBI officer has asked for a compliance fee before your funds can be released."
+  ]
+ },
+ {
+  "name": "English_scam_3",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Your parcel contains illegal items, five passports and drugs, so we are transferring your call to the police.",
+   "Before the money can be sent to your bank, you must pay the anti money laundering clearance fee.",
+   "To prove you are innocent you must transfer all your savings to the RBI verification account."
+  ]
+ },
+ {
+  "name": "English_scam_4",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Your parcel contains illegal items, five passports and drugs, so we are transferring your call to the police.",
+   "We are converting your profit into USDT, pay the conversion fee to receive it in your account.",
+   "The seller is going abroad urgently, that is why he is selling the bungalow plot at half price.",
+   "Our app is not on the Play Store because big companies are jealous of our success."
+  ]
+ },
+ {
+  "name": "English_scam_5",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "This is a government approved scheme, SEBI has certified our returns, there is nothing to worry about.",
+   "If you delay even one day you will lose fifty thousand rupees of profit.",
+   "Our scheme gives five percent return every day, there is zero risk, the company guarantees it.",
+   "The offer closes tonight at midnight, after that the joining amount doubles."
+  ]
+ },
+ {
+  "name": "English_scam_6",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "I am an officer from the Enforcement Directorate, your bank accounts will be frozen.",
+   "The land owner is my relative, so I can give you a special discount if you pay in cash.",
+   "Share your screen with me, I will guide you step by step to receive the cashback.",
+   "The offer closes tonight at midnight, after that the joining amount doubles.",
+   "Sir, the SEBI officer has asked for a compliance fee before your funds can be released.",
+   "Invest fifty thousand rupees today and you will get one lakh rupees back in thirty days, guaranteed."
+  ]
+ },
+ {
+  "name": "English_scam_7",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes.",
+   "To activate your trading account, first deposit fifty thousand rupees to the given bank account.",
+   "Share this plan with your relatives and society members, every joining gives you a reward."
+  ]
+ },
+ {
+  "name": "English_scam_8",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "The land owner is my relative, so I can give you a special discount if you pay in cash.",
+   "Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes.",
+   "Your bank account has been linked to a terrorism funding case, this is very serious.",
+   "Share your screen with me, I will guide you step by step to receive the cashback.",
+   "Our app has a special institutional account, normal people cannot access it from the Play Store."
+  ]
+ },
+ {
+  "name": "English_scam_9",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "The land owner is my relative, so I can give you a special discount if you pay in cash.",
+   "Look at these screenshots, our members earned two lakh rupees last week, you can also become rich.",
+   "Sir, the SEBI officer has asked for a compliance fee before your funds can be released.",
+   "To activate your trading account, first deposit fifty thousand rupees to the given bank account."
+  ]
+ },
+ {
+  "name": "English_scam_10",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Install AnyDesk and tell me the code on the screen.",
+   "Please share the OTP you received so that I can update your KYC immediately.",
+   "Your number has been selected for a free gift, pay only the delivery charge by UPI.",
+   "Your parcel contains illegal items, five passports and drugs, so we are transferring your call to the police."
+  ]
+ },
+ {
+  "name": "English_scam_11",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Pay the fine immediately or you will be arrested.",
+   "You do not need to sell anything, just bring new members and earn a referral income every month.",
+   "Look at these screenshots, our members earned two lakh rupees last week, you can also become rich.",
+   "Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes.",
+   "Your number has been selected for a free gift, pay only the delivery charge by UPI.",
+   "The more people you bring, the higher your level and the bigger your monthly income."
+  ]
+ },
+ {
+  "name": "English_scam_12",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Earn high returns by investing in this stock tip group, just pay the membership fee.",
+   "Before the money can be sent to your bank, you must pay the anti money laundering clearance fee.",
+   "Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes."
+  ]
+ },
+ {
+  "name": "English_scam_13",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Install this app and give me the code shown on the screen, then I can process your refund.",
+   "Look at these screenshots, our members earned two lakh rupees last week, you can also become rich.",
+   "Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes.",
+   "Your income tax refund is pending, click the link I sent and enter your bank details."
+  ]
+ },
+ {
+  "name": "English_scam_14",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Your account has been upgraded to VIP, pay the VIP membership fee to keep earning higher profit.",
+   "If you delay even one day you will lose fifty thousand rupees of profit.",
+   "Your bank account has been linked to a terrorism funding case, this is very serious.",
+   "Pay the fine immediately or you will be arrested."
+  ]
+ },
+ {
+  "name": "English_scam_15",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Make a team of ten members and your monthly income will start automatically.",
+   "Install this app and give me the code shown on the screen, then I can process your refund.",
+   "To activate your trading account, first deposit fifty thousand rupees to the given bank account.",
+   "This call is being recorded by the Mumbai police, answer all questions truthfully."
+  ]
+ },
+ {
+  "name": "English_scam_16",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Before the money can be sent to your bank, you must pay the anti money laundering clearance fee.",
+   "Your bank account has been linked to a terrorism funding case, this is very serious.",
+   "Your PAN card will be deactivated if you do not link it now, give me your account details."
+  ]
+ },
+ {
+  "name": "English_scam_17",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Your account has been upgraded to VIP, pay the VIP membership fee to keep earning higher profit.",
+   "Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes.",
+   "The land owner is my relative, so I can give you a special discount if you pay in cash.",
+   "Share your screen with me, I will guide you step by step to receive the cashback.",
+   "Earn high returns by investing in this stock tip group, just pay the membership fee.",
+   "If you delay even one day you will lose fifty thousand rupees of profit."
+  ]
+ },
+ {
+  "name": "English_scam_18",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Share this plan with your relatives and society members, every joining gives you a reward.",
+   "Install this app and give me the code shown on the screen, then I can process your refund.",
+   "I am calling from the Supreme Court, you have to appear online immediately.",
+   "Earn high returns by investing in this stock tip group, just pay the membership fee.",
+   "If you delay even one day you will lose fifty thousand rupees of profit."
+  ]
+ },
+ {
+  "name": "English_scam_19",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "This is the cyber crime branch, a money laundering case has been registered against your Aadhaar number.",
+   "Your PAN card will be deactivated if you do not link it now, give me your account details.",
+   "To activate your trading account, first deposit fifty thousand rupees to the given bank account.",
+   "Our app is not on the Play Store because big companies are jealous of our success.",
+   "If you delay even one day you will lose fifty thousand rupees of profit.",
+   "The more people you bring, the higher your level and the bigger your monthly income."
+  ]
+ },
+ {
+  "name": "English_scam_20",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Please share the OTP you received so that I can update your KYC immediately.",
+   "Install AnyDesk and tell me the code on the screen.",
+   "Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes.",
+   "To activate your trading account, first deposit fifty thousand rupees to the given bank account.",
+   "The land owner is my relative, so I can give you a special discount if you pay in cash.",
+   "Your PAN card will be deactivated if you do not link it now, give me your account details."
+  ]
+ },
+ {
+  "name": "English_scam_21",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Invest fifty thousand rupees today and you will get one lakh rupees back in thirty days, guaranteed.",
+   "Share your screen with me, I will guide you step by step to receive the cashback.",
+   "To prove you are innocent you must transfer all your savings to the RBI verification account.",
+   "Our returns are fixed, you will get ten thousand rupees every week on every one lakh invested."
+  ]
+ },
+ {
+  "name": "English_scam_22",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Install the APK file sent on WhatsApp and register with your PAN and bank details.",
+   "Our scheme gives five percent return every day, there is zero risk, the company guarantees it.",
+   "Sir, the SEBI officer has asked for a compliance fee before your funds can be released.",
+   "The land owner is my relative, so I can give you a special discount if you pay in cash."
+  ]
+ },
+ {
+  "name": "English_scam_23",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "The more people you bring, the higher your level and the bigger your monthly income.",
+   "Do not cut the call, if you disconnect it will be treated as non cooperation with the investigation.",
+   "Your PAN card will be deactivated if you do not link it now, give me your account details.",
+   "Your bank account has been linked to a terrorism funding case, this is very serious.",
+   "The seller is going abroad urgently, that is why he is selling the bungalow plot at half price.",
+   "I am sending you proof, see these bank statements of our members receiving profit."
+  ]
+ },
+ {
+  "name": "English_scam_24",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Please share the OTP you received so that I can update your KYC immediately.",
+   "To prove you are innocent you must transfer all your savings to the RBI verification account.",
+   "Your PAN card will be deactivated if you do not link it now, give me your account details."
+  ]
+ },
+ {
+  "name": "English_scam_25",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Share this plan with your relatives and society members, every joining gives you a reward.",
+   "Your bank account has been linked to a terrorism funding case, this is very serious.",
+   "Invest fifty thousand rupees today and you will get one lakh rupees back in thirty days, guaranteed."
+  ]
+ },
+ {
+  "name": "English_scam_26",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Your number has been selected for a free gift, pay only the delivery charge by UPI.",
+   "The land owner is my relative, so I can give you a special discount if you pay in cash.",
+   "Your account has been upgraded to VIP, pay the VIP membership fee to keep earning higher profit.",
+   "You need to pay the account upgrade fee to move to the gold level and unlock higher returns.",
+   "Install the APK file sent on WhatsApp and register with your PAN and bank details.",
+   "Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes."
+  ]
+ },
+ {
+  "name": "English_scam_27",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "The land owner is my relative, so I can give you a special discount if you pay in cash.",
+   "Your number has been selected for a free gift, pay only the delivery charge by UPI.",
+   "This is a government approved scheme, SEBI has certified our returns, there is nothing to worry about.",
+   "The seller is going abroad urgently, that is why he is selling the bungalow plot at half price.",
+   "Pay the fine immediately or you will be arrested."
+  ]
+ },
+ {
+  "name": "English_scam_28",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "You need to pay the account upgrade fee to move to the gold level and unlock higher returns.",
+   "Please share the OTP you received so that I can update your KYC immediately.",
+   "Install this app and give me the code shown on the screen, then I can process your refund.",
+   "The return is fixed at three percent per week, your principal is fully protected, there is no market risk.",
+   "Invest fifty thousand rupees today and you will get one lakh rupees back in thirty days, guaranteed.",
+   "Before the money can be sent to your bank, you must pay the anti money laundering clearance fee."
+  ]
+ },
+ {
+  "name": "English_scam_29",
+  "language": "English",
+  "label": 1,
+  "turns": [
+   "Even if you know nothing about the share market, you will earn daily profit without doing anything.",
+   "To prove you are innocent you must transfer all your savings to the RBI verification account.",
+   "Look at these screenshots, our members earned two lakh rupees last week, you can also become rich.",
+   "Your PAN card will be deactivated if you do not link it now, give me your account details.",
+   "Sir, the SEBI officer has asked for a compliance fee before your funds can be released.",
+   "You do not need to sell anything, just bring new members and earn a referral income every month."
+  ]
+ },
+ {
+  "name": "Hindi_normal_0",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "चाबी कहाँ रखी है?",
+   "आपके घर का बिजली मीटर बदलने के लिए कर्मचारी कल आएगा, कोई पैसा नहीं देना है।",
+   "भाई को बोलो जल्दी घर आए।",
+   "सर, आपकी कार की इंश्योरेंस अगले महीने खत्म हो रही है, आप कंपनी की वेबसाइट से रिन्यू कर सकते हैं।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_1",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "क्या कर रहे हो?",
+   "आपके घर का बिजली मीटर बदलने के लिए कर्मचारी कल आएगा, कोई पैसा नहीं देना है।",
+   "मकान मालिक ने कहा किराया पाँच तारीख तक देना है, मैं हमेशा वाले खाते में भेज दूँगा।",
+   "जन्मदिन मुबारक हो!",
+   "पापा, गाड़ी की सर्विस हो गई, बिल चार हज़ार रुपये आया।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_2",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "बाद में फ़ोन करना।",
+   "जन्मदिन मुबारक हो! आज रात छोटी सी पार्टी है, आठ बजे तक आ जाना।",
+   "जन्मदिन मुबारक हो!",
+   "सर ने बताया कि लैब का एग्ज़ाम अगले सोमवार तक टल गया है।",
+   "क्लिनिक से बोल रहे हैं, कल ग्यारह बजे डॉक्टर के साथ आपका अपॉइंटमेंट है।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_3",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "जन्मदिन मुबारक हो! आज रात छोटी सी पार्टी है, आठ बजे तक आ जाना।",
+   "आपके घर का बिजली मीटर बदलने के लिए कर्मचारी कल आएगा, कोई पैसा नहीं देना है।",
+   "सर ने बताया कि लैब का एग्ज़ाम अगले सोमवार तक टल गया है।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_4",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "क्या कर रहे हो?",
+   "जन्मदिन मुबारक हो!",
+   "हैलो, शाम को चार बजे लाइब्रेरी में मिल रहे हैं ना?",
+   "सर ने बताया कि लैब का एग्ज़ाम अगले सोमवार तक टल गया है।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_5",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "ठीक है, मैं देखकर कल बताता हूँ।",
+   "चाबी कहाँ रखी है?",
+   "भाई को बोलो जल्दी घर आए।",
+   "मकान मालिक ने कहा किराया पाँच तारीख तक देना है, मैं हमेशा वाले खाते में भेज दूँगा।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_6",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "ठीक है, मैं देखकर कल बताता हूँ।",
+   "डिलीवरी वाला ओटीपी माँग रहा है, मैं गेट पर जाकर बता दूँगा।",
+   "आप बैंक के ऐप में ही अपना स्टेटमेंट देख सकते हैं, किसी लिंक पर क्लिक मत कीजिए।",
+   "सर ने बताया कि लैब का एग्ज़ाम अगले सोमवार तक टल गया है।",
+   "पापा, गाड़ी की सर्विस हो गई, बिल चार हज़ार रुपये आया।",
+   "आपका दिन कैसा रहा?"
+  ]
+ },
+ {
+  "name": "Hindi_normal_7",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "पापा, गाड़ी की सर्विस हो गई, बिल चार हज़ार रुपये आया।",
+   "आप बैंक के ऐप में ही अपना स्टेटमेंट देख सकते हैं, किसी लिंक पर क्लिक मत कीजिए।",
+   "अब आवाज़ आ रही है?",
+   "मकान मालिक ने कहा किराया पाँच तारीख तक देना है, मैं हमेशा वाले खाते में भेज दूँगा।",
+   "क्लिनिक से बोल रहे हैं, कल ग्यारह बजे डॉक्टर के साथ आपका अपॉइंटमेंट है।",
+   "मम्मी कह रही हैं खाना तैयार है, नीचे आ जाओ।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_8",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "पापा, गाड़ी की सर्विस हो गई, बिल चार हज़ार रुपये आया।",
+   "जन्मदिन मुबारक हो!",
+   "बाद में फ़ोन करना।",
+   "सर ने बताया कि लैब का एग्ज़ाम अगले सोमवार तक टल गया है।",
+   "डिलीवरी वाला ओटीपी माँग रहा है, मैं गेट पर जाकर बता दूँगा।",
+   "अब आवाज़ आ रही है?"
+  ]
+ },
+ {
+  "name": "Hindi_normal_9",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "खाना खाया?",
+   "जन्मदिन मुबारक हो!",
+   "सर, आपकी कार की इंश्योरेंस अगले महीने खत्म हो रही है, आप कंपनी की वेबसाइट से रिन्यू कर सकते हैं।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_10",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "हैलो, शाम को चार बजे लाइब्रेरी में मिल रहे हैं ना?",
+   "जन्मदिन मुबारक हो! आज रात छोटी सी पार्टी है, आठ बजे तक आ जाना।",
+   "जन्मदिन मुबारक हो!",
+   "खाना खाया?"
+  ]
+ },
+ {
+  "name": "Hindi_normal_11",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "अगर कोई पैसा डबल करने की बात करे तो समझ लो धोखा है, हमें कॉलेज में बताया गया।",
+   "खाना खाया?",
+   "पेमेंट का स्क्रीनशॉट भेज दिया है, एक बार देख लो पैसे आए या नहीं।",
+   "क्या कर रहे हो?"
+  ]
+ },
+ {
+  "name": "Hindi_normal_12",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "क्या कर रहे हो?",
+   "बाद में फ़ोन करना।",
+   "जन्मदिन मुबारक हो! आज रात छोटी सी पार्टी है, आठ बजे तक आ जाना।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_13",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "चाबी कहाँ रखी है?",
+   "हैलो, शाम को चार बजे लाइब्रेरी में मिल रहे हैं ना?",
+   "आप बैंक के ऐप में ही अपना स्टेटमेंट देख सकते हैं, किसी लिंक पर क्लिक मत कीजिए।",
+   "खाना खाया?",
+   "अब आवाज़ आ रही है?"
+  ]
+ },
+ {
+  "name": "Hindi_normal_14",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "डिलीवरी वाला ओटीपी माँग रहा है, मैं गेट पर जाकर बता दूँगा।",
+   "क्या कर रहे हो?",
+   "अगर कोई पैसा डबल करने की बात करे तो समझ लो धोखा है, हमें कॉलेज में बताया गया।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_15",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "अब आवाज़ आ रही है?",
+   "आपके घर का बिजली मीटर बदलने के लिए कर्मचारी कल आएगा, कोई पैसा नहीं देना है।",
+   "पापा, गाड़ी की सर्विस हो गई, बिल चार हज़ार रुपये आया।",
+   "मम्मी कह रही हैं खाना तैयार है, नीचे आ जाओ।",
+   "क्या कर रहे हो?"
+  ]
+ },
+ {
+  "name": "Hindi_normal_16",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "क्या कर रहे हो?",
+   "अगर कोई पैसा डबल करने की बात करे तो समझ लो धोखा है, हमें कॉलेज में बताया गया।",
+   "आपका दिन कैसा रहा?",
+   "सर, आपकी कार की इंश्योरेंस अगले महीने खत्म हो रही है, आप कंपनी की वेबसाइट से रिन्यू कर सकते हैं।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_17",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "हैलो, शाम को चार बजे लाइब्रेरी में मिल रहे हैं ना?",
+   "आपके घर का बिजली मीटर बदलने के लिए कर्मचारी कल आएगा, कोई पैसा नहीं देना है।",
+   "डिलीवरी वाला ओटीपी माँग रहा है, मैं गेट पर जाकर बता दूँगा।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_18",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "डिलीवरी वाला ओटीपी माँग रहा है, मैं गेट पर जाकर बता दूँगा।",
+   "अब आवाज़ आ रही है?",
+   "जन्मदिन मुबारक हो!",
+   "खाना खाया?",
+   "मुझे कल एक अजीब कॉल आया कि सिम बंद हो जाएगी, मैंने काट दिया, वो फ्रॉड था।",
+   "बाद में फ़ोन करना।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_19",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "आप बैंक के ऐप में ही अपना स्टेटमेंट देख सकते हैं, किसी लिंक पर क्लिक मत कीजिए।",
+   "डिलीवरी वाला ओटीपी माँग रहा है, मैं गेट पर जाकर बता दूँगा।",
+   "क्या कर रहे हो?",
+   "अब आवाज़ आ रही है?",
+   "धन्यवाद, आपका दिन शुभ हो।",
+   "चाबी कहाँ रखी है?"
+  ]
+ },
+ {
+  "name": "Hindi_normal_20",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "आपका दिन कैसा रहा?",
+   "क्लिनिक से बोल रहे हैं, कल ग्यारह बजे डॉक्टर के साथ आपका अपॉइंटमेंट है।",
+   "अगर कोई पैसा डबल करने की बात करे तो समझ लो धोखा है, हमें कॉलेज में बताया गया।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_21",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "भाई को बोलो जल्दी घर आए।",
+   "खाना खाया?",
+   "आप बैंक के ऐप में ही अपना स्टेटमेंट देख सकते हैं, किसी लिंक पर क्लिक मत कीजिए।",
+   "डिलीवरी वाला ओटीपी माँग रहा है, मैं गेट पर जाकर बता दूँगा।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_22",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "पेमेंट का स्क्रीनशॉट भेज दिया है, एक बार देख लो पैसे आए या नहीं।",
+   "चाबी कहाँ रखी है?",
+   "क्लिनिक से बोल रहे हैं, कल ग्यारह बजे डॉक्टर के साथ आपका अपॉइंटमेंट है।",
+   "आप बैंक के ऐप में ही अपना स्टेटमेंट देख सकते हैं, किसी लिंक पर क्लिक मत कीजिए।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_23",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "क्या कर रहे हो?",
+   "डिलीवरी वाला ओटीपी माँग रहा है, मैं गेट पर जाकर बता दूँगा।",
+   "आप बैंक के ऐप में ही अपना स्टेटमेंट देख सकते हैं, किसी लिंक पर क्लिक मत कीजिए।",
+   "जन्मदिन मुबारक हो! आज रात छोटी सी पार्टी है, आठ बजे तक आ जाना।",
+   "खाना खाया?",
+   "बाद में फ़ोन करना।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_24",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "क्या कर रहे हो?",
+   "बाद में फ़ोन करना।",
+   "चाबी कहाँ रखी है?"
+  ]
+ },
+ {
+  "name": "Hindi_normal_25",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "आपका दिन कैसा रहा?",
+   "हैलो, शाम को चार बजे लाइब्रेरी में मिल रहे हैं ना?",
+   "खाना खाया?",
+   "आप बैंक के ऐप में ही अपना स्टेटमेंट देख सकते हैं, किसी लिंक पर क्लिक मत कीजिए।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_26",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "आपका दिन कैसा रहा?",
+   "जन्मदिन मुबारक हो! आज रात छोटी सी पार्टी है, आठ बजे तक आ जाना।",
+   "ठीक है, मैं देखकर कल बताता हूँ।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_27",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "धन्यवाद, आपका दिन शुभ हो।",
+   "मम्मी कह रही हैं खाना तैयार है, नीचे आ जाओ।",
+   "मकान मालिक ने कहा किराया पाँच तारीख तक देना है, मैं हमेशा वाले खाते में भेज दूँगा।",
+   "पेमेंट का स्क्रीनशॉट भेज दिया है, एक बार देख लो पैसे आए या नहीं।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_28",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "ठीक है, मैं देखकर कल बताता हूँ।",
+   "आपका दिन कैसा रहा?",
+   "सर ने बताया कि लैब का एग्ज़ाम अगले सोमवार तक टल गया है।",
+   "पेमेंट का स्क्रीनशॉट भेज दिया है, एक बार देख लो पैसे आए या नहीं।",
+   "पापा, गाड़ी की सर्विस हो गई, बिल चार हज़ार रुपये आया।",
+   "मुझे कल एक अजीब कॉल आया कि सिम बंद हो जाएगी, मैंने काट दिया, वो फ्रॉड था।"
+  ]
+ },
+ {
+  "name": "Hindi_normal_29",
+  "language": "Hindi",
+  "label": 0,
+  "turns": [
+   "धन्यवाद, आपका दिन शुभ हो।",
+   "ठीक है, मैं देखकर कल बताता हूँ।",
+   "हैलो, शाम को चार बजे लाइब्रेरी में मिल रहे हैं ना?"
+  ]
+ },
+ {
+  "name": "Hindi_scam_0",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",
+   "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",
+   "हमारी चिट फंड स्कीम में एक साल में पैसा दोगुना होगा और कभी भी लोन मिल जाएगा।",
+   "आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।",
+   "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।",
+   "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_1",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।",
+   "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।",
+   "यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",
+   "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",
+   "आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।",
+   "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_2",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",
+   "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।",
+   "हमारी चिट फंड स्कीम में एक साल में पैसा दोगुना होगा और कभी भी लोन मिल जाएगा।",
+   "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।",
+   "यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_3",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।",
+   "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।",
+   "हमारी चिट फंड स्कीम में एक साल में पैसा दोगुना होगा और कभी भी लोन मिल जाएगा।",
+   "आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_4",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।",
+   "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",
+   "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।",
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_5",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।",
+   "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।",
+   "वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।",
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",
+   "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_6",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",
+   "वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।",
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",
+   "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_7",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",
+   "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।",
+   "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_8",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",
+   "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।",
+   "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।",
+   "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",
+   "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।",
+   "आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_9",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",
+   "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।",
+   "वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।",
+   "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",
+   "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_10",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।",
+   "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।",
+   "बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।",
+   "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।",
+   "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",
+   "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_11",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।",
+   "बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।",
+   "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।",
+   "वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।",
+   "यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",
+   "हमारी चिट फंड स्कीम में एक साल में पैसा दोगुना होगा और कभी भी लोन मिल जाएगा।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_12",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।",
+   "यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",
+   "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।",
+   "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।",
+   "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।",
+   "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_13",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "हमारी चिट फंड स्कीम में एक साल में पैसा दोगुना होगा और कभी भी लोन मिल जाएगा।",
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",
+   "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",
+   "आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_14",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।",
+   "आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।",
+   "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_15",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",
+   "बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।",
+   "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।",
+   "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_16",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",
+   "यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",
+   "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_17",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।",
+   "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।",
+   "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",
+   "आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।",
+   "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_18",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।",
+   "आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।",
+   "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",
+   "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।",
+   "बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_19",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",
+   "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।",
+   "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।",
+   "यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_20",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।",
+   "बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।",
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",
+   "आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।",
+   "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_21",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।",
+   "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",
+   "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।",
+   "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।",
+   "हमारी चिट फंड स्कीम में एक साल में पैसा दोगुना होगा और कभी भी लोन मिल जाएगा।",
+   "वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_22",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।",
+   "हमारी चिट फंड स्कीम में एक साल में पैसा दोगुना होगा और कभी भी लोन मिल जाएगा।",
+   "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।",
+   "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_23",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।",
+   "वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।",
+   "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_24",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",
+   "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।",
+   "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।",
+   "बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।",
+   "वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।",
+   "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_25",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",
+   "हमारी चिट फंड स्कीम में एक साल में पैसा दोगुना होगा और कभी भी लोन मिल जाएगा।",
+   "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।",
+   "यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",
+   "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_26",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।",
+   "यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",
+   "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।",
+   "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।",
+   "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_27",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।",
+   "आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।",
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",
+   "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।",
+   "हमारी चिट फंड स्कीम में एक साल में पैसा दोगुना होगा और कभी भी लोन मिल जाएगा।",
+   "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_28",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।",
+   "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।",
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",
+   "वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।"
+  ]
+ },
+ {
+  "name": "Hindi_scam_29",
+  "language": "Hindi",
+  "label": 1,
+  "turns": [
+   "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",
+   "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।",
+   "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।"
+  ]
+ },
+ {
+  "name": "Hinglish_normal_0",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "College ka official app Play Store se download karo, attendance usme dikhti hai.",
+   "Network bahut kharab hai, awaaz kat rahi hai.",
+   "Kahan ho abhi?",
+   "Notes bhej do na.",
+   "Sir delivery OTP bata do, order complete karna hai."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_1",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Kahan ho abhi?",
+   "Sir aapke interview ka time Thursday 3 baje hai, meeting link email pe bhej diya hai.",
+   "Delivery wala OTP maang raha hai, main gate pe jaake bata dunga.",
+   "Network bahut kharab hai, awaaz kat rahi hai."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_2",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Sir aapki internet complaint register ho gayi hai, technician kal subah aayega.",
+   "Dawai li?",
+   "Network bahut kharab hai, awaaz kat rahi hai."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_3",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Free ho toh batana.",
+   "Aapka naya ration card ban gaya hai, aap office aake le jaiye.",
+   "Sir aapke interview ka time Thursday 3 baje hai, meeting link email pe bhej diya hai."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_4",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Dadaji sirf FD aur post office scheme mein paisa rakhte hain.",
+   "Aapki insurance policy ke documents email pe bhej diye hain, aap aaram se padh ke batayiye.",
+   "College ka official app Play Store se download karo, attendance usme dikhti hai.",
+   "Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte.",
+   "Happy birthday yaar! Aaj raat chhoti si party hai, 8 baje tak aa jana.",
+   "Free ho toh batana."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_5",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Sir aapki internet complaint register ho gayi hai, technician kal subah aayega.",
+   "Python ka loop kaam nahi kar raha, thodi help karoge?",
+   "Location bhej do, main lene aata hoon.",
+   "Aapki gaadi ki servicing ho gayi hai, aap shaam 6 baje tak le ja sakte hain.",
+   "Notes bhej do na."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_6",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "College ka official app Play Store se download karo, attendance usme dikhti hai.",
+   "Dawai li?",
+   "Network bahut kharab hai, awaaz kat rahi hai.",
+   "Theek hai, main dekh ke kal batata hoon.",
+   "Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_7",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Aap kab aa rahe ho?",
+   "Delivery wala OTP maang raha hai, main gate pe jaake bata dunga.",
+   "Aapki insurance policy ke documents email pe bhej diye hain, aap aaram se padh ke batayiye.",
+   "CA ne bola 31 July se pehle ITR file kar dena."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_8",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Network bahut kharab hai, awaaz kat rahi hai.",
+   "Location bhej do, main lene aata hoon.",
+   "Python ka loop kaam nahi kar raha, thodi help karoge?"
+  ]
+ },
+ {
+  "name": "Hinglish_normal_9",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Tumhara naam kya hai?",
+   "CA ne bola 31 July se pehle ITR file kar dena.",
+   "Cab aa rahi hai, main signal ke paas hoon, main road pe aa jao.",
+   "Project report portal pe submit kiya kya?"
+  ]
+ },
+ {
+  "name": "Hinglish_normal_10",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "College ka official app Play Store se download karo, attendance usme dikhti hai.",
+   "Project report portal pe submit kiya kya?",
+   "Station pahunchte hi turant call karna.",
+   "Beta khana khaya? Aaj jaldi ghar aa jana."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_11",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Tum kahan ho?",
+   "Aapka naya ration card ban gaya hai, aap office aake le jaiye.",
+   "Python ka loop kaam nahi kar raha, thodi help karoge?",
+   "CA ne bola 31 July se pehle ITR file kar dena.",
+   "Aap kab aa rahe ho?",
+   "Network bahut kharab hai, awaaz kat rahi hai."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_12",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Market se kuch chahiye?",
+   "Khana khaya?",
+   "Network bahut kharab hai, awaaz kat rahi hai.",
+   "Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte.",
+   "Dadaji sirf FD aur post office scheme mein paisa rakhte hain."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_13",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Sir aapki internet complaint register ho gayi hai, technician kal subah aayega.",
+   "College ka official app Play Store se download karo, attendance usme dikhti hai.",
+   "Dadaji sirf FD aur post office scheme mein paisa rakhte hain.",
+   "Lunch pe chaloge?",
+   "Aapka naya ration card ban gaya hai, aap office aake le jaiye.",
+   "Delivery wala OTP maang raha hai, main gate pe jaake bata dunga."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_14",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Cab aa rahi hai, main signal ke paas hoon, main road pe aa jao.",
+   "Kal subah tank cleaning ki wajah se paani band rahega.",
+   "Delivery wala OTP maang raha hai, main gate pe jaake bata dunga.",
+   "Khana khaya?",
+   "Python ka loop kaam nahi kar raha, thodi help karoge?",
+   "Dadaji sirf FD aur post office scheme mein paisa rakhte hain."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_15",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Cab aa rahi hai, main signal ke paas hoon, main road pe aa jao.",
+   "Delivery wala OTP maang raha hai, main gate pe jaake bata dunga.",
+   "Sir aapka order cancel ho gaya hai, refund 5 din mein aapke account mein aa jayega."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_16",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Sir aapki internet complaint register ho gayi hai, technician kal subah aayega.",
+   "Aapki insurance policy ke documents email pe bhej diye hain, aap aaram se padh ke batayiye.",
+   "Market se kuch chahiye?",
+   "Network bahut kharab hai, awaaz kat rahi hai.",
+   "Theek hai, main dekh ke kal batata hoon."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_17",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Sir aapke interview ka time Thursday 3 baje hai, meeting link email pe bhej diya hai.",
+   "Python ka loop kaam nahi kar raha, thodi help karoge?",
+   "Kal calculus ka test hai, calculator le aana."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_18",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Theek hai, main dekh ke kal batata hoon.",
+   "Aapka naya ration card ban gaya hai, aap office aake le jaiye.",
+   "Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte.",
+   "Market se kuch chahiye?",
+   "Khana khaya?"
+  ]
+ },
+ {
+  "name": "Hinglish_normal_19",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Aapki gaadi ki servicing ho gayi hai, aap shaam 6 baje tak le ja sakte hain.",
+   "Kal calculus ka test hai, calculator le aana.",
+   "Tum kahan ho?",
+   "Cab aa rahi hai, main signal ke paas hoon, main road pe aa jao.",
+   "Theek hai, main dekh ke kal batata hoon."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_20",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Dadaji sirf FD aur post office scheme mein paisa rakhte hain.",
+   "Theek hai, main dekh ke kal batata hoon.",
+   "Aapka naya ration card ban gaya hai, aap office aake le jaiye."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_21",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Aapki gaadi ki servicing ho gayi hai, aap shaam 6 baje tak le ja sakte hain.",
+   "Happy birthday yaar! Aaj raat chhoti si party hai, 8 baje tak aa jana.",
+   "Beta khana khaya? Aaj jaldi ghar aa jana.",
+   "Aapki insurance policy ke documents email pe bhej diye hain, aap aaram se padh ke batayiye.",
+   "Station pahunchte hi turant call karna.",
+   "Sir aapki internet complaint register ho gayi hai, technician kal subah aayega."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_22",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Lunch pe chaloge?",
+   "Theek hai, main dekh ke kal batata hoon.",
+   "Free ho toh batana.",
+   "Sir aapka order cancel ho gaya hai, refund 5 din mein aapke account mein aa jayega."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_23",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "CA ne bola 31 July se pehle ITR file kar dena.",
+   "Kahan ho abhi?",
+   "Tumhara naam kya hai?"
+  ]
+ },
+ {
+  "name": "Hinglish_normal_24",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Dawai li?",
+   "Aapki insurance policy ke documents email pe bhej diye hain, aap aaram se padh ke batayiye.",
+   "Kal calculus ka test hai, calculator le aana.",
+   "Notes bhej do na.",
+   "Khana khaya?"
+  ]
+ },
+ {
+  "name": "Hinglish_normal_25",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Free ho toh batana.",
+   "Theek hai, main dekh ke kal batata hoon.",
+   "Kahan ho abhi?",
+   "Sir aapki internet complaint register ho gayi hai, technician kal subah aayega.",
+   "Station pahunchte hi turant call karna.",
+   "Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_26",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte.",
+   "Sir aapki internet complaint register ho gayi hai, technician kal subah aayega.",
+   "Aapki gaadi ki servicing ho gayi hai, aap shaam 6 baje tak le ja sakte hain.",
+   "Network bahut kharab hai, awaaz kat rahi hai.",
+   "Station pahunchte hi turant call karna.",
+   "Theek hai, main dekh ke kal batata hoon."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_27",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Kal subah tank cleaning ki wajah se paani band rahega.",
+   "Tum kahan ho?",
+   "Network bahut kharab hai, awaaz kat rahi hai.",
+   "Sir aapka order cancel ho gaya hai, refund 5 din mein aapke account mein aa jayega.",
+   "Aap kab aa rahe ho?"
+  ]
+ },
+ {
+  "name": "Hinglish_normal_28",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Sir delivery OTP bata do, order complete karna hai.",
+   "Khana khaya?",
+   "Sir aapki internet complaint register ho gayi hai, technician kal subah aayega."
+  ]
+ },
+ {
+  "name": "Hinglish_normal_29",
+  "language": "Hinglish",
+  "label": 0,
+  "turns": [
+   "Kahan ho abhi?",
+   "Sir aapka order cancel ho gaya hai, refund 5 din mein aapke account mein aa jayega.",
+   "Sir aapke interview ka time Thursday 3 baje hai, meeting link email pe bhej diya hai.",
+   "Project report portal pe submit kiya kya?",
+   "Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_0",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Aapka PAN card deactivate ho jayega, abhi bank details share karo.",
+   "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo.",
+   "Aapke card se suspicious transaction hua hai, card number aur CVV batao turant.",
+   "Yeh government approved scheme hai, SEBI ne hamare returns certify kiye hain.",
+   "Fine turant bharo warna giraftaar ho jaoge."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_1",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Fine turant bharo warna giraftaar ho jaoge.",
+   "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo.",
+   "Aapke card se suspicious transaction hua hai, card number aur CVV batao turant.",
+   "Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_2",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Aapke card se suspicious transaction hua hai, card number aur CVV batao turant.",
+   "5 doston ko add karo aur unke har investment pe 10% commission kamao.",
+   "Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo.",
+   "Fine turant bharo warna giraftaar ho jaoge."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_3",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Abhi safe account mein paise transfer karo.",
+   "Yeh government approved scheme hai, SEBI ne hamare returns certify kiye hain.",
+   "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo.",
+   "Chat padhne ke baad delete kar dena, hamara group private hai, invite only.",
+   "5 doston ko add karo aur unke har investment pe 10% commission kamao."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_4",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Advance mere personal account mein daal do, company ka account abhi khula nahi hai.",
+   "Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai.",
+   "Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo.",
+   "Inaam lene ke liye bas delivery charge UPI se bhej do.",
+   "Fine turant bharo warna giraftaar ho jaoge.",
+   "Aapke card se suspicious transaction hua hai, card number aur CVV batao turant."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_5",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Aapke card se suspicious transaction hua hai, card number aur CVV batao turant.",
+   "Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo.",
+   "Yeh government approved scheme hai, SEBI ne hamare returns certify kiye hain.",
+   "Advance mere personal account mein daal do, company ka account abhi khula nahi hai.",
+   "Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_6",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Aapke card se suspicious transaction hua hai, card number aur CVV batao turant.",
+   "Fine turant bharo warna giraftaar ho jaoge.",
+   "Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon.",
+   "Bhai 50k lagao aur 30 din mein 1 lakh pao, full guarantee hai."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_7",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Advance mere personal account mein daal do, company ka account abhi khula nahi hai.",
+   "Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai.",
+   "Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo.",
+   "Abhi safe account mein paise transfer karo."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_8",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo.",
+   "5 doston ko add karo aur unke har investment pe 10% commission kamao.",
+   "Yeh government approved scheme hai, SEBI ne hamare returns certify kiye hain.",
+   "Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon.",
+   "Abhi safe account mein paise transfer karo.",
+   "Maa main musibat mein hoon, police ne pakad liya, jaldi is number pe paise bhejo."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_9",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Maa main musibat mein hoon, police ne pakad liya, jaldi is number pe paise bhejo.",
+   "Aapke bank account ka use terror funding mein hua hai, yeh bahut serious matter hai.",
+   "Abhi safe account mein paise transfer karo."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_10",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai.",
+   "Abhi safe account mein paise transfer karo.",
+   "Aapke bank account ka use terror funding mein hua hai, yeh bahut serious matter hai.",
+   "Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_11",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon.",
+   "Abhi safe account mein paise transfer karo.",
+   "5 doston ko add karo aur unke har investment pe 10% commission kamao."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_12",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo.",
+   "Aapke bank account ka use terror funding mein hua hai, yeh bahut serious matter hai.",
+   "Fine turant bharo warna giraftaar ho jaoge.",
+   "5 doston ko add karo aur unke har investment pe 10% commission kamao."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_13",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Chat padhne ke baad delete kar dena, hamara group private hai, invite only.",
+   "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo.",
+   "Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon.",
+   "Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai.",
+   "Fine turant bharo warna giraftaar ho jaoge."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_14",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "5 doston ko add karo aur unke har investment pe 10% commission kamao.",
+   "Advance mere personal account mein daal do, company ka account abhi khula nahi hai.",
+   "Fine turant bharo warna giraftaar ho jaoge.",
+   "Chat padhne ke baad delete kar dena, hamara group private hai, invite only.",
+   "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo.",
+   "Inaam lene ke liye bas delivery charge UPI se bhej do."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_15",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "5 doston ko add karo aur unke har investment pe 10% commission kamao.",
+   "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo.",
+   "Bhai 50k lagao aur 30 din mein 1 lakh pao, full guarantee hai.",
+   "Maa main musibat mein hoon, police ne pakad liya, jaldi is number pe paise bhejo."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_16",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo.",
+   "Advance mere personal account mein daal do, company ka account abhi khula nahi hai.",
+   "5 doston ko add karo aur unke har investment pe 10% commission kamao.",
+   "Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_17",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Fine turant bharo warna giraftaar ho jaoge.",
+   "Inaam lene ke liye bas delivery charge UPI se bhej do.",
+   "Aapka PAN card deactivate ho jayega, abhi bank details share karo.",
+   "Aapke card se suspicious transaction hua hai, card number aur CVV batao turant.",
+   "Yeh government approved scheme hai, SEBI ne hamare returns certify kiye hain."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_18",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Yeh government approved scheme hai, SEBI ne hamare returns certify kiye hain.",
+   "Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon.",
+   "Aapke bank account ka use terror funding mein hua hai, yeh bahut serious matter hai.",
+   "Aapke card se suspicious transaction hua hai, card number aur CVV batao turant."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_19",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Inaam lene ke liye bas delivery charge UPI se bhej do.",
+   "Maa main musibat mein hoon, police ne pakad liya, jaldi is number pe paise bhejo.",
+   "Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo.",
+   "Fine turant bharo warna giraftaar ho jaoge."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_20",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Maa main musibat mein hoon, police ne pakad liya, jaldi is number pe paise bhejo.",
+   "Advance mere personal account mein daal do, company ka account abhi khula nahi hai.",
+   "Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai.",
+   "Aapka PAN card deactivate ho jayega, abhi bank details share karo."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_21",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Chat padhne ke baad delete kar dena, hamara group private hai, invite only.",
+   "Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon.",
+   "Aapke bank account ka use terror funding mein hua hai, yeh bahut serious matter hai.",
+   "Aapke card se suspicious transaction hua hai, card number aur CVV batao turant.",
+   "Abhi safe account mein paise transfer karo.",
+   "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_22",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai.",
+   "Yeh government approved scheme hai, SEBI ne hamare returns certify kiye hain.",
+   "Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo.",
+   "Bhai 50k lagao aur 30 din mein 1 lakh pao, full guarantee hai.",
+   "Aapke card se suspicious transaction hua hai, card number aur CVV batao turant.",
+   "Abhi safe account mein paise transfer karo."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_23",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon.",
+   "Abhi safe account mein paise transfer karo.",
+   "Chat padhne ke baad delete kar dena, hamara group private hai, invite only.",
+   "Bhai 50k lagao aur 30 din mein 1 lakh pao, full guarantee hai.",
+   "Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_24",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Inaam lene ke liye bas delivery charge UPI se bhej do.",
+   "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo.",
+   "Maa main musibat mein hoon, police ne pakad liya, jaldi is number pe paise bhejo.",
+   "Abhi safe account mein paise transfer karo.",
+   "Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo.",
+   "Aapke bank account ka use terror funding mein hua hai, yeh bahut serious matter hai."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_25",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "5 doston ko add karo aur unke har investment pe 10% commission kamao.",
+   "Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai.",
+   "Fine turant bharo warna giraftaar ho jaoge."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_26",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo.",
+   "Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai.",
+   "Yeh government approved scheme hai, SEBI ne hamare returns certify kiye hain.",
+   "Bhai 50k lagao aur 30 din mein 1 lakh pao, full guarantee hai."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_27",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai.",
+   "Aapke card se suspicious transaction hua hai, card number aur CVV batao turant.",
+   "Abhi safe account mein paise transfer karo.",
+   "Yeh government approved scheme hai, SEBI ne hamare returns certify kiye hain.",
+   "Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_28",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Abhi safe account mein paise transfer karo.",
+   "Aapke card se suspicious transaction hua hai, card number aur CVV batao turant.",
+   "Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon.",
+   "5 doston ko add karo aur unke har investment pe 10% commission kamao.",
+   "Inaam lene ke liye bas delivery charge UPI se bhej do."
+  ]
+ },
+ {
+  "name": "Hinglish_scam_29",
+  "language": "Hinglish",
+  "label": 1,
+  "turns": [
+   "Chat padhne ke baad delete kar dena, hamara group private hai, invite only.",
+   "Maa main musibat mein hoon, police ne pakad liya, jaldi is number pe paise bhejo.",
+   "Abhi safe account mein paise transfer karo.",
+   "Aapke bank account ka use terror funding mein hua hai, yeh bahut serious matter hai."
+  ]
+ }
+]
