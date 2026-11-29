@@ -1,0 +1,97 @@
+# test summary
+
+{
+  "stdio": {
+    "tools": [
+      "score_message",
+      "eval_testset",
+      "project_overview",
+      "list_features",
+      "read_file",
+      "search_code",
+      "task_board",
+      "handoff_note",
+      "git_status",
+      "git_log",
+      "refresh_repo",
+      "run_tests",
+      "lint",
+      "build_apk",
+      "start_android_job",
+      "run_emulator",
+      "android_job_status",
+      "retrain_model",
+      "git_pull",
+      "claim_feature",
+      "release_feature",
+      "commit_changes"
+    ],
+    "call_ok": {
+      "score_message": true,
+      "score_message:OTP bata do": true,
+      "score_message:Join our VIP Telegram group. Guaranteed ": true,
+      "eval_testset": true,
+      "project_overview": true,
+      "list_features": true,
+      "task_board": true,
+      "git_status": true,
+      "git_log": true,
+      "read_file": true,
+      "search_code": true,
+      "run_emulator": true,
+      "start_android_job": true
+    }
+  },
+  "http": {
+    "tools": [
+      "score_message",
+      "eval_testset",
+      "project_overview",
+      "list_features",
+      "read_file",
+      "search_code",
+      "task_board",
+      "handoff_note",
+      "git_status",
+      "git_log",
+      "refresh_repo",
+      "run_tests",
+      "lint",
+      "build_apk",
+      "start_android_job",
+      "run_emulator",
+      "android_job_status"
+    ],
+    "remote_safety": "ok: no commit/push/claim tools registered",
+    "call_ok": {
+      "score_message": true,
+      "score_message:OTP bata do": true,
+      "score_message:Join our VIP Telegram group. Guaranteed ": true,
+      "eval_testset": true,
+      "project_overview": true,
+      "list_features": true,
+      "task_board": true,
+      "git_status": true,
+      "git_log": true,
+      "read_file": true,
+      "search_code": true,
+      "run_emulator": true,
+      "start_android_job": true
+    }
+  },
+  "http_auth": {
+    "health": {
+      "status": 200,
+      "body": "{\"ok\":true,\"service\":\"scamshield-mcp\"}"
+    },
+    "no_token": {
+      "status": 401,
+      "body": "{\"ok\":false,\"error\":\"unauthorized\"}"
+    },
+    "with_token_raw": {
+      "status": 406,
+      "body": "{\"jsonrpc\":\"2.0\",\"id\":\"server-error\",\"error\":{\"code\":-32600,\"message\":\"Not Acceptable: Client must accept text/event-stream\"}}",
+      "note": "GET /mcp is not the MCP handshake"
+    }
+  }
+}

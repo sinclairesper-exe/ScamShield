@@ -1,0 +1,17 @@
+# http auth checks
+
+{
+  "health": {
+    "status": 200,
+    "body": "{\"ok\":true,\"service\":\"scamshield-mcp\"}"
+  },
+  "no_token": {
+    "status": 401,
+    "body": "{\"ok\":false,\"error\":\"unauthorized\"}"
+  },
+  "with_token_raw": {
+    "status": 406,
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":\"server-error\",\"error\":{\"code\":-32600,\"message\":\"Not Acceptable: Client must accept text/event-stream\"}}",
+    "note": "GET /mcp is not the MCP handshake"
+  }
+}
