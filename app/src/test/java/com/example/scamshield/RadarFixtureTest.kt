@@ -1,0 +1,234 @@
+package com.example.scamshield
+
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+import java.io.File
+
+/**
+ * Scam radar on REAL Google News RSS files saved on 29 Nov 2026 (src/test/resources/rss):
+ * reading the feed (incl. Hindi), tagging, throwing away non-scam stories, merging duplicates, scoring.
+ */
+class RadarFixtureTest {
+    private val now = java.time.Instant.parse("2026-11-29T00:00:00Z").toEpochMilli()
+    private fun feed(name: String) = RssParser.parse(File("src/test/resources/rss/$name").inputStream())
+
+    @Before fun model() {
+        TrendScorer.setModel(ScamModel.fromJson(File("src/main/assets/trend_model.json").readText(Charsets.UTF_8)))
+    }
+
+    private fun tag(title: String, source: String = "The Times of India") =
+        NewsTagger.tag(title, "", source, "https://example.test/$title", now, "Pune", "Maharashtra")
+
+    // ---------------------------------------------------------------- reading the feed
+    @Test fun englishFeedIsReadAndCleaned() {
+        val items = feed("pune_cyber_fraud_en.xml")
+        assertEquals(42, items.size)
+        val first = items[0]
+        assertEquals("Pune retired doctor, wife lose Rs 10 lakh in fake pension card app fraud", first.title)   // " - Medical Dialogues" removed
+        assertEquals("Medical Dialogues", first.source)
+        assertTrue(first.link.startsWith("https://news.google.com/"))
+        assertEquals("", first.desc)                                  // Google's description only repeats headline + outlet
+        assertEquals(java.time.Instant.parse("2026-11-25T10:59:52Z").toEpochMilli(), first.date)
+        assertTrue(items.all { it.title.isNotBlank() && it.source.isNotBlank() && it.date > 0 })
+    }
+
+    @Test fun hindiFeedKeepsDevanagari() {
+        val items = feed("pune_thagi_hi.xml")
+        assertEquals(65, items.size)
+        assertTrue(items.any { "डिजिटल अरेस्ट" in it.title })
+        assertTrue("no broken characters", items.none { '\uFFFD' in it.title || "à¤" in it.title })
+        assertTrue(items.none { it.title.endsWith(" - ${it.source}") })
+    }
+
+    @Test fun googleBlockPageIsNotRss() {
+        // Google answers HTTP 503 with a "Sorry..." web page: the parser must refuse it so the app can say "couldn't reach the news"
+        try { RssParser.parse(File("src/test/resources/rss/google_503_sorry_page.html").inputStream()); fail("should throw") }
+        catch (e: org.xml.sax.SAXException) { /* expected */ }
+    }
+
+    @Test fun emptyOrBrokenFeedsGiveNoStories() {
+        assertEquals(0, RssParser.parse("<?xml version=\"1.0\"?><rss><channel><title>x</title></channel></rss>".byteInputStream()).size)
+        val noDate = "<rss><channel><item><title>Man duped of Rs 5 lakh - Mint</title><link>u</link><pubDate>garbage</pubDate></item></channel></rss>"
+        val i = RssParser.parse(noDate.byteInputStream()).single()
+        assertEquals("Man duped of Rs 5 lakh", i.title); assertEquals(0L, i.date)
+    }
+
+    // ---------------------------------------------------------------- tagging
+    @Test fun moneyRules() {
+        assertEquals(listOf(5_000_000L), NewsTagger.rupees("dupes 11 residents of over Rs 50 lakh"))
+        assertEquals(listOf(22_000_000L), NewsTagger.rupees("Boss Scam of ₹2.2 Crore: police recover ₹1.81 Crore"))   // recovered money is not the loss
+        assertEquals(listOf(1_000_000L), NewsTagger.rupees("loses Rs 10,00,000"))
+        assertEquals(listOf(6_600_000L), NewsTagger.rupees("सात दिन में 66 लाख की साइबर ठगी"))
+        assertEquals(listOf(12_500_000L), NewsTagger.rupees("1.25 करोड़ रुपये का गांजा"))
+        assertEquals(emptyList<Long>(), NewsTagger.rupees("a 15-20% monthly return"))
+    }
+
+    @Test fun taggingOfRealHeadlines() {
+        tag("Telegram investment scam dupes 11 Visakhapatnam residents of over Rs 50 lakh").let {
+            assertEquals("investment", it.kind); assertEquals("Visakhapatnam", it.city); assertEquals("Andhra Pradesh", it.state)
+            assertEquals(11, it.victims); assertEquals(5_000_000L, it.totalLoss)
+        }
+        tag("Coimbatore engineer loses Rs 1.44 lakh to fake traffic challan scam").let {
+            assertEquals("bill_challan", it.kind); assertEquals("Coimbatore", it.city); assertEquals(144_000L, it.totalLoss)
+        }
+        tag("84-Year-Old Loses ₹45.2 Lakh in Digital Arrest Trap", "The420").let {
+            assertEquals("digital_arrest", it.kind); assertTrue(it.targetsVulnerable); assertTrue(it.impersonates); assertEquals(4_520_000L, it.maxSingleLoss)
+        }
+        tag("₹1.61 Crore Vanishes in AI-Based Share Trading Scheme, 28 Investors Duped").let { assertEquals(28, it.victims) }
+        tag("सहारनपुर: सेवानिवृत्त बैंक अधिकारी की पत्नी को सात दिन तक रखा डिजिटल अरेस्ट", "Amar Ujala").let {
+            assertEquals("digital_arrest", it.kind); assertEquals("Saharanpur", it.city); assertEquals("Uttar Pradesh", it.state); assertTrue(it.targetsVulnerable)
+        }
+        tag("Mumbai Digital Arrest Fraud: Seven Held in ₹1.69 Crore Mumbai Cyber Scam.").let { assertFalse("an arrest is not an advisory", it.officialAdvisory) }
+        tag("RBI warns of fake KYC calls", "Hindustan Times").let { assertTrue(it.officialAdvisory) }
+        tag("Fake KYC calls hit Pune", "ABP Majha").let { assertTrue(it.onTv) }
+        tag("Fake KYC calls hit Pune", "Hyderabad Mail").let { assertFalse("Hyderabad is not RBI / zee", it.onTv || it.officialAdvisory) }
+        tag("Pune man duped by Mumbai caller posing as CBI officer").let { assertEquals("the city named first", "Pune", it.city) }
+        tag("Telangana loses ₹50 crore to ‘digital arrest’ scams in 10 months").let { assertEquals("a statistic, not a victim", 0L, it.maxSingleLoss) }
+        tag("Fake cops had him trapped for 11 days. Then a real policeman called").let { assertEquals("digital_arrest", it.kind) }
+        tag("43-yr-old private firm employee in Pune duped of ₹31 lakh in online share-trading fraud").let { assertEquals("investment", it.kind) }
+        tag("Odisha Cyber Police Arrest Three In Delhi For Rs 29.54 Lakh Online Investment Fraud").let {
+            assertEquals("state named first wins over a city in another state", "", it.city); assertEquals("Odisha", it.state) }
+        tag("Maharashtra: Sangli Medical Student Loses ₹12 Lakh In Online Ludo Gaming Fraud").let { assertEquals("Sangli", it.city) }
+        tag("दिल्ली में अंतरराष्ट्रीय साइबर ठगी गिरोह का भंडाफोड़, 164 विदेशी नागरिक मुक्त").let { assertEquals("rescued people are not scam victims", 1, it.victims) }
+        tag("21 राज्यों के 150 लोगों से 113 करोड़ रुपए की साइबर ठगी").let { assertEquals(150, it.victims); assertEquals("113 crore is a statistic", 0L, it.maxSingleLoss) }
+        tag("Fake pension card app traps elderly couple in ₹10 lakh scam").let { assertFalse("an unknown kind is not automatically a new method", it.newMethod) }
+    }
+
+    @Test fun storiesThatAreNotScamReportsAreDropped() {
+        for (t in listOf(
+            "पुणे पुलिस ने 1.25 करोड़ रुपये का 250 किलोग्राम गांजा जब्त किया, दो गिरफ्तार",     // drugs: "arrest" in Hindi is not a digital arrest
+            "बडगाम पुलिस की नशा विरोधी मुहिम तेज, पांच तस्कर गिरफ्तार",
+            "रिकॉर्ड विदेशी निवेश और कम तेल कीमतों के बीच रुपये ने छुआ उच्च स्तर",                 // economy news with the word "investment"
+            "US House passes bill targeting China-Linked scam centres, citing \$10 billion annual losses",
+            "Pune: FDA raids sweet shop, 512 kg destroyed",
+        )) assertFalse(t, NewsTagger.isScamStory(t))
+        for (t in listOf("Pune Logistics Firm Loses ₹30 Lakh to Fake Boss Message", "Pune Man Loses Lakhs After Calling Fake Hotel Booking Number",
+            "13 दिन डिजिटल अरेस्ट, नहाते वक्त भी वीडियो कॉल चालू", "Fake E-Challan Scam: Cyber Crime Warning")) assertTrue(t, NewsTagger.isScamStory(t))
+    }
+
+    // ---------------------------------------------------------------- whole pipeline on the saved feeds
+    private fun pipeline(): MutableList<Incident> {
+        val list = mutableListOf<Incident>()
+        for (f in listOf("pune_cyber_fraud_en.xml", "maharashtra_cyber_crime_en.xml", "pune_thagi_hi.xml")) TrendRepo.ingest(list, feed(f), "Pune", "Maharashtra", now)
+        return list
+    }
+
+    @Test fun pipelineKeepsRealScamsAndMergesDuplicates() {
+        val list = pipeline()
+        val read = listOf("pune_cyber_fraud_en.xml", "maharashtra_cyber_crime_en.xml", "pune_thagi_hi.xml").sumOf { feed(it).size }
+        assertEquals(134, read)
+        assertTrue("kept ${list.size}", list.size in 20..45)
+        // the same ₹66 lakh Saharanpur case, told by 6+ outlets in English and Hindi, is ONE incident
+        val sah = list.filter { it.city == "Saharanpur" && it.maxSingleLoss in 6_500_000..6_700_000 }
+        assertEquals(sah.map { it.title }.toString(), 1, sah.size)
+        assertTrue(sah[0].sources.size >= 4)
+        // the Pune ₹30 lakh boss-message fraud, 4 outlets
+        val boss = list.single { it.city == "Pune" && it.maxSingleLoss == 3_000_000L }
+        assertTrue(boss.sources.size >= 3)
+        // nothing but scams: no drug bust, no politics, no foreign story
+        assertTrue(list.none { "गांजा" in it.title || "तस्कर" in it.title || "US House" in it.title })
+        // bookkeeping
+        assertTrue(list.all { it.firstSeen <= now && it.lastUpdate <= now && now - it.lastUpdate < 14 * 86_400_000L })
+        assertTrue(list.all { it.headlines.isNotEmpty() && it.sources.isNotEmpty() })
+        val again = list.size
+        for (f in listOf("pune_cyber_fraud_en.xml", "pune_thagi_hi.xml")) TrendRepo.ingest(list, feed(f), "Pune", "Maharashtra", now)
+        assertEquals("a second refresh adds nothing new", again, list.size)
+    }
+
+    @Test fun oldAndFutureStoriesAreHandled() {
+        val item = { date: Long -> RssItem("Man duped of Rs 5 lakh in digital arrest scam", "", "Mint", "u$date", date) }
+        val list = mutableListOf<Incident>()
+        TrendRepo.ingest(list, listOf(item(now - 20 * 86_400_000L)), "Pune", "Maharashtra", now)
+        assertEquals("20 days old is dropped", 0, list.size)
+        TrendRepo.ingest(list, listOf(item(now + 5 * 86_400_000L)), "Pune", "Maharashtra", now)
+        assertEquals(1, list.size); assertEquals("a date in the future counts as now", now, list[0].lastUpdate)
+        val undated = mutableListOf<Incident>()
+        TrendRepo.ingest(undated, listOf(item(0)), "Pune", "Maharashtra", now)
+        assertEquals(now, undated.single().lastUpdate)
+    }
+
+    @Test fun realNewsAloneDoesNotShoutCritical() {
+        // 29 Nov 2026 Pune: a handful of single-victim stories must read Low / Medium / High, never an instant Critical alert
+        val list = pipeline()
+        for (sc in Scope.values()) {
+            val inc = list.filter { when (sc) { Scope.CITY -> it.city == "Pune"; Scope.STATE -> it.state == "Maharashtra"; else -> true } }
+            for ((k, g) in inc.groupBy { it.kind }) {
+                val s = TrendScorer.score(Trend(TrendCatalog.byId(k), sc, "x", g, emptyList()))
+                assertTrue("$sc $k ${s.score} ${s.steps}", s.level != TrendLevel.CRITICAL)
+                assertTrue(s.score in 0..99)
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- duplicates
+    private fun inc(title: String, kind: String, city: String, loss: Long = 0, victims: Int = 1, src: String = "A", tv: Boolean = false,
+                    vuln: Boolean = false, imp: Boolean = false, new: Boolean = false, adv: Boolean = false, famous: Boolean = false) =
+        Incident("i" + title.hashCode(), kind, title, city, "", now, now, victims, 0, loss, loss, vuln, imp, famous, new, adv, title,
+            mutableListOf(NewsSource(src, "u$title", tv, false)), mutableListOf(title))
+
+    @Test fun duplicateRules() {
+        val en = inc("Retired Bank Officer's Wife Duped of ₹66 Lakh in Seven-Day Digital Arrest in Saharanpur", "digital_arrest", "Saharanpur", 6_600_000)
+        val hi = inc("सहारनपुर: सेवानिवृत्त बैंक अधिकारी की पत्नी को सात दिन तक डिजिटल अरेस्ट, 66 लाख की ठगी", "digital_arrest", "Saharanpur", 6_600_000)
+        assertTrue("same amount, Hindi vs English", NewsTagger.sameIncident(en, hi))
+        assertTrue("65 vs 66 lakh is the same case", NewsTagger.sameIncident(en, inc("रिटायर्ड बैंक अधिकारी की पत्नी से 65 लाख की ठगी", "digital_arrest", "", 6_500_000)))
+        assertFalse("different city", NewsTagger.sameIncident(en, inc("Retired officer duped of ₹66 Lakh in Digital Arrest in Nagpur", "digital_arrest", "Nagpur", 6_600_000)))
+        assertFalse("different kind", NewsTagger.sameIncident(en, inc("Man duped of ₹66 lakh in share trading", "investment", "Saharanpur", 6_600_000)))
+        assertFalse("same wording, different victims and money", NewsTagger.sameIncident(
+            inc("Pune man loses ₹5 lakh in digital arrest scam", "digital_arrest", "Pune", 500_000),
+            inc("Pune woman loses ₹40 lakh in digital arrest scam", "digital_arrest", "Pune", 4_000_000)))
+    }
+
+    // ---------------------------------------------------------------- the 0–99 score
+    private fun score(vararg i: Incident, sc: Scope = Scope.CITY, sig: List<UserSignal> = emptyList(), kind: String = "digital_arrest") =
+        TrendScorer.score(Trend(TrendCatalog.byId(kind), sc, "Pune", i.toList(), sig))
+
+    @Test fun levelThresholds() {
+        assertEquals(TrendLevel.LOW, TrendLevel.of(39)); assertEquals(TrendLevel.MEDIUM, TrendLevel.of(40))
+        assertEquals(TrendLevel.MEDIUM, TrendLevel.of(69)); assertEquals(TrendLevel.HIGH, TrendLevel.of(70))
+        assertEquals(TrendLevel.HIGH, TrendLevel.of(84)); assertEquals(TrendLevel.CRITICAL, TrendLevel.of(85))
+    }
+
+    @Test fun scoreBoostsAndFloors() {
+        val one = score(inc("Man duped of ₹50,000 in digital arrest scam", "digital_arrest", "Pune", 50_000))
+        assertTrue("one small story is low / medium: ${one.steps}", one.score < 55)
+        // 200 victims in a city → at least 85; 50 → at least 70; 10 → at least 50
+        assertTrue(score(inc("a", "digital_arrest", "Pune", victims = 200)).score >= 85)
+        assertTrue(score(inc("a", "digital_arrest", "Pune", victims = 50)).score >= 70)
+        assertTrue(score(inc("a", "digital_arrest", "Pune", victims = 10)).score >= 50)
+        // …but the same 50 people are only 'a few' across India (limits × 10)
+        assertTrue(score(inc("a", "digital_arrest", "Pune", victims = 50), sc = Scope.INDIA).score < 70)
+        // on a TV channel's news with 3+ victims → Critical
+        assertEquals(TrendLevel.CRITICAL, score(inc("b", "digital_arrest", "Pune", victims = 3, src = "ABP Majha", tv = true)).level)
+        assertTrue("one victim on TV is not Critical", score(inc("b", "digital_arrest", "Pune", victims = 1, src = "ABP Majha", tv = true)).level != TrendLevel.CRITICAL)
+        // 3 of 5 TV signals in ONE story (money + CBI + advisory) → Critical; spread over many stories does not count
+        assertEquals(TrendLevel.CRITICAL, score(inc("c", "digital_arrest", "Pune", 20_000_000, imp = true, adv = true)).level)
+        val spread = score(inc("m", "digital_arrest", "Pune", 20_000_000), inc("n", "digital_arrest", "Pune", imp = true), inc("o", "digital_arrest", "Pune", adv = true))
+        assertTrue("signals in different stories: ${spread.steps}", spread.steps.none { it.contains("TV-worthy") && !it.contains("already") && it.startsWith("→") })
+        // phones nearby
+        val sig = listOf(UserSignal("digital_arrest", "Pune", "Maharashtra", 12, 90, 11, now))
+        assertEquals(TrendLevel.CRITICAL, score(inc("d", "digital_arrest", "Pune"), sig = sig).level)
+        assertTrue(score(inc("d", "digital_arrest", "Pune"), sig = listOf(UserSignal("digital_arrest", "Pune", "Maharashtra", 3, 90, 3, now))).level != TrendLevel.CRITICAL)
+        // never above 99
+        assertEquals(99, score(inc("e", "digital_arrest", "Pune", 90_000_000, victims = 500, vuln = true, new = true, imp = true), sig = sig).score)
+    }
+
+    @Test fun scoreWithoutAiModelUsesRedFlagRules() {
+        TrendScorer.setModel(null)
+        val s = score(inc("Man duped in digital arrest scam by fake CBI", "digital_arrest", "Pune", 50_000))
+        assertFalse(s.usedAi)
+        assertTrue(s.score in 30..60)
+    }
+
+    // ---------------------------------------------------------------- places
+    @Test fun places() {
+        assertEquals("Pune", Places.nearest(18.52, 73.86).name)
+        assertEquals("Delhi", Places.nearest(28.61, 77.21).name)
+        assertEquals("Mumbai", Places.nearest(19.07, 72.88).name)
+        assertEquals("Pune", Places.findCity("पुणे में साइबर ठगों का बड़ा खेल")?.name)
+        assertEquals("Maharashtra", Places.stateOf("Pune"))
+        assertEquals("Karnataka", Places.findState("Karnataka cyber police warn"))
+        assertEquals("Rajasthan", Places.findState("राजस्थान: ऑनलाइन ट्रेडिंग में मुनाफे का झांसा, महाराष्ट्र से आरोपी गिरफ्तार"))
+        assertNull(Places.findCity("Gandhi was in the Panjab"))
+    }
+}

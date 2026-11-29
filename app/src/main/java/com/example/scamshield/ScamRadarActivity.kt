@@ -49,18 +49,18 @@ object ScamRadar {
         val trick = t?.incidents?.maxByOrNull { it.victims }?.trick?.takeIf { it.isNotBlank() }
             ?: "A new trick reported in the news."
         return when (lang) {
-            TrendCatalog.HI -> SafetyCard("नया ऑनलाइन ठगी का तरीका", trick,
+            TrendCatalog.HI -> SafetyCard("ऑनलाइन ठगी की ख़बरें", trick,
                 listOf("अनजान व्यक्ति पैसे या लिंक की बात करे", "जल्दी करने का दबाव", "ओटीपी, पिन या ऐप इंस्टॉल करने को कहना"),
                 listOf("कुछ भी भेजने से पहले रुकें और परिवार से पूछें।", "बैंक / कंपनी को उनके ऑफ़िशियल नंबर पर कॉल करें।", "पैसे लेने के लिए पिन कभी नहीं डालना पड़ता।"),
-                "जल्दी = ख़तरा। रुकें, सोचें, फिर करें।", "पैसे भेजने से पहले रुककर जाँच लें।", "एक नया ठगी का तरीका")
-            TrendCatalog.HINGLISH -> SafetyCard("Naya online thagi ka tarika", trick,
+                "जल्दी = ख़तरा। रुकें, सोचें, फिर करें।", "पैसे भेजने से पहले रुककर जाँच लें।", "ऑनलाइन ठगी की कोशिशें")
+            TrendCatalog.HINGLISH -> SafetyCard("Online thagi ki khabrein", trick,
                 listOf("Anjaan vyakti paise ya link ki baat kare", "Jaldi karne ka pressure", "OTP, PIN ya app install karne ko kehna"),
                 listOf("Kuch bhi bhejne se pehle rukein aur family se poochein.", "Bank / company ko official number par call karein.", "Paise lene ke liye PIN kabhi nahi daalna padta."),
-                "Jaldi = khatra. Rukein, sochein, phir karein.", "Paise bhejne se pehle ruk kar check karein.", "ek naya thagi ka tarika")
-            else -> SafetyCard("A new online trick", trick,
+                "Jaldi = khatra. Rukein, sochein, phir karein.", "Paise bhejne se pehle ruk kar check karein.", "online thagi ki koshishein")
+            else -> SafetyCard("Online fraud in the news", trick,
                 listOf("A stranger brings up money or a link", "Pressure to act fast", "Asked for an OTP, PIN or to install an app"),
                 listOf("Pause before sending anything and ask family.", "Call the bank or company on its official number.", "You never need a PIN to RECEIVE money."),
-                "Rush = risk. Pause, think, then act.", "Pause and check before you send money.", "messages about a new trick")
+                "Rush = risk. Pause, think, then act.", "Pause and check before you send money.", "online fraud attempts")
         }
     }
 
@@ -215,9 +215,14 @@ class ScamRadarActivity : Activity() {
                 }
             })
             root.addView(Switch(this@ScamRadarActivity).apply {
-                text = "Include offline sample stories (works without internet)"
+                text = "Show offline sample stories when there is no live news for the area"
                 isChecked = TrendRepo.useSamples(this@ScamRadarActivity)
                 setOnCheckedChangeListener { _, on -> TrendRepo.setUseSamples(this@ScamRadarActivity, on); render() }
+            })
+            root.addView(Switch(this@ScamRadarActivity).apply {
+                text = "Demo mode: add the sample stories (incl. a Critical one) to the real news"
+                isChecked = TrendRepo.demoMix(this@ScamRadarActivity)
+                setOnCheckedChangeListener { _, on -> TrendRepo.setDemoMix(this@ScamRadarActivity, on); render() }
             })
             setContentView(ScrollView(this@ScamRadarActivity).apply { addView(root); setBackgroundColor(0xFFF7FAFD.toInt()); EdgeToEdge.pad(this) })
         }
@@ -254,9 +259,10 @@ class ScamRadarActivity : Activity() {
     }
 
     private fun pickCity() {
-        val names = Places.cities.map { "${it.name}, ${it.state}" }.toTypedArray()
+        val sorted = Places.cities.sortedBy { it.name }
+        val names = sorted.map { "${it.name}, ${it.state}" }.toTypedArray()
         AlertDialog.Builder(this).setTitle("Your city").setItems(names) { _, i ->
-            val c = Places.cities[i]
+            val c = sorted[i]
             UserLocation.set(this, c.name, c.state, "manual")
             render()
             Thread { TrendAlerts.check(this) }.start()

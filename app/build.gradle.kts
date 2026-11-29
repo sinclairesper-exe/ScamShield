@@ -11,8 +11,8 @@ android {
         applicationId = "com.example.scamshield"
         minSdk = 26          // Android 8.0 and newer
         targetSdk = 36       // Android 16
-        versionCode = 3
-        versionName = "0.3-demo"
+        versionCode = 4
+        versionName = "0.4-demo"
     }
     buildTypes {
         release { isMinifyEnabled = false }

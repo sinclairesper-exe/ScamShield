@@ -44,9 +44,9 @@ object TrendCatalog {
 
     val DIGITAL_ARREST = ScamKind(
         "digital_arrest", "Fake police / CBI 'digital arrest'", 40,
-        p("digital(ly)? arrest", "fake (cbi|ed|police|customs|trai)", "posing as (cbi|ed|police|customs|trai|narcotics)",
+        p("digital(ly)? arrest", "fake (cbi|ed|police|cops|customs|trai)", "pos(e|es|ed|ing) as (an? )?(cbi|ed|ats|police|customs|trai|narcotics|ips)",
             "(cbi|ed|customs|narcotics) officer", "money laundering", "courier.{0,30}drugs", "parcel.{0,30}(drugs|illegal)",
-            "डिजिटल अरेस्ट", "फर्जी (पुलिस|सीबीआई)", "मनी लॉन्ड्रिंग", "giraftaa?r", "गिरफ्तार"),
+            "डिजिटल अरेस्ट", "फर्जी (पुलिस|सीबीआई)", "मनी लॉन्ड्रिंग"),   // not "गिरफ्तार": every police arrest story says it
         mapOf(
             EN to SafetyCard("“Digital arrest” calls",
                 "A caller says they are police, CBI or customs. They claim your parcel or bank account is linked to a crime and keep you on a video call until you pay.",
@@ -129,8 +129,8 @@ object TrendCatalog {
 
     val INVESTMENT = ScamKind(
         "investment", "Fake investment / plot deal", 35,
-        p("stock (market|trading|tips)", "trading app", "investment (scam|fraud)", "\\bipo\\b", "crypto", "guaranteed returns?",
-            "\\bplots?\\b", "\\brera\\b", "शेयर", "निवेश", "प्लॉट", "मुनाफा", "invest"),
+        p("stock (market|trading|tips)", "share[- ]?(market|trading)", "trading (app|fraud|scam)", "investment (scam|fraud)", "\\bipo\\b", "crypto", "guaranteed returns?",
+            "\\bplots?\\b", "\\brera\\b", "शेयर", "निवेश", "प्लॉट", "मुनाफ", "ट्रेडिंग", "invest"),
         mapOf(
             EN to SafetyCard("Fake investment & plot deals",
                 "A “stock expert” or property agent adds you to a group and shows big profits. You invest through their app or pay a token for a plot, and can’t get the money back.",

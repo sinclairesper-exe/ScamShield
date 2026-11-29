@@ -13,10 +13,8 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Icon
-import android.util.Xml
 import org.json.JSONArray
 import org.json.JSONObject
-import org.xmlpull.v1.XmlPullParser
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
@@ -159,7 +157,7 @@ object Places {
         City("Mumbai", "Maharashtra", 19.07, 72.88, listOf("मुंबई", "bombay")),
         City("Navi Mumbai", "Maharashtra", 19.03, 73.03, listOf("नवी मुंबई")),
         City("Thane", "Maharashtra", 19.22, 72.98, listOf("ठाणे")),
-        City("Pune", "Maharashtra", 18.52, 73.86, listOf("पुणे", "pimpri", "chinchwad")),
+        City("Pune", "Maharashtra", 18.52, 73.86, listOf("पुणे", "pimpri", "chinchwad", "wakad", "hinjewadi", "hinjawadi", "kothrud", "hadapsar")),
         City("Nagpur", "Maharashtra", 21.15, 79.09, listOf("नागपुर")),
         City("Nashik", "Maharashtra", 20.00, 73.79, listOf("नाशिक")),
         City("Aurangabad", "Maharashtra", 19.88, 75.34, listOf("chhatrapati sambhajinagar", "संभाजीनगर")),
@@ -196,8 +194,50 @@ object Places {
         City("Dehradun", "Uttarakhand", 30.32, 78.03, listOf("देहरादून")),
         City("Ludhiana", "Punjab", 30.90, 75.86),
         City("Goa", "Goa", 15.49, 73.83, listOf("panaji", "panjim")),
+        City("Saharanpur", "Uttar Pradesh", 29.97, 77.55, listOf("सहारनपुर")),
+        City("Meerut", "Uttar Pradesh", 28.98, 77.71, listOf("मेरठ")),
+        City("Agra", "Uttar Pradesh", 27.18, 78.01, listOf("आगरा")),
+        City("Prayagraj", "Uttar Pradesh", 25.44, 81.85, listOf("allahabad", "प्रयागराज")),
+        City("Bareilly", "Uttar Pradesh", 28.37, 79.43, listOf("बरेली")),
+        City("Gorakhpur", "Uttar Pradesh", 26.76, 83.37, listOf("गोरखपुर")),
+        City("Gandhinagar", "Gujarat", 23.22, 72.65, listOf("गांधीनगर")),
+        City("Rajkot", "Gujarat", 22.30, 70.80, listOf("राजकोट")),
+        City("Belagavi", "Karnataka", 15.85, 74.50, listOf("belgaum")),
+        City("Hubballi", "Karnataka", 15.36, 75.12, listOf("hubli")),
+        City("Mangaluru", "Karnataka", 12.91, 74.86, listOf("mangalore")),
+        City("Solapur", "Maharashtra", 17.66, 75.91, listOf("सोलापुर")),
+        City("Sangli", "Maharashtra", 16.85, 74.56, listOf("सांगली")),
+        City("Jodhpur", "Rajasthan", 26.24, 73.02, listOf("जोधपुर")),
+        City("Udaipur", "Rajasthan", 24.59, 73.71, listOf("उदयपुर")),
+        City("Kota", "Rajasthan", 25.18, 75.84, listOf("कोटा")),
+        City("Jabalpur", "Madhya Pradesh", 23.18, 79.95, listOf("जबलपुर")),
+        City("Gwalior", "Madhya Pradesh", 26.22, 78.18, listOf("ग्वालियर")),
+        City("Madurai", "Tamil Nadu", 9.93, 78.12),
+        City("Tiruchirappalli", "Tamil Nadu", 10.79, 78.70, listOf("trichy")),
+        City("Vijayawada", "Andhra Pradesh", 16.51, 80.65),
+        City("Tirupati", "Andhra Pradesh", 13.63, 79.42),
+        City("Warangal", "Telangana", 17.97, 79.60),
+        City("Kozhikode", "Kerala", 11.26, 75.78, listOf("calicut")),
+        City("Amritsar", "Punjab", 31.63, 74.87, listOf("अमृतसर")),
+        City("Jalandhar", "Punjab", 31.33, 75.58),
+        City("Cuttack", "Odisha", 20.46, 85.88),
+        City("Jamshedpur", "Jharkhand", 22.80, 86.20),
+        City("Srinagar", "Jammu and Kashmir", 34.08, 74.80, listOf("श्रीनगर")),
+        City("Jammu", "Jammu and Kashmir", 32.73, 74.86, listOf("जम्मू")),
+        City("Shimla", "Himachal Pradesh", 31.10, 77.17),
+        City("Siliguri", "West Bengal", 26.72, 88.43),
     )
-    val states = cities.map { it.state }.distinct()
+    /** Every state / union territory (a story names a state even when its city is not in the table above). */
+    private val stateNames = mapOf(
+        "Andhra Pradesh" to listOf("आंध्र प्रदेश"), "Assam" to listOf("असम"), "Bihar" to listOf("बिहार"), "Chhattisgarh" to listOf("छत्तीसगढ़"),
+        "Goa" to emptyList(), "Gujarat" to listOf("गुजरात"), "Haryana" to listOf("हरियाणा"), "Himachal Pradesh" to listOf("हिमाचल"),
+        "Jharkhand" to listOf("झारखंड"), "Karnataka" to listOf("कर्नाटक"), "Kerala" to listOf("केरल"), "Madhya Pradesh" to listOf("मध्य प्रदेश", "मध्यप्रदेश"),
+        "Maharashtra" to listOf("महाराष्ट्र"), "Odisha" to listOf("ओडिशा", "orissa"), "Punjab" to listOf("पंजाब"), "Rajasthan" to listOf("राजस्थान"),
+        "Tamil Nadu" to listOf("तमिलनाडु"), "Telangana" to listOf("तेलंगाना"), "Uttar Pradesh" to listOf("उत्तर प्रदेश", "उत्तरप्रदेश"),
+        "Uttarakhand" to listOf("उत्तराखंड"), "West Bengal" to listOf("पश्चिम बंगाल"), "Delhi" to listOf("दिल्ली"), "Chandigarh" to listOf("चंडीगढ़"),
+        "Jammu and Kashmir" to listOf("जम्मू-कश्मीर", "जम्मू कश्मीर", "j&k"),
+    )
+    val states = (cities.map { it.state } + stateNames.keys).distinct()
 
     fun nearest(lat: Double, lon: Double): City = cities.minBy {
         val dx = (it.lon - lon) * cos(Math.toRadians(lat)); val dy = it.lat - lat
@@ -206,14 +246,38 @@ object Places {
 
     fun stateOf(city: String) = cities.firstOrNull { it.name.equals(city, true) }?.state.orEmpty()
 
-    fun findCity(text: String): City? = cities.firstOrNull { c ->
-        (listOf(c.name) + c.alt).any { name ->
-            if (name.first().code < 128) Regex("\\b${Regex.escape(name)}\\b", RegexOption.IGNORE_CASE).containsMatchIn(text)
-            else text.contains(name)   // Devanagari: no word boundaries
+    private fun cityAt(text: String): Pair<City, Int>? = cities.mapNotNull { c ->
+        val at = (listOf(c.name) + c.alt).mapNotNull { name ->
+            if (name.first().code < 128) Regex("\\b${Regex.escape(name)}\\b", RegexOption.IGNORE_CASE).find(text)?.range?.first
+            else text.indexOf(name).takeIf { it >= 0 }   // Devanagari: no word boundaries
+        }.minOrNull()
+        at?.let { c to it }
+    }.minByOrNull { it.second }
+
+    private fun stateAt(text: String): Pair<String, Int>? = states.mapNotNull { st ->
+        (listOf(st) + stateNames[st].orEmpty()).mapNotNull { n ->
+            if (n.first().code < 128) Regex("\\b${Regex.escape(n)}\\b", RegexOption.IGNORE_CASE).find(text)?.range?.first
+            else text.indexOf(n).takeIf { it >= 0 }
+        }.minOrNull()?.let { st to it }
+    }.minByOrNull { it.second }
+
+    /** The city named FIRST in the text (a headline names its own city first: "Pune man … by Mumbai caller"). */
+    fun findCity(text: String): City? = cityAt(text)?.first
+
+    fun findState(text: String): String? = stateAt(text)?.first
+
+    /**
+     * Where a story happened: (city, state). A state named before the city, when the city is in another state
+     * ("Odisha police arrest 3 in Delhi"), wins and the city stays unknown.
+     */
+    fun locate(text: String): Pair<City?, String?> {
+        val c = cityAt(text); val st = stateAt(text)
+        return when {
+            c != null && (st == null || st.first == c.first.state || c.second <= st.second) -> c.first to c.first.state
+            st != null -> null to st.first
+            else -> null to null
         }
     }
-
-    fun findState(text: String): String? = states.firstOrNull { Regex("\\b${Regex.escape(it)}\\b", RegexOption.IGNORE_CASE).containsMatchIn(text) }
 
     /** Another city in the same state (for the offline samples' "elsewhere in your state" story). */
     fun neighbour(city: String, state: String) = cities.firstOrNull { it.state == state && it.name != city }?.name ?: city
@@ -231,16 +295,26 @@ object NewsTagger {
         "ministry of home", "cert-in", "sebi", "dot", "sanchar saathi")
     private fun r(s: String) = Regex(s, RegexOption.IGNORE_CASE)
 
-    private val money = r("(?:rs\\.?|₹|inr|rupees)\\s*([\\d,]+(?:\\.\\d+)?)\\s*(lakh|lakhs|lac|crore|crores|cr|l)?\\b|([\\d.]+)\\s*(lakh|lakhs|lac|crore|crores|cr|लाख|करोड़)")
-    private val victimsRe = r("(\\d[\\d,]*)\\s+(?:people|persons|victims|residents|citizens|senior citizens|students|women|men|investors|users|customers|complaints|cases|लोगों|लोग|logon|log)")
-    private val vulnerable = r("senior citizen|elderly|retired|pensioner|\\b[6-9]\\d[- ]year[- ]old|student|women|woman|homemaker|बुज़ुर्ग|बुजुर्ग|छात्र|महिला")
-    private val authority = r("\\b(cbi|ed|rbi|trai|customs|narcotics|police|ips officer|crime branch)\\b|सीबीआई|पुलिस")
-    private val famous = r("\\b(actor|actress|cricketer|mla|mp|minister|celebrity|former judge|singer|ias officer)\\b")
-    private val advisory = r("advisory|warns|alert issued|arrested|busted|held|cautions|गिरफ्तार|चेतावनी")
-    private val newMethod = r("new (trick|modus operandi|method|type|scam)|novel|first[- ]of[- ]its[- ]kind|नया तरीका|naya tarika")
-    private val scamWord = r("scam|fraud|duped|cheat|con(ned)?\\b|swindl|thug|ठगी|धोखाधड़ी|thagi|ठग")
+    /** Does the outlet's name contain one of [names]? Short names (zee, rbi, dot…) must be whole words, so "Hyderabad" is not RBI. */
+    private fun named(source: String, names: List<String>) = names.any { n ->
+        if (n.length > 4) source.contains(n, true) else Regex("\\b${Regex.escape(n)}\\b", RegexOption.IGNORE_CASE).containsMatchIn(source)
+    }
 
-    fun rupees(text: String): List<Long> = money.findAll(text).mapNotNull { m ->
+    private val money = r("(?:rs\\.?|₹|inr|rupees)\\s*([\\d,]+(?:\\.\\d+)?)\\s*(lakh|lakhs|lac|crore|crores|cr|l)?\\b|([\\d.]+)\\s*(lakh|lakhs|lac|crore|crores|cr|लाख|करोड़)")
+    private val victimsRe = r("(\\d[\\d,]*)\\s+(?:[\\p{L}'’-]+\\s+){0,2}?(?:people|persons|victims|residents|citizens|senior citizens|students|women|men|investors|users|customers|complaints|cases|लोगों|लोग|logon|log)")
+    private val vulnerable = r("senior citizen|elderly|retired|pensioner|सेवानिवृत्त|रिटायर्ड|\\b[6-9]\\d[- ]year[- ]old|student|women|woman|homemaker|बुज़ुर्ग|बुजुर्ग|छात्र|महिला")
+    private val famous = r("\\b(actor|actress|cricketer|mla|mp|minister|celebrity|former judge|singer|ias officer)\\b")
+    private val advisory = r("advisory|warns|warning|alert issued|cautions|beware|चेतावनी|सावधान|अलर्ट")
+    private val newMethod = r("new (trick|modus operandi|method|type|scam)|novel|first[- ]of[- ]its[- ]kind|नया तरीका|नए तरीके|naya tarika")
+    private val scamWord = r("scam|fraud|dupe[ds]?\\b|duping|cheat|con(ned)?\\b|swindl|thug|phishing|extort|sextortion|honey ?trap|impersonat|posing as|digital(ly)? arrest|fake(?! news)|cyber ?(crime|criminal|slavery)|\\blos(e|es|t|ing)\\b.{0,30}(rs\\.?|₹|lakh|crore|money)|ठगी|धोखाधड़ी|ठग|झांसा|साइबर अपराध|डिजिटल अरेस्ट|गंवा|thagi")
+    private val foreignMoney = r("[$£€]|\\busd\\b|\\bdollars?\\b")
+    private val indian = r("\\b(india|indian|rs\\.?|inr|lakh|crore)\\b|₹")
+
+    private const val MAX_SINGLE_LOSS = 500_000_000L
+    private val notALoss = r("(recover|refund|freez|froze|seiz|return|restor|save|block|rescue|वापस|बरामद|जब्त)\\w*\\W+(?:\\w+\\W+){0,2}$")
+
+    /** Every rupee amount in the text, except money that was recovered / refunded / frozen / seized (that is not the loss). */
+    fun rupees(text: String): List<Long> = money.findAll(text).filter { !notALoss.containsMatchIn(text.substring(maxOf(0, it.range.first - 30), it.range.first)) }.mapNotNull { m ->
         val num = (m.groupValues[1].ifBlank { m.groupValues[3] }).replace(",", "").toDoubleOrNull() ?: return@mapNotNull null
         val unit = (m.groupValues[2].ifBlank { m.groupValues[4] }).lowercase()
         val mult = when {
@@ -248,21 +322,23 @@ object NewsTagger {
             unit.startsWith("l") || unit == "लाख" -> 1e5
             else -> 1.0
         }
-        (num * mult).toLong().takeIf { it in 100..100_000_000_000 }
+        (num * mult).toLong().takeIf { it in 100 until MAX_SINGLE_LOSS }   // ₹50 crore+ in one headline is a statistic ("Telangana lost ₹50 crore"), not a victim
     }.toList()
 
-    fun victims(text: String): Int = victimsRe.findAll(text)
+    private val rescued = r("rescu|freed|released|trafficked|मुक्त|रेस्क्यू|बचाए")
+
+    fun victims(text: String): Int = if (rescued.containsMatchIn(text)) 1 else victimsRe.findAll(text)
         .mapNotNull { it.groupValues[1].replace(",", "").toIntOrNull() }.filter { it in 1..100000 }.maxOrNull() ?: 1
 
-    fun isScamStory(text: String) = scamWord.containsMatchIn(text) || TrendCatalog.classify(text) != TrendCatalog.OTHER
+    /** A story about a scam, in India. Everyday words (investment, arrested, OTP…) alone do not make a scam story. */
+    fun isScamStory(text: String) = scamWord.containsMatchIn(text) && !(foreignMoney.containsMatchIn(text) && !indian.containsMatchIn(text))
 
     fun tag(title: String, desc: String, source: String, link: String, now: Long, fallbackCity: String, fallbackState: String): Incident {
         val text = "$title. $desc"
         val kind = TrendCatalog.classify(text)
-        val city = Places.findCity(text)
-        val state = city?.state ?: Places.findState(text)
+        val (city, state) = Places.locate(text)
         val amounts = rupees(text)
-        val src = NewsSource(source, link, TV.any { source.contains(it, true) }, OFFICIAL.any { source.contains(it, true) })
+        val src = NewsSource(source, link, named(source, TV), named(source, OFFICIAL))
         return Incident(
             id = "n" + (kind.id + (city?.name ?: "") + title.lowercase().take(60)).hashCode().toUInt().toString(16),
             kind = kind.id, title = title,
@@ -270,27 +346,40 @@ object NewsTagger {
             state = state ?: "",
             firstSeen = now, lastUpdate = now,
             victims = victims(text), victimsYesterday = 0,
-            totalLoss = amounts.sum(), maxSingleLoss = amounts.maxOrNull() ?: 0,
+            totalLoss = amounts.maxOrNull() ?: 0, maxSingleLoss = amounts.maxOrNull() ?: 0,   // a headline gives one loss figure: never add them up
             targetsVulnerable = vulnerable.containsMatchIn(text),
-            impersonates = authority.containsMatchIn(text) && kind == TrendCatalog.DIGITAL_ARREST || Regex("posing as|fake (cbi|police|rbi)", RegexOption.IGNORE_CASE).containsMatchIn(text),
+            impersonates = kind == TrendCatalog.DIGITAL_ARREST || Regex("posing as|fake (cbi|police|rbi)|खुद को .{0,25}(अधिकारी|पुलिस|सीबीआई)", RegexOption.IGNORE_CASE).containsMatchIn(text),
             famousVictim = famous.containsMatchIn(text),
-            newMethod = newMethod.containsMatchIn(text) || kind == TrendCatalog.OTHER,
+            newMethod = newMethod.containsMatchIn(text),   // only when the story says so; an unknown kind of scam is not automatically "new"
             officialAdvisory = src.official || advisory.containsMatchIn(text),
             trick = desc.take(220).ifBlank { title },
             sources = mutableListOf(src), headlines = mutableListOf(title),
         ).also { if (it.city.isBlank() && fallbackCity.isNotBlank() && text.contains(fallbackCity, true)) { it.city = fallbackCity; it.state = fallbackState } }
     }
 
-    /** Same incident in many outlets → one incident. Word overlap of the headlines + same kind and city. */
+    private val generic = setOf("scam", "fraud", "loses", "lose", "lakh", "lakhs", "crore", "crores", "digital", "arrest", "arrested", "cyber",
+        "fake", "duped", "cheated", "from", "with", "after", "police", "online", "rupees", "money", "case", "held", "gets", "says")
+
+    private fun devanagari(s: String) = s.any { it in '\u0900'..'\u097F' }
+
+    /**
+     * Same incident in many outlets → one incident. Same scam kind (an unknown "other" fits any), compatible city
+     * (equal, or one unknown), and then: same link, or the headlines share 3+ rare words, or the same rupee
+     * amount (±3 %) with at least a few shared words – or in another script (Hindi vs English share no words).
+     */
     fun sameIncident(a: Incident, b: Incident): Boolean {
-        if (a.kind != b.kind || !a.city.equals(b.city, true)) return false
+        if (a.kind != b.kind && a.kind != TrendCatalog.OTHER.id && b.kind != TrendCatalog.OTHER.id) return false
+        if (a.city.isNotBlank() && b.city.isNotBlank() && !a.city.equals(b.city, true)) return false
         if (a.sources.any { s -> b.sources.any { it.url.isNotBlank() && it.url == s.url } }) return true
-        fun words(s: String) = s.lowercase().split(Regex("[^\\p{L}\\p{N}]+")).filter { it.length > 3 }.toSet()
+        fun words(s: String) = s.lowercase().split(Regex("[^\\p{L}\\p{N}\\u0900-\\u097F]+")).filter { it.length > 3 && it !in generic }.toSet()
         val wa = words(a.title); val wb = words(b.title)
-        if (wa.isEmpty() || wb.isEmpty()) return false
-        val jac = (wa intersect wb).size.toDouble() / (wa union wb).size
-        val sameMoney = a.maxSingleLoss > 0 && a.maxSingleLoss == b.maxSingleLoss
-        return jac >= 0.35 || (sameMoney && jac >= 0.15)
+        val jac = if (wa.isEmpty() || wb.isEmpty()) 0.0 else (wa intersect wb).size.toDouble() / (wa union wb).size
+        val ma = a.maxSingleLoss; val mb = b.maxSingleLoss
+        val sameMoney = ma >= 100_000 && mb >= 100_000 && Math.abs(ma - mb) <= 0.03 * maxOf(ma, mb)
+        val crossScript = devanagari(a.title) != devanagari(b.title)
+        if (ma >= 100_000 && mb >= 100_000 && !sameMoney) return false     // two different losses are two different victims
+        val shared = (wa intersect wb).size
+        return (shared >= 3 && jac >= 0.35) || (sameMoney && (jac >= 0.12 || crossScript))
     }
 }
 
@@ -305,6 +394,9 @@ object TrendScorer {
         if (model != null) return
         model = try { ScamModel.load(c.applicationContext, "trend_model.json") } catch (e: Exception) { null }
     }
+
+    /** For JVM tests, which cannot read the app's assets. */
+    internal fun setModel(m: ScamModel?) { model = m }
 
     /** Probability (0–1) that a story is an active scam threat; 0.6 if the model is missing (keep it). */
     fun threat(text: String): Double = model?.predict(text) ?: 0.6
@@ -324,8 +416,10 @@ object TrendScorer {
 
         // Step 1: AI base score – same char n-gram model type as calls, trained on scam news
         val ai = model
-        var s = if (ai != null && text.isNotBlank()) (ai.predict(text) * 100).roundToInt().also { steps += "AI news model: $it" }
-                else rulePoints.coerceAtMost(99).also { steps += "Red-flag rules (AI model unavailable): $it" }
+        // The AI only says how sure it is that this is a scam story (it is 50 %+ for almost every cyber-crime story),
+        // so it sets a modest base of 10–60. What makes a scam Medium / High / Critical is the evidence added below.
+        var s = if (ai != null && text.isNotBlank()) ai.predict(text).let { p -> (10 + (p - 0.5) * 100).roundToInt().coerceIn(0, 60).also { steps += "AI news model: ${(p * 100).roundToInt()}% sure → base $it" } }
+                else rulePoints.coerceAtMost(60).also { steps += "Red-flag rules (AI model unavailable): $it" }
         if (ai != null && rulePoints > 0) steps += "Red flags found: ${why.size} (explain the alert, not scored)"
 
         fun add(points: Int, reason: String) { s += points; steps += "+$points $reason"; why += reason }
@@ -345,7 +439,8 @@ object TrendScorer {
         val avgLoss = if (t.newsVictims > 0) t.totalLoss / t.newsVictims else 0
         if (avgLoss > 100_000) add(15, "Average loss above ₹1 lakh per person")
         if (t.incidents.any { it.targetsVulnerable }) add(10, "Targets elderly people, students or women")
-        if (t.cities.size >= 2) add(10, "Seen in ${t.cities.size} cities")
+        val needCities = when (t.scope) { Scope.CITY -> 2; Scope.STATE -> 3; Scope.INDIA -> 5 }
+        if (t.cities.size >= needCities) add(10, "Seen in ${t.cities.size} cities")
         if (t.incidents.any { it.newMethod }) add(10, "New method")
 
         // App users nearby: how risky were the matching calls / messages they got?
@@ -359,16 +454,19 @@ object TrendScorer {
             }
         }
 
-        // TV-worthy: on TV news with 3+ victims, or 3 of the 5 TV signals
-        if (t.incidents.any { it.onTv } && t.newsVictims >= 3) atLeast(85, "On TV news with 3+ victims")
-        val tv = listOfNotNull(
-            "Money (₹10 lakh+ one victim / ₹1 crore+ total)".takeIf { t.maxSingleLoss >= 1_000_000 || t.totalLoss >= 10_000_000 },
-            "Many (50+ in a city)".takeIf { t.incidents.groupBy { it.city }.values.any { g -> g.sumOf { it.victims } >= 50 } },
-            "Mighty (pretends to be CBI / police / RBI, or a famous victim)".takeIf { t.incidents.any { it.impersonates || it.famousVictim } },
-            "New trick".takeIf { t.incidents.any { it.newMethod } },
-            "Official advisory / arrests".takeIf { t.incidents.any { it.officialAdvisory } },
-        )
-        if (tv.size >= 3) atLeast(85, "TV-worthy: ${tv.size} of 5 signals – " + tv.joinToString(", ") { it.substringBefore(" (") })
+        // TV-worthy is judged on ONE incident (otherwise any big area would collect all five signals from different stories):
+        // on a TV channel's news with 3+ victims, or 3 of the 5 TV signals.
+        if (t.incidents.any { it.onTv && it.victims >= 3 }) atLeast(85, "On TV news with 3+ victims")
+        val tvSignals = t.incidents.map { i ->
+            listOfNotNull(
+                "Money (₹10 lakh+ one victim / ₹1 crore+ total)".takeIf { i.maxSingleLoss >= 1_000_000 || i.totalLoss >= 10_000_000 },
+                "Many (50+ in a city)".takeIf { i.victims >= 50 },
+                "Mighty (pretends to be CBI / police / RBI, or a famous victim)".takeIf { i.impersonates || i.famousVictim },
+                "New trick".takeIf { i.newMethod },
+                "Official advisory / arrests".takeIf { i.officialAdvisory },
+            )
+        }.maxByOrNull { it.size } ?: emptyList()
+        if (tvSignals.size >= 3) atLeast(85, "TV-worthy: ${tvSignals.size} of 5 signals – " + tvSignals.joinToString(", ") { it.substringBefore(" (") })
 
         s = s.coerceIn(0, 99)
         steps += "= $s / 99"
@@ -390,12 +488,35 @@ object UserLocation {
 
     private fun prefs(c: Context) = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
+    @Suppress("DEPRECATION", "MissingPermission")
+    private fun freshFix(lm: android.location.LocationManager, providers: List<String>): android.location.Location? {
+        if (providers.isEmpty()) return null
+        val latch = java.util.concurrent.CountDownLatch(1)
+        var got: android.location.Location? = null
+        val l = object : android.location.LocationListener {
+            override fun onLocationChanged(loc: android.location.Location) { got = loc; latch.countDown() }
+            @Deprecated("old API levels need it") override fun onStatusChanged(p: String?, status: Int, extras: android.os.Bundle?) {}
+            override fun onProviderEnabled(p: String) {}
+            override fun onProviderDisabled(p: String) {}
+        }
+        try {
+            providers.forEach { lm.requestSingleUpdate(it, l, android.os.Looper.getMainLooper()) }
+            latch.await(12, java.util.concurrent.TimeUnit.SECONDS)
+        } catch (e: Exception) { /* no fix: the caller tells the user to pick a city */ }
+        finally { try { lm.removeUpdates(l) } catch (e: Exception) { } }
+        return got
+    }
+
     /** Reads the last known GPS / network fix and turns it into a city + state. Call from a background thread. */
     @Suppress("DEPRECATION", "MissingPermission")
     fun detect(c: Context): Boolean {
         val lm = c.getSystemService(android.location.LocationManager::class.java) ?: return false
         val loc = try {
-            lm.getProviders(true).mapNotNull { lm.getLastKnownLocation(it) }.maxByOrNull { it.time }
+            val on = lm.getProviders(true).filter { it != android.location.LocationManager.PASSIVE_PROVIDER }
+            // a "last known" place older than 5 minutes (or none at all) is replaced by one fresh fix (waits up to 12 s);
+            // if no fresh fix comes, the old place is better than none
+            val last = on.mapNotNull { lm.getLastKnownLocation(it) }.maxByOrNull { it.time }
+            last?.takeIf { System.currentTimeMillis() - it.time < 5 * 60_000L } ?: freshFix(lm, on) ?: last
         } catch (e: SecurityException) { null } ?: return false
         var city: String? = null; var state: String? = null
         try {
@@ -416,6 +537,43 @@ object UserLocation {
 }
 
 // ------------------------------------------------------------------------------------------------
+// Reading a Google News RSS file (DOM parser: the same code runs on the phone and in the JVM tests)
+// ------------------------------------------------------------------------------------------------
+
+data class RssItem(val title: String, val desc: String, val source: String, val link: String, val date: Long)
+
+object RssParser {
+    private val tags = Regex("<[^>]+>")
+    private val spaces = Regex("\\s+")
+
+    private fun decode(s: String) = s.replace("&nbsp;", " ").replace("&quot;", "\"").replace("&#39;", "'").replace("&apos;", "'")
+        .replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+
+    /** Throws (SAXException) if [input] is not XML at all, e.g. Google's "Sorry…" web page. An empty feed gives an empty list. */
+    fun parse(input: java.io.InputStream): List<RssItem> {
+        val f = javax.xml.parsers.DocumentBuilderFactory.newInstance()
+        try { f.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true) } catch (e: Exception) { /* not supported on every XML parser */ }
+        val doc = f.newDocumentBuilder().parse(org.xml.sax.InputSource(input))
+        val items = doc.getElementsByTagName("item")
+        val fmt = SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss zzz", Locale.ENGLISH)
+        return List(items.length) { i ->
+            val item = items.item(i) as org.w3c.dom.Element
+            fun field(name: String) = item.getElementsByTagName(name).item(0)?.textContent.orEmpty().trim()
+            val rawTitle = field("title")
+            val src = field("source").ifBlank { rawTitle.substringAfterLast(" - ", "") }
+            // Google writes the title as "Headline - Source"
+            val title = decode(rawTitle).trim().removeSuffix(" - $src").trim()
+            // the description is only "<a>Headline</a> Source" – keep whatever is left after taking both out
+            var desc = decode(decode(field("description")).replace(tags, " ")).replace(spaces, " ").trim()
+            if (desc.startsWith(title)) desc = desc.removePrefix(title)
+            desc = desc.trim().removeSuffix(src).trim()
+            val date = try { fmt.parse(field("pubDate"))?.time ?: 0L } catch (e: Exception) { 0L }
+            RssItem(title, desc, src, field("link"), date)
+        }.filter { it.title.isNotBlank() }
+    }
+}
+
+// ------------------------------------------------------------------------------------------------
 // Store: live stories from the news + bundled offline samples + users' matching calls
 // ------------------------------------------------------------------------------------------------
 
@@ -424,11 +582,15 @@ object TrendRepo {
     private const val FILE = "trend_incidents.json"
     private const val SIGNALS = "user_signals"
     private const val OWN_USERS_CAP = 3
+    private const val TAG_VERSION = 3
 
     fun lang(c: Context) = prefs(c).getString("lang", TrendCatalog.EN)!!
     fun setLang(c: Context, l: String) = prefs(c).edit().putString("lang", l).apply()
     fun useSamples(c: Context) = prefs(c).getBoolean("samples", true)
     fun setUseSamples(c: Context, on: Boolean) = prefs(c).edit().putBoolean("samples", on).apply()
+    /** Exhibition "demo mode": add the sample stories (they include a Critical one) on top of the real news. Off by default. */
+    fun demoMix(c: Context) = prefs(c).getBoolean("demo_mix", false)
+    fun setDemoMix(c: Context, on: Boolean) = prefs(c).edit().putBoolean("demo_mix", on).apply()
     fun lastRefresh(c: Context) = prefs(c).getLong("last_refresh", 0)
     fun lastRefreshInfo(c: Context) = prefs(c).getString("last_refresh_info", "")!!
     private fun prefs(c: Context) = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -436,6 +598,13 @@ object TrendRepo {
     @Synchronized
     fun live(c: Context): MutableList<Incident> {
         val f = File(c.filesDir, FILE)
+        // stories saved by an older tagger (before 0.4) were tagged with rules that were wrong: throw them away, the news is fetched again
+        if (prefs(c).getInt("tag_version", 0) != TAG_VERSION) {
+            f.delete()
+            val e = prefs(c).edit().putInt("tag_version", TAG_VERSION).putLong("last_refresh", 0).putString("last_refresh_info", "").remove("critical_city")
+            prefs(c).all.keys.filter { it.startsWith("alerted_") }.forEach { e.remove(it) }   // old alerts were scored by the old rules
+            e.apply()
+        }
         if (!f.exists()) return mutableListOf()
         return try {
             val a = JSONArray(f.readText())
@@ -464,11 +633,6 @@ object TrendRepo {
                 o.getInt("avgScore"), o.getInt("highRisk"), now - (o.getDouble("hoursAgo") * 3_600_000).toLong())
         }
         return incidents to signals
-    }
-
-    fun all(c: Context): Pair<List<Incident>, List<UserSignal>> {
-        val (si, ss) = if (useSamples(c)) samples(c) else emptyList<Incident>() to emptyList()
-        return (live(c) + si) to (ownSignals(c) + ss)
     }
 
     // ---- This phone's own HIGH-risk messages that match a scam kind (feeds the trend score) ----
@@ -520,14 +684,16 @@ object TrendRepo {
     }
 
     // ---- Collect news (Google News RSS: newspapers, TV channel sites, police / I4C / RBI) ----
+    /** The six searches the radar runs: the user's city, state, India-wide, official advisories, and one in Hindi. */
+    internal fun queries(city: String, state: String): List<Pair<String, String>> = listOf(
+        "$city cyber fraud" to "en", "$city scam police" to "en", "$state cyber crime scam" to "en",
+        "digital arrest scam India" to "en", "cyber fraud advisory I4C OR cybercrime.gov.in OR RBI" to "en",
+        "साइबर ठगी ${Places.cities.firstOrNull { it.name == city }?.alt?.firstOrNull { it.first().code > 127 } ?: city}" to "hi",
+    )
+
     fun refresh(c: Context): String {
         TrendScorer.init(c)
         val city = UserLocation.city(c); val state = UserLocation.state(c)
-        val queries = listOf(
-            "$city cyber fraud" to "en", "$city scam police" to "en", "$state cyber crime scam" to "en",
-            "digital arrest scam India" to "en", "cyber fraud advisory I4C OR cybercrime.gov.in OR RBI" to "en",
-            "साइबर ठगी ${Places.cities.firstOrNull { it.name == city }?.alt?.firstOrNull { it.first().code > 127 } ?: ""}" to "hi",
-        )
         val now = System.currentTimeMillis()
         val list = live(c)
         // keep "yesterday's" victim counts for the "doubled since yesterday" boost
@@ -537,85 +703,111 @@ object TrendRepo {
             prefs(c).edit().putString("snapshot_day", today).apply()
         }
         var fetched = 0; var kept = 0; var errors = 0
-        for ((q, hl) in queries) {
-            val items = try { fetchRss(q, hl) } catch (e: Exception) { errors++; continue }
-            for (it in items) {
-                fetched++
-                val text = "${it.title}. ${it.desc}"
-                if (!NewsTagger.isScamStory(text)) continue
-                val inc = NewsTagger.tag(it.title, it.desc, it.source, it.link, it.date.takeIf { d -> d > 0 } ?: now, city, state)
-                // the AI news model decides whether the story is an active threat at all
-                if (TrendScorer.threat(text) < 0.5) continue
-                kept++
-                val same = list.firstOrNull { o -> NewsTagger.sameIncident(o, inc) }
-                if (same == null) list += inc else {
-                    if (same.sources.none { s -> s.name == inc.sources[0].name }) same.sources += inc.sources[0]
-                    if (inc.title !in same.headlines) same.headlines += inc.title
-                    same.victims = maxOf(same.victims, inc.victims)
-                    same.maxSingleLoss = maxOf(same.maxSingleLoss, inc.maxSingleLoss)
-                    same.totalLoss = maxOf(same.totalLoss, inc.totalLoss)
-                    same.targetsVulnerable = same.targetsVulnerable || inc.targetsVulnerable
-                    same.impersonates = same.impersonates || inc.impersonates
-                    same.officialAdvisory = same.officialAdvisory || inc.officialAdvisory
-                    same.lastUpdate = maxOf(same.lastUpdate, inc.lastUpdate)
-                }
-            }
+        val qs = queries(city, state)
+        for ((i, q) in qs.withIndex()) {
+            if (i > 0) try { Thread.sleep(600) } catch (e: InterruptedException) { break }   // Google answers HTTP 503 to rapid-fire searches
+            val items = try { fetchRss(q.first, q.second) } catch (e: Exception) { errors++; continue }
+            val (f, k) = ingest(list, items, city, state, now)
+            fetched += f; kept += k
         }
-        val fresh = list.filter { now - it.lastUpdate < 14 * 86_400_000L }.sortedByDescending { it.lastUpdate }.take(150)
+        val fresh = list.filter { now - it.lastUpdate < MAX_AGE_MS }.sortedByDescending { it.lastUpdate }.take(150)
         save(c, fresh)
-        val info = if (fetched == 0 && errors > 0) "No internet – showing saved and offline stories"
-                   else "Read $fetched news items, $kept about scams → ${fresh.size} incidents after removing duplicates"
+        val info = when {
+            fetched == 0 && errors > 0 -> "Couldn't reach the news (no internet?) – showing saved and offline stories"
+            fetched == 0 -> "The news search returned nothing for your area right now – showing saved and offline stories"
+            else -> "Read $fetched news items, $kept about scams → ${fresh.size} incidents after removing duplicates" +
+                    if (errors > 0) " ($errors of ${qs.size} searches failed)" else ""
+        }
         prefs(c).edit().putLong("last_refresh", now).putString("last_refresh_info", info).apply()
         return info
     }
 
-    data class RssItem(val title: String, val desc: String, val source: String, val link: String, val date: Long)
+    private val victimWord = Regex("dupe|lose|loses|lost|cheated|conned|trapped|swindl|ठगी|गंवा|शिकार", RegexOption.IGNORE_CASE)
+    private const val MAX_AGE_MS = 14 * 86_400_000L
+
+    /**
+     * Tags every story, drops the ones that are not an active scam threat, and merges duplicates into [list].
+     * Pure (no Android, no network) so it can be tested with saved RSS files. Returns (stories read, stories kept).
+     */
+    internal fun ingest(list: MutableList<Incident>, items: List<RssItem>, city: String, state: String, now: Long,
+                        threat: (String) -> Double = TrendScorer::threat): Pair<Int, Int> {
+        var fetched = 0; var kept = 0
+        for (it in items) {
+            fetched++
+            val text = "${it.title}. ${it.desc}"
+            if (!NewsTagger.isScamStory(text)) continue
+            // a date in the future (bad feed) counts as "now"; a story older than the window is ignored
+            val date = if (it.date > 0) minOf(it.date, now) else now
+            if (now - date > MAX_AGE_MS) continue
+            // the AI news model decides whether the story is an active threat at all
+            if (threat(text) < 0.5) continue
+            val inc = NewsTagger.tag(it.title, it.desc, it.source, it.link, date, city, state)
+            // an unknown kind of story must report a victim (money lost / people duped), not an arrest, a hackathon or an awareness drive
+            if (inc.kind == TrendCatalog.OTHER.id && inc.totalLoss == 0L && inc.victims <= 1 && !victimWord.containsMatchIn(text)) continue
+            kept++
+            val same = list.firstOrNull { o -> NewsTagger.sameIncident(o, inc) }
+            if (same == null) list += inc else {
+                if (same.sources.none { s -> s.name == inc.sources[0].name }) same.sources += inc.sources[0]
+                if (inc.title !in same.headlines) same.headlines += inc.title
+                same.victims = maxOf(same.victims, inc.victims)
+                same.maxSingleLoss = maxOf(same.maxSingleLoss, inc.maxSingleLoss)
+                same.totalLoss = maxOf(same.totalLoss, inc.totalLoss)
+                same.targetsVulnerable = same.targetsVulnerable || inc.targetsVulnerable
+                same.impersonates = same.impersonates || inc.impersonates
+                same.officialAdvisory = same.officialAdvisory || inc.officialAdvisory
+                if (same.city.isBlank() && inc.city.isNotBlank()) { same.city = inc.city; same.state = inc.state }
+                else if (same.state.isBlank()) same.state = inc.state
+                if (same.kind == TrendCatalog.OTHER.id) same.kind = inc.kind
+                same.firstSeen = minOf(same.firstSeen, inc.firstSeen)
+                same.lastUpdate = maxOf(same.lastUpdate, inc.lastUpdate)
+            }
+        }
+        return fetched to kept
+    }
 
     private fun fetchRss(query: String, hl: String): List<RssItem> {
         val q = URLEncoder.encode("$query when:7d", "UTF-8")
         val url = if (hl == "hi") "https://news.google.com/rss/search?q=$q&hl=hi&gl=IN&ceid=IN:hi"
                   else "https://news.google.com/rss/search?q=$q&hl=en-IN&gl=IN&ceid=IN:en"
-        val con = URL(url).openConnection() as HttpURLConnection
-        con.connectTimeout = 8000; con.readTimeout = 8000
-        con.setRequestProperty("User-Agent", "Mozilla/5.0 (Android) ScamShield")
-        val out = ArrayList<RssItem>()
-        con.inputStream.use { input ->
-            val p = Xml.newPullParser(); p.setInput(input, "UTF-8")
-            var title = ""; var desc = ""; var source = ""; var link = ""; var date = ""; var inItem = false; var tag = ""
-            val fmt = SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss zzz", Locale.ENGLISH)
-            while (p.next() != XmlPullParser.END_DOCUMENT) {
-                when (p.eventType) {
-                    XmlPullParser.START_TAG -> { tag = p.name; if (tag == "item") { inItem = true; title = ""; desc = ""; source = ""; link = ""; date = "" } }
-                    XmlPullParser.TEXT -> if (inItem) when (tag) {
-                        "title" -> title += p.text; "description" -> desc += p.text; "source" -> source += p.text
-                        "link" -> link += p.text; "pubDate" -> date += p.text
-                    }
-                    XmlPullParser.END_TAG -> { if (p.name == "item" && inItem) {
-                        inItem = false
-                        val src = source.trim().ifBlank { title.substringAfterLast(" - ", "") }
-                        val clean = title.trim().removeSuffix(" - $src").trim()
-                        val d = desc.replace(Regex("<[^>]+>"), " ").replace("&nbsp;", " ").replace(Regex("\\s+"), " ").trim()
-                        out += RssItem(clean, d.removeSuffix(src).trim(), src, link.trim(), try { fmt.parse(date.trim())?.time ?: 0 } catch (e: Exception) { 0 })
-                    }; tag = "" }
-                }
-            }
+        var lastError: Exception = java.io.IOException("no answer")
+        for (attempt in 0..1) {
+            if (attempt > 0) Thread.sleep(2000)
+            val con = URL(url).openConnection() as HttpURLConnection
+            try {
+                con.connectTimeout = 8000; con.readTimeout = 8000
+                con.setRequestProperty("User-Agent", "Mozilla/5.0 (Android) ScamShield")
+                val code = con.responseCode
+                // 429 / 503 = Google asks us to slow down ("Sorry..." web page, not RSS): wait and try once more
+                if (code == 429 || code == 503) { lastError = java.io.IOException("HTTP $code"); continue }
+                if (code != 200) throw java.io.IOException("HTTP $code")
+                return RssParser.parse(con.inputStream).take(25)   // not XML (a block page) → throws
+            } catch (e: java.io.IOException) { lastError = e }
+            catch (e: org.xml.sax.SAXException) { lastError = e }
+            finally { con.disconnect() }
         }
-        return out.take(25)
+        throw lastError
     }
+
 
     // ---- Build trends for the radar ----
     fun trends(c: Context, scope: Scope): List<Trend> {
         TrendScorer.init(c)
         val city = UserLocation.city(c); val state = UserLocation.state(c)
-        val (incidents, signals) = all(c)
+        val live = live(c)
         fun inArea(cityOf: String, stateOf: String) = when (scope) {
             Scope.CITY -> cityOf.equals(city, true)
             Scope.STATE -> stateOf.equals(state, true) || Places.stateOf(cityOf).equals(state, true)
             Scope.INDIA -> true
         }
         val area = when (scope) { Scope.CITY -> city; Scope.STATE -> state; Scope.INDIA -> "India" }
-        val inc = incidents.filter { inArea(it.city, it.state) }
-        val sig = signals.filter { inArea(it.city, it.state) }
+        var inc = live.filter { inArea(it.city, it.state) }
+        var sig = ownSignals(c).filter { inArea(it.city, it.state) }
+        // Offline samples only fill a gap: they are never mixed into real news numbers (so "21 people" is never half real, half sample)
+        if ((inc.isEmpty() && useSamples(c)) || demoMix(c)) {
+            val (si, ss) = samples(c)
+            inc = inc + si.filter { inArea(it.city, it.state) }
+            sig += ss.filter { inArea(it.city, it.state) }
+        }
         return inc.groupBy { it.kind }.map { (kind, list) ->
             Trend(TrendCatalog.byId(kind), scope, area, list, sig.filter { it.kind == kind }).also { it.score = TrendScorer.score(it) }
         }.sortedByDescending { it.score.score }
