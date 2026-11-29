@@ -86,12 +86,29 @@ class MainActivity : Activity() {
     /** One line under the Scam radar button: the most serious scam in the user's city right now. */
     private fun refreshRadarSummary() {
         val view = findViewById<TextView>(R.id.radarSummary)
+        findViewById<TextView>(R.id.tipOfDay).text = "💡 " + TrendTips.tipOfDay(TrendRepo.lang(this), java.time.LocalDate.now().toEpochDay().toInt())
         Thread {
             val top = try { TrendRepo.trends(this, Scope.CITY).firstOrNull() } catch (e: Exception) { null }
             val city = UserLocation.city(this)
-            val line = if (top == null) "✅ No scams reported in $city right now."
-                else "${top.score.level.label} in $city: ${ScamRadar.cardFor(top.kind, TrendRepo.lang(this), top).name}" +
-                    (if (top.sample) " (offline sample)" else "") + " – tap the radar for how to stay safe."
+            val line: CharSequence = if (top == null) "✅ No scams reported in $city right now."
+                else {
+                    // the level word is a coloured badge (same colours as the radar list); the word itself is still there
+                    val lv = top.score.level
+                    val sb = android.text.SpannableStringBuilder(" ${lv.label} ")
+                    sb.setSpan(android.text.style.BackgroundColorSpan(lv.color), 0, sb.length, 0)
+                    sb.setSpan(android.text.style.ForegroundColorSpan(lv.textColor), 0, sb.length, 0)
+                    sb.setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, sb.length, 0)
+                    if (top.isNew) {
+                        val n = sb.length
+                        sb.append(" NEW ")
+                        sb.setSpan(android.text.style.BackgroundColorSpan(ScamRadar.NEW_BLUE), n + 0, sb.length, 0)
+                        sb.setSpan(android.text.style.ForegroundColorSpan(android.graphics.Color.WHITE), n, sb.length, 0)
+                        sb.setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), n, sb.length, 0)
+                    }
+                    sb.append(" in $city: ${ScamRadar.cardFor(top.kind, TrendRepo.lang(this), top).name}" +
+                        (if (top.sample) " (offline sample)" else "") + " – tap the radar for how to stay safe.")
+                    sb
+                }
             runOnUiThread { if (!isFinishing) view.text = line }
         }.start()
     }

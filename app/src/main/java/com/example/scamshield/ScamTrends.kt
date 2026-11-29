@@ -110,11 +110,15 @@ data class UserSignal(val kind: String, val city: String, val state: String, val
 
 enum class Scope(val mult: Int, val label: String) { CITY(1, "City"), STATE(3, "State"), INDIA(10, "India") }
 
-enum class TrendLevel(val rank: Int, val label: String, val color: Int) {
-    LOW(0, "Low", 0xFF607D8B.toInt()),
-    MEDIUM(1, "Medium", 0xFFF9A825.toInt()),
-    HIGH(2, "High", 0xFFEF6C00.toInt()),
-    CRITICAL(3, "Critical", 0xFFC62828.toInt());
+/**
+ * [color] = the badge background, [textColor] = the text on it (both checked for contrast ≥ 4.5 : 1 in the unit tests).
+ * The badge always carries the level WORD too, so colour is never the only cue.
+ */
+enum class TrendLevel(val rank: Int, val label: String, val color: Int, val textColor: Int = 0xFFFFFFFF.toInt()) {
+    LOW(0, "Low", 0xFF2E7D32.toInt()),                                    // green
+    MEDIUM(1, "Medium", 0xFFF9A825.toInt(), 0xFF212121.toInt()),          // amber, dark text
+    HIGH(2, "High", 0xFFEF6C00.toInt(), 0xFF212121.toInt()),              // orange, dark text
+    CRITICAL(3, "Critical", 0xFFC62828.toInt());                          // red
 
     companion object {
         fun of(score: Int) = when {
@@ -125,6 +129,11 @@ enum class TrendLevel(val rank: Int, val label: String, val color: Int) {
         }
     }
 }
+
+const val NEW_SCAM_WINDOW_MS = 48 * 3_600_000L
+
+fun isNewScam(incidents: List<Incident>, kind: ScamKind, now: Long) =
+    incidents.any { it.newMethod } || (kind.id == TrendCatalog.OTHER.id && incidents.isNotEmpty() && now - incidents.minOf { it.firstSeen } < NEW_SCAM_WINDOW_MS)
 
 /** One scam kind in one area (e.g. "fake KYC calls in Pune") = all its incidents + user signals. */
 class Trend(val kind: ScamKind, val scope: Scope, val area: String,
@@ -141,6 +150,8 @@ class Trend(val kind: ScamKind, val scope: Scope, val area: String,
     val lastActivity get() = maxOf(incidents.maxOfOrNull { it.lastUpdate } ?: 0, signals.maxOfOrNull { it.lastAt } ?: 0)
     val text get() = incidents.sortedByDescending { it.victims }.take(5).flatMap { it.headlines.take(2) }.joinToString(". ")
     val sample get() = incidents.all { it.sample }
+    /** A scam the news itself calls new, or one that fits none of the six known types and appeared in the last 2 days. */
+    val isNew get() = isNewScam(incidents, kind, System.currentTimeMillis())
     lateinit var score: TrendScore
 }
 
@@ -911,7 +922,8 @@ object TrendAlerts {
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
-            .setColor(0xFF1E88E5.toInt())
+            .setColor(t.score.level.color)          // the same level colour as the radar badge
+            .setSubText(ScamRadar.levelName(t.score.level, lang) + if (t.isNew) " · NEW" else "")   // and the level as a word
             .setContentIntent(open)
             .setAutoCancel(true)
             .addAction(Notification.Action.Builder(Icon.createWithResource(c, android.R.drawable.ic_menu_info_details),
