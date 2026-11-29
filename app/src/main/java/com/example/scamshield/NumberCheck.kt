@@ -163,6 +163,7 @@ object NumberCheck {
         if (extra.any { it.startsWith("📵") || it.startsWith("🌍 Claims") || it.startsWith("📢") })
             score = minOf(99, score + 15)
         val level = when { score >= 70 -> "HIGH"; score >= 40 -> "MEDIUM"; else -> "LOW" }
-        return r.copy(score = score, level = level, reasons = extra + r.reasons)
+        return r.copy(score = score, level = level, reasons = extra + r.reasons,
+            flagged = r.flagged || isReported(c, raw) || community != null)
     }
 }

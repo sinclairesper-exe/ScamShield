@@ -50,11 +50,18 @@ object FamilyAlert {
     }
 
     /**
+     * A family member is only texted automatically for a HIGH result that rests on real scam signs: a strong red flag
+     * (a request for an OTP / PIN, digital-arrest talk, guaranteed returns…) or a sender number that was already flagged.
+     * A HIGH that is only the AI's feeling, or only everyday words (OTP, pin, urgent, parcel…), never sends an SMS.
+     */
+    fun worthAutoSms(r: ScamResult) = r.level == "HIGH" && (r.signals >= TrendAlerts.MIN_SIGNALS || r.flagged)
+
+    /**
      * Sends the SMS automatically if the user turned it on, the risk is HIGH and the cooldown passed.
      * Returns a note for the alert ("Family informed: Mom"), or null if nothing was sent.
      */
     fun maybeSend(c: Context, key: String, source: String, r: ScamResult): String? {
-        if (r.level != "HIGH" || !autoSms(c) || !hasContact(c) || !canSendSms(c)) return null
+        if (!worthAutoSms(r) || !autoSms(c) || !hasContact(c) || !canSendSms(c)) return null
         val now = System.currentTimeMillis()
         if (now - (lastSent[key] ?: 0L) < COOLDOWN_MS) return null
         return if (send(c, message(source, r))) {

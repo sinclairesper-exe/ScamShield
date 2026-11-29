@@ -29,6 +29,8 @@ data class ScamResult(
     /** Points from STRONG red flags (a request for OTP/PIN, digital-arrest talk, guaranteed returns…).
      *  0 = only the AI's feeling or everyday words. Scam radar boosts and counts need this to be > 0. */
     val signals: Int = 0,
+    /** true = the sender number is one the user reported or the community / reviewed scam list flags. */
+    val flagged: Boolean = false,
 )
 
 /**
