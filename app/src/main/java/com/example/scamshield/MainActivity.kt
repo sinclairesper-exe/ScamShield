@@ -90,7 +90,8 @@ class MainActivity : Activity() {
             val top = try { TrendRepo.trends(this, Scope.CITY).firstOrNull() } catch (e: Exception) { null }
             val city = UserLocation.city(this)
             val line = if (top == null) "✅ No scams reported in $city right now."
-                else "${top.score.level.label} in $city: ${ScamRadar.cardFor(top.kind, TrendRepo.lang(this), top).name} – tap the radar for how to stay safe."
+                else "${top.score.level.label} in $city: ${ScamRadar.cardFor(top.kind, TrendRepo.lang(this), top).name}" +
+                    (if (top.sample) " (offline sample)" else "") + " – tap the radar for how to stay safe."
             runOnUiThread { if (!isFinishing) view.text = line }
         }.start()
     }

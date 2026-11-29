@@ -706,7 +706,12 @@ object TrendRepo {
         val qs = queries(city, state)
         for ((i, q) in qs.withIndex()) {
             if (i > 0) try { Thread.sleep(600) } catch (e: InterruptedException) { break }   // Google answers HTTP 503 to rapid-fire searches
-            val items = try { fetchRss(q.first, q.second) } catch (e: Exception) { errors++; continue }
+            val items = try { fetchRss(q.first, q.second) } catch (e: Exception) {
+                errors++
+                // no network at all (airplane mode, no Wi-Fi): do not wait for the other five searches to time out too
+                if (e is java.net.UnknownHostException || e is java.net.ConnectException || e is java.net.SocketTimeoutException) break
+                continue
+            }
             val (f, k) = ingest(list, items, city, state, now)
             fetched += f; kept += k
         }
@@ -718,7 +723,10 @@ object TrendRepo {
             else -> "Read $fetched news items, $kept about scams → ${fresh.size} incidents after removing duplicates" +
                     if (errors > 0) " ($errors of ${qs.size} searches failed)" else ""
         }
-        prefs(c).edit().putLong("last_refresh", now).putString("last_refresh_info", info).apply()
+        // "Updated …" is the time of the last REAL update: a failed try must not hide how old the news is, nor stop the next try
+        val e = prefs(c).edit().putString("last_refresh_info", info)
+        if (fetched > 0) e.putLong("last_refresh", now)
+        e.apply()
         return info
     }
 
@@ -790,7 +798,7 @@ object TrendRepo {
 
 
     // ---- Build trends for the radar ----
-    fun trends(c: Context, scope: Scope): List<Trend> {
+    fun trends(c: Context, scope: Scope, withSamples: Boolean = true): List<Trend> {
         TrendScorer.init(c)
         val city = UserLocation.city(c); val state = UserLocation.state(c)
         val live = live(c)
@@ -803,7 +811,7 @@ object TrendRepo {
         var inc = live.filter { inArea(it.city, it.state) }
         var sig = ownSignals(c).filter { inArea(it.city, it.state) }
         // Offline samples only fill a gap: they are never mixed into real news numbers (so "21 people" is never half real, half sample)
-        if ((inc.isEmpty() && useSamples(c)) || demoMix(c)) {
+        if (withSamples && ((inc.isEmpty() && useSamples(c)) || demoMix(c))) {
             val (si, ss) = samples(c)
             inc = inc + si.filter { inArea(it.city, it.state) }
             sig += ss.filter { inArea(it.city, it.state) }
@@ -833,25 +841,39 @@ object TrendAlerts {
         nm.createNotificationChannel(NotificationChannel(CH_CRITICAL, "Scam radar – critical (TV-worthy) scams", NotificationManager.IMPORTANCE_HIGH))
     }
 
-    /** Decide and send alerts. Returns a short summary (for the screen). */
-    fun check(c: Context): String {
+    /** At most this many calm (non-Critical) alerts in any 6 hours, most serious first, so a phone never gets a burst of notifications. */
+    private const val MAX_PER_WINDOW = 2
+    private const val WINDOW_MS = 6 * 3_600_000L
+
+    /**
+     * Decide and send alerts. Returns a short summary (for the screen).
+     * Only REAL news counts. The offline sample stories are shown on screen but never send an alert, and never
+     * switch on the +10 for messages, unless [demo] is set (the "Demo: send the alerts now" button).
+     */
+    fun check(c: Context, demo: Boolean = false): String {
         channels(c)
         val now = System.currentTimeMillis()
-        val byScope = Scope.values().associateWith { TrendRepo.trends(c, it) }
-        // remember which scam kinds are Critical in the user's city (for the +10 on calls / messages)
-        prefs(c).edit().putStringSet("critical_city", byScope.getValue(Scope.CITY)
+        val byScope = Scope.values().associateWith { TrendRepo.trends(c, it, withSamples = demo) }
+        // remember which scam kinds are Critical in the user's city (for the +10 on calls / messages): real news only
+        prefs(c).edit().putStringSet("critical_city", TrendRepo.trends(c, Scope.CITY, withSamples = false)
             .filter { it.score.level == TrendLevel.CRITICAL }.map { it.kind.id }.toSet()).apply()
 
-        val sent = mutableListOf<String>()
         val kinds = byScope.values.flatten().map { it.kind.id }.distinct()
-        for (kind in kinds) {
+        val due = kinds.mapNotNull { kind ->
             // most-local area wins; a wider area is used only if its level is higher
             val candidates = Scope.values().mapNotNull { s -> byScope.getValue(s).firstOrNull { it.kind.id == kind } }
                 .filter { alertable(it, now) }
-            val pick = candidates.maxWithOrNull(compareBy<Trend> { it.score.level.rank }.thenBy { -it.scope.ordinal }) ?: continue
-            val key = "alerted_$kind"
-            if (pick.score.level.rank <= prefs(c).getInt(key, -1)) continue   // one alert per scam; again only if the level rises
-            prefs(c).edit().putInt(key, pick.score.level.rank).apply()
+            val pick = candidates.maxWithOrNull(compareBy<Trend> { it.score.level.rank }.thenBy { -it.scope.ordinal }) ?: return@mapNotNull null
+            // one alert per scam; again only if the level rises
+            pick.takeIf { it.score.level.rank > prefs(c).getInt("alerted_$kind", -1) }
+        }.sortedByDescending { it.score.score }
+        val sent = mutableListOf<String>()
+        if (now - prefs(c).getLong("alert_window", 0) > WINDOW_MS) prefs(c).edit().putLong("alert_window", now).putInt("alert_count", 0).apply()
+        val budget = if (demo) due.size else MAX_PER_WINDOW - prefs(c).getInt("alert_count", 0)
+        // Critical = instant alert: it is never held back by the budget
+        val (critical, calm) = due.partition { it.score.level == TrendLevel.CRITICAL }
+        for (pick in critical + calm.take(maxOf(0, budget))) {
+            prefs(c).edit().putInt("alerted_${pick.kind.id}", pick.score.level.rank).putInt("alert_count", prefs(c).getInt("alert_count", 0) + 1).apply()
             notify(c, pick)
             sent += "${pick.kind.id}@${pick.area}"
         }

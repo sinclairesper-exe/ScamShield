@@ -84,30 +84,36 @@ object ScamRadar {
         append("${TrendCatalog.label(lang, "share_from")}: $APP_LINK")
     }
 
-    /** A large-text picture card for older parents (WhatsApp shows it full width). */
+    /** A large-text picture card for older parents (WhatsApp shows it full width). Tall enough for any text (Hindi runs longer). */
     fun shareImage(card: SafetyCard, lang: String): Bitmap {
-        val w = 1080; val h = 1350
+        val w = 1080
+        // draws the text onto [c] (or only measures when [c] is null) and returns where the text ends
+        fun content(c: Canvas?): Float {
+            var y = 110f
+            fun block(text: String, size: Float, bold: Boolean = false, color: Int = Color.parseColor("#1B2A3A"), gap: Float = 24f) {
+                val tp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+                    textSize = size; this.color = color; typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+                }
+                val sl = StaticLayout.Builder.obtain(text, 0, text.length, tp, w - 200).setAlignment(Layout.Alignment.ALIGN_NORMAL).build()
+                c?.let { it.save(); it.translate(100f, y); sl.draw(it); it.restore() }
+                y += sl.height + gap
+            }
+            block("🙏 " + TrendCatalog.label(lang, "share_head"), 64f, true, Color.parseColor("#1565C0"))
+            block(card.name, 58f, true)
+            block(card.how, 40f, gap = 36f)
+            card.flags.forEach { block("🚩 $it", 42f, gap = 14f) }
+            y += 20f
+            block("✅ " + card.instead.first(), 44f, true, Color.parseColor("#2E7D32"))
+            block("💡 " + card.trick, 44f, true, Color.parseColor("#6A1B9A"), gap = 40f)
+            return y
+        }
+        val h = maxOf(1350, content(null).toInt() + 300)   // 300 = the blue 1930 bar + "ScamShield" line + margin
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         c.drawColor(Color.parseColor("#E8F1FB"))
         val panel = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
         c.drawRoundRect(RectF(50f, 50f, w - 50f, h - 50f), 48f, 48f, panel)
-        var y = 110f
-        fun block(text: String, size: Float, bold: Boolean = false, color: Int = Color.parseColor("#1B2A3A"), gap: Float = 24f) {
-            val tp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-                textSize = size; this.color = color; typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-            }
-            val sl = StaticLayout.Builder.obtain(text, 0, text.length, tp, w - 200).setAlignment(Layout.Alignment.ALIGN_NORMAL).build()
-            c.save(); c.translate(100f, y); sl.draw(c); c.restore()
-            y += sl.height + gap
-        }
-        block("🙏 " + TrendCatalog.label(lang, "share_head"), 64f, true, Color.parseColor("#1565C0"))
-        block(card.name, 58f, true)
-        block(card.how, 40f, gap = 36f)
-        card.flags.forEach { block("🚩 $it", 42f, gap = 14f) }
-        y += 20f
-        block("✅ " + card.instead.first(), 44f, true, Color.parseColor("#2E7D32"))
-        block("💡 " + card.trick, 44f, true, Color.parseColor("#6A1B9A"), gap = 40f)
+        content(c)
         val foot = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#1565C0") }
         c.drawRoundRect(RectF(100f, h - 260f, w - 100f, h - 150f), 30f, 30f, foot)
         val ft = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = 46f; typeface = Typeface.DEFAULT_BOLD; textAlign = Paint.Align.CENTER }
@@ -210,7 +216,7 @@ class ScamRadarActivity : Activity() {
                 text = "🔔 Demo: send the alerts now"
                 setOnClickListener {
                     TrendAlerts.resetForDemo(this@ScamRadarActivity)
-                    val r = TrendAlerts.check(this@ScamRadarActivity)
+                    val r = TrendAlerts.check(this@ScamRadarActivity, demo = true)
                     Toast.makeText(this@ScamRadarActivity, r, Toast.LENGTH_LONG).show()
                 }
             })
@@ -287,8 +293,9 @@ class ScamRadarActivity : Activity() {
             b.setTextColor(if (s == scope) Color.WHITE else 0xFF1565C0.toInt())
         }
         val last = TrendRepo.lastRefresh(this@ScamRadarActivity)
-        status.text = (if (last == 0L) "News not checked yet" else "Updated " +
-            SimpleDateFormat("d MMM, h:mm a", Locale.ENGLISH).format(Date(last)) + " · " + TrendRepo.lastRefreshInfo(this@ScamRadarActivity)) +
+        val info = TrendRepo.lastRefreshInfo(this@ScamRadarActivity)
+        status.text = (if (last == 0L) "News not checked yet" else "Updated " + SimpleDateFormat("d MMM, h:mm a", Locale.ENGLISH).format(Date(last))) +
+            (if (info.isBlank()) "" else " · $info") +
             "\nScore 0–99 · Low = feed only · Medium = heads-up on day 2 · High = heads-up · Critical = instant alert"
         list.removeAllViews()
         val trends = try { TrendRepo.trends(this@ScamRadarActivity, scope) } catch (e: Exception) { emptyList() }
@@ -360,15 +367,15 @@ class SafetyCardActivity : Activity() {
             })
 
             val buttons = listOf(
-                "🔍 Check a message" to { startActivity(Intent(this@SafetyCardActivity, MainActivity::class.java)
+                TrendCatalog.label(lang, "btn_check") to { startActivity(Intent(this@SafetyCardActivity, MainActivity::class.java)
                     .putExtra(MainActivity.EXTRA_FOCUS_CHECK, true).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)) },
-                "👨‍👩‍👧 Share with family" to { shareWithFamily(card, kind, t) },
-                "☎️ Call 1930 (if money was lost)" to { startActivity(Report.dialIntent()) },
+                TrendCatalog.label(lang, "btn_share") to { shareWithFamily(card, kind, t) },
+                TrendCatalog.label(lang, "btn_call") to { startActivity(Report.dialIntent()) },
             )
             buttons.forEach { (label, act) -> root.addView(Button(this@SafetyCardActivity).apply { text = label; isAllCaps = false; setOnClickListener { act() } }) }
 
             if (t != null) {
-                root.addView(text("Why this alert", 16f, true).apply { setPadding(0, dp(18), 0, dp(2)) })
+                root.addView(text(TrendCatalog.label(lang, "why"), 16f, true).apply { setPadding(0, dp(18), 0, dp(2)) })
                 t.score.why.forEach { root.addView(text("• $it", 14f)) }
                 root.addView(text("How the score was worked out", 14f, true, 0xFF546E7A.toInt()).apply { setPadding(0, dp(10), 0, dp(2)) })
                 root.addView(text(t.score.steps.joinToString("\n"), 13f, color = 0xFF546E7A.toInt()))
@@ -389,7 +396,7 @@ class SafetyCardActivity : Activity() {
 
     private fun shareWithFamily(card: SafetyCard, kind: ScamKind, t: Trend?) {
         val names = TrendCatalog.languages.map { it.second }.toTypedArray()
-        AlertDialog.Builder(this).setTitle("Share in which language?").setItems(names) { _, i ->
+        AlertDialog.Builder(this).setTitle(TrendCatalog.label(TrendRepo.lang(this), "share_which")).setItems(names) { _, i ->
             val lang = TrendCatalog.languages[i].first
             ScamRadar.share(this, ScamRadar.cardFor(kind, lang, t), lang)
         }.show()

@@ -68,6 +68,16 @@ Tests: `./gradlew testDebugUnitTest` (JVM, no phone needed). `app/src/test/resou
 * **Limitation:** the training data is small and hand-written, so treat the accuracy as a demo
   number, not a real-world one. Real call transcripts would make it far more reliable.
 
+## Scam radar (v0.4: checked against real news)
+
+1. **Collect** – every ~2 h (and on "Check the news now") six Google News RSS searches: your city, your state, India, official advisories (I4C / RBI) and one in Hindi. If Google answers "slow down" (HTTP 503) the app waits and retries; if there is no internet it keeps the saved stories.
+2. **Tag** – each headline gets a scam kind, city/state (the place named first), money lost (the biggest loss figure; recovered money and ₹50 crore+ statistics are ignored), number of victims, elderly, police impersonation, TV channel, advisory.
+3. **Merge** – the same case from many outlets (also Hindi vs English, by the same rupee amount) becomes one incident.
+4. **Score 0–99** – the AI news model only sets a base of 10–60; evidence adds points (victims, big average loss, elderly, many cities, phones nearby, TV-worthy). Low < 40 ≤ Medium < 70 ≤ High < 85 ≤ Critical.
+5. **Alert** – calm heads-up notifications only from REAL news (max 2 calm ones per 6 hours; Critical is instant). Offline sample stories only fill an empty screen, are labelled "offline sample", and never send alerts or boost message scores (unless you press the Demo button / switch on Demo mode).
+
+Unit tests with saved real RSS files: `app/src/test/resources/rss/`, `RadarFixtureTest`.
+
 ## Files
 
 | File | What it does |

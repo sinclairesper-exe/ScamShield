@@ -259,6 +259,11 @@ object TrendCatalog {
         "caught" to mapOf(EN to "If you were caught", HI to "अगर ठगी हो गई", HINGLISH to "Agar thagi ho gayi"),
         "trick" to mapOf(EN to "Easy to remember", HI to "याद रखें", HINGLISH to "Yaad rakhein"),
         "share_head" to mapOf(EN to "Please be careful", HI to "कृपया सावधान रहें", HINGLISH to "Please dhyaan rakhein"),
+        "btn_check" to mapOf(EN to "🔍 Check a message", HI to "🔍 संदेश जाँचें", HINGLISH to "🔍 Message check karein"),
+        "btn_share" to mapOf(EN to "👨‍👩‍👧 Share with family", HI to "👨‍👩‍👧 परिवार को भेजें", HINGLISH to "👨‍👩‍👧 Family ko bhejein"),
+        "btn_call" to mapOf(EN to "☎️ Call 1930 (if money was lost)", HI to "☎️ 1930 पर कॉल करें (पैसे गए हों तो)", HINGLISH to "☎️ 1930 par call karein (paise gaye ho to)"),
+        "share_which" to mapOf(EN to "Share in which language?", HI to "किस भाषा में भेजें?", HINGLISH to "Kis language mein bhejein?"),
+        "why" to mapOf(EN to "Why this alert", HI to "यह अलर्ट क्यों", HINGLISH to "Yeh alert kyon"),
         "share_from" to mapOf(EN to "Sent with love via ScamShield", HI to "प्यार से, ScamShield के ज़रिए", HINGLISH to "Pyaar se, ScamShield ke zariye"),
     )
 }
