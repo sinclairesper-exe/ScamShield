@@ -245,3 +245,15 @@ Do not cut the call and do not tell anyone.
 You have won a lottery, pay the processing fee to claim it.
 Scan this QR code to receive your refund.
 Enter your UPI PIN to receive the money.
+Kindly tell me the OTP you got, madam, I am calling from the bank head office.
+Read the OTP on your screen to me for the refund.
+Send the six digit number that came in the SMS to this number.
+I need your ATM PIN and CVV to stop the unauthorised charge.
+Sir, quickly read out the verification code that you received.
+Give me the OTP now or your SIM will be blocked.
+Tell me the code that just came on your phone, it is to cancel the wrong payment.
+Your parcel is stuck, share the OTP you got to release it today.
+Share your card PIN so that I can reverse the amount.
+Forward the SMS code you received to me right away.
+Join my VIP trading group, I promise a guaranteed twenty percent profit every week.
+Our fund doubles your investment in one month with no risk, only a few places left.

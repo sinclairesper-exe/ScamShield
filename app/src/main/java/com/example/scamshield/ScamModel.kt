@@ -30,6 +30,11 @@ class ScamModel private constructor(
         /** [asset]: scam_model.json (calls / messages) or trend_model.json (Scam radar news). */
         fun load(context: Context, asset: String = "scam_model.json"): ScamModel {
             val text = context.assets.open(asset).bufferedReader(Charsets.UTF_8).use { it.readText() }
+            return fromJson(text)
+        }
+
+        /** Builds the model from the JSON text (also used by the JVM unit tests, which have no Context). */
+        fun fromJson(text: String): ScamModel {
             val root = JSONObject(text)
             val vocab = root.getJSONObject("vocab")
             val idf = HashMap<String, Double>(vocab.length() * 2)

@@ -63,3 +63,10 @@ Then rebuild the Android tool in Android Studio.
 - All sentences are hand-written (synthetic); the outside dataset is synthetic too.
 - The Hindi and Hinglish test sets are small (12–20 sentences per class), so their scores are less certain.
 - Test calls join random test sentences, so their order is less natural than real calls.
+
+## Note (v0.3): benign OTP examples
+`data/raw/normal_sentences*.txt` now contain many normal OTP / PIN / password / urgent / parcel sentences (own login OTPs,
+bank OTP SMS, "never share your OTP" warnings), and `scam_sentences*.txt` contain more "tell / read out / send me the OTP, PIN, CVV"
+requests, so the model stops treating the word OTP itself as a scam. The old "delivery OTP, please tell me" lines were removed from the
+normal class because they look exactly like a scam OTP request. The app does not rely on the model alone: see "How a message gets its
+score" in the main README.

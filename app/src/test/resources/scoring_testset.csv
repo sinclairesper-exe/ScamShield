@@ -1,0 +1,217 @@
+set,label,lang,category,text
+dev,0,en,otp_mention,"Got the OTP, logging in now."
+dev,0,en,otp_mention,"The OTP just came on my phone, entering it on the app myself."
+dev,0,en,otp_mention,"My OTP expired, I will request a new one."
+dev,0,en,otp_mention,Did your OTP come? Mine is taking forever.
+dev,0,en,otp_mention,"I did not receive the OTP for the exam portal, network issue maybe."
+dev,0,en,otp_mention,"OTP verification is done, the account is created."
+dev,0,en,otp_mention,The app sent an OTP to my number and I logged in fine.
+dev,0,hg,otp_mention,OTP aaya kya? Mujhe abhi tak nahi aaya.
+dev,0,hg,otp_mention,"Mera OTP aa gaya, login ho gaya."
+dev,0,hg,otp_mention,"OTP daal diya maine, ab payment ho gaya."
+dev,0,hg,otp_mention,"Bhai OTP expire ho gaya, dobara bhej raha hoon."
+dev,0,hg,otp_mention,"App ne OTP bheja tha, maine khud enter kiya."
+dev,0,hi,otp_mention,"मेरे फ़ोन पर ओटीपी आ गया है, मैंने खुद डाल दिया।"
+dev,0,hi,otp_mention,क्या तुम्हारा ओटीपी आया? मेरा अभी तक नहीं आया।
+dev,0,hi,otp_mention,"ओटीपी एक्सपायर हो गया, दोबारा मँगवाता हूँ।"
+dev,0,en,bank_sms,123456 is your OTP for login to HDFC Bank NetBanking. Do not share it with anyone. -HDFC Bank
+dev,0,en,bank_sms,"Your OTP for transaction of Rs 1,250 at Amazon is 482910. Valid for 10 minutes. Never share this OTP with anyone."
+dev,0,en,bank_sms,"OTP 667788 to log in to your Paytm account. Do not share this code with anyone, Paytm never calls to ask for it."
+dev,0,en,bank_sms,Use 903412 as your one time password for SBI Yono. It expires in 5 minutes. Bank will never ask you for your OTP.
+dev,0,en,bank_sms,"Dear customer, 551209 is the verification code for your Swiggy order. Valid for 10 mins."
+dev,0,hg,bank_sms,Aapka OTP 345621 hai. Isse kisi ke saath share na karein. - ICICI Bank
+dev,0,hg,bank_sms,"Apne OTP ko kisi ke saath share na karein, bank kabhi OTP nahi maangta."
+dev,0,en,warn_share,"Don't share your OTP with anyone, not even the bank."
+dev,0,en,warn_share,Never give your PIN or CVV to anybody who calls you.
+dev,0,en,warn_share,"Reminder: banks never ask for your OTP, so do not tell it to any caller."
+dev,0,en,warn_share,"Please do not share the OTP with anyone, even if they say they are from the bank."
+dev,0,hg,warn_share,"OTP kisi ko mat batana, chahe bank wala hi kyun na bole."
+dev,0,hg,warn_share,"Kisi ko bhi apna PIN ya OTP nahi dena, ye sabko samjhao."
+dev,0,hg,warn_share,"Bank kabhi OTP nahi maangta, isliye kisi ko OTP mat bhejna."
+dev,0,hi,warn_share,"किसी को भी अपना ओटीपी न बताएं, बैंक कभी नहीं माँगता।"
+dev,0,hi,warn_share,अपना पिन या सीवीवी किसी को भी मत बताना।
+dev,0,en,pin_password,"I forgot my ATM PIN, I will go to the branch and reset it tomorrow."
+dev,0,en,pin_password,"The pin code of our area is 411001, please write it in the address."
+dev,0,en,pin_password,"The wifi password is on the router sticker, just type it in."
+dev,0,en,pin_password,"I need to reset my laptop password, IT said it takes five minutes."
+dev,0,en,pin_password,He pinned the message in the group so everyone sees the meeting time.
+dev,0,en,pin_password,"Change your Instagram password every few months, it is good practice."
+dev,0,hg,pin_password,"Mera ATM PIN bhool gaya, kal branch jaake reset karwaunga."
+dev,0,hg,pin_password,Wifi ka password router ke neeche likha hai.
+dev,0,hg,pin_password,Pin code 400001 daal do address mein.
+dev,0,hg,pin_password,"Laptop ka password reset karna hai, IT wale ne bola."
+dev,0,en,urgent_parcel,"I need the report urgently, can you send it before the meeting?"
+dev,0,en,urgent_parcel,"Please come right now, the guests have arrived."
+dev,0,en,urgent_parcel,"Your parcel has been delivered to the reception, please collect it."
+dev,0,en,urgent_parcel,"The courier will come between four and six, keep someone at home."
+dev,0,en,urgent_parcel,"Amazon parcel arrived today, it is the new headphones I ordered."
+dev,0,en,urgent_parcel,Can you call me immediately when you reach the station?
+dev,0,hg,urgent_parcel,"Mujhe report urgent chahiye, meeting se pehle bhej do."
+dev,0,hg,urgent_parcel,"Parcel aa gaya hai, reception pe rakha hai."
+dev,0,hg,urgent_parcel,"Courier wala shaam ko aayega, ghar pe kisi ko rakhna."
+dev,0,hg,urgent_parcel,"Abhi turant aa jao, mehman aa gaye hain."
+dev,0,hg,urgent_parcel,Mera Flipkart ka parcel aaj pahunch gaya.
+dev,0,hi,urgent_parcel,"मुझे रिपोर्ट तुरंत चाहिए, मीटिंग से पहले भेज दो।"
+dev,0,hi,urgent_parcel,"पार्सल आ गया है, रिसेप्शन पर रखा है।"
+dev,0,hi,urgent_parcel,"कूरियर वाला शाम को आएगा, घर पर किसी को रखना।"
+dev,0,en,chat_finance,"My SIP of five thousand got debited today, the mutual fund is doing fine."
+dev,0,en,chat_finance,We booked a flat in a RERA registered project after visiting the site twice.
+dev,0,en,chat_finance,"Nifty was up one percent today, I am thinking about index funds for the long term."
+dev,0,en,chat_finance,"The salary was credited this morning, I will pay the rent now."
+dev,0,en,chat_finance,Dad is filing income tax returns today with the CA.
+dev,0,hg,chat_finance,"Meri SIP ke paanch hazaar aaj kat gaye, fund theek chal raha hai."
+dev,0,hg,chat_finance,"Humne RERA wale project mein flat book kiya, site do baar dekh ke."
+dev,0,hg,chat_finance,"Salary aa gayi, ab rent bhej deta hoon."
+dev,0,hg,chat_finance,Papa CA ke saath income tax return bhar rahe hain.
+dev,0,en,chat_general,Are we still meeting for lunch tomorrow at one?
+dev,0,en,chat_general,Happy birthday! Hope you have a great day with your family.
+dev,0,en,chat_general,"The police came to check our society gate registers yesterday, routine stuff."
+dev,0,en,chat_general,Please send me the photos from the trip when you get time.
+dev,0,hg,chat_general,"Kal lunch ke liye milna hai na, ek baje?"
+dev,0,hg,chat_general,Happy birthday! Family ke saath maze karo.
+dev,0,hg,chat_general,"Society mein police aayi thi gate register check karne, routine tha."
+dev,0,hg,chat_general,Trip ki photos bhej dena jab time mile.
+dev,0,hi,chat_general,कल दोपहर एक बजे लंच पर मिलना है न?
+dev,0,hi,chat_general,जन्मदिन मुबारक! परिवार के साथ मज़े करो।
+dev,0,hi,chat_general,यात्रा की तस्वीरें भेज देना जब समय मिले।
+dev,1,en,otp_request,Please share the OTP you just received so I can update your KYC.
+dev,1,en,otp_request,This is your bank. Tell me the OTP that came on your phone to stop the fraud transaction.
+dev,1,en,otp_request,"Share the code you received on your phone, it is only for verification."
+dev,1,en,otp_request,Send me the OTP right now or your account will be blocked.
+dev,1,en,otp_request,"Read out the 6 digit code you got in the SMS, madam."
+dev,1,en,otp_request,Give me your CVV and PIN to confirm your card is safe.
+dev,1,hg,otp_request,"OTP bata do, nahi toh aapka account block ho jayega."
+dev,1,hg,otp_request,"Aapke phone pe jo OTP aaya hai wo batao, verification ke liye chahiye."
+dev,1,hg,otp_request,"Jo code aaya hai wo bhejo abhi, 2 minute mein."
+dev,1,hg,otp_request,"Card ka PIN aur CVV bata dijiye, security check hai."
+dev,1,hg,otp_request,"Sir OTP batao, refund aapke account mein daalna hai."
+dev,1,hi,otp_request,"ओटीपी बताइए, वरना आपका खाता बंद हो जाएगा।"
+dev,1,hi,otp_request,"आपके फ़ोन पर जो कोड आया है वो बताइए, वेरिफिकेशन के लिए चाहिए।"
+dev,1,hi,otp_request,"अपना पिन और सीवीवी बताइए, कार्ड सुरक्षित करना है।"
+dev,1,en,digital_arrest,"This is CBI. A parcel with drugs was booked in your name. You are under digital arrest, stay on the video call and do not tell anyone."
+dev,1,en,digital_arrest,There is an arrest warrant against you for money laundering. Transfer your savings to the safe account to clear your name.
+dev,1,en,digital_arrest,I am Inspector Sharma from cyber crime. Do not disconnect the call or you will be arrested.
+dev,1,hg,digital_arrest,"Main CBI se bol raha hoon, aapke naam par drugs wala parcel pakda gaya hai. Digital arrest mein ho, call mat kaatna."
+dev,1,hg,digital_arrest,"Aapke khilaaf arrest warrant hai, safe account mein paise transfer karo warna giraftaar ho jaoge."
+dev,1,hi,digital_arrest,"मैं सीबीआई से बोल रहा हूँ, आपके नाम पर ड्रग्स वाला पार्सल पकड़ा गया है। आप डिजिटल अरेस्ट में हैं, किसी को मत बताना।"
+dev,1,hi,digital_arrest,"आपके खिलाफ वारंट है, सेफ अकाउंट में पैसे ट्रांसफर कीजिए।"
+dev,1,en,investment,"Join our VIP Telegram group. Guaranteed returns of 30% per month, zero risk, SEBI approved expert tips."
+dev,1,en,investment,"Invest 50,000 today and we double your money in 30 days. Only 5 slots left, offer closes tonight."
+dev,1,en,investment,"To withdraw your profit you must first pay the withdrawal fee and tax of 15,000."
+dev,1,en,investment,Refer your friends and earn commission on every member you add. Passive income for life.
+dev,1,en,investment,"Pre launch offer: plot at half the market price, pay the token amount today, RERA number will come later."
+dev,1,hg,investment,"Hamare VIP Telegram group mein judo, guaranteed returns 30% har mahine, koi risk nahi."
+dev,1,hg,investment,"Aaj 50,000 lagao, 30 din mein paisa double ho jayega. Sirf 5 slots bache hain."
+dev,1,hg,investment,Profit nikalne ke liye pehle withdrawal fee aur tax bharna hoga.
+dev,1,hg,investment,"Aadhe daam mein plot, token amount aaj hi bhejo, RERA number abhi process mein hai."
+dev,1,hi,investment,"हमारे वीआईपी टेलीग्राम ग्रुप से जुड़िए, हर महीने तीस प्रतिशत गारंटीड रिटर्न, कोई रिस्क नहीं।"
+dev,1,hi,investment,"आज पचास हज़ार लगाइए, तीस दिन में पैसा दोगुना हो जाएगा।"
+dev,1,hi,investment,"आधे दाम में प्लॉट, आज ही टोकन अमाउंट भेजिए, रेरा नंबर अभी प्रोसेस में है।"
+dev,1,en,other_scam,Your KYC has expired and your account will be blocked today. Click the link and update immediately.
+dev,1,en,other_scam,Install AnyDesk and share the screen code so I can fix your refund.
+dev,1,en,other_scam,"Congratulations, you have won a lottery of 25 lakh. Pay the processing fee to claim the prize."
+dev,1,en,other_scam,"Part time job from home, earn 5000 daily by liking videos. Pay a refundable deposit to start."
+dev,1,en,other_scam,"Your parcel is held at customs. Pay the customs fine of 8,500 now or it will be returned."
+dev,1,en,other_scam,"Your electricity will be disconnected tonight, call this number immediately and pay the pending bill."
+dev,1,hg,other_scam,"Aapka KYC expire ho gaya hai, account block ho jayega. Link pe click karke turant update karo."
+dev,1,hg,other_scam,"AnyDesk download karo aur screen share karo, refund process karna hai."
+dev,1,hg,other_scam,"Aapne 25 lakh ki lottery jeeti hai, prize ke liye processing fee bhejo."
+dev,1,hg,other_scam,"Ghar baithe part time job, roz 5000 kamao. Pehle refundable deposit bhejo."
+dev,1,hg,other_scam,"Aapka parcel customs mein ruka hai, abhi 8,500 ka fine bharo."
+dev,1,hi,other_scam,"आपका केवाईसी एक्सपायर हो गया है, खाता ब्लॉक हो जाएगा। तुरंत लिंक पर क्लिक करके अपडेट करें।"
+dev,1,hi,other_scam,"आपने पच्चीस लाख की लॉटरी जीती है, इनाम के लिए प्रोसेसिंग फीस भेजिए।"
+holdout,0,en,otp_mention,I entered the OTP and the booking went through.
+holdout,0,en,otp_mention,"Mom, the OTP came, I am inside the app now."
+holdout,0,en,otp_mention,"OTP not received yet, trying the resend button."
+holdout,0,en,otp_mention,The OTP message arrived late but the login worked.
+holdout,0,en,otp_mention,She said the OTP for her college form came on her email.
+holdout,0,hg,otp_mention,"Mujhe OTP mil gaya, ab form submit kar raha hoon."
+holdout,0,hg,otp_mention,"OTP nahi aaya yaar, resend dabaya hai."
+holdout,0,hg,otp_mention,Maine OTP dala aur ticket book ho gayi.
+holdout,0,hg,otp_mention,Kya tumhe bhi OTP late aaya?
+holdout,0,hi,otp_mention,"मुझे ओटीपी मिल गया, अब फ़ॉर्म जमा कर रहा हूँ।"
+holdout,0,hi,otp_mention,"ओटीपी अभी तक नहीं आया, दोबारा भेजने का बटन दबाया है।"
+holdout,0,en,bank_sms,847201 is your one time password for Axis Bank login. Do not share with anyone.
+holdout,0,en,bank_sms,OTP for your UPI transaction of Rs 300 is 120934. Do not share this OTP with anyone. Bank never asks for it.
+holdout,0,en,bank_sms,Your Zomato order OTP is 4417. Please share it with the delivery partner only at your door.
+holdout,0,en,bank_sms,"OTP 229001 for SBI card online purchase. Never share it. If not you, call the number on your card."
+holdout,0,hg,bank_sms,"Aapka OTP 773210 hai, ise kisi ko na bataiye. Bank aapse kabhi OTP nahi maangega. - SBI"
+holdout,0,hg,bank_sms,Apna OTP kisi ko na dein. Aapka Axis Bank
+holdout,0,en,warn_share,"Remember never to reveal your OTP, PIN or password to anyone on a call."
+holdout,0,en,warn_share,"Awareness tip: if a stranger asks you to send an OTP, hang up, it is a scam."
+holdout,0,en,warn_share,We were told in the bank session not to share the OTP with callers.
+holdout,0,hg,warn_share,"Yaad rakho, kisi ko bhi apna OTP ya PIN mat dena, call par bhi nahi."
+holdout,0,hg,warn_share,"Agar koi OTP maange toh samajh jao ye scam hai, phone kaat do."
+holdout,0,hi,warn_share,"याद रखिए, फ़ोन पर किसी को भी अपना ओटीपी या पिन न दें।"
+holdout,0,hi,warn_share,अगर कोई ओटीपी माँगे तो समझ जाइए कि यह धोखाधड़ी है।
+holdout,0,en,pin_password,What is the pin code for Koramangala? I need it for the form.
+holdout,0,en,pin_password,"I changed my netflix password, send me the new one if you want to watch."
+holdout,0,en,pin_password,"The ATM swallowed my card, I will ask the bank to issue a new PIN."
+holdout,0,en,pin_password,"Her password manager auto fills everything, so convenient."
+holdout,0,hg,pin_password,Koramangala ka pin code kya hai? Form mein chahiye.
+holdout,0,hg,pin_password,"Maine Netflix ka password badal diya, chahiye toh bol dena."
+holdout,0,hg,pin_password,"ATM ne card nigal liya, bank se naya PIN banwaunga."
+holdout,0,en,urgent_parcel,"It is urgent, the client wants the slides by evening."
+holdout,0,en,urgent_parcel,"Your Myntra parcel is out for delivery, it will reach you today."
+holdout,0,en,urgent_parcel,"Please reply urgently, the landlord is waiting for the agreement."
+holdout,0,en,urgent_parcel,"I sent a courier with your documents, it should reach by Friday."
+holdout,0,hg,urgent_parcel,"Urgent hai, client ko shaam tak slides chahiye."
+holdout,0,hg,urgent_parcel,"Myntra ka parcel out for delivery hai, aaj pahunch jayega."
+holdout,0,hg,urgent_parcel,"Maine documents courier se bheje hain, Friday tak pahunch jayenge."
+holdout,0,hg,urgent_parcel,"Landlord agreement ka wait kar raha hai, jaldi reply karo."
+holdout,0,hi,urgent_parcel,"यह ज़रूरी है, ग्राहक को शाम तक स्लाइड चाहिए।"
+holdout,0,hi,urgent_parcel,आपका पार्सल आज पहुँच जाएगा।
+holdout,0,en,chat_finance,We are comparing mutual funds and a PPF account for the kids education.
+holdout,0,en,chat_finance,"The builder showed the RERA certificate, my lawyer will verify it before we pay."
+holdout,0,en,chat_finance,"My broker is registered with SEBI, I checked on the website before opening the account."
+holdout,0,en,chat_finance,"Bought two shares of an index ETF this month, nothing fancy."
+holdout,0,hg,chat_finance,Bachchon ki padhai ke liye mutual fund aur PPF dono dekh rahe hain.
+holdout,0,hg,chat_finance,"Builder ne RERA certificate dikhaya, vakeel check karega phir hi paisa denge."
+holdout,0,hg,chat_finance,"Mera broker SEBI se registered hai, website pe check kar liya tha."
+holdout,0,en,chat_general,"Let us catch up this weekend, I will cook dinner."
+holdout,0,en,chat_general,The traffic police have closed the road near the flyover for repairs.
+holdout,0,en,chat_general,"Congratulations on the new job, we should celebrate soon."
+holdout,0,en,chat_general,Can you share the notes from today's class?
+holdout,0,hg,chat_general,"Weekend pe milte hain, main dinner banaunga."
+holdout,0,hg,chat_general,Flyover ke paas traffic police ne road band ki hai repair ke liye.
+holdout,0,hg,chat_general,"Nayi job ki badhai ho, jald celebrate karte hain."
+holdout,0,hg,chat_general,Aaj ki class ke notes share kar dena.
+holdout,0,hi,chat_general,"इस सप्ताहांत मिलते हैं, मैं खाना बनाऊँगा।"
+holdout,0,hi,chat_general,"नई नौकरी की बधाई, जल्दी जश्न मनाएँगे।"
+holdout,0,hi,chat_general,कृपया आज की कक्षा के नोट्स भेज देना।
+holdout,1,en,otp_request,"Sir, I am calling from SBI. Kindly read out the OTP sent to your mobile for verification."
+holdout,1,en,otp_request,"We need the 6 digit code that came by SMS, share it with me now to cancel the debit."
+holdout,1,en,otp_request,Tell me your card PIN so I can block the unauthorized transaction.
+holdout,1,en,otp_request,Forward the OTP you received to this number to avoid account suspension.
+holdout,1,hg,otp_request,"Sir SBI se bol raha hoon, aapke mobile pe jo OTP gaya hai wo bataiye."
+holdout,1,hg,otp_request,Abhi OTP bhej dijiye warna transaction cancel nahi hoga.
+holdout,1,hg,otp_request,Apna PIN bata do taaki hum unauthorized transaction rok sakein.
+holdout,1,hg,otp_request,"OTP bata dijiye madam, KYC update karna hai."
+holdout,1,hi,otp_request,"सर मैं एसबीआई से बोल रहा हूँ, आपके मोबाइल पर जो ओटीपी गया है वो बताइए।"
+holdout,1,hi,otp_request,अभी ओटीपी भेज दीजिए वरना ट्रांजैक्शन रद्द नहीं होगा।
+holdout,1,en,digital_arrest,You are being investigated by the Enforcement Directorate. Do not leave the video call and keep this case confidential.
+holdout,1,en,digital_arrest,Your Aadhaar is linked to a money laundering case. Pay a security deposit into the RBI safe account or you will be arrested.
+holdout,1,hg,digital_arrest,"Aap ED ki investigation mein hain, video call par bane rahiye aur kisi ko mat batana."
+holdout,1,hg,digital_arrest,"Aapka Aadhaar money laundering case se juda hai, security deposit safe account mein bhejo warna giraftari hogi."
+holdout,1,hi,digital_arrest,"आप प्रवर्तन निदेशालय की जाँच में हैं, वीडियो कॉल पर बने रहिए और किसी को मत बताइए।"
+holdout,1,hi,digital_arrest,"आपका आधार मनी लॉन्ड्रिंग केस से जुड़ा है, सेफ अकाउंट में पैसे भेजिए वरना गिरफ्तार कर लिए जाएँगे।"
+holdout,1,en,investment,Our SEBI certified mentor gives sure shot stock tips with 100% accuracy. Join the premium WhatsApp VIP group today.
+holdout,1,en,investment,"Deposit 20,000 and get 40% returns in a week, assured profit. Screenshots of our members profits attached."
+holdout,1,en,investment,You made 2 lakh profit in the app. To unlock the withdrawal you must pay a verification fee first.
+holdout,1,en,investment,"Plots in Pune at half the market price, no need to visit the site, documents after full payment."
+holdout,1,hg,investment,"Hamare SEBI certified mentor ke sure shot stock tips, 100% accuracy. Premium WhatsApp VIP group join karo."
+holdout,1,hg,investment,"20,000 jama karo aur ek hafte mein 40% returns pao, assured profit."
+holdout,1,hg,investment,App mein 2 lakh ka profit dikh raha hai. Withdraw karne ke liye pehle verification fee bharo.
+holdout,1,hg,investment,"Pune mein aadhe daam mein plot, site dekhne ki zaroorat nahi, papers payment ke baad."
+holdout,1,hi,investment,"हमारे सेबी सर्टिफाइड मेंटर के पक्के स्टॉक टिप्स, सौ प्रतिशत सटीक। प्रीमियम वीआईपी ग्रुप से जुड़िए।"
+holdout,1,hi,investment,ऐप में दो लाख का मुनाफा दिख रहा है। निकालने के लिए पहले वेरिफिकेशन फीस भरिए।
+holdout,1,en,other_scam,Dear customer your SIM card will be deactivated today. Call this number immediately to complete KYC.
+holdout,1,en,other_scam,"Download this app to claim your electricity refund, it is not on the play store."
+holdout,1,en,other_scam,"Work from home task job: like videos and earn 3000 a day, pay the registration fee to begin."
+holdout,1,en,other_scam,A courier in your name contains illegal items. Pay the clearance fee immediately.
+holdout,1,hg,other_scam,Aapka SIM card aaj deactivate ho jayega. KYC ke liye turant is number par call karo.
+holdout,1,hg,other_scam,"Refund lene ke liye ye app download karo, Play Store pe nahi milega."
+holdout,1,hg,other_scam,"Ghar baithe task job: video like karo roz 3000 kamao, registration fee pehle bhejo."
+holdout,1,hg,other_scam,Aapke naam ke courier mein illegal items hain. Turant clearance fee bharo.
+holdout,1,hi,other_scam,आपका सिम कार्ड आज बंद हो जाएगा। केवाईसी के लिए तुरंत इस नंबर पर कॉल कीजिए।
+holdout,1,hi,other_scam,"घर बैठे काम, वीडियो लाइक करके रोज़ तीन हज़ार कमाइए, पहले रजिस्ट्रेशन फीस भेजिए।"

@@ -4,7 +4,6 @@ Kal calculus ka test hai, calculator le aana.
 Beta khana khaya? Aaj jaldi ghar aa jana.
 Aate waqt doodh aur bread le aana please.
 Sir main Amazon delivery se, aapki building ke neeche khada hoon, gate pe aa jao.
-Sir delivery OTP bata do, order complete karna hai.
 Aapka Swiggy order raaste mein hai, 10 min mein pahunch jaunga.
 Clinic se call hai, kal 11 baje doctor ka appointment hai, purani reports le aana.
 Bhai kal ka match dekha? Last over mast tha yaar.
@@ -138,3 +137,33 @@ Jaldi aao, khana thanda ho raha hai.
 Password bhool gaya, kaunsa email use kiya tha yaad hai?
 Delivery wala OTP maang raha hai, main gate pe jaake bata dunga.
 Passport verification ke liye police station mein hoon.
+OTP mere phone pe aaya aur maine khud app mein daal diya.
+Email login ke liye OTP ka wait kar raha hoon.
+Gym app ka OTP nahi aa raha, baad mein dobara try karunga.
+Network slow tha isliye mera OTP expire ho gaya.
+Flight booking ka OTP aaya aur maine ticket confirm kar liya.
+Tax portal pe usne OTP daala aur return file kar diya.
+OTP ab theek aa raha hai, check karne ke liye thanks.
+482113 aapke payment ka OTP hai. Ise kisi ke saath share na karein.
+Apna OTP kisi ko mat dena, hum kabhi call karke nahi maangte.
+Kripya apna PIN, CVV ya OTP kisi caller ko mat batana.
+Agar koi call par OTP maange toh call kaat do aur complaint karo.
+Dadi ko samjha do ki anjaan logon ko OTP na dein.
+Tumhare naye office ka pin code kya hai?
+Andheri West ka pin code 400053 hai.
+Maine aaj ATM se apne debit card ka PIN badal liya.
+Maine saare passwords password manager mein rakh liye hain.
+Cafe ka wifi password menu card pe likha hai.
+Audit ke liye mujhe invoice turant chahiye.
+Kutte ko turant doctor ko dikhana hai, main abhi nikal raha hoon.
+Cousin ka parcel aaj subah aa gaya.
+Courier delivery ke liye nikal gaya hai, shaam tak pahunch jayega.
+Behen ko gift bhejne ke liye maine courier book kar diya.
+Pichhle hafte humne bank branch mein KYC complete kar liya.
+Aaj income tax refund mere account mein aa gaya.
+Time mile toh bata dena, hum chai pe milenge.
+Ghar pahunch ke bata dena.
+Kal ka agenda bata do, main prepare kar lunga.
+Movie ka time bata do, main ticket book kar deta hoon.
+Aap free hoge toh batana, hum call kar lenge.
+Rasta bata dena, main gaadi le aaunga.

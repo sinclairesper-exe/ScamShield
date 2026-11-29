@@ -6,7 +6,6 @@ Hi beta, have you eaten lunch? Come home early today.
 Can you pick up milk and bread on the way back?
 Hello, I am the delivery boy from Amazon, I am standing outside your building with your parcel.
 Please come down to the gate, I cannot find your wing.
-Sir, please tell me the delivery OTP so I can mark the order as delivered.
 Your Swiggy order is on the way, I will reach in ten minutes.
 Hi, this is the reminder call from the clinic, your appointment with the doctor is tomorrow at eleven.
 Please bring your old reports when you come for the check up.
@@ -287,3 +286,47 @@ Your account on the college portal is created, log in with your roll number.
 Did you install the app the professor told us about from the Play Store?
 I am at the police station for my passport verification, it will take one hour.
 The courier guy is asking for the delivery OTP, I will tell him at the door.
+The OTP came on my phone and I typed it into the app myself.
+I am waiting for the OTP to log in to my email.
+The OTP for my gym app is not coming, I will try again later.
+My OTP got expired because the network was slow.
+The OTP message reached after a minute and the login is done now.
+I received an OTP for my flight booking and confirmed the ticket.
+She entered the OTP on the tax portal and filed the return.
+The OTP is working fine now, thanks for checking.
+Our app sends the OTP by SMS and it is valid for five minutes.
+I always type the OTP myself and never read it out to anyone.
+482113 is the OTP for your Flipkart payment of Rs 899. Do not share it with anyone.
+Your one time password is 905512. It is valid for 10 minutes. Do not share it with anyone including bank staff.
+Use 337781 to verify your phone number on Uber. Never share this code with others.
+OTP 610234 for your IRCTC login. Please do not disclose it to anyone.
+Dear customer 291837 is your verification code for Jio. It will expire in 5 minutes.
+Do not share your OTP with anyone, we will never call to ask for it.
+Please never disclose your PIN, CVV or OTP to a caller.
+If anyone asks for your OTP on a call, cut the call and report it.
+Bank staff never need your OTP or PIN, so never tell it to them.
+Warn grandma to keep her OTP private and not give it to unknown callers.
+What is the pin code of your new office?
+The pin code for Andheri West is 400053.
+I reset my debit card PIN at the ATM today.
+Set a new PIN for the card at the nearest ATM machine.
+I saved all my passwords in a password manager.
+The wifi password at the cafe is on the menu card.
+Please reset your password using the forgot password link on the website.
+He changed his email password after the phishing email.
+I need the invoice urgently for the audit.
+The vet said the dog needs to be seen urgently, I am leaving now.
+Call me immediately if the flight gets delayed.
+Please reply right now, the shop closes in ten minutes.
+The parcel from my cousin arrived this morning.
+Your courier is out for delivery and will reach by evening.
+I booked a courier to send the gift to my sister.
+The parcel was left with the security guard downstairs.
+We completed the KYC at the bank branch last week, all done.
+The income tax refund came into my account today.
+My uncle is a retired police inspector and tells great stories.
+The CA said the tax returns have to be filed by the end of the month.
+We bought a few shares and a small SIP, nothing risky, just for the long term.
+Let me know when you reach home, and send me the location of the cafe.
+Send me the details of the meeting room when you get a chance.
+The current fixed deposit rate at the bank is around seven percent for senior citizens.

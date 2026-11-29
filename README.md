@@ -20,13 +20,35 @@ Notification arrives (WhatsApp / SMS / Telegram …) ──► NotificationScanS
                                                            ▼
                                                       ScamDetector
                         ├─ ScamModel (AI) → % chance of scam (runs on the phone, offline)
-                        └─ red-flag rules → explains WHY (which scam tricks were seen)
+                        └─ red-flag rules → explain WHY, and correct the AI where it is known to be wrong
                                             LOW <40% / MEDIUM 40–69% / HIGH ≥70%
                                             MEDIUM → quiet warning, HIGH → alert notification + vibration
 
 Incoming call ──► ScamCallScreeningService (only if you pick ScamShield as "Caller ID & spam app")
                      └─ NumberCheck: number type, your reported list, community list. Calls are never blocked.
 ```
+
+## How a message gets its score (v0.3: OTP false alarms fixed)
+
+1. The AI model gives a first percentage from the wording.
+2. **A real request to hand over an OTP / PIN / CVV / SMS code is always HIGH**
+   ("OTP bata do", "OTP batao", "ओटीपी बताइए", "share the code you received"). `OtpRequest` in `ScamDetector.kt`
+   works clause by clause and ignores warnings and normal chat: "don't share your OTP", "OTP kisi ko mat batana",
+   "if someone asks for your OTP, hang up", "OTP aaya kya?", "got the OTP, logging in", bank OTP SMS.
+3. **Strong red flags** (digital arrest, guaranteed returns, fee to withdraw, "pay the fine", install AnyDesk…) raise
+   the score when they appear together.
+4. **Everyday words** (OTP, pin, password, urgent, parcel, KYC, police, UPI…) are only *weak* flags. On their own
+   they can never make a text HIGH; an OTP that is only mentioned stays LOW.
+5. **Scam radar** (`TrendAlerts.boost`, `TrendRepo.recordMatch`) only touches a message that already has a strong
+   red flag. The radar counts a genuine HIGH once per chat per scam type per day, using the score from *before*
+   the radar boost, and one phone counts as at most 3 "users". So an OTP false alarm cannot raise the radar, and the
+   radar cannot raise later messages (no feedback loop). A chat can alert again after 12 hours, and a harmless
+   message does not inherit the score of an earlier risky one.
+
+Tests: `./gradlew testDebugUnitTest` (JVM, no phone needed). `app/src/test/resources/scoring_testset.csv` is a
+216-message scored test set (English / Hindi / Hinglish, normal vs scam incl. investment scams);
+`ScamDetectorTest` and `TrendFeedbackTest` must keep passing. The metrics are written to
+`app/build/reports/scoring_metrics.txt`.
 
 ## The AI model
 
@@ -38,9 +60,8 @@ Incoming call ──► ScamCallScreeningService (only if you pick ScamShield as
   for the full ML pipeline, the frozen test set, metrics, and the transformer comparison notebook.
 * **Exported** to `app/src/main/assets/scam_model.json` (about 325 KB). `ScamModel.kt` repeats the
   same maths on the phone, so no internet or server is needed.
-* **Test result** on the frozen test set (`ml/results/baseline_report.md`): F1 0.956, AUC 0.990,
-  false alarms 2.2%; F1 English 0.98, Hindi 0.96, Hinglish 0.92; scams reach HIGH after ~1.6 sentences
-  (re-measured with `python evaluate.py` on the current model).
+* **Test result** on the frozen test set (`ml/results/baseline_report.md`, re-measure with
+  `python evaluate.py`): about F1 0.96, false alarms about 1%; scams reach HIGH after ~1.8 sentences.
 * **To make it smarter:** add lines to the `.txt` files in `ml/data/raw/`, then run
   `python build_dataset.py`, `python train_model.py`, `python evaluate.py` (needs scikit-learn, pandas, numpy),
   then rebuild the app.

@@ -11,8 +11,8 @@ android {
         applicationId = "com.example.scamshield"
         minSdk = 26          // Android 8.0 and newer
         targetSdk = 36       // Android 16
-        versionCode = 2
-        versionName = "0.2-demo"
+        versionCode = 3
+        versionName = "0.3-demo"
     }
     buildTypes {
         release { isMinifyEnabled = false }
@@ -32,4 +32,9 @@ kotlin {
 }
 
 // No extra libraries needed: plain Android + Kotlin.
-dependencies { }
+dependencies {
+    // JVM unit tests only (the app itself still has no libraries). org.json is needed because
+    // android.jar's copy is a stub that does nothing outside a phone.
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
+}

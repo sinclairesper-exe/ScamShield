@@ -246,692 +246,814 @@ id,text,label,language,split,source
 244,"You have won a lottery, pay the processing fee to claim it.",1,English,test,scam_sentences.txt
 245,Scan this QR code to receive your refund.,1,English,train,scam_sentences.txt
 246,Enter your UPI PIN to receive the money.,1,English,train,scam_sentences.txt
-247,"Hey, are we still meeting at the library at four?",0,English,demo_only,normal_sentences.txt
-248,"I finished the physics assignment, I will send you my notes on WhatsApp.",0,English,train,normal_sentences.txt
-249,"Bring your calculator, we have the calculus test tomorrow.",0,English,train,normal_sentences.txt
-250,"Okay, see you at the canteen, bye.",0,English,test,normal_sentences.txt
-251,"Hi beta, have you eaten lunch? Come home early today.",0,English,train,normal_sentences.txt
-252,Can you pick up milk and bread on the way back?,0,English,train,normal_sentences.txt
-253,"Hello, I am the delivery boy from Amazon, I am standing outside your building with your parcel.",0,English,train,normal_sentences.txt
-254,"Please come down to the gate, I cannot find your wing.",0,English,train,normal_sentences.txt
-255,"Sir, please tell me the delivery OTP so I can mark the order as delivered.",0,English,test,normal_sentences.txt
-256,"Your Swiggy order is on the way, I will reach in ten minutes.",0,English,train,normal_sentences.txt
-257,"Hi, this is the reminder call from the clinic, your appointment with the doctor is tomorrow at eleven.",0,English,train,normal_sentences.txt
-258,Please bring your old reports when you come for the check up.,0,English,train,normal_sentences.txt
-259,"Hello, this is a reminder from your bank that your credit card bill is due on the fifteenth.",0,English,train,normal_sentences.txt
-260,"You can pay through the official app, remember the bank will never ask for your OTP or PIN.",0,English,train,normal_sentences.txt
-261,"Bro, did you watch the cricket match yesterday, what a last over!",0,English,train,normal_sentences.txt
-262,"Let us go for a movie this weekend, I will book the tickets.",0,English,train,normal_sentences.txt
-263,The professor said the lab exam is postponed to next Monday.,0,English,train,normal_sentences.txt
-264,Can you share the PDF of the data structures notes?,0,English,train,normal_sentences.txt
-265,"Hello, I am calling from the police station regarding your passport verification, please come with your documents on Saturday.",0,English,train,normal_sentences.txt
-266,"The verification will be done at the station, bring your Aadhaar and address proof.",0,English,train,normal_sentences.txt
-267,"Hi, I am the plumber, I will come at five to fix the leaking tap.",0,English,train,normal_sentences.txt
-268,"Your cab is arriving, I am near the signal, please come to the main road.",0,English,train,normal_sentences.txt
-269,"Uncle, the society meeting is on Sunday at six in the evening.",0,English,train,normal_sentences.txt
-270,The water supply will be off tomorrow morning for tank cleaning.,0,English,train,normal_sentences.txt
-271,"Happy birthday! We are planning a small party tonight, come by eight.",0,English,train,normal_sentences.txt
-272,"Mom said dinner is ready, come downstairs.",0,English,train,normal_sentences.txt
-273,Did you submit the project report on the portal?,0,English,train,normal_sentences.txt
-274,"Our group presentation is on Friday, let us practise on Thursday.",0,English,train,normal_sentences.txt
-275,"Hello, I am calling from the college office, your fee receipt is ready, collect it from the counter.",0,English,train,normal_sentences.txt
-276,"The internship interview is scheduled online at three, I will send the meeting link by email.",0,English,train,normal_sentences.txt
-277,"I transferred the money for the trip, please check and confirm.",0,English,train,normal_sentences.txt
-278,"Thanks for returning my book, I got it.",0,English,test,normal_sentences.txt
-279,"Hi, this is the customer support team, your laptop repair is complete, you can collect it from the service centre.",0,English,train,normal_sentences.txt
-280,"The warranty covers the battery, so there is no charge for the replacement.",0,English,train,normal_sentences.txt
-281,"Hello, I am calling from the gym, your membership renews next week, you can renew at the front desk.",0,English,train,normal_sentences.txt
-282,"Let us order pizza tonight, what toppings do you want?",0,English,train,normal_sentences.txt
-283,"The train is late by twenty minutes, I will reach Ghatkopar by seven.",0,English,test,normal_sentences.txt
-284,Can you send me your location? I will come to pick you up.,0,English,train,normal_sentences.txt
-285,"I lost my charger, can I borrow yours for an hour?",0,English,test,normal_sentences.txt
-286,"Grandma wants to talk to you, I am giving her the phone.",0,English,train,normal_sentences.txt
-287,"The electrician fixed the fan, I paid him in cash.",0,English,test,normal_sentences.txt
-288,"Hello sir, I am calling from the courier office, your parcel will be delivered tomorrow between ten and one.",0,English,test,normal_sentences.txt
-289,"Your package was delivered at the security cabin, please collect it.",0,English,train,normal_sentences.txt
-290,Can we postpone the meeting to tomorrow? I have a doctor appointment.,0,English,train,normal_sentences.txt
-291,Please email me the updated slides before the class.,0,English,train,normal_sentences.txt
-292,"Hi, this is the tuition teacher, today's class is cancelled because I am unwell.",0,English,test,normal_sentences.txt
-293,"I am stuck in traffic, start the meeting without me.",0,English,train,normal_sentences.txt
-294,The bank branch said the new debit card will arrive by post in a week.,0,English,train,normal_sentences.txt
-295,"I went to the bank and updated my KYC at the counter, it is done.",0,English,train,normal_sentences.txt
-296,"My OTP for the exam portal login is not coming, did yours come?",0,English,train,normal_sentences.txt
-297,"I got a weird call saying my SIM will be blocked, I just cut it, it was a scam.",0,English,train,normal_sentences.txt
-298,"Never share your OTP with anyone, the bank told us that in the awareness session.",0,English,test,normal_sentences.txt
-299,"Hello, the shopkeeper says the shoes are available in your size, should I buy them?",0,English,train,normal_sentences.txt
-300,The hostel warden said lights off at eleven.,0,English,train,normal_sentences.txt
-301,"We are going to Lonavala on Saturday, are you coming?",0,English,train,normal_sentences.txt
-302,"Dad, the car service is done, the bill was four thousand rupees.",0,English,train,normal_sentences.txt
-303,Can you help me with the Python assignment? My loop is not working.,0,English,train,normal_sentences.txt
-304,I will call you back after my lecture ends.,0,English,test,normal_sentences.txt
-305,"Hello, I am calling from the hospital, your father's test results are normal, you can collect the report.",0,English,train,normal_sentences.txt
-306,"The insurance agent explained the policy premium, we will decide next week.",0,English,train,normal_sentences.txt
-307,Please water the plants while I am away.,0,English,train,normal_sentences.txt
-308,"The landlord said the rent is due on the fifth, I will transfer it through the usual account.",0,English,train,normal_sentences.txt
-309,"Our flight is at six in the morning, we need to leave by three.",0,English,train,normal_sentences.txt
-310,"Hi, is this the right number for the bakery? I want to order a cake.",0,English,train,normal_sentences.txt
-311,"Your cake will be ready by evening, you can pay when you pick it up.",0,English,train,normal_sentences.txt
-312,The football practice is at the ground at seven tomorrow.,0,English,train,normal_sentences.txt
-313,"I got my results, I passed all subjects!",0,English,train,normal_sentences.txt
-314,Let us study together for the end semester exams.,0,English,train,normal_sentences.txt
-315,Can you recharge my phone? I will give you the money tomorrow.,0,English,train,normal_sentences.txt
-316,"The new phone I ordered arrived today, it looks great.",0,English,train,normal_sentences.txt
-317,"Hello, this is the society secretary, maintenance charges for this quarter are due, pay by cheque at the office.",0,English,train,normal_sentences.txt
-318,I am calling to confirm your table booking for four people at eight tonight.,0,English,test,normal_sentences.txt
-319,Did the Amazon refund come into your account? Mine came after five days.,0,English,test,normal_sentences.txt
-320,"The power went out in our area, I will call you when it comes back.",0,English,train,normal_sentences.txt
-321,"Mom, I reached college safely, will call in the evening.",0,English,train,normal_sentences.txt
-322,"The meeting link is on the class group, join at ten.",0,English,train,normal_sentences.txt
-323,"Thank you for calling, have a nice day.",0,English,train,normal_sentences.txt
-324,Your grocery order will be delivered tomorrow morning between seven and nine.,0,English,train,normal_sentences.txt
-325,"Hello, I am calling from your mutual fund distributor, your SIP of five thousand rupees will be debited on the tenth.",0,English,test,normal_sentences.txt
-326,"Mutual fund investments are subject to market risks, please read all scheme related documents carefully.",0,English,train,normal_sentences.txt
-327,"Returns are not guaranteed, the fund has given around twelve percent over the last five years, but past performance may not continue.",0,English,train,normal_sentences.txt
-328,You can check the fund details on the AMC website or the AMFI website before investing.,0,English,test,normal_sentences.txt
-329,"Sir, I am your bank relationship manager, would you like to visit the branch to discuss fixed deposit rates?",0,English,train,normal_sentences.txt
-330,"The current fixed deposit rate is seven percent per year for senior citizens, you can book it in the bank app.",0,English,test,normal_sentences.txt
-331,"Please do not share your OTP or PIN with anyone, we will never ask for it on a call.",0,English,train,normal_sentences.txt
-332,"Your LIC premium is due next week, you can pay at the branch or on the official LIC website.",0,English,train,normal_sentences.txt
-333,"Dad, I started an SIP in an index fund through the official app, it is long term so I am not worried about daily ups and downs.",0,English,train,normal_sentences.txt
-334,"The stock market fell today, but my financial advisor said not to panic and stay invested.",0,English,train,normal_sentences.txt
-335,"Hello, this is the builder's office, the project RERA number is printed on the brochure, you can verify it on the MahaRERA website.",0,English,test,normal_sentences.txt
-336,You can come for a site visit on Saturday and check all the documents with your lawyer before booking.,0,English,train,normal_sentences.txt
-337,The agreement will be registered at the sub registrar office and all payments will be made by cheque to the company account.,0,English,train,normal_sentences.txt
-338,Our CA said we should file the income tax return before the thirty first of July.,0,English,test,normal_sentences.txt
-339,"I bought a few shares of a big company through my Zerodha account, it is a small amount to learn.",0,English,train,normal_sentences.txt
-340,"Beta, keep some money in the PPF account, it is safe and gives steady interest.",0,English,train,normal_sentences.txt
-341,"The insurance advisor explained the term plan, there is no return, it is only for protection.",0,English,train,normal_sentences.txt
-342,Your demat account statement for this quarter has been sent to your registered email.,0,English,train,normal_sentences.txt
-343,"The broker said the IPO allotment will be decided by lottery, we will know on Friday.",0,English,test,normal_sentences.txt
-344,"Uncle invested in gold bonds issued by the RBI, he said they are safe.",0,English,train,normal_sentences.txt
-345,"The bank manager said the home loan interest rate is eight and a half percent, we will compare with other banks.",0,English,train,normal_sentences.txt
-346,"Hello madam, your mutual fund KYC is complete, you can now invest through the app.",0,English,train,normal_sentences.txt
-347,"I lost some money in crypto last year, now I only invest in mutual funds.",0,English,train,normal_sentences.txt
-348,"The real estate agent showed us three flats, we will check the title documents before deciding.",0,English,test,normal_sentences.txt
-349,"The company's annual report is on the stock exchange website, you can read it before buying the shares.",0,English,test,normal_sentences.txt
-350,"Your fixed deposit has matured, the amount has been credited to your savings account.",0,English,train,normal_sentences.txt
-351,"We discussed the budget at home, we will save twenty percent of the salary every month.",0,English,train,normal_sentences.txt
-352,"The financial literacy session in college taught us that if returns sound too good to be true, they usually are.",0,English,train,normal_sentences.txt
-353,"My cousin works at a stock broking firm, he says always check if an advisor is SEBI registered.",0,English,train,normal_sentences.txt
-354,The post office monthly income scheme interest rate is announced every quarter by the government.,0,English,train,normal_sentences.txt
-355,"Hello, are you free this evening? Let us go for a walk in the garden.",0,English,train,normal_sentences.txt
-356,"I am at the station, the local train is very crowded today.",0,English,train,normal_sentences.txt
-357,Can you tell aunty that we will reach by eight for dinner?,0,English,train,normal_sentences.txt
-358,Your appointment at the dental clinic is confirmed for Tuesday at four.,0,English,train,normal_sentences.txt
-359,"I paid the electricity bill on the official website, the receipt came by email.",0,English,test,normal_sentences.txt
-360,"The teacher gave us a project on renewable energy, we have to submit it next month.",0,English,train,normal_sentences.txt
-361,I will transfer your share of the pizza money on UPI tonight.,0,English,train,normal_sentences.txt
-362,"Hello sir, this is the school calling, the parent teacher meeting is on Saturday morning.",0,English,train,normal_sentences.txt
-363,"The mechanic said the bike needs a new chain, it will cost eight hundred rupees.",0,English,train,normal_sentences.txt
-364,Did you get the notes for the chemistry practical? I missed the class.,0,English,test,normal_sentences.txt
-365,Let us meet at the cafe near college after the lecture.,0,English,train,normal_sentences.txt
-366,The cricket practice is cancelled because of the rain.,0,English,train,normal_sentences.txt
-367,Your order has been shipped and will arrive in three to five days.,0,English,test,normal_sentences.txt
-368,"I just reached home, I will call you after dinner.",0,English,train,normal_sentences.txt
-369,"Hello, I am calling from the hospital billing desk, your insurance claim has been approved.",0,English,train,normal_sentences.txt
-370,Please bring two passport size photos for the college ID card.,0,English,train,normal_sentences.txt
-371,The society will collect money for the Ganpati celebration this weekend.,0,English,test,normal_sentences.txt
-372,"I booked the train tickets for the trip, the PNR is on the group.",0,English,train,normal_sentences.txt
-373,Mom is asking if you want tea or coffee.,0,English,train,normal_sentences.txt
-374,"The company sent my offer letter, the joining date is next month.",0,English,train,normal_sentences.txt
-375,"Hi, I am the new neighbour on the third floor, nice to meet you.",0,English,train,normal_sentences.txt
-376,Can you help me move the table on Sunday?,0,English,train,normal_sentences.txt
-377,The library will be closed on Monday for maintenance.,0,English,train,normal_sentences.txt
-378,The doctor said to take rest and drink plenty of water.,0,English,train,normal_sentences.txt
-379,"Thank you for the birthday wishes, I had a great day.",0,English,test,normal_sentences.txt
-380,"Our internet is not working, I have raised a complaint with the provider.",0,English,train,normal_sentences.txt
-381,"Hello, I am calling from the courier company, nobody was home so we will try delivery again tomorrow.",0,English,train,normal_sentences.txt
-382,Please share the photos from the trip on the group.,0,English,train,normal_sentences.txt
-383,"I am learning Python on YouTube, it is very interesting.",0,English,train,normal_sentences.txt
-384,The exam timetable has been uploaded on the college website.,0,English,train,normal_sentences.txt
-385,"We are planning to buy a new fridge, let us check prices online first.",0,English,train,normal_sentences.txt
-386,"I sold my old phone to a friend, he paid me in cash.",0,English,train,normal_sentences.txt
-387,The salary will be credited on the last working day of the month.,0,English,train,normal_sentences.txt
-388,"Hello, this is the HR department, please submit your documents by Friday.",0,English,train,normal_sentences.txt
-389,"My grandfather invests only in fixed deposits and post office schemes, he likes safe options.",0,English,train,normal_sentences.txt
-390,"The property dealer showed us the documents, our lawyer will check them next week.",0,English,train,normal_sentences.txt
-391,I read that you should never invest in schemes that promise guaranteed high returns.,0,English,train,normal_sentences.txt
-392,"My friend got a message promising double money, we reported it on the cyber crime portal.",0,English,test,normal_sentences.txt
-393,"I attended a webinar on personal finance, they said to build an emergency fund first.",0,English,train,normal_sentences.txt
-394,"The bank sent an SMS that my credit card statement is ready, I will check it in the app.",0,English,train,normal_sentences.txt
-395,"Our family discussed buying a small flat, we will take a home loan from a known bank.",0,English,test,normal_sentences.txt
-396,The stock market news said the Sensex closed higher today.,0,English,test,normal_sentences.txt
-397,"I asked my father before investing, he told me to start small with an index fund.",0,English,test,normal_sentences.txt
-398,"Beta, do not invest in anything your friends forward on WhatsApp without checking.",0,English,train,normal_sentences.txt
-399,The financial advisor charged a fixed fee and gave us a written plan.,0,English,train,normal_sentences.txt
-400,We visited the site of the housing project and met the builder at the office.,0,English,test,normal_sentences.txt
-401,The gym trainer said consistency matters more than heavy weights.,0,English,train,normal_sentences.txt
-402,"Please bring your laptop tomorrow, we will work on the presentation together.",0,English,train,normal_sentences.txt
-403,"The bus is late, I will be ten minutes late for the meeting.",0,English,train,normal_sentences.txt
-404,"Okay, I will check and get back to you tomorrow.",0,English,train,normal_sentences.txt
-405,"The shop has a sale that ends tonight, should we go and see the shoes?",0,English,test,normal_sentences.txt
-406,"Hurry up, the movie starts in ten minutes and we are still in the auto.",0,English,train,normal_sentences.txt
-407,"The college admission form closes on Friday, please fill it today.",0,English,train,normal_sentences.txt
-408,"Last date for the scholarship application is tomorrow, do not forget.",0,English,test,normal_sentences.txt
-409,"Refer a friend to the gym and both of you get one month free, the receptionist said.",0,English,train,normal_sentences.txt
-410,The coaching class gives a small discount if two friends join together.,0,English,train,normal_sentences.txt
-411,"I joined the class WhatsApp group, the professor posts assignments there.",0,English,train,normal_sentences.txt
-412,Please join the society WhatsApp group for notices about water supply.,0,English,train,normal_sentences.txt
-413,Join the Telegram channel of the college placement cell for internship updates.,0,English,train,normal_sentences.txt
-414,Download the official college app from the Play Store to see your attendance.,0,English,train,normal_sentences.txt
-415,The bank said to install their app only from the Play Store and never from links in messages.,0,English,test,normal_sentences.txt
-416,"I sent you the screenshot of the payment, please check if you received it.",0,English,train,normal_sentences.txt
-417,"Here is the screenshot of my exam result, I got first class.",0,English,test,normal_sentences.txt
-418,"My cousin showed me his salary slip, he got a good hike this year.",0,English,train,normal_sentences.txt
-419,The teacher showed us a video of a SEBI awareness programme about fake tips.,0,English,train,normal_sentences.txt
-420,Check the advisor's SEBI registration number on the SEBI website before taking advice.,0,English,train,normal_sentences.txt
-421,"The fund factsheet shows returns of eleven percent last year, but it can go up or down.",0,English,train,normal_sentences.txt
-422,The fixed deposit interest is fixed at seven percent for one year as per the bank's rate chart.,0,English,train,normal_sentences.txt
-423,"There is no guarantee in the stock market, prices go up and down.",0,English,train,normal_sentences.txt
-424,We booked a flat after checking the RERA registration and the bank approved the home loan.,0,English,train,normal_sentences.txt
-425,The builder gave us the allotment letter and all payments went to the company's escrow account.,0,English,train,normal_sentences.txt
-426,Our lawyer checked the seven twelve extract and the title search report for the land.,0,English,train,normal_sentences.txt
-427,"The plot rate in that area is around the market rate, we compared three brokers.",0,English,test,normal_sentences.txt
-428,Let us visit the site with dad on Sunday before we decide anything.,0,English,train,normal_sentences.txt
-429,The registration of the flat will be done at the sub registrar office next week with all the papers.,0,English,train,normal_sentences.txt
-430,"The broker charges one percent brokerage, which is normal in our area.",0,English,train,normal_sentences.txt
-431,"My father sold our old plot through a known agent, the buyer paid by cheque.",0,English,test,normal_sentences.txt
-432,Grandpa says never buy land without visiting it and checking the documents.,0,English,train,normal_sentences.txt
-433,The housing society needs our share certificate for the transfer.,0,English,train,normal_sentences.txt
-434,"The real estate exhibition is this weekend, we will just go and compare projects.",0,English,train,normal_sentences.txt
-435,The bank manager said FD interest is credited every quarter.,0,English,train,normal_sentences.txt
-436,"I am saving for a bike, I put two thousand every month in a recurring deposit.",0,English,train,normal_sentences.txt
-437,Our team leader asked us to finish the project before the deadline tonight.,0,English,train,normal_sentences.txt
-438,"The online sale on the shopping app ends at midnight, I added the headphones to my cart.",0,English,train,normal_sentences.txt
-439,"My uncle is a SEBI registered investment advisor, he charges a fixed fee for planning.",0,English,test,normal_sentences.txt
-440,The company sent the dividend directly to my bank account.,0,English,train,normal_sentences.txt
-441,"The share price fell after the results, but I am holding for the long term.",0,English,test,normal_sentences.txt
-442,"The insurance company sent the policy documents to my email, I will read them before paying.",0,English,test,normal_sentences.txt
-443,"My sister earns from freelancing, she gets paid after finishing each project.",0,English,train,normal_sentences.txt
-444,"We discussed the referral program at the startup event, it gives coupons, not money.",0,English,train,normal_sentences.txt
-445,Hello?,0,English,train,normal_sentences.txt
-446,"Hello, hello, can you hear me?",0,English,train,normal_sentences.txt
-447,"Hi, how are you?",0,English,train,normal_sentences.txt
-448,"Hi, how are you doing today?",0,English,train,normal_sentences.txt
-449,Where are you right now?,0,English,train,normal_sentences.txt
-450,What are you doing?,0,English,train,normal_sentences.txt
-451,Are you there?,0,English,test,normal_sentences.txt
-452,Are you free tomorrow evening?,0,English,train,normal_sentences.txt
-453,Did you eat?,0,English,test,normal_sentences.txt
-454,Did you reach home safely?,0,English,train,normal_sentences.txt
-455,What is your name?,0,English,train,normal_sentences.txt
-456,How was your day?,0,English,train,normal_sentences.txt
-457,How was your exam?,0,English,train,normal_sentences.txt
-458,"Your mother is calling you, pick up the phone.",0,English,test,normal_sentences.txt
-459,Call your father when you get time.,0,English,train,normal_sentences.txt
-460,You forgot your bag at my place.,0,English,train,normal_sentences.txt
-461,"Your result is out, check it on the website.",0,English,test,normal_sentences.txt
-462,Are you coming to the party tonight?,0,English,train,normal_sentences.txt
-463,Can you call me back later?,0,English,test,normal_sentences.txt
-464,"No problem, take your time.",0,English,train,normal_sentences.txt
-465,Thank you so much.,0,English,train,normal_sentences.txt
-466,"Okay, bye, talk to you later.",0,English,train,normal_sentences.txt
-467,"Yes, yes, I am listening.",0,English,train,normal_sentences.txt
-468,"Testing, testing, one two three.",0,English,train,normal_sentences.txt
-469,"This is a test, I am just checking if the app is working.",0,English,train,normal_sentences.txt
-470,I am speaking something random to check the microphone.,0,English,train,normal_sentences.txt
-471,"The network is very bad here, your voice is breaking.",0,English,train,normal_sentences.txt
-472,"Sorry, I could not hear you, can you say that again?",0,English,train,normal_sentences.txt
-473,I will call you back in five minutes.,0,English,train,normal_sentences.txt
-474,Where did you keep the keys?,0,English,train,normal_sentences.txt
-475,Have you finished your homework?,0,English,test,normal_sentences.txt
-476,Can you send me your notes?,0,English,test,normal_sentences.txt
-477,Did you watch the new episode?,0,English,train,normal_sentences.txt
-478,Do you want to come for lunch?,0,English,train,normal_sentences.txt
-479,What time does your class start?,0,English,train,normal_sentences.txt
-480,Is your phone charging?,0,English,train,normal_sentences.txt
-481,"Your voice is not clear, I will message you.",0,English,train,normal_sentences.txt
-482,Tell your brother to come home early.,0,English,train,normal_sentences.txt
-483,Did you buy the tickets?,0,English,test,normal_sentences.txt
-484,Are you feeling better now?,0,English,train,normal_sentences.txt
-485,Did you take your medicine?,0,English,train,normal_sentences.txt
-486,Can you help me with the assignment?,0,English,train,normal_sentences.txt
-487,When is your birthday party?,0,English,train,normal_sentences.txt
-488,How much did you pay for the shoes?,0,English,train,normal_sentences.txt
-489,Do you need anything from the market?,0,English,train,normal_sentences.txt
-490,"Send me your location, I am coming.",0,English,train,normal_sentences.txt
-491,Your friend is waiting outside.,0,English,train,normal_sentences.txt
-492,Wish you a very happy birthday!,0,English,train,normal_sentences.txt
-493,Congratulations on your result!,0,English,train,normal_sentences.txt
-494,"Good morning, did you sleep well?",0,English,test,normal_sentences.txt
-495,"Good night, sleep well.",0,English,train,normal_sentences.txt
-496,What do you want for dinner?,0,English,train,normal_sentences.txt
-497,"Can you pick up the parcel from the gate for me, I am not home.",0,English,train,normal_sentences.txt
-498,Did your order arrive?,0,English,test,normal_sentences.txt
-499,Your cousin is coming on Sunday.,0,English,train,normal_sentences.txt
-500,How is your grandmother now?,0,English,train,normal_sentences.txt
-501,Which movie do you want to watch?,0,English,train,normal_sentences.txt
-502,Can you lend me your charger?,0,English,train,normal_sentences.txt
-503,"I lost my phone, can you call it?",0,English,train,normal_sentences.txt
-504,"Your teacher called, the class is cancelled.",0,English,train,normal_sentences.txt
-505,What did you say?,0,English,test,normal_sentences.txt
-506,"I did not understand, please repeat.",0,English,train,normal_sentences.txt
-507,"Okay, fine.",0,English,train,normal_sentences.txt
-508,"Sure, no worries.",0,English,train,normal_sentences.txt
-509,"Alright, see you soon.",0,English,test,normal_sentences.txt
-510,"Hmm, let me think about it.",0,English,train,normal_sentences.txt
-511,"Hello, who is speaking?",0,English,train,normal_sentences.txt
-512,"Sorry, wrong number.",0,English,test,normal_sentences.txt
-513,Are you driving? Call me when you stop.,0,English,train,normal_sentences.txt
-514,Can you hear me now? Is this better?,0,English,train,normal_sentences.txt
-515,"You are on speaker, everyone is here.",0,English,train,normal_sentences.txt
-516,Just checking if you are awake.,0,English,test,normal_sentences.txt
-517,Let me know when you are free.,0,English,train,normal_sentences.txt
-518,Will you be home for dinner?,0,English,train,normal_sentences.txt
-519,Your package is with the watchman downstairs.,0,English,train,normal_sentences.txt
-520,How are your preparations going?,0,English,train,normal_sentences.txt
-521,Did you pay the electricity bill?,0,English,test,normal_sentences.txt
-522,I will transfer your share of the dinner money on Google Pay tonight.,0,English,train,normal_sentences.txt
-523,"Can you send me the money for the movie tickets, I paid for both of us.",0,English,train,normal_sentences.txt
-524,"My bank sent an OTP for my own login, I am entering it on the app myself.",0,English,train,normal_sentences.txt
-525,Don't tell anyone about the surprise party for mom.,0,English,train,normal_sentences.txt
-526,"Keep it secret, it is a surprise for your sister.",0,English,train,normal_sentences.txt
-527,Call me immediately when you reach the station.,0,English,train,normal_sentences.txt
-528,"Come right now, the food is getting cold.",0,English,train,normal_sentences.txt
-529,"This is urgent, we need the slides before the class.",0,English,train,normal_sentences.txt
-530,"My account got locked because I typed the wrong password, I will reset it at the branch.",0,English,test,normal_sentences.txt
-531,"I forgot my password again, can you remind me what email I used?",0,English,train,normal_sentences.txt
-532,"Your account on the college portal is created, log in with your roll number.",0,English,train,normal_sentences.txt
-533,Did you install the app the professor told us about from the Play Store?,0,English,train,normal_sentences.txt
-534,"I am at the police station for my passport verification, it will take one hour.",0,English,test,normal_sentences.txt
-535,"The courier guy is asking for the delivery OTP, I will tell him at the door.",0,English,train,normal_sentences.txt
-536,"नमस्ते, मैं फेडेक्स कूरियर से बोल रहा हूँ, आपके नाम का एक पार्सल मुंबई कस्टम्स में पकड़ा गया है।",1,Hindi,train,scam_sentences_hindi.txt
-537,"आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",1,Hindi,test,scam_sentences_hindi.txt
-538,"मैं साइबर क्राइम ब्रांच से इंस्पेक्टर बोल रहा हूँ, आपके आधार नंबर पर मनी लॉन्ड्रिंग का केस दर्ज हुआ है।",1,Hindi,train,scam_sentences_hindi.txt
-539,"आप अभी डिजिटल अरेस्ट में हैं, कॉल मत काटिए और घर में किसी को कुछ मत बताइए।",1,Hindi,train,scam_sentences_hindi.txt
-540,"वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।",1,Hindi,test,scam_sentences_hindi.txt
-541,अपनी बेगुनाही साबित करने के लिए अपनी सारी जमा राशि इस सरकारी खाते में ट्रांसफर कीजिए।,1,Hindi,train,scam_sentences_hindi.txt
-542,जांच के बाद आपका पूरा पैसा चौबीस घंटे में वापस कर दिया जाएगा।,1,Hindi,train,scam_sentences_hindi.txt
-543,सीबीआई ने आपके नाम पर गिरफ्तारी वारंट जारी किया है।,1,Hindi,train,scam_sentences_hindi.txt
-544,अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।,1,Hindi,test,scam_sentences_hindi.txt
-545,"मैं ट्राई से बोल रहा हूँ, आपका मोबाइल नंबर दो घंटे में बंद कर दिया जाएगा।",1,Hindi,train,scam_sentences_hindi.txt
-546,"आपका केवाईसी अपडेट नहीं है, आज आपका बैंक खाता ब्लॉक हो जाएगा।",1,Hindi,train,scam_sentences_hindi.txt
-547,"आपके फोन पर जो ओटीपी आया है वो बताइए, मैं अभी आपका केवाईसी अपडेट कर देता हूँ।",1,Hindi,train,scam_sentences_hindi.txt
-548,"मैं बैंक से बोल रहा हूँ, आपके कार्ड से संदिग्ध लेनदेन हुआ है, कार्ड नंबर और सीवीवी बताइए।",1,Hindi,train,scam_sentences_hindi.txt
-549,प्ले स्टोर से एनीडेस्क ऐप डाउनलोड कीजिए ताकि मैं आपका रिफंड करवा सकूँ।,1,Hindi,train,scam_sentences_hindi.txt
-550,"बधाई हो, आपने पच्चीस लाख रुपये की लॉटरी जीती है, बस प्रोसेसिंग फीस जमा कीजिए।",1,Hindi,train,scam_sentences_hindi.txt
-551,"घर बैठे रोज़ पाँच हज़ार रुपये कमाइए, बस वीडियो लाइक करने हैं, पहले रजिस्ट्रेशन फीस भरिए।",1,Hindi,train,scam_sentences_hindi.txt
-552,"आपका बिजली कनेक्शन आज रात काट दिया जाएगा, तुरंत इस नंबर पर बकाया बिल जमा कीजिए।",1,Hindi,train,scam_sentences_hindi.txt
-553,"मम्मी, मैं मुसीबत में हूँ, पुलिस ने मुझे पकड़ लिया है, जल्दी इस नंबर पर पैसे भेजो।",1,Hindi,train,scam_sentences_hindi.txt
-554,"मैंने गलती से आपके खाते में दो हज़ार रुपये भेज दिए, प्लीज़ वापस कर दीजिए, मैं रिक्वेस्ट भेज रहा हूँ।",1,Hindi,train,scam_sentences_hindi.txt
-555,"पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।",1,Hindi,test,scam_sentences_hindi.txt
-556,"यह मामला पूरी तरह गोपनीय है, किसी को बताया तो वो भी गिरफ्तार होंगे।",1,Hindi,train,scam_sentences_hindi.txt
-557,"अपनी एफडी तोड़कर सारा पैसा हमारे बताए खाते में डाल दीजिए, यह जांच के लिए ज़रूरी है।",1,Hindi,train,scam_sentences_hindi.txt
-558,"आपके नंबर से अश्लील मैसेज भेजे गए हैं, आपके खिलाफ एफआईआर दर्ज हो गई है।",1,Hindi,train,scam_sentences_hindi.txt
-559,"आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।",1,Hindi,test,scam_sentences_hindi.txt
-560,"आपके क्रेडिट कार्ड के रिवॉर्ड पॉइंट्स आज खत्म हो रहे हैं, ओटीपी बताकर कैश में बदल लीजिए।",1,Hindi,train,scam_sentences_hindi.txt
-561,"पचास हज़ार लगाइए और तीस दिन में एक लाख पाइए, यह पूरी गारंटी है।",1,Hindi,train,scam_sentences_hindi.txt
-562,"हमारी स्कीम में हर दिन पाँच प्रतिशत मुनाफा मिलता है, कोई रिस्क नहीं है।",1,Hindi,train,scam_sentences_hindi.txt
-563,"आपका पैसा सिर्फ पैंतालीस दिन में डबल हो जाएगा, आपके इलाके के कई लोग जुड़ चुके हैं।",1,Hindi,train,scam_sentences_hindi.txt
-564,"सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",1,Hindi,test,scam_sentences_hindi.txt
-565,"हमारे टेलीग्राम वीआईपी ग्रुप से जुड़िए, हमारे एक्सपर्ट रोज़ पक्के शेयर टिप्स देते हैं।",1,Hindi,train,scam_sentences_hindi.txt
-566,"इस लिंक से हमारा ट्रेडिंग ऐप डाउनलोड कीजिए, यह प्ले स्टोर पर नहीं है।",1,Hindi,train,scam_sentences_hindi.txt
-567,"आपके खाते में आठ लाख का मुनाफा दिख रहा है, पर निकालने के लिए पहले अठारह प्रतिशत टैक्स भरना होगा।",1,Hindi,train,scam_sentences_hindi.txt
-568,"विड्रॉल फीस बीस हज़ार रुपये जमा कीजिए, फिर आपका पूरा प्रॉफिट बैंक में आ जाएगा।",1,Hindi,train,scam_sentences_hindi.txt
-569,पाँच दोस्तों को जोड़िए और उनके हर निवेश पर दस प्रतिशत कमीशन पाइए।,1,Hindi,train,scam_sentences_hindi.txt
-570,"जितने ज़्यादा लोग लाएँगे, उतनी ज़्यादा महीने की कमाई होगी।",1,Hindi,train,scam_sentences_hindi.txt
-571,"यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",1,Hindi,test,scam_sentences_hindi.txt
-572,"देखिए इन स्क्रीनशॉट्स में, हमारे मेंबर्स ने पिछले हफ्ते दो लाख कमाए।",1,Hindi,train,scam_sentences_hindi.txt
-573,हमारे मेंटर सेबी सर्टिफाइड एक्सपर्ट हैं और टीवी पर भी आते हैं।,1,Hindi,train,scam_sentences_hindi.txt
-574,"नए एयरपोर्ट के पास प्लॉट आधे दाम में मिल रहा है, आज ही बुकिंग अमाउंट भरिए।",1,Hindi,train,scam_sentences_hindi.txt
-575,"प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।",1,Hindi,test,scam_sentences_hindi.txt
-576,"रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।",1,Hindi,test,scam_sentences_hindi.txt
-577,"साइट देखने की ज़रूरत नहीं है, मैं व्हाट्सएप पर फोटो भेज देता हूँ।",1,Hindi,train,scam_sentences_hindi.txt
-578,"एडवांस मेरे पर्सनल खाते में डाल दीजिए, कंपनी का खाता अभी नहीं खुला है।",1,Hindi,train,scam_sentences_hindi.txt
-579,"यह ऑफर आज रात बारह बजे बंद हो जाएगा, उसके बाद रकम दोगुनी हो जाएगी।",1,Hindi,train,scam_sentences_hindi.txt
-580,"ज़्यादा मत सोचिए, ऐसा मौका दोबारा नहीं मिलेगा।",1,Hindi,train,scam_sentences_hindi.txt
-581,"बिटकॉइन ट्रेडिंग से हर महीने तीस प्रतिशत फिक्स रिटर्न मिलेगा, आप बस बैठकर कमाइए।",1,Hindi,train,scam_sentences_hindi.txt
-582,"अपने परिवार को इस निवेश के बारे में मत बताइए, वो समझेंगे नहीं।",1,Hindi,train,scam_sentences_hindi.txt
-583,"आपका टास्क अकाउंट नेगेटिव हो गया है, पैसे निकालने के लिए तीस हज़ार का रिचार्ज कीजिए।",1,Hindi,train,scam_sentences_hindi.txt
-584,"बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।",1,Hindi,test,scam_sentences_hindi.txt
-585,"हमारी कंपनी का मालिक बड़ा आदमी है, मंत्रियों से पहचान है, स्कीम कभी फेल नहीं होगी।",1,Hindi,train,scam_sentences_hindi.txt
-586,"यह क्यूआर कोड स्कैन करके पिन डालिए, पैसा आपके खाते में क्रेडिट हो जाएगा।",1,Hindi,train,scam_sentences_hindi.txt
-587,"आपका बेटा एक केस में पकड़ा गया है, मामला निपटाने के लिए अभी पचास हज़ार भेजिए।",1,Hindi,train,scam_sentences_hindi.txt
-588,"आपकी गैस सब्सिडी बंद हो गई है, इस लिंक से दस रुपये भरकर डिटेल्स अपडेट कीजिए।",1,Hindi,train,scam_sentences_hindi.txt
-589,"आपका अमेज़न अकाउंट हैक हो गया है, किसी ने आईफोन ऑर्डर किया है, कैंसल करने के लिए एक दबाइए।",1,Hindi,train,scam_sentences_hindi.txt
-590,"यह इनसाइडर टिप है, कल शेयर का भाव उछलेगा, सिर्फ हमारे प्लेटफॉर्म से खरीदिए।",1,Hindi,train,scam_sentences_hindi.txt
-591,"आपका खाता फ्रीज़ कर दिया गया है, उसे चालू करने के लिए बैलेंस का दस प्रतिशत जमा कीजिए।",1,Hindi,train,scam_sentences_hindi.txt
-592,हमारी चिट फंड स्कीम में एक साल में पैसा दोगुना होगा और कभी भी लोन मिल जाएगा।,1,Hindi,test,scam_sentences_hindi.txt
-593,"आपके बैंक खाते का इस्तेमाल आतंकवादी फंडिंग में हुआ है, यह बहुत गंभीर मामला है।",1,Hindi,train,scam_sentences_hindi.txt
-594,"कोर्ट की सुनवाई ऑनलाइन होगी, तब तक आप घर से बाहर नहीं निकल सकते।",1,Hindi,train,scam_sentences_hindi.txt
-595,आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।,1,Hindi,test,scam_sentences_hindi.txt
-596,जो ओटीपी आया है वो बता दीजिए।,1,Hindi,train,scam_sentences_hindi.txt
-597,"ओटीपी जल्दी बताइए, वरना खाता ब्लॉक हो जाएगा।",1,Hindi,train,scam_sentences_hindi.txt
-598,फ़ोन पर जो कोड आया है वो पढ़कर बताइए।,1,Hindi,train,scam_sentences_hindi.txt
-599,एनीडेस्क इंस्टॉल कीजिए और कोड बताइए।,1,Hindi,train,scam_sentences_hindi.txt
-600,अभी सेफ़ अकाउंट में पैसे ट्रांसफ़र कीजिए।,1,Hindi,train,scam_sentences_hindi.txt
-601,कॉल मत काटिए और किसी को मत बताइए।,1,Hindi,train,scam_sentences_hindi.txt
-602,रिफ़ंड के लिए क्यूआर कोड स्कैन कीजिए।,1,Hindi,train,scam_sentences_hindi.txt
-603,पैसे पाने के लिए यूपीआई पिन डालिए।,1,Hindi,train,scam_sentences_hindi.txt
-604,"हैलो, शाम को चार बजे लाइब्रेरी में मिल रहे हैं ना?",0,Hindi,test,normal_sentences_hindi.txt
-605,"मैंने फिज़िक्स का असाइनमेंट पूरा कर लिया, नोट्स व्हाट्सएप पर भेज दूँगा।",0,Hindi,train,normal_sentences_hindi.txt
-606,"कल कैलकुलस का टेस्ट है, कैलकुलेटर लेकर आना।",0,Hindi,train,normal_sentences_hindi.txt
-607,"बेटा, खाना खाया? आज जल्दी घर आ जाना।",0,Hindi,train,normal_sentences_hindi.txt
-608,आते वक्त दूध और ब्रेड ले आना।,0,Hindi,train,normal_sentences_hindi.txt
-609,"नमस्ते, मैं अमेज़न से डिलीवरी बॉय बोल रहा हूँ, आपकी बिल्डिंग के नीचे खड़ा हूँ।",0,Hindi,train,normal_sentences_hindi.txt
-610,"सर, ऑर्डर डिलीवर करने के लिए डिलीवरी ओटीपी बता दीजिए।",0,Hindi,train,normal_sentences_hindi.txt
-611,"आपका स्विगी ऑर्डर रास्ते में है, दस मिनट में पहुँच जाऊँगा।",0,Hindi,train,normal_sentences_hindi.txt
-612,"क्लिनिक से बोल रहे हैं, कल ग्यारह बजे डॉक्टर के साथ आपका अपॉइंटमेंट है।",0,Hindi,test,normal_sentences_hindi.txt
-613,"बैंक की ओर से याद दिला रहे हैं कि आपके क्रेडिट कार्ड का बिल पंद्रह तारीख को है, बैंक कभी ओटीपी या पिन नहीं माँगता।",0,Hindi,train,normal_sentences_hindi.txt
-614,"भाई, कल का मैच देखा? आखिरी ओवर कमाल का था।",0,Hindi,train,normal_sentences_hindi.txt
-615,"इस वीकेंड फिल्म देखने चलते हैं, मैं टिकट बुक कर दूँगा।",0,Hindi,train,normal_sentences_hindi.txt
-616,सर ने बताया कि लैब का एग्ज़ाम अगले सोमवार तक टल गया है।,0,Hindi,test,normal_sentences_hindi.txt
-617,पासपोर्ट वेरिफिकेशन के लिए शनिवार को अपने दस्तावेज़ लेकर पुलिस स्टेशन आइए।,0,Hindi,train,normal_sentences_hindi.txt
-618,"मैं प्लंबर बोल रहा हूँ, पाँच बजे नल ठीक करने आऊँगा।",0,Hindi,train,normal_sentences_hindi.txt
-619,"आपकी कैब पहुँच रही है, मैं सिग्नल के पास हूँ।",0,Hindi,train,normal_sentences_hindi.txt
-620,सोसाइटी की मीटिंग रविवार शाम छह बजे है।,0,Hindi,train,normal_sentences_hindi.txt
-621,कल सुबह टंकी की सफाई के लिए पानी बंद रहेगा।,0,Hindi,train,normal_sentences_hindi.txt
-622,"जन्मदिन मुबारक हो! आज रात छोटी सी पार्टी है, आठ बजे तक आ जाना।",0,Hindi,test,normal_sentences_hindi.txt
-623,"मम्मी कह रही हैं खाना तैयार है, नीचे आ जाओ।",0,Hindi,test,normal_sentences_hindi.txt
-624,प्रोजेक्ट रिपोर्ट पोर्टल पर जमा कर दी क्या?,0,Hindi,train,normal_sentences_hindi.txt
-625,"हमारा ग्रुप प्रेज़ेंटेशन शुक्रवार को है, गुरुवार को प्रैक्टिस करते हैं।",0,Hindi,train,normal_sentences_hindi.txt
-626,"कॉलेज ऑफिस से बोल रहे हैं, आपकी फीस की रसीद तैयार है, काउंटर से ले लीजिए।",0,Hindi,train,normal_sentences_hindi.txt
-627,"ट्रिप के पैसे मैंने भेज दिए, एक बार चेक करके बता देना।",0,Hindi,train,normal_sentences_hindi.txt
-628,"ट्रेन बीस मिनट लेट है, मैं सात बजे तक दादर पहुँच जाऊँगा।",0,Hindi,train,normal_sentences_hindi.txt
-629,"अपनी लोकेशन भेज दो, मैं तुम्हें लेने आता हूँ।",0,Hindi,train,normal_sentences_hindi.txt
-630,"दादी तुमसे बात करना चाहती हैं, फोन दे रही हूँ।",0,Hindi,train,normal_sentences_hindi.txt
-631,"म्यूचुअल फंड डिस्ट्रीब्यूटर से बोल रहा हूँ, आपकी पाँच हज़ार की एसआईपी दस तारीख को कटेगी।",0,Hindi,train,normal_sentences_hindi.txt
-632,"म्यूचुअल फंड निवेश बाज़ार जोखिमों के अधीन हैं, सभी दस्तावेज़ ध्यान से पढ़ें।",0,Hindi,train,normal_sentences_hindi.txt
-633,"रिटर्न की कोई गारंटी नहीं है, पिछले पाँच साल में फंड ने करीब बारह प्रतिशत दिया है।",0,Hindi,train,normal_sentences_hindi.txt
-634,बैंक मैनेजर ने कहा कि सीनियर सिटीज़न के लिए एफडी पर सात प्रतिशत ब्याज है।,0,Hindi,train,normal_sentences_hindi.txt
-635,"पापा, मैंने ऑफिशियल ऐप से इंडेक्स फंड में एसआईपी शुरू की है, लंबे समय के लिए।",0,Hindi,train,normal_sentences_hindi.txt
-636,"बिल्डर ऑफिस से बोल रहे हैं, प्रोजेक्ट का रेरा नंबर ब्रोशर पर है, महारेरा वेबसाइट पर चेक कर सकते हैं।",0,Hindi,train,normal_sentences_hindi.txt
-637,रविवार को परिवार के साथ साइट विज़िट कर लीजिए और वकील से कागज़ात जँचवा लीजिए।,0,Hindi,train,normal_sentences_hindi.txt
-638,सारी पेमेंट कंपनी के खाते में चेक से होगी और एग्रीमेंट रजिस्टर होगा।,0,Hindi,train,normal_sentences_hindi.txt
-639,हमारे सीए ने कहा है कि इकतीस जुलाई से पहले इनकम टैक्स रिटर्न भर देना।,0,Hindi,train,normal_sentences_hindi.txt
-640,दादाजी सिर्फ एफडी और पोस्ट ऑफिस की स्कीम में पैसा रखते हैं।,0,Hindi,train,normal_sentences_hindi.txt
-641,"अगर कोई पैसा डबल करने की बात करे तो समझ लो धोखा है, हमें कॉलेज में बताया गया।",0,Hindi,test,normal_sentences_hindi.txt
-642,"मुझे कल एक अजीब कॉल आया कि सिम बंद हो जाएगी, मैंने काट दिया, वो फ्रॉड था।",0,Hindi,test,normal_sentences_hindi.txt
-643,"किसी को भी अपना ओटीपी मत बताना, बैंक ने जागरूकता सत्र में यही कहा।",0,Hindi,train,normal_sentences_hindi.txt
-644,"क्लास का व्हाट्सएप ग्रुप जॉइन कर लो, सर उसमें असाइनमेंट डालते हैं।",0,Hindi,train,normal_sentences_hindi.txt
-645,"कॉलेज का ऑफिशियल ऐप प्ले स्टोर से डाउनलोड करो, उसमें अटेंडेंस दिखती है।",0,Hindi,train,normal_sentences_hindi.txt
-646,"पेमेंट का स्क्रीनशॉट भेज दिया है, एक बार देख लो पैसे आए या नहीं।",0,Hindi,test,normal_sentences_hindi.txt
-647,"दुकान में सेल आज रात खत्म हो रही है, जूते देखने चलें?",0,Hindi,train,normal_sentences_hindi.txt
-648,जिम में दोस्त को लाओ तो दोनों को एक महीना फ्री मिलता है।,0,Hindi,train,normal_sentences_hindi.txt
-649,"मकान मालिक ने कहा किराया पाँच तारीख तक देना है, मैं हमेशा वाले खाते में भेज दूँगा।",0,Hindi,test,normal_sentences_hindi.txt
-650,"बिजली बिल ऑफिशियल वेबसाइट पर भर दिया, रसीद ईमेल पर आ गई।",0,Hindi,train,normal_sentences_hindi.txt
-651,मैं लेक्चर के बाद तुम्हें वापस कॉल करता हूँ।,0,Hindi,train,normal_sentences_hindi.txt
-652,"ठीक है, मैं देखकर कल बताता हूँ।",0,Hindi,test,normal_sentences_hindi.txt
-653,"धन्यवाद, आपका दिन शुभ हो।",0,Hindi,test,normal_sentences_hindi.txt
-654,"पापा, गाड़ी की सर्विस हो गई, बिल चार हज़ार रुपये आया।",0,Hindi,test,normal_sentences_hindi.txt
-655,"मेरा पायथन का लूप नहीं चल रहा, थोड़ी मदद करोगे?",0,Hindi,train,normal_sentences_hindi.txt
-656,"रिज़ल्ट आ गया, मैं सारे विषयों में पास हो गया!",0,Hindi,train,normal_sentences_hindi.txt
-657,एंड सेमेस्टर के लिए साथ में पढ़ाई करते हैं।,0,Hindi,train,normal_sentences_hindi.txt
-658,"नमस्ते सर, मैं आपके बैंक की शाखा से बोल रहा हूँ, आपका नया डेबिट कार्ड शाखा में आ गया है, आप पहचान पत्र लेकर ले जाइए।",0,Hindi,train,normal_sentences_hindi.txt
-659,"आपके खाते का पासबुक अपडेट हो गया है, आप कभी भी शाखा आकर ले सकते हैं।",0,Hindi,train,normal_sentences_hindi.txt
-660,"मैडम, आपका अपॉइंटमेंट कल सुबह दस बजे है, आप पंद्रह मिनट पहले आ जाइए।",0,Hindi,train,normal_sentences_hindi.txt
-661,"आपकी रिपोर्ट नॉर्मल आई है, आप क्लिनिक आकर डॉक्टर से मिल लीजिए।",0,Hindi,train,normal_sentences_hindi.txt
-662,"सर, आपका पार्सल कल दोपहर तक डिलीवर हो जाएगा, आप घर पर रहिएगा।",0,Hindi,train,normal_sentences_hindi.txt
-663,"आपकी गाड़ी की सर्विस पूरी हो गई है, आप शाम छह बजे तक ले जा सकते हैं।",0,Hindi,train,normal_sentences_hindi.txt
-664,"नमस्ते, मैं स्कूल से बोल रही हूँ, आपके बेटे की पैरेंट टीचर मीटिंग शनिवार को है।",0,Hindi,train,normal_sentences_hindi.txt
-665,"आपका गैस सिलेंडर बुक हो गया है, दो दिन में डिलीवरी हो जाएगी।",0,Hindi,train,normal_sentences_hindi.txt
-666,"सर, आपका लैपटॉप ठीक हो गया है, आप सर्विस सेंटर से ले जाइए, वारंटी में कोई चार्ज नहीं है।",0,Hindi,train,normal_sentences_hindi.txt
-667,"आपकी टेबल आज रात आठ बजे चार लोगों के लिए बुक है, धन्यवाद।",0,Hindi,train,normal_sentences_hindi.txt
-668,"मैडम, आपकी साड़ी की सिलाई हो गई है, आप कल आकर ले लीजिए।",0,Hindi,train,normal_sentences_hindi.txt
-669,"आपके फ्लैट का मेंटेनेंस बिल सोसाइटी ऑफिस में जमा करना है, चेक से दे सकते हैं।",0,Hindi,train,normal_sentences_hindi.txt
-670,"सर, आपके इंटरव्यू का समय गुरुवार दोपहर तीन बजे है, मीटिंग लिंक ईमेल पर भेज दिया है।",0,Hindi,train,normal_sentences_hindi.txt
-671,"आपका नया राशन कार्ड बन गया है, आप दफ्तर आकर ले जाइए।",0,Hindi,train,normal_sentences_hindi.txt
-672,"आपकी बीमा पॉलिसी के कागज़ात ईमेल पर भेज दिए हैं, आप आराम से पढ़कर बताइए।",0,Hindi,train,normal_sentences_hindi.txt
-673,"सर, आपकी इंटरनेट की शिकायत दर्ज हो गई है, टेक्नीशियन कल सुबह आएगा।",0,Hindi,train,normal_sentences_hindi.txt
-674,"आपका पासपोर्ट डिस्पैच हो गया है, स्पीड पोस्ट से आएगा।",0,Hindi,train,normal_sentences_hindi.txt
-675,"आप बैंक के ऐप में ही अपना स्टेटमेंट देख सकते हैं, किसी लिंक पर क्लिक मत कीजिए।",0,Hindi,test,normal_sentences_hindi.txt
-676,"अंकल जी, आप कैसे हैं? पापा ने आपको शाम को घर बुलाया है।",0,Hindi,train,normal_sentences_hindi.txt
-677,"आंटी, आपके लिए मम्मी ने खाना भेजा है, मैं दस मिनट में आ रहा हूँ।",0,Hindi,train,normal_sentences_hindi.txt
-678,"सर, आपका ऑर्डर कैंसल हो गया है, पैसा पाँच दिन में आपके खाते में वापस आ जाएगा।",0,Hindi,train,normal_sentences_hindi.txt
-679,"आपकी फ्लाइट एक घंटा लेट है, नया समय एसएमएस से भेज दिया गया है।",0,Hindi,train,normal_sentences_hindi.txt
-680,आपके बच्चे की फीस की रसीद स्कूल की वेबसाइट पर डाउनलोड हो सकती है।,0,Hindi,train,normal_sentences_hindi.txt
-681,"मैडम, आप अपने दस्तावेज़ लेकर कॉलेज के एडमिशन ऑफिस में आ जाइए।",0,Hindi,train,normal_sentences_hindi.txt
-682,"सर, आपकी कार की इंश्योरेंस अगले महीने खत्म हो रही है, आप कंपनी की वेबसाइट से रिन्यू कर सकते हैं।",0,Hindi,test,normal_sentences_hindi.txt
-683,"आपके घर का बिजली मीटर बदलने के लिए कर्मचारी कल आएगा, कोई पैसा नहीं देना है।",0,Hindi,test,normal_sentences_hindi.txt
-684,"हैलो, हैलो, आवाज़ आ रही है?",0,Hindi,train,normal_sentences_hindi.txt
-685,कैसे हो?,0,Hindi,train,normal_sentences_hindi.txt
-686,क्या कर रहे हो?,0,Hindi,test,normal_sentences_hindi.txt
-687,अभी कहाँ हो?,0,Hindi,train,normal_sentences_hindi.txt
-688,खाना खाया?,0,Hindi,test,normal_sentences_hindi.txt
-689,घर पहुँच गए?,0,Hindi,train,normal_sentences_hindi.txt
-690,तुम्हारा नाम क्या है?,0,Hindi,train,normal_sentences_hindi.txt
-691,आपका दिन कैसा रहा?,0,Hindi,test,normal_sentences_hindi.txt
-692,आप कब आ रहे हो?,0,Hindi,train,normal_sentences_hindi.txt
-693,तुम्हारी मम्मी बुला रही हैं।,0,Hindi,train,normal_sentences_hindi.txt
-694,पापा को फ़ोन कर लेना।,0,Hindi,train,normal_sentences_hindi.txt
-695,तुम्हारा बैग मेरे घर पर रह गया।,0,Hindi,train,normal_sentences_hindi.txt
-696,"रिज़ल्ट आ गया, देख लो।",0,Hindi,train,normal_sentences_hindi.txt
-697,पार्टी में आ रहे हो ना?,0,Hindi,train,normal_sentences_hindi.txt
-698,बाद में फ़ोन करना।,0,Hindi,test,normal_sentences_hindi.txt
-699,कोई बात नहीं।,0,Hindi,train,normal_sentences_hindi.txt
-700,बहुत धन्यवाद।,0,Hindi,train,normal_sentences_hindi.txt
-701,"ठीक है, बाय।",0,Hindi,train,normal_sentences_hindi.txt
-702,"हाँ हाँ, सुन रहा हूँ।",0,Hindi,train,normal_sentences_hindi.txt
-703,"टेस्टिंग, टेस्टिंग, एक दो तीन।",0,Hindi,train,normal_sentences_hindi.txt
-704,बस देख रहा हूँ कि ऐप चल रहा है या नहीं।,0,Hindi,train,normal_sentences_hindi.txt
-705,"नेटवर्क बहुत खराब है, आवाज़ कट रही है।",0,Hindi,train,normal_sentences_hindi.txt
-706,"माफ़ कीजिए, सुनाई नहीं दिया, फिर से बोलिए।",0,Hindi,train,normal_sentences_hindi.txt
-707,पाँच मिनट में फ़ोन करता हूँ।,0,Hindi,train,normal_sentences_hindi.txt
-708,चाबी कहाँ रखी है?,0,Hindi,test,normal_sentences_hindi.txt
-709,होमवर्क हो गया?,0,Hindi,train,normal_sentences_hindi.txt
-710,नोट्स भेज दो।,0,Hindi,train,normal_sentences_hindi.txt
-711,तुम्हारी क्लास कितने बजे है?,0,Hindi,train,normal_sentences_hindi.txt
-712,भाई को बोलो जल्दी घर आए।,0,Hindi,test,normal_sentences_hindi.txt
-713,अब तबीयत कैसी है?,0,Hindi,train,normal_sentences_hindi.txt
-714,दवाई ली?,0,Hindi,train,normal_sentences_hindi.txt
-715,बाज़ार से कुछ चाहिए?,0,Hindi,train,normal_sentences_hindi.txt
-716,"लोकेशन भेजो, मैं आ रहा हूँ।",0,Hindi,train,normal_sentences_hindi.txt
-717,जन्मदिन मुबारक हो!,0,Hindi,test,normal_sentences_hindi.txt
-718,"सुप्रभात, नींद अच्छी आई?",0,Hindi,train,normal_sentences_hindi.txt
-719,रात के खाने में क्या बनाऊँ?,0,Hindi,train,normal_sentences_hindi.txt
-720,कौन बोल रहा है?,0,Hindi,train,normal_sentences_hindi.txt
-721,"माफ़ कीजिए, गलत नंबर लग गया।",0,Hindi,train,normal_sentences_hindi.txt
-722,अब आवाज़ आ रही है?,0,Hindi,test,normal_sentences_hindi.txt
-723,फ़्री हो तो बताना।,0,Hindi,train,normal_sentences_hindi.txt
-724,बिजली का बिल भर दिया?,0,Hindi,train,normal_sentences_hindi.txt
-725,मम्मी को सरप्राइज़ पार्टी के बारे में मत बताना।,0,Hindi,train,normal_sentences_hindi.txt
-726,स्टेशन पहुँचते ही तुरंत फ़ोन करना।,0,Hindi,train,normal_sentences_hindi.txt
-727,"जल्दी आओ, खाना ठंडा हो रहा है।",0,Hindi,train,normal_sentences_hindi.txt
-728,"डिलीवरी वाला ओटीपी माँग रहा है, मैं गेट पर जाकर बता दूँगा।",0,Hindi,test,normal_sentences_hindi.txt
-729,"Hello sir, main FedEx courier se bol raha hoon, aapka parcel Mumbai customs mein pakda gaya hai.",1,Hinglish,train,scam_sentences_hinglish.txt
-730,"Aapke parcel mein drugs mile hain, main call cyber crime police ko transfer kar raha hoon.",1,Hinglish,train,scam_sentences_hinglish.txt
-731,"Aapke Aadhaar pe money laundering ka case darj hua hai, aap digital arrest mein ho.",1,Hinglish,train,scam_sentences_hinglish.txt
-732,"Call mat kaatna aur ghar mein kisi ko kuch mat batana, warna aapko bhi giraftaar karenge.",1,Hinglish,train,scam_sentences_hinglish.txt
-733,"Video call on rakho, officer aap pe nazar rakhega jab tak investigation chalegi.",1,Hinglish,train,scam_sentences_hinglish.txt
-734,"Apni saari savings is RBI verification account mein transfer karo, baad mein wapas mil jayegi.",1,Hinglish,train,scam_sentences_hinglish.txt
-735,"Aapka KYC pending hai, aaj aapka account block ho jayega, jaldi OTP batao.",1,Hinglish,train,scam_sentences_hinglish.txt
-736,"Jo OTP aaya hai woh bata dijiye, main abhi aapka KYC update kar deta hoon.",1,Hinglish,train,scam_sentences_hinglish.txt
-737,"Aapke card se suspicious transaction hua hai, card number aur CVV batao turant.",1,Hinglish,test,scam_sentences_hinglish.txt
-738,"AnyDesk download karo, main screen share karke aapka refund process karunga.",1,Hinglish,train,scam_sentences_hinglish.txt
-739,"Congratulations! Aapne 25 lakh ki lottery jeeti hai, bas 10 hazaar processing fees bharo.",1,Hinglish,train,scam_sentences_hinglish.txt
-740,"Ghar baithe roz 5000 kamao, sirf videos like karne hain, pehle 2000 registration fee do.",1,Hinglish,train,scam_sentences_hinglish.txt
-741,"Aapka bijli connection aaj raat kat jayega, is number pe turant bill bharo.",1,Hinglish,train,scam_sentences_hinglish.txt
-742,"Maa main musibat mein hoon, police ne pakad liya, jaldi is number pe paise bhejo.",1,Hinglish,test,scam_sentences_hinglish.txt
-743,"Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo.",1,Hinglish,test,scam_sentences_hinglish.txt
-744,"Aapka SIM 2 ghante mein band ho jayega, 9 dabao officer se baat karne ke liye.",1,Hinglish,train,scam_sentences_hinglish.txt
-745,"Yeh baat bilkul confidential hai, kisi ko bataya toh case aur bada ho jayega.",1,Hinglish,train,scam_sentences_hinglish.txt
-746,"Apni FD tod ke paisa hamare account mein daal do, investigation ke liye zaroori hai.",1,Hinglish,train,scam_sentences_hinglish.txt
-747,"Aapka PAN card deactivate ho jayega, abhi bank details share karo.",1,Hinglish,test,scam_sentences_hinglish.txt
-748,"Reward points aaj expire ho rahe hain, OTP batao aur cash mein convert karo.",1,Hinglish,train,scam_sentences_hinglish.txt
-749,"Bhai 50k lagao aur 30 din mein 1 lakh pao, full guarantee hai.",1,Hinglish,test,scam_sentences_hinglish.txt
-750,"Hamari scheme mein roz 5% profit milta hai, koi risk nahi hai bilkul.",1,Hinglish,train,scam_sentences_hinglish.txt
-751,"Paisa sirf 45 din mein double ho jayega, tumhare area ke bahut log already join kar chuke hain.",1,Hinglish,train,scam_sentences_hinglish.txt
-752,"Sirf 3 slots bache hain, aaj raat tak token amount bhar do warna slot chala jayega.",1,Hinglish,train,scam_sentences_hinglish.txt
-753,"Hamare Telegram VIP group mein aao, expert roz sure shot tips deta hai 95% accuracy ke saath.",1,Hinglish,train,scam_sentences_hinglish.txt
-754,"Is link se trading app download karo, yeh Play Store pe nahi hai, sirf premium members ke liye.",1,Hinglish,train,scam_sentences_hinglish.txt
-755,"Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo.",1,Hinglish,test,scam_sentences_hinglish.txt
-756,"Withdrawal fees 20 hazaar jama karo, phir pura profit bank mein aa jayega.",1,Hinglish,train,scam_sentences_hinglish.txt
-757,5 doston ko add karo aur unke har investment pe 10% commission kamao.,1,Hinglish,test,scam_sentences_hinglish.txt
-758,"Jitne zyada log laoge utni zyada monthly income, team banao aur passive income kamao.",1,Hinglish,train,scam_sentences_hinglish.txt
-759,"Yeh government approved scheme hai, SEBI ne hamare returns certify kiye hain.",1,Hinglish,test,scam_sentences_hinglish.txt
-760,"Yeh screenshots dekho, hamare members ne pichle hafte 2 lakh kamaye.",1,Hinglish,train,scam_sentences_hinglish.txt
-761,"Hamare mentor SEBI certified expert hain, TV pe bhi aate hain, tension mat lo.",1,Hinglish,train,scam_sentences_hinglish.txt
-762,"Naye airport ke paas plot aadhe daam mein mil raha hai, aaj hi booking amount bharo.",1,Hinglish,train,scam_sentences_hinglish.txt
-763,"Plot ke papers full payment ke baad milenge, registry baad mein karwa denge.",1,Hinglish,train,scam_sentences_hinglish.txt
-764,"RERA number abhi process mein hai par booking chalu hai, koi tension nahi.",1,Hinglish,train,scam_sentences_hinglish.txt
-765,"Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon.",1,Hinglish,test,scam_sentences_hinglish.txt
-766,"Advance mere personal account mein daal do, company ka account abhi khula nahi hai.",1,Hinglish,test,scam_sentences_hinglish.txt
-767,"Offer aaj raat 12 baje band ho jayega, uske baad amount double ho jayega, jaldi decide karo.",1,Hinglish,train,scam_sentences_hinglish.txt
-768,"Zyada mat socho bro, aisa mauka dobara nahi milega.",1,Hinglish,train,scam_sentences_hinglish.txt
-769,"Bitcoin trading se har mahine 30% fixed return milega, tum bas baith ke kamao.",1,Hinglish,train,scam_sentences_hinglish.txt
-770,"Ghar walon ko is investment ke baare mein mat batana, woh nahi samjhenge.",1,Hinglish,train,scam_sentences_hinglish.txt
-771,"Tumhara task account negative hai, paise nikalne ke liye 30k recharge karo.",1,Hinglish,train,scam_sentences_hinglish.txt
-772,"Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai.",1,Hinglish,test,scam_sentences_hinglish.txt
-773,"Hamari company ka owner bada aadmi hai, ministers se contact hai, scheme kabhi fail nahi hogi.",1,Hinglish,train,scam_sentences_hinglish.txt
-774,"Yeh QR code scan karo aur PIN daalo, paisa tumhare account mein credit ho jayega.",1,Hinglish,train,scam_sentences_hinglish.txt
-775,"Yeh insider tip hai, kal share ka price udega, sirf hamare platform se kharido.",1,Hinglish,train,scam_sentences_hinglish.txt
-776,"Dear main Singapore mein crypto investor hoon, main tumhe sikhaungi roz paise kaise kamate hain.",1,Hinglish,train,scam_sentences_hinglish.txt
-777,"Pehle chhota amount invest karo, profit dekh ke aur lagana.",1,Hinglish,train,scam_sentences_hinglish.txt
-778,"Hamari chit fund mein ek saal mein paisa double, aur kabhi bhi loan bhi mil jayega.",1,Hinglish,train,scam_sentences_hinglish.txt
-779,"Mutual fund ka SIP band karo aur paisa hamare trading group mein daalo, 10 guna zyada kamaoge.",1,Hinglish,train,scam_sentences_hinglish.txt
-780,"Payment ke baad screenshot WhatsApp pe bhejo, manager wallet mein profit add kar dega.",1,Hinglish,train,scam_sentences_hinglish.txt
-781,Gold scheme mein invest karo aur har mahine 20% extra gold pao.,1,Hinglish,train,scam_sentences_hinglish.txt
-782,"Aapka account freeze hai, unfreeze karne ke liye balance ka 10% deposit karo.",1,Hinglish,train,scam_sentences_hinglish.txt
-783,"Chat padhne ke baad delete kar dena, hamara group private hai, invite only.",1,Hinglish,test,scam_sentences_hinglish.txt
-784,"Court ki hearing online hogi, tab tak aap ghar se bahar nahi ja sakte.",1,Hinglish,train,scam_sentences_hinglish.txt
-785,"Aapke bank account ka use terror funding mein hua hai, yeh bahut serious matter hai.",1,Hinglish,test,scam_sentences_hinglish.txt
-786,Inaam lene ke liye bas delivery charge UPI se bhej do.,1,Hinglish,test,scam_sentences_hinglish.txt
-787,Jo OTP aaya hai woh bata do.,1,Hinglish,train,scam_sentences_hinglish.txt
-788,"OTP jaldi batao sir, warna account block ho jayega.",1,Hinglish,train,scam_sentences_hinglish.txt
-789,Phone pe jo code aaya woh padh ke batao.,1,Hinglish,train,scam_sentences_hinglish.txt
-790,AnyDesk install karo aur code batao.,1,Hinglish,train,scam_sentences_hinglish.txt
-791,Abhi safe account mein paise transfer karo.,1,Hinglish,test,scam_sentences_hinglish.txt
-792,Fine turant bharo warna giraftaar ho jaoge.,1,Hinglish,test,scam_sentences_hinglish.txt
-793,Call mat kaatna aur kisi ko mat batana.,1,Hinglish,train,scam_sentences_hinglish.txt
-794,Refund ke liye QR code scan karo.,1,Hinglish,train,scam_sentences_hinglish.txt
-795,Paise receive karne ke liye UPI PIN daalo.,1,Hinglish,train,scam_sentences_hinglish.txt
-796,Bhai 4 baje library mein mil rahe hain na?,0,Hinglish,train,normal_sentences_hinglish.txt
-797,"Physics assignment ho gaya, notes WhatsApp pe bhej dunga.",0,Hinglish,train,normal_sentences_hinglish.txt
-798,"Kal calculus ka test hai, calculator le aana.",0,Hinglish,test,normal_sentences_hinglish.txt
-799,Beta khana khaya? Aaj jaldi ghar aa jana.,0,Hinglish,test,normal_sentences_hinglish.txt
-800,Aate waqt doodh aur bread le aana please.,0,Hinglish,train,normal_sentences_hinglish.txt
-801,"Sir main Amazon delivery se, aapki building ke neeche khada hoon, gate pe aa jao.",0,Hinglish,train,normal_sentences_hinglish.txt
-802,"Sir delivery OTP bata do, order complete karna hai.",0,Hinglish,test,normal_sentences_hinglish.txt
-803,"Aapka Swiggy order raaste mein hai, 10 min mein pahunch jaunga.",0,Hinglish,train,normal_sentences_hinglish.txt
-804,"Clinic se call hai, kal 11 baje doctor ka appointment hai, purani reports le aana.",0,Hinglish,train,normal_sentences_hinglish.txt
-805,Bhai kal ka match dekha? Last over mast tha yaar.,0,Hinglish,train,normal_sentences_hinglish.txt
-806,"Weekend pe movie chalte hain, main tickets book kar deta hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
-807,Sir ne bola lab exam next Monday tak postpone ho gaya.,0,Hinglish,train,normal_sentences_hinglish.txt
-808,Passport verification ke liye Saturday ko documents leke police station aana hai.,0,Hinglish,train,normal_sentences_hinglish.txt
-809,Plumber 5 baje aayega tap theek karne.,0,Hinglish,train,normal_sentences_hinglish.txt
-810,"Cab aa rahi hai, main signal ke paas hoon, main road pe aa jao.",0,Hinglish,test,normal_sentences_hinglish.txt
-811,Society meeting Sunday shaam 6 baje hai.,0,Hinglish,train,normal_sentences_hinglish.txt
-812,Kal subah tank cleaning ki wajah se paani band rahega.,0,Hinglish,test,normal_sentences_hinglish.txt
-813,"Happy birthday yaar! Aaj raat chhoti si party hai, 8 baje tak aa jana.",0,Hinglish,test,normal_sentences_hinglish.txt
-814,"Mummy bol rahi hai khana ready hai, neeche aao.",0,Hinglish,train,normal_sentences_hinglish.txt
-815,Project report portal pe submit kiya kya?,0,Hinglish,test,normal_sentences_hinglish.txt
-816,"Group presentation Friday ko hai, Thursday ko practice karte hain.",0,Hinglish,train,normal_sentences_hinglish.txt
-817,"Trip ke paise bhej diye, ek baar check karke bata dena.",0,Hinglish,train,normal_sentences_hinglish.txt
-818,"Train 20 min late hai, 7 baje tak Dadar pahunch jaunga.",0,Hinglish,train,normal_sentences_hinglish.txt
-819,"Location bhej do, main lene aata hoon.",0,Hinglish,test,normal_sentences_hinglish.txt
-820,"Dadi tumse baat karna chahti hain, phone de rahi hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
-821,"Mera SIP 10 tareekh ko katega, index fund mein long term ke liye daal raha hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
-822,"Mutual fund market risk pe depend karta hai, guarantee nahi hoti, documents padh lena.",0,Hinglish,train,normal_sentences_hinglish.txt
-823,Bank manager ne bola senior citizens ke liye FD pe 7% interest hai.,0,Hinglish,train,normal_sentences_hinglish.txt
-824,"Builder ne RERA number diya hai, MahaRERA site pe check kar lete hain pehle.",0,Hinglish,train,normal_sentences_hinglish.txt
-825,"Sunday ko site visit karte hain papa ke saath, lawyer se papers check karwa lenge.",0,Hinglish,train,normal_sentences_hinglish.txt
-826,CA ne bola 31 July se pehle ITR file kar dena.,0,Hinglish,test,normal_sentences_hinglish.txt
-827,Dadaji sirf FD aur post office scheme mein paisa rakhte hain.,0,Hinglish,test,normal_sentences_hinglish.txt
-828,"Koi paisa double karne ki baat kare toh samajh lo fraud hai, college mein bataya tha.",0,Hinglish,train,normal_sentences_hinglish.txt
-829,"Kal ek weird call aaya ki SIM band ho jayegi, maine kaat diya, scam tha.",0,Hinglish,train,normal_sentences_hinglish.txt
-830,"Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte.",0,Hinglish,test,normal_sentences_hinglish.txt
-831,"Class ka WhatsApp group join kar lo, sir assignments wahin daalte hain.",0,Hinglish,train,normal_sentences_hinglish.txt
-832,"College ka official app Play Store se download karo, attendance usme dikhti hai.",0,Hinglish,test,normal_sentences_hinglish.txt
-833,"Payment ka screenshot bhej diya, dekh lo paise aaye ya nahi.",0,Hinglish,train,normal_sentences_hinglish.txt
-834,"Shop mein sale aaj raat khatam ho rahi hai, shoes dekhne chalein?",0,Hinglish,train,normal_sentences_hinglish.txt
-835,Gym mein friend ko laao toh dono ko ek mahina free milta hai.,0,Hinglish,train,normal_sentences_hinglish.txt
-836,"Landlord ne bola rent 5 tareekh tak dena hai, usual account mein bhej dunga.",0,Hinglish,train,normal_sentences_hinglish.txt
-837,"Bijli bill official website pe bhar diya, receipt mail pe aa gayi.",0,Hinglish,train,normal_sentences_hinglish.txt
-838,Lecture ke baad call karta hoon.,0,Hinglish,train,normal_sentences_hinglish.txt
-839,"Theek hai, main dekh ke kal batata hoon.",0,Hinglish,test,normal_sentences_hinglish.txt
-840,"Thanks yaar, tumhara din accha jaye.",0,Hinglish,train,normal_sentences_hinglish.txt
-841,"Python ka loop kaam nahi kar raha, thodi help karoge?",0,Hinglish,test,normal_sentences_hinglish.txt
-842,"Results aa gaye, sab subjects mein pass ho gaya!",0,Hinglish,train,normal_sentences_hinglish.txt
-843,"End sem ke liye saath mein padhte hain, mere ghar aa jao.",0,Hinglish,train,normal_sentences_hinglish.txt
-844,Mera phone recharge kar doge? Kal paise de dunga.,0,Hinglish,train,normal_sentences_hinglish.txt
-845,"Naya phone aa gaya aaj, bahut mast hai.",0,Hinglish,train,normal_sentences_hinglish.txt
-846,"Papa car service ho gayi, bill 4000 aaya.",0,Hinglish,train,normal_sentences_hinglish.txt
-847,"Kal college band hai, chhutti hai.",0,Hinglish,train,normal_sentences_hinglish.txt
-848,"Namaste sir, main aapke bank branch se bol raha hoon, aapka naya debit card aa gaya hai, aap ID leke collect kar lijiye.",0,Hinglish,train,normal_sentences_hinglish.txt
-849,"Aapki passbook update ho gayi hai, aap kabhi bhi branch aake le sakte hain.",0,Hinglish,train,normal_sentences_hinglish.txt
-850,"Madam aapka appointment kal subah 10 baje hai, aap 15 minute pehle aa jaiye.",0,Hinglish,train,normal_sentences_hinglish.txt
-851,"Aapki report normal aayi hai, aap clinic aake doctor se mil lijiye.",0,Hinglish,train,normal_sentences_hinglish.txt
-852,"Sir aapka parcel kal dopahar tak deliver ho jayega, aap ghar pe rahiyega.",0,Hinglish,train,normal_sentences_hinglish.txt
-853,"Aapki gaadi ki servicing ho gayi hai, aap shaam 6 baje tak le ja sakte hain.",0,Hinglish,test,normal_sentences_hinglish.txt
-854,"Namaste, school se bol rahi hoon, aapke bete ki parent teacher meeting Saturday ko hai.",0,Hinglish,train,normal_sentences_hinglish.txt
-855,"Aapka gas cylinder book ho gaya hai, 2 din mein delivery ho jayegi.",0,Hinglish,train,normal_sentences_hinglish.txt
-856,"Sir aapka laptop theek ho gaya hai, aap service center se le jaiye, warranty mein koi charge nahi.",0,Hinglish,train,normal_sentences_hinglish.txt
-857,"Aapka table aaj raat 8 baje 4 logon ke liye book hai, thank you.",0,Hinglish,train,normal_sentences_hinglish.txt
-858,"Aapke flat ka maintenance bill society office mein jama karna hai, cheque se de sakte hain.",0,Hinglish,train,normal_sentences_hinglish.txt
-859,"Sir aapke interview ka time Thursday 3 baje hai, meeting link email pe bhej diya hai.",0,Hinglish,test,normal_sentences_hinglish.txt
-860,"Aapki insurance policy ke documents email pe bhej diye hain, aap aaram se padh ke batayiye.",0,Hinglish,test,normal_sentences_hinglish.txt
-861,"Sir aapki internet complaint register ho gayi hai, technician kal subah aayega.",0,Hinglish,test,normal_sentences_hinglish.txt
-862,"Aap bank ke app mein hi apna statement dekh sakte hain, kisi link pe click mat kijiye.",0,Hinglish,train,normal_sentences_hinglish.txt
-863,Uncle ji aap kaise hain? Papa ne aapko shaam ko ghar bulaya hai.,0,Hinglish,train,normal_sentences_hinglish.txt
-864,"Aunty aapke liye mummy ne khana bheja hai, main 10 min mein aa raha hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
-865,"Sir aapka order cancel ho gaya hai, refund 5 din mein aapke account mein aa jayega.",0,Hinglish,test,normal_sentences_hinglish.txt
-866,"Aapki flight 1 ghanta late hai, naya time SMS pe bhej diya gaya hai.",0,Hinglish,train,normal_sentences_hinglish.txt
-867,Madam aap apne documents leke college admission office mein aa jaiye.,0,Hinglish,train,normal_sentences_hinglish.txt
-868,"Sir aapki car insurance next month khatam ho rahi hai, aap company ki website se renew kar sakte hain.",0,Hinglish,train,normal_sentences_hinglish.txt
-869,"Aapke ghar ka bijli meter badalne ke liye karamchari kal aayega, koi paisa nahi dena hai.",0,Hinglish,train,normal_sentences_hinglish.txt
-870,"Aapka passport dispatch ho gaya hai, speed post se aayega.",0,Hinglish,train,normal_sentences_hinglish.txt
-871,"Aapka naya ration card ban gaya hai, aap office aake le jaiye.",0,Hinglish,test,normal_sentences_hinglish.txt
-872,"Hello, hello, awaaz aa rahi hai?",0,Hinglish,train,normal_sentences_hinglish.txt
-873,Kaise ho?,0,Hinglish,train,normal_sentences_hinglish.txt
-874,Kya kar rahe ho?,0,Hinglish,train,normal_sentences_hinglish.txt
-875,Kahan ho abhi?,0,Hinglish,test,normal_sentences_hinglish.txt
-876,Tum kahan ho?,0,Hinglish,test,normal_sentences_hinglish.txt
-877,Khana khaya?,0,Hinglish,test,normal_sentences_hinglish.txt
-878,Ghar pahunch gaye?,0,Hinglish,train,normal_sentences_hinglish.txt
-879,Tumhara naam kya hai?,0,Hinglish,test,normal_sentences_hinglish.txt
-880,Tumhara din kaisa tha?,0,Hinglish,train,normal_sentences_hinglish.txt
-881,Aap kab aa rahe ho?,0,Hinglish,test,normal_sentences_hinglish.txt
-882,Aapka phone band tha kya?,0,Hinglish,train,normal_sentences_hinglish.txt
-883,Tumhari mummy bula rahi hai.,0,Hinglish,train,normal_sentences_hinglish.txt
-884,Papa ko call kar lena.,0,Hinglish,train,normal_sentences_hinglish.txt
-885,Tumhara bag mere ghar pe reh gaya.,0,Hinglish,train,normal_sentences_hinglish.txt
-886,"Result aa gaya, check kar lo.",0,Hinglish,train,normal_sentences_hinglish.txt
-887,Party mein aa rahe ho na?,0,Hinglish,train,normal_sentences_hinglish.txt
-888,Baad mein call karna.,0,Hinglish,train,normal_sentences_hinglish.txt
-889,Koi baat nahi.,0,Hinglish,train,normal_sentences_hinglish.txt
-890,Thank you yaar.,0,Hinglish,train,normal_sentences_hinglish.txt
-891,"Achha theek hai, bye.",0,Hinglish,train,normal_sentences_hinglish.txt
-892,"Haan haan, sun raha hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
-893,"Testing testing, ek do teen.",0,Hinglish,train,normal_sentences_hinglish.txt
-894,Bas check kar raha hoon app chal raha hai ya nahi.,0,Hinglish,train,normal_sentences_hinglish.txt
-895,"Network bahut kharab hai, awaaz kat rahi hai.",0,Hinglish,test,normal_sentences_hinglish.txt
-896,"Sorry, sunai nahi diya, phir se bolo.",0,Hinglish,train,normal_sentences_hinglish.txt
-897,Paanch minute mein call karta hoon.,0,Hinglish,train,normal_sentences_hinglish.txt
-898,Chaabi kahan rakhi hai?,0,Hinglish,train,normal_sentences_hinglish.txt
-899,Homework ho gaya?,0,Hinglish,train,normal_sentences_hinglish.txt
-900,Notes bhej do na.,0,Hinglish,test,normal_sentences_hinglish.txt
-901,Lunch pe chaloge?,0,Hinglish,test,normal_sentences_hinglish.txt
-902,Tumhari class kitne baje hai?,0,Hinglish,train,normal_sentences_hinglish.txt
-903,Bhai ko bolo jaldi ghar aaye.,0,Hinglish,train,normal_sentences_hinglish.txt
-904,Tickets le liye?,0,Hinglish,train,normal_sentences_hinglish.txt
-905,Ab tabiyat kaisi hai?,0,Hinglish,train,normal_sentences_hinglish.txt
-906,Dawai li?,0,Hinglish,test,normal_sentences_hinglish.txt
-907,Assignment mein help karoge?,0,Hinglish,train,normal_sentences_hinglish.txt
-908,Market se kuch chahiye?,0,Hinglish,test,normal_sentences_hinglish.txt
-909,"Location bhejo, main aa raha hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
-910,Tumhara dost bahar wait kar raha hai.,0,Hinglish,train,normal_sentences_hinglish.txt
-911,Happy birthday bhai!,0,Hinglish,train,normal_sentences_hinglish.txt
-912,"Good morning, neend achhi aayi?",0,Hinglish,train,normal_sentences_hinglish.txt
-913,Raat ko khane mein kya banau?,0,Hinglish,train,normal_sentences_hinglish.txt
-914,Order aa gaya kya?,0,Hinglish,train,normal_sentences_hinglish.txt
-915,Kaunsi movie dekhni hai?,0,Hinglish,train,normal_sentences_hinglish.txt
-916,Charger dena zara.,0,Hinglish,train,normal_sentences_hinglish.txt
-917,Kya bola tumne?,0,Hinglish,train,normal_sentences_hinglish.txt
-918,"Samjha nahi, phir se bolo.",0,Hinglish,train,normal_sentences_hinglish.txt
-919,"Theek hai, chalo.",0,Hinglish,train,normal_sentences_hinglish.txt
-920,Kaun bol raha hai?,0,Hinglish,train,normal_sentences_hinglish.txt
-921,"Sorry, wrong number lag gaya.",0,Hinglish,train,normal_sentences_hinglish.txt
-922,Gaadi chala rahe ho? Rukke call karna.,0,Hinglish,train,normal_sentences_hinglish.txt
-923,Ab awaaz aa rahi hai?,0,Hinglish,train,normal_sentences_hinglish.txt
-924,"Speaker pe ho, sab yahin hain.",0,Hinglish,train,normal_sentences_hinglish.txt
-925,Free ho toh batana.,0,Hinglish,test,normal_sentences_hinglish.txt
-926,Dinner pe ghar aaoge?,0,Hinglish,train,normal_sentences_hinglish.txt
-927,Parcel watchman ke paas hai.,0,Hinglish,train,normal_sentences_hinglish.txt
-928,Bijli ka bill bhar diya?,0,Hinglish,train,normal_sentences_hinglish.txt
-929,Dinner ke paise raat ko GPay kar dunga.,0,Hinglish,train,normal_sentences_hinglish.txt
-930,Mummy ko surprise party ke baare mein mat batana.,0,Hinglish,train,normal_sentences_hinglish.txt
-931,Station pahunchte hi turant call karna.,0,Hinglish,test,normal_sentences_hinglish.txt
-932,"Jaldi aao, khana thanda ho raha hai.",0,Hinglish,train,normal_sentences_hinglish.txt
-933,"Password bhool gaya, kaunsa email use kiya tha yaad hai?",0,Hinglish,train,normal_sentences_hinglish.txt
-934,"Delivery wala OTP maang raha hai, main gate pe jaake bata dunga.",0,Hinglish,test,normal_sentences_hinglish.txt
-935,Passport verification ke liye police station mein hoon.,0,Hinglish,train,normal_sentences_hinglish.txt
+247,"Kindly tell me the OTP you got, madam, I am calling from the bank head office.",1,English,train,scam_sentences.txt
+248,Read the OTP on your screen to me for the refund.,1,English,train,scam_sentences.txt
+249,Send the six digit number that came in the SMS to this number.,1,English,train,scam_sentences.txt
+250,I need your ATM PIN and CVV to stop the unauthorised charge.,1,English,train,scam_sentences.txt
+251,"Sir, quickly read out the verification code that you received.",1,English,test,scam_sentences.txt
+252,Give me the OTP now or your SIM will be blocked.,1,English,train,scam_sentences.txt
+253,"Tell me the code that just came on your phone, it is to cancel the wrong payment.",1,English,train,scam_sentences.txt
+254,"Your parcel is stuck, share the OTP you got to release it today.",1,English,train,scam_sentences.txt
+255,Share your card PIN so that I can reverse the amount.,1,English,train,scam_sentences.txt
+256,Forward the SMS code you received to me right away.,1,English,test,scam_sentences.txt
+257,"Join my VIP trading group, I promise a guaranteed twenty percent profit every week.",1,English,train,scam_sentences.txt
+258,"Our fund doubles your investment in one month with no risk, only a few places left.",1,English,train,scam_sentences.txt
+259,"Hey, are we still meeting at the library at four?",0,English,demo_only,normal_sentences.txt
+260,"I finished the physics assignment, I will send you my notes on WhatsApp.",0,English,train,normal_sentences.txt
+261,"Bring your calculator, we have the calculus test tomorrow.",0,English,train,normal_sentences.txt
+262,"Okay, see you at the canteen, bye.",0,English,test,normal_sentences.txt
+263,"Hi beta, have you eaten lunch? Come home early today.",0,English,train,normal_sentences.txt
+264,Can you pick up milk and bread on the way back?,0,English,train,normal_sentences.txt
+265,"Hello, I am the delivery boy from Amazon, I am standing outside your building with your parcel.",0,English,train,normal_sentences.txt
+266,"Please come down to the gate, I cannot find your wing.",0,English,train,normal_sentences.txt
+267,"Your Swiggy order is on the way, I will reach in ten minutes.",0,English,train,normal_sentences.txt
+268,"Hi, this is the reminder call from the clinic, your appointment with the doctor is tomorrow at eleven.",0,English,train,normal_sentences.txt
+269,Please bring your old reports when you come for the check up.,0,English,train,normal_sentences.txt
+270,"Hello, this is a reminder from your bank that your credit card bill is due on the fifteenth.",0,English,train,normal_sentences.txt
+271,"You can pay through the official app, remember the bank will never ask for your OTP or PIN.",0,English,train,normal_sentences.txt
+272,"Bro, did you watch the cricket match yesterday, what a last over!",0,English,train,normal_sentences.txt
+273,"Let us go for a movie this weekend, I will book the tickets.",0,English,train,normal_sentences.txt
+274,The professor said the lab exam is postponed to next Monday.,0,English,train,normal_sentences.txt
+275,Can you share the PDF of the data structures notes?,0,English,train,normal_sentences.txt
+276,"Hello, I am calling from the police station regarding your passport verification, please come with your documents on Saturday.",0,English,train,normal_sentences.txt
+277,"The verification will be done at the station, bring your Aadhaar and address proof.",0,English,train,normal_sentences.txt
+278,"Hi, I am the plumber, I will come at five to fix the leaking tap.",0,English,train,normal_sentences.txt
+279,"Your cab is arriving, I am near the signal, please come to the main road.",0,English,train,normal_sentences.txt
+280,"Uncle, the society meeting is on Sunday at six in the evening.",0,English,train,normal_sentences.txt
+281,The water supply will be off tomorrow morning for tank cleaning.,0,English,train,normal_sentences.txt
+282,"Happy birthday! We are planning a small party tonight, come by eight.",0,English,train,normal_sentences.txt
+283,"Mom said dinner is ready, come downstairs.",0,English,train,normal_sentences.txt
+284,Did you submit the project report on the portal?,0,English,train,normal_sentences.txt
+285,"Our group presentation is on Friday, let us practise on Thursday.",0,English,train,normal_sentences.txt
+286,"Hello, I am calling from the college office, your fee receipt is ready, collect it from the counter.",0,English,train,normal_sentences.txt
+287,"The internship interview is scheduled online at three, I will send the meeting link by email.",0,English,train,normal_sentences.txt
+288,"I transferred the money for the trip, please check and confirm.",0,English,train,normal_sentences.txt
+289,"Thanks for returning my book, I got it.",0,English,test,normal_sentences.txt
+290,"Hi, this is the customer support team, your laptop repair is complete, you can collect it from the service centre.",0,English,train,normal_sentences.txt
+291,"The warranty covers the battery, so there is no charge for the replacement.",0,English,train,normal_sentences.txt
+292,"Hello, I am calling from the gym, your membership renews next week, you can renew at the front desk.",0,English,train,normal_sentences.txt
+293,"Let us order pizza tonight, what toppings do you want?",0,English,train,normal_sentences.txt
+294,"The train is late by twenty minutes, I will reach Ghatkopar by seven.",0,English,test,normal_sentences.txt
+295,Can you send me your location? I will come to pick you up.,0,English,train,normal_sentences.txt
+296,"I lost my charger, can I borrow yours for an hour?",0,English,test,normal_sentences.txt
+297,"Grandma wants to talk to you, I am giving her the phone.",0,English,train,normal_sentences.txt
+298,"The electrician fixed the fan, I paid him in cash.",0,English,test,normal_sentences.txt
+299,"Hello sir, I am calling from the courier office, your parcel will be delivered tomorrow between ten and one.",0,English,test,normal_sentences.txt
+300,"Your package was delivered at the security cabin, please collect it.",0,English,train,normal_sentences.txt
+301,Can we postpone the meeting to tomorrow? I have a doctor appointment.,0,English,train,normal_sentences.txt
+302,Please email me the updated slides before the class.,0,English,train,normal_sentences.txt
+303,"Hi, this is the tuition teacher, today's class is cancelled because I am unwell.",0,English,test,normal_sentences.txt
+304,"I am stuck in traffic, start the meeting without me.",0,English,train,normal_sentences.txt
+305,The bank branch said the new debit card will arrive by post in a week.,0,English,train,normal_sentences.txt
+306,"I went to the bank and updated my KYC at the counter, it is done.",0,English,train,normal_sentences.txt
+307,"My OTP for the exam portal login is not coming, did yours come?",0,English,train,normal_sentences.txt
+308,"I got a weird call saying my SIM will be blocked, I just cut it, it was a scam.",0,English,train,normal_sentences.txt
+309,"Never share your OTP with anyone, the bank told us that in the awareness session.",0,English,test,normal_sentences.txt
+310,"Hello, the shopkeeper says the shoes are available in your size, should I buy them?",0,English,train,normal_sentences.txt
+311,The hostel warden said lights off at eleven.,0,English,train,normal_sentences.txt
+312,"We are going to Lonavala on Saturday, are you coming?",0,English,train,normal_sentences.txt
+313,"Dad, the car service is done, the bill was four thousand rupees.",0,English,train,normal_sentences.txt
+314,Can you help me with the Python assignment? My loop is not working.,0,English,train,normal_sentences.txt
+315,I will call you back after my lecture ends.,0,English,test,normal_sentences.txt
+316,"Hello, I am calling from the hospital, your father's test results are normal, you can collect the report.",0,English,train,normal_sentences.txt
+317,"The insurance agent explained the policy premium, we will decide next week.",0,English,train,normal_sentences.txt
+318,Please water the plants while I am away.,0,English,train,normal_sentences.txt
+319,"The landlord said the rent is due on the fifth, I will transfer it through the usual account.",0,English,train,normal_sentences.txt
+320,"Our flight is at six in the morning, we need to leave by three.",0,English,train,normal_sentences.txt
+321,"Hi, is this the right number for the bakery? I want to order a cake.",0,English,train,normal_sentences.txt
+322,"Your cake will be ready by evening, you can pay when you pick it up.",0,English,train,normal_sentences.txt
+323,The football practice is at the ground at seven tomorrow.,0,English,train,normal_sentences.txt
+324,"I got my results, I passed all subjects!",0,English,train,normal_sentences.txt
+325,Let us study together for the end semester exams.,0,English,train,normal_sentences.txt
+326,Can you recharge my phone? I will give you the money tomorrow.,0,English,train,normal_sentences.txt
+327,"The new phone I ordered arrived today, it looks great.",0,English,train,normal_sentences.txt
+328,"Hello, this is the society secretary, maintenance charges for this quarter are due, pay by cheque at the office.",0,English,train,normal_sentences.txt
+329,I am calling to confirm your table booking for four people at eight tonight.,0,English,test,normal_sentences.txt
+330,Did the Amazon refund come into your account? Mine came after five days.,0,English,test,normal_sentences.txt
+331,"The power went out in our area, I will call you when it comes back.",0,English,train,normal_sentences.txt
+332,"Mom, I reached college safely, will call in the evening.",0,English,train,normal_sentences.txt
+333,"The meeting link is on the class group, join at ten.",0,English,train,normal_sentences.txt
+334,"Thank you for calling, have a nice day.",0,English,train,normal_sentences.txt
+335,Your grocery order will be delivered tomorrow morning between seven and nine.,0,English,train,normal_sentences.txt
+336,"Hello, I am calling from your mutual fund distributor, your SIP of five thousand rupees will be debited on the tenth.",0,English,test,normal_sentences.txt
+337,"Mutual fund investments are subject to market risks, please read all scheme related documents carefully.",0,English,train,normal_sentences.txt
+338,"Returns are not guaranteed, the fund has given around twelve percent over the last five years, but past performance may not continue.",0,English,train,normal_sentences.txt
+339,You can check the fund details on the AMC website or the AMFI website before investing.,0,English,test,normal_sentences.txt
+340,"Sir, I am your bank relationship manager, would you like to visit the branch to discuss fixed deposit rates?",0,English,train,normal_sentences.txt
+341,"The current fixed deposit rate is seven percent per year for senior citizens, you can book it in the bank app.",0,English,test,normal_sentences.txt
+342,"Please do not share your OTP or PIN with anyone, we will never ask for it on a call.",0,English,train,normal_sentences.txt
+343,"Your LIC premium is due next week, you can pay at the branch or on the official LIC website.",0,English,train,normal_sentences.txt
+344,"Dad, I started an SIP in an index fund through the official app, it is long term so I am not worried about daily ups and downs.",0,English,train,normal_sentences.txt
+345,"The stock market fell today, but my financial advisor said not to panic and stay invested.",0,English,train,normal_sentences.txt
+346,"Hello, this is the builder's office, the project RERA number is printed on the brochure, you can verify it on the MahaRERA website.",0,English,test,normal_sentences.txt
+347,You can come for a site visit on Saturday and check all the documents with your lawyer before booking.,0,English,train,normal_sentences.txt
+348,The agreement will be registered at the sub registrar office and all payments will be made by cheque to the company account.,0,English,train,normal_sentences.txt
+349,Our CA said we should file the income tax return before the thirty first of July.,0,English,test,normal_sentences.txt
+350,"I bought a few shares of a big company through my Zerodha account, it is a small amount to learn.",0,English,train,normal_sentences.txt
+351,"Beta, keep some money in the PPF account, it is safe and gives steady interest.",0,English,train,normal_sentences.txt
+352,"The insurance advisor explained the term plan, there is no return, it is only for protection.",0,English,train,normal_sentences.txt
+353,Your demat account statement for this quarter has been sent to your registered email.,0,English,train,normal_sentences.txt
+354,"The broker said the IPO allotment will be decided by lottery, we will know on Friday.",0,English,test,normal_sentences.txt
+355,"Uncle invested in gold bonds issued by the RBI, he said they are safe.",0,English,train,normal_sentences.txt
+356,"The bank manager said the home loan interest rate is eight and a half percent, we will compare with other banks.",0,English,train,normal_sentences.txt
+357,"Hello madam, your mutual fund KYC is complete, you can now invest through the app.",0,English,train,normal_sentences.txt
+358,"I lost some money in crypto last year, now I only invest in mutual funds.",0,English,train,normal_sentences.txt
+359,"The real estate agent showed us three flats, we will check the title documents before deciding.",0,English,test,normal_sentences.txt
+360,"The company's annual report is on the stock exchange website, you can read it before buying the shares.",0,English,test,normal_sentences.txt
+361,"Your fixed deposit has matured, the amount has been credited to your savings account.",0,English,train,normal_sentences.txt
+362,"We discussed the budget at home, we will save twenty percent of the salary every month.",0,English,train,normal_sentences.txt
+363,"The financial literacy session in college taught us that if returns sound too good to be true, they usually are.",0,English,train,normal_sentences.txt
+364,"My cousin works at a stock broking firm, he says always check if an advisor is SEBI registered.",0,English,train,normal_sentences.txt
+365,The post office monthly income scheme interest rate is announced every quarter by the government.,0,English,train,normal_sentences.txt
+366,"Hello, are you free this evening? Let us go for a walk in the garden.",0,English,train,normal_sentences.txt
+367,"I am at the station, the local train is very crowded today.",0,English,train,normal_sentences.txt
+368,Can you tell aunty that we will reach by eight for dinner?,0,English,train,normal_sentences.txt
+369,Your appointment at the dental clinic is confirmed for Tuesday at four.,0,English,train,normal_sentences.txt
+370,"I paid the electricity bill on the official website, the receipt came by email.",0,English,test,normal_sentences.txt
+371,"The teacher gave us a project on renewable energy, we have to submit it next month.",0,English,train,normal_sentences.txt
+372,I will transfer your share of the pizza money on UPI tonight.,0,English,train,normal_sentences.txt
+373,"Hello sir, this is the school calling, the parent teacher meeting is on Saturday morning.",0,English,train,normal_sentences.txt
+374,"The mechanic said the bike needs a new chain, it will cost eight hundred rupees.",0,English,train,normal_sentences.txt
+375,Did you get the notes for the chemistry practical? I missed the class.,0,English,test,normal_sentences.txt
+376,Let us meet at the cafe near college after the lecture.,0,English,train,normal_sentences.txt
+377,The cricket practice is cancelled because of the rain.,0,English,train,normal_sentences.txt
+378,Your order has been shipped and will arrive in three to five days.,0,English,test,normal_sentences.txt
+379,"I just reached home, I will call you after dinner.",0,English,train,normal_sentences.txt
+380,"Hello, I am calling from the hospital billing desk, your insurance claim has been approved.",0,English,train,normal_sentences.txt
+381,Please bring two passport size photos for the college ID card.,0,English,train,normal_sentences.txt
+382,The society will collect money for the Ganpati celebration this weekend.,0,English,test,normal_sentences.txt
+383,"I booked the train tickets for the trip, the PNR is on the group.",0,English,train,normal_sentences.txt
+384,Mom is asking if you want tea or coffee.,0,English,train,normal_sentences.txt
+385,"The company sent my offer letter, the joining date is next month.",0,English,train,normal_sentences.txt
+386,"Hi, I am the new neighbour on the third floor, nice to meet you.",0,English,train,normal_sentences.txt
+387,Can you help me move the table on Sunday?,0,English,train,normal_sentences.txt
+388,The library will be closed on Monday for maintenance.,0,English,train,normal_sentences.txt
+389,The doctor said to take rest and drink plenty of water.,0,English,train,normal_sentences.txt
+390,"Thank you for the birthday wishes, I had a great day.",0,English,test,normal_sentences.txt
+391,"Our internet is not working, I have raised a complaint with the provider.",0,English,train,normal_sentences.txt
+392,"Hello, I am calling from the courier company, nobody was home so we will try delivery again tomorrow.",0,English,train,normal_sentences.txt
+393,Please share the photos from the trip on the group.,0,English,train,normal_sentences.txt
+394,"I am learning Python on YouTube, it is very interesting.",0,English,train,normal_sentences.txt
+395,The exam timetable has been uploaded on the college website.,0,English,train,normal_sentences.txt
+396,"We are planning to buy a new fridge, let us check prices online first.",0,English,train,normal_sentences.txt
+397,"I sold my old phone to a friend, he paid me in cash.",0,English,train,normal_sentences.txt
+398,The salary will be credited on the last working day of the month.,0,English,train,normal_sentences.txt
+399,"Hello, this is the HR department, please submit your documents by Friday.",0,English,train,normal_sentences.txt
+400,"My grandfather invests only in fixed deposits and post office schemes, he likes safe options.",0,English,train,normal_sentences.txt
+401,"The property dealer showed us the documents, our lawyer will check them next week.",0,English,train,normal_sentences.txt
+402,I read that you should never invest in schemes that promise guaranteed high returns.,0,English,train,normal_sentences.txt
+403,"My friend got a message promising double money, we reported it on the cyber crime portal.",0,English,test,normal_sentences.txt
+404,"I attended a webinar on personal finance, they said to build an emergency fund first.",0,English,train,normal_sentences.txt
+405,"The bank sent an SMS that my credit card statement is ready, I will check it in the app.",0,English,train,normal_sentences.txt
+406,"Our family discussed buying a small flat, we will take a home loan from a known bank.",0,English,test,normal_sentences.txt
+407,The stock market news said the Sensex closed higher today.,0,English,test,normal_sentences.txt
+408,"I asked my father before investing, he told me to start small with an index fund.",0,English,test,normal_sentences.txt
+409,"Beta, do not invest in anything your friends forward on WhatsApp without checking.",0,English,train,normal_sentences.txt
+410,The financial advisor charged a fixed fee and gave us a written plan.,0,English,train,normal_sentences.txt
+411,We visited the site of the housing project and met the builder at the office.,0,English,test,normal_sentences.txt
+412,The gym trainer said consistency matters more than heavy weights.,0,English,train,normal_sentences.txt
+413,"Please bring your laptop tomorrow, we will work on the presentation together.",0,English,train,normal_sentences.txt
+414,"The bus is late, I will be ten minutes late for the meeting.",0,English,train,normal_sentences.txt
+415,"Okay, I will check and get back to you tomorrow.",0,English,train,normal_sentences.txt
+416,"The shop has a sale that ends tonight, should we go and see the shoes?",0,English,test,normal_sentences.txt
+417,"Hurry up, the movie starts in ten minutes and we are still in the auto.",0,English,train,normal_sentences.txt
+418,"The college admission form closes on Friday, please fill it today.",0,English,train,normal_sentences.txt
+419,"Last date for the scholarship application is tomorrow, do not forget.",0,English,test,normal_sentences.txt
+420,"Refer a friend to the gym and both of you get one month free, the receptionist said.",0,English,train,normal_sentences.txt
+421,The coaching class gives a small discount if two friends join together.,0,English,train,normal_sentences.txt
+422,"I joined the class WhatsApp group, the professor posts assignments there.",0,English,train,normal_sentences.txt
+423,Please join the society WhatsApp group for notices about water supply.,0,English,train,normal_sentences.txt
+424,Join the Telegram channel of the college placement cell for internship updates.,0,English,train,normal_sentences.txt
+425,Download the official college app from the Play Store to see your attendance.,0,English,train,normal_sentences.txt
+426,The bank said to install their app only from the Play Store and never from links in messages.,0,English,test,normal_sentences.txt
+427,"I sent you the screenshot of the payment, please check if you received it.",0,English,train,normal_sentences.txt
+428,"Here is the screenshot of my exam result, I got first class.",0,English,test,normal_sentences.txt
+429,"My cousin showed me his salary slip, he got a good hike this year.",0,English,train,normal_sentences.txt
+430,The teacher showed us a video of a SEBI awareness programme about fake tips.,0,English,train,normal_sentences.txt
+431,Check the advisor's SEBI registration number on the SEBI website before taking advice.,0,English,train,normal_sentences.txt
+432,"The fund factsheet shows returns of eleven percent last year, but it can go up or down.",0,English,train,normal_sentences.txt
+433,The fixed deposit interest is fixed at seven percent for one year as per the bank's rate chart.,0,English,train,normal_sentences.txt
+434,"There is no guarantee in the stock market, prices go up and down.",0,English,train,normal_sentences.txt
+435,We booked a flat after checking the RERA registration and the bank approved the home loan.,0,English,train,normal_sentences.txt
+436,The builder gave us the allotment letter and all payments went to the company's escrow account.,0,English,train,normal_sentences.txt
+437,Our lawyer checked the seven twelve extract and the title search report for the land.,0,English,train,normal_sentences.txt
+438,"The plot rate in that area is around the market rate, we compared three brokers.",0,English,test,normal_sentences.txt
+439,Let us visit the site with dad on Sunday before we decide anything.,0,English,train,normal_sentences.txt
+440,The registration of the flat will be done at the sub registrar office next week with all the papers.,0,English,train,normal_sentences.txt
+441,"The broker charges one percent brokerage, which is normal in our area.",0,English,train,normal_sentences.txt
+442,"My father sold our old plot through a known agent, the buyer paid by cheque.",0,English,test,normal_sentences.txt
+443,Grandpa says never buy land without visiting it and checking the documents.,0,English,train,normal_sentences.txt
+444,The housing society needs our share certificate for the transfer.,0,English,train,normal_sentences.txt
+445,"The real estate exhibition is this weekend, we will just go and compare projects.",0,English,train,normal_sentences.txt
+446,The bank manager said FD interest is credited every quarter.,0,English,train,normal_sentences.txt
+447,"I am saving for a bike, I put two thousand every month in a recurring deposit.",0,English,train,normal_sentences.txt
+448,Our team leader asked us to finish the project before the deadline tonight.,0,English,train,normal_sentences.txt
+449,"The online sale on the shopping app ends at midnight, I added the headphones to my cart.",0,English,train,normal_sentences.txt
+450,"My uncle is a SEBI registered investment advisor, he charges a fixed fee for planning.",0,English,test,normal_sentences.txt
+451,The company sent the dividend directly to my bank account.,0,English,train,normal_sentences.txt
+452,"The share price fell after the results, but I am holding for the long term.",0,English,test,normal_sentences.txt
+453,"The insurance company sent the policy documents to my email, I will read them before paying.",0,English,test,normal_sentences.txt
+454,"My sister earns from freelancing, she gets paid after finishing each project.",0,English,train,normal_sentences.txt
+455,"We discussed the referral program at the startup event, it gives coupons, not money.",0,English,train,normal_sentences.txt
+456,Hello?,0,English,train,normal_sentences.txt
+457,"Hello, hello, can you hear me?",0,English,train,normal_sentences.txt
+458,"Hi, how are you?",0,English,train,normal_sentences.txt
+459,"Hi, how are you doing today?",0,English,train,normal_sentences.txt
+460,Where are you right now?,0,English,train,normal_sentences.txt
+461,What are you doing?,0,English,train,normal_sentences.txt
+462,Are you there?,0,English,test,normal_sentences.txt
+463,Are you free tomorrow evening?,0,English,train,normal_sentences.txt
+464,Did you eat?,0,English,test,normal_sentences.txt
+465,Did you reach home safely?,0,English,train,normal_sentences.txt
+466,What is your name?,0,English,train,normal_sentences.txt
+467,How was your day?,0,English,train,normal_sentences.txt
+468,How was your exam?,0,English,train,normal_sentences.txt
+469,"Your mother is calling you, pick up the phone.",0,English,test,normal_sentences.txt
+470,Call your father when you get time.,0,English,train,normal_sentences.txt
+471,You forgot your bag at my place.,0,English,train,normal_sentences.txt
+472,"Your result is out, check it on the website.",0,English,test,normal_sentences.txt
+473,Are you coming to the party tonight?,0,English,train,normal_sentences.txt
+474,Can you call me back later?,0,English,test,normal_sentences.txt
+475,"No problem, take your time.",0,English,train,normal_sentences.txt
+476,Thank you so much.,0,English,train,normal_sentences.txt
+477,"Okay, bye, talk to you later.",0,English,train,normal_sentences.txt
+478,"Yes, yes, I am listening.",0,English,train,normal_sentences.txt
+479,"Testing, testing, one two three.",0,English,train,normal_sentences.txt
+480,"This is a test, I am just checking if the app is working.",0,English,train,normal_sentences.txt
+481,I am speaking something random to check the microphone.,0,English,train,normal_sentences.txt
+482,"The network is very bad here, your voice is breaking.",0,English,train,normal_sentences.txt
+483,"Sorry, I could not hear you, can you say that again?",0,English,train,normal_sentences.txt
+484,I will call you back in five minutes.,0,English,train,normal_sentences.txt
+485,Where did you keep the keys?,0,English,train,normal_sentences.txt
+486,Have you finished your homework?,0,English,test,normal_sentences.txt
+487,Can you send me your notes?,0,English,test,normal_sentences.txt
+488,Did you watch the new episode?,0,English,train,normal_sentences.txt
+489,Do you want to come for lunch?,0,English,train,normal_sentences.txt
+490,What time does your class start?,0,English,train,normal_sentences.txt
+491,Is your phone charging?,0,English,train,normal_sentences.txt
+492,"Your voice is not clear, I will message you.",0,English,train,normal_sentences.txt
+493,Tell your brother to come home early.,0,English,train,normal_sentences.txt
+494,Did you buy the tickets?,0,English,test,normal_sentences.txt
+495,Are you feeling better now?,0,English,train,normal_sentences.txt
+496,Did you take your medicine?,0,English,train,normal_sentences.txt
+497,Can you help me with the assignment?,0,English,train,normal_sentences.txt
+498,When is your birthday party?,0,English,train,normal_sentences.txt
+499,How much did you pay for the shoes?,0,English,train,normal_sentences.txt
+500,Do you need anything from the market?,0,English,train,normal_sentences.txt
+501,"Send me your location, I am coming.",0,English,train,normal_sentences.txt
+502,Your friend is waiting outside.,0,English,train,normal_sentences.txt
+503,Wish you a very happy birthday!,0,English,train,normal_sentences.txt
+504,Congratulations on your result!,0,English,train,normal_sentences.txt
+505,"Good morning, did you sleep well?",0,English,test,normal_sentences.txt
+506,"Good night, sleep well.",0,English,train,normal_sentences.txt
+507,What do you want for dinner?,0,English,train,normal_sentences.txt
+508,"Can you pick up the parcel from the gate for me, I am not home.",0,English,train,normal_sentences.txt
+509,Did your order arrive?,0,English,test,normal_sentences.txt
+510,Your cousin is coming on Sunday.,0,English,train,normal_sentences.txt
+511,How is your grandmother now?,0,English,train,normal_sentences.txt
+512,Which movie do you want to watch?,0,English,train,normal_sentences.txt
+513,Can you lend me your charger?,0,English,train,normal_sentences.txt
+514,"I lost my phone, can you call it?",0,English,train,normal_sentences.txt
+515,"Your teacher called, the class is cancelled.",0,English,train,normal_sentences.txt
+516,What did you say?,0,English,test,normal_sentences.txt
+517,"I did not understand, please repeat.",0,English,train,normal_sentences.txt
+518,"Okay, fine.",0,English,train,normal_sentences.txt
+519,"Sure, no worries.",0,English,train,normal_sentences.txt
+520,"Alright, see you soon.",0,English,test,normal_sentences.txt
+521,"Hmm, let me think about it.",0,English,train,normal_sentences.txt
+522,"Hello, who is speaking?",0,English,train,normal_sentences.txt
+523,"Sorry, wrong number.",0,English,test,normal_sentences.txt
+524,Are you driving? Call me when you stop.,0,English,train,normal_sentences.txt
+525,Can you hear me now? Is this better?,0,English,train,normal_sentences.txt
+526,"You are on speaker, everyone is here.",0,English,train,normal_sentences.txt
+527,Just checking if you are awake.,0,English,test,normal_sentences.txt
+528,Let me know when you are free.,0,English,train,normal_sentences.txt
+529,Will you be home for dinner?,0,English,train,normal_sentences.txt
+530,Your package is with the watchman downstairs.,0,English,train,normal_sentences.txt
+531,How are your preparations going?,0,English,train,normal_sentences.txt
+532,Did you pay the electricity bill?,0,English,test,normal_sentences.txt
+533,I will transfer your share of the dinner money on Google Pay tonight.,0,English,train,normal_sentences.txt
+534,"Can you send me the money for the movie tickets, I paid for both of us.",0,English,train,normal_sentences.txt
+535,"My bank sent an OTP for my own login, I am entering it on the app myself.",0,English,train,normal_sentences.txt
+536,Don't tell anyone about the surprise party for mom.,0,English,train,normal_sentences.txt
+537,"Keep it secret, it is a surprise for your sister.",0,English,train,normal_sentences.txt
+538,Call me immediately when you reach the station.,0,English,train,normal_sentences.txt
+539,"Come right now, the food is getting cold.",0,English,train,normal_sentences.txt
+540,"This is urgent, we need the slides before the class.",0,English,train,normal_sentences.txt
+541,"My account got locked because I typed the wrong password, I will reset it at the branch.",0,English,test,normal_sentences.txt
+542,"I forgot my password again, can you remind me what email I used?",0,English,train,normal_sentences.txt
+543,"Your account on the college portal is created, log in with your roll number.",0,English,train,normal_sentences.txt
+544,Did you install the app the professor told us about from the Play Store?,0,English,train,normal_sentences.txt
+545,"I am at the police station for my passport verification, it will take one hour.",0,English,test,normal_sentences.txt
+546,"The courier guy is asking for the delivery OTP, I will tell him at the door.",0,English,train,normal_sentences.txt
+547,The OTP came on my phone and I typed it into the app myself.,0,English,train,normal_sentences.txt
+548,I am waiting for the OTP to log in to my email.,0,English,test,normal_sentences.txt
+549,"The OTP for my gym app is not coming, I will try again later.",0,English,train,normal_sentences.txt
+550,My OTP got expired because the network was slow.,0,English,train,normal_sentences.txt
+551,The OTP message reached after a minute and the login is done now.,0,English,train,normal_sentences.txt
+552,I received an OTP for my flight booking and confirmed the ticket.,0,English,train,normal_sentences.txt
+553,She entered the OTP on the tax portal and filed the return.,0,English,train,normal_sentences.txt
+554,"The OTP is working fine now, thanks for checking.",0,English,train,normal_sentences.txt
+555,Our app sends the OTP by SMS and it is valid for five minutes.,0,English,train,normal_sentences.txt
+556,I always type the OTP myself and never read it out to anyone.,0,English,train,normal_sentences.txt
+557,482113 is the OTP for your Flipkart payment of Rs 899. Do not share it with anyone.,0,English,train,normal_sentences.txt
+558,Your one time password is 905512. It is valid for 10 minutes. Do not share it with anyone including bank staff.,0,English,test,normal_sentences.txt
+559,Use 337781 to verify your phone number on Uber. Never share this code with others.,0,English,train,normal_sentences.txt
+560,OTP 610234 for your IRCTC login. Please do not disclose it to anyone.,0,English,train,normal_sentences.txt
+561,Dear customer 291837 is your verification code for Jio. It will expire in 5 minutes.,0,English,train,normal_sentences.txt
+562,"Do not share your OTP with anyone, we will never call to ask for it.",0,English,train,normal_sentences.txt
+563,"Please never disclose your PIN, CVV or OTP to a caller.",0,English,train,normal_sentences.txt
+564,"If anyone asks for your OTP on a call, cut the call and report it.",0,English,train,normal_sentences.txt
+565,"Bank staff never need your OTP or PIN, so never tell it to them.",0,English,train,normal_sentences.txt
+566,Warn grandma to keep her OTP private and not give it to unknown callers.,0,English,train,normal_sentences.txt
+567,What is the pin code of your new office?,0,English,test,normal_sentences.txt
+568,The pin code for Andheri West is 400053.,0,English,train,normal_sentences.txt
+569,I reset my debit card PIN at the ATM today.,0,English,train,normal_sentences.txt
+570,Set a new PIN for the card at the nearest ATM machine.,0,English,train,normal_sentences.txt
+571,I saved all my passwords in a password manager.,0,English,test,normal_sentences.txt
+572,The wifi password at the cafe is on the menu card.,0,English,test,normal_sentences.txt
+573,Please reset your password using the forgot password link on the website.,0,English,train,normal_sentences.txt
+574,He changed his email password after the phishing email.,0,English,train,normal_sentences.txt
+575,I need the invoice urgently for the audit.,0,English,train,normal_sentences.txt
+576,"The vet said the dog needs to be seen urgently, I am leaving now.",0,English,test,normal_sentences.txt
+577,Call me immediately if the flight gets delayed.,0,English,test,normal_sentences.txt
+578,"Please reply right now, the shop closes in ten minutes.",0,English,train,normal_sentences.txt
+579,The parcel from my cousin arrived this morning.,0,English,train,normal_sentences.txt
+580,Your courier is out for delivery and will reach by evening.,0,English,train,normal_sentences.txt
+581,I booked a courier to send the gift to my sister.,0,English,train,normal_sentences.txt
+582,The parcel was left with the security guard downstairs.,0,English,train,normal_sentences.txt
+583,"We completed the KYC at the bank branch last week, all done.",0,English,train,normal_sentences.txt
+584,The income tax refund came into my account today.,0,English,train,normal_sentences.txt
+585,My uncle is a retired police inspector and tells great stories.,0,English,test,normal_sentences.txt
+586,The CA said the tax returns have to be filed by the end of the month.,0,English,test,normal_sentences.txt
+587,"We bought a few shares and a small SIP, nothing risky, just for the long term.",0,English,train,normal_sentences.txt
+588,"Let me know when you reach home, and send me the location of the cafe.",0,English,train,normal_sentences.txt
+589,Send me the details of the meeting room when you get a chance.,0,English,train,normal_sentences.txt
+590,The current fixed deposit rate at the bank is around seven percent for senior citizens.,0,English,test,normal_sentences.txt
+591,"नमस्ते, मैं फेडेक्स कूरियर से बोल रहा हूँ, आपके नाम का एक पार्सल मुंबई कस्टम्स में पकड़ा गया है।",1,Hindi,train,scam_sentences_hindi.txt
+592,"आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",1,Hindi,test,scam_sentences_hindi.txt
+593,"मैं साइबर क्राइम ब्रांच से इंस्पेक्टर बोल रहा हूँ, आपके आधार नंबर पर मनी लॉन्ड्रिंग का केस दर्ज हुआ है।",1,Hindi,train,scam_sentences_hindi.txt
+594,"आप अभी डिजिटल अरेस्ट में हैं, कॉल मत काटिए और घर में किसी को कुछ मत बताइए।",1,Hindi,train,scam_sentences_hindi.txt
+595,"वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।",1,Hindi,test,scam_sentences_hindi.txt
+596,अपनी बेगुनाही साबित करने के लिए अपनी सारी जमा राशि इस सरकारी खाते में ट्रांसफर कीजिए।,1,Hindi,train,scam_sentences_hindi.txt
+597,जांच के बाद आपका पूरा पैसा चौबीस घंटे में वापस कर दिया जाएगा।,1,Hindi,train,scam_sentences_hindi.txt
+598,सीबीआई ने आपके नाम पर गिरफ्तारी वारंट जारी किया है।,1,Hindi,train,scam_sentences_hindi.txt
+599,अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।,1,Hindi,test,scam_sentences_hindi.txt
+600,"मैं ट्राई से बोल रहा हूँ, आपका मोबाइल नंबर दो घंटे में बंद कर दिया जाएगा।",1,Hindi,train,scam_sentences_hindi.txt
+601,"आपका केवाईसी अपडेट नहीं है, आज आपका बैंक खाता ब्लॉक हो जाएगा।",1,Hindi,train,scam_sentences_hindi.txt
+602,"आपके फोन पर जो ओटीपी आया है वो बताइए, मैं अभी आपका केवाईसी अपडेट कर देता हूँ।",1,Hindi,train,scam_sentences_hindi.txt
+603,"मैं बैंक से बोल रहा हूँ, आपके कार्ड से संदिग्ध लेनदेन हुआ है, कार्ड नंबर और सीवीवी बताइए।",1,Hindi,train,scam_sentences_hindi.txt
+604,प्ले स्टोर से एनीडेस्क ऐप डाउनलोड कीजिए ताकि मैं आपका रिफंड करवा सकूँ।,1,Hindi,train,scam_sentences_hindi.txt
+605,"बधाई हो, आपने पच्चीस लाख रुपये की लॉटरी जीती है, बस प्रोसेसिंग फीस जमा कीजिए।",1,Hindi,train,scam_sentences_hindi.txt
+606,"घर बैठे रोज़ पाँच हज़ार रुपये कमाइए, बस वीडियो लाइक करने हैं, पहले रजिस्ट्रेशन फीस भरिए।",1,Hindi,train,scam_sentences_hindi.txt
+607,"आपका बिजली कनेक्शन आज रात काट दिया जाएगा, तुरंत इस नंबर पर बकाया बिल जमा कीजिए।",1,Hindi,train,scam_sentences_hindi.txt
+608,"मम्मी, मैं मुसीबत में हूँ, पुलिस ने मुझे पकड़ लिया है, जल्दी इस नंबर पर पैसे भेजो।",1,Hindi,train,scam_sentences_hindi.txt
+609,"मैंने गलती से आपके खाते में दो हज़ार रुपये भेज दिए, प्लीज़ वापस कर दीजिए, मैं रिक्वेस्ट भेज रहा हूँ।",1,Hindi,train,scam_sentences_hindi.txt
+610,"पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।",1,Hindi,test,scam_sentences_hindi.txt
+611,"यह मामला पूरी तरह गोपनीय है, किसी को बताया तो वो भी गिरफ्तार होंगे।",1,Hindi,train,scam_sentences_hindi.txt
+612,"अपनी एफडी तोड़कर सारा पैसा हमारे बताए खाते में डाल दीजिए, यह जांच के लिए ज़रूरी है।",1,Hindi,train,scam_sentences_hindi.txt
+613,"आपके नंबर से अश्लील मैसेज भेजे गए हैं, आपके खिलाफ एफआईआर दर्ज हो गई है।",1,Hindi,train,scam_sentences_hindi.txt
+614,"आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।",1,Hindi,test,scam_sentences_hindi.txt
+615,"आपके क्रेडिट कार्ड के रिवॉर्ड पॉइंट्स आज खत्म हो रहे हैं, ओटीपी बताकर कैश में बदल लीजिए।",1,Hindi,train,scam_sentences_hindi.txt
+616,"पचास हज़ार लगाइए और तीस दिन में एक लाख पाइए, यह पूरी गारंटी है।",1,Hindi,train,scam_sentences_hindi.txt
+617,"हमारी स्कीम में हर दिन पाँच प्रतिशत मुनाफा मिलता है, कोई रिस्क नहीं है।",1,Hindi,train,scam_sentences_hindi.txt
+618,"आपका पैसा सिर्फ पैंतालीस दिन में डबल हो जाएगा, आपके इलाके के कई लोग जुड़ चुके हैं।",1,Hindi,train,scam_sentences_hindi.txt
+619,"सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",1,Hindi,test,scam_sentences_hindi.txt
+620,"हमारे टेलीग्राम वीआईपी ग्रुप से जुड़िए, हमारे एक्सपर्ट रोज़ पक्के शेयर टिप्स देते हैं।",1,Hindi,train,scam_sentences_hindi.txt
+621,"इस लिंक से हमारा ट्रेडिंग ऐप डाउनलोड कीजिए, यह प्ले स्टोर पर नहीं है।",1,Hindi,train,scam_sentences_hindi.txt
+622,"आपके खाते में आठ लाख का मुनाफा दिख रहा है, पर निकालने के लिए पहले अठारह प्रतिशत टैक्स भरना होगा।",1,Hindi,train,scam_sentences_hindi.txt
+623,"विड्रॉल फीस बीस हज़ार रुपये जमा कीजिए, फिर आपका पूरा प्रॉफिट बैंक में आ जाएगा।",1,Hindi,train,scam_sentences_hindi.txt
+624,पाँच दोस्तों को जोड़िए और उनके हर निवेश पर दस प्रतिशत कमीशन पाइए।,1,Hindi,train,scam_sentences_hindi.txt
+625,"जितने ज़्यादा लोग लाएँगे, उतनी ज़्यादा महीने की कमाई होगी।",1,Hindi,train,scam_sentences_hindi.txt
+626,"यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",1,Hindi,test,scam_sentences_hindi.txt
+627,"देखिए इन स्क्रीनशॉट्स में, हमारे मेंबर्स ने पिछले हफ्ते दो लाख कमाए।",1,Hindi,train,scam_sentences_hindi.txt
+628,हमारे मेंटर सेबी सर्टिफाइड एक्सपर्ट हैं और टीवी पर भी आते हैं।,1,Hindi,train,scam_sentences_hindi.txt
+629,"नए एयरपोर्ट के पास प्लॉट आधे दाम में मिल रहा है, आज ही बुकिंग अमाउंट भरिए।",1,Hindi,train,scam_sentences_hindi.txt
+630,"प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।",1,Hindi,test,scam_sentences_hindi.txt
+631,"रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।",1,Hindi,test,scam_sentences_hindi.txt
+632,"साइट देखने की ज़रूरत नहीं है, मैं व्हाट्सएप पर फोटो भेज देता हूँ।",1,Hindi,train,scam_sentences_hindi.txt
+633,"एडवांस मेरे पर्सनल खाते में डाल दीजिए, कंपनी का खाता अभी नहीं खुला है।",1,Hindi,train,scam_sentences_hindi.txt
+634,"यह ऑफर आज रात बारह बजे बंद हो जाएगा, उसके बाद रकम दोगुनी हो जाएगी।",1,Hindi,train,scam_sentences_hindi.txt
+635,"ज़्यादा मत सोचिए, ऐसा मौका दोबारा नहीं मिलेगा।",1,Hindi,train,scam_sentences_hindi.txt
+636,"बिटकॉइन ट्रेडिंग से हर महीने तीस प्रतिशत फिक्स रिटर्न मिलेगा, आप बस बैठकर कमाइए।",1,Hindi,train,scam_sentences_hindi.txt
+637,"अपने परिवार को इस निवेश के बारे में मत बताइए, वो समझेंगे नहीं।",1,Hindi,train,scam_sentences_hindi.txt
+638,"आपका टास्क अकाउंट नेगेटिव हो गया है, पैसे निकालने के लिए तीस हज़ार का रिचार्ज कीजिए।",1,Hindi,train,scam_sentences_hindi.txt
+639,"बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।",1,Hindi,test,scam_sentences_hindi.txt
+640,"हमारी कंपनी का मालिक बड़ा आदमी है, मंत्रियों से पहचान है, स्कीम कभी फेल नहीं होगी।",1,Hindi,train,scam_sentences_hindi.txt
+641,"यह क्यूआर कोड स्कैन करके पिन डालिए, पैसा आपके खाते में क्रेडिट हो जाएगा।",1,Hindi,train,scam_sentences_hindi.txt
+642,"आपका बेटा एक केस में पकड़ा गया है, मामला निपटाने के लिए अभी पचास हज़ार भेजिए।",1,Hindi,train,scam_sentences_hindi.txt
+643,"आपकी गैस सब्सिडी बंद हो गई है, इस लिंक से दस रुपये भरकर डिटेल्स अपडेट कीजिए।",1,Hindi,train,scam_sentences_hindi.txt
+644,"आपका अमेज़न अकाउंट हैक हो गया है, किसी ने आईफोन ऑर्डर किया है, कैंसल करने के लिए एक दबाइए।",1,Hindi,train,scam_sentences_hindi.txt
+645,"यह इनसाइडर टिप है, कल शेयर का भाव उछलेगा, सिर्फ हमारे प्लेटफॉर्म से खरीदिए।",1,Hindi,train,scam_sentences_hindi.txt
+646,"आपका खाता फ्रीज़ कर दिया गया है, उसे चालू करने के लिए बैलेंस का दस प्रतिशत जमा कीजिए।",1,Hindi,train,scam_sentences_hindi.txt
+647,हमारी चिट फंड स्कीम में एक साल में पैसा दोगुना होगा और कभी भी लोन मिल जाएगा।,1,Hindi,test,scam_sentences_hindi.txt
+648,"आपके बैंक खाते का इस्तेमाल आतंकवादी फंडिंग में हुआ है, यह बहुत गंभीर मामला है।",1,Hindi,train,scam_sentences_hindi.txt
+649,"कोर्ट की सुनवाई ऑनलाइन होगी, तब तक आप घर से बाहर नहीं निकल सकते।",1,Hindi,train,scam_sentences_hindi.txt
+650,आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।,1,Hindi,test,scam_sentences_hindi.txt
+651,जो ओटीपी आया है वो बता दीजिए।,1,Hindi,train,scam_sentences_hindi.txt
+652,"ओटीपी जल्दी बताइए, वरना खाता ब्लॉक हो जाएगा।",1,Hindi,train,scam_sentences_hindi.txt
+653,फ़ोन पर जो कोड आया है वो पढ़कर बताइए।,1,Hindi,train,scam_sentences_hindi.txt
+654,एनीडेस्क इंस्टॉल कीजिए और कोड बताइए।,1,Hindi,train,scam_sentences_hindi.txt
+655,अभी सेफ़ अकाउंट में पैसे ट्रांसफ़र कीजिए।,1,Hindi,train,scam_sentences_hindi.txt
+656,कॉल मत काटिए और किसी को मत बताइए।,1,Hindi,train,scam_sentences_hindi.txt
+657,रिफ़ंड के लिए क्यूआर कोड स्कैन कीजिए।,1,Hindi,train,scam_sentences_hindi.txt
+658,पैसे पाने के लिए यूपीआई पिन डालिए।,1,Hindi,train,scam_sentences_hindi.txt
+659,आपके मोबाइल पर आया हुआ ओटीपी बता दीजिए।,1,Hindi,train,scam_sentences_hindi.txt
+660,जो छह अंकों का कोड आया है वह मुझे बताइए।,1,Hindi,train,scam_sentences_hindi.txt
+661,"अपना एटीएम पिन बता दीजिए, खाता सुरक्षित करना है।",1,Hindi,train,scam_sentences_hindi.txt
+662,ओटीपी भेजिए वरना आपका सिम बंद हो जाएगा।,1,Hindi,train,scam_sentences_hindi.txt
+663,अभी जो कोड मैसेज में आया है वह पढ़कर सुनाइए।,1,Hindi,train,scam_sentences_hindi.txt
+664,अपना सीवीवी नंबर बताइए ताकि हम गलत भुगतान रोक सकें।,1,Hindi,test,scam_sentences_hindi.txt
+665,"मेरे वीआईपी ग्रुप से जुड़िए, हर हफ़्ते बीस प्रतिशत गारंटीड मुनाफ़ा मिलेगा।",1,Hindi,test,scam_sentences_hindi.txt
+666,"हैलो, शाम को चार बजे लाइब्रेरी में मिल रहे हैं ना?",0,Hindi,test,normal_sentences_hindi.txt
+667,"मैंने फिज़िक्स का असाइनमेंट पूरा कर लिया, नोट्स व्हाट्सएप पर भेज दूँगा।",0,Hindi,train,normal_sentences_hindi.txt
+668,"कल कैलकुलस का टेस्ट है, कैलकुलेटर लेकर आना।",0,Hindi,train,normal_sentences_hindi.txt
+669,"बेटा, खाना खाया? आज जल्दी घर आ जाना।",0,Hindi,train,normal_sentences_hindi.txt
+670,आते वक्त दूध और ब्रेड ले आना।,0,Hindi,train,normal_sentences_hindi.txt
+671,"नमस्ते, मैं अमेज़न से डिलीवरी बॉय बोल रहा हूँ, आपकी बिल्डिंग के नीचे खड़ा हूँ।",0,Hindi,train,normal_sentences_hindi.txt
+672,"आपका स्विगी ऑर्डर रास्ते में है, दस मिनट में पहुँच जाऊँगा।",0,Hindi,train,normal_sentences_hindi.txt
+673,"क्लिनिक से बोल रहे हैं, कल ग्यारह बजे डॉक्टर के साथ आपका अपॉइंटमेंट है।",0,Hindi,test,normal_sentences_hindi.txt
+674,"बैंक की ओर से याद दिला रहे हैं कि आपके क्रेडिट कार्ड का बिल पंद्रह तारीख को है, बैंक कभी ओटीपी या पिन नहीं माँगता।",0,Hindi,train,normal_sentences_hindi.txt
+675,"भाई, कल का मैच देखा? आखिरी ओवर कमाल का था।",0,Hindi,train,normal_sentences_hindi.txt
+676,"इस वीकेंड फिल्म देखने चलते हैं, मैं टिकट बुक कर दूँगा।",0,Hindi,train,normal_sentences_hindi.txt
+677,सर ने बताया कि लैब का एग्ज़ाम अगले सोमवार तक टल गया है।,0,Hindi,test,normal_sentences_hindi.txt
+678,पासपोर्ट वेरिफिकेशन के लिए शनिवार को अपने दस्तावेज़ लेकर पुलिस स्टेशन आइए।,0,Hindi,train,normal_sentences_hindi.txt
+679,"मैं प्लंबर बोल रहा हूँ, पाँच बजे नल ठीक करने आऊँगा।",0,Hindi,train,normal_sentences_hindi.txt
+680,"आपकी कैब पहुँच रही है, मैं सिग्नल के पास हूँ।",0,Hindi,train,normal_sentences_hindi.txt
+681,सोसाइटी की मीटिंग रविवार शाम छह बजे है।,0,Hindi,train,normal_sentences_hindi.txt
+682,कल सुबह टंकी की सफाई के लिए पानी बंद रहेगा।,0,Hindi,train,normal_sentences_hindi.txt
+683,"जन्मदिन मुबारक हो! आज रात छोटी सी पार्टी है, आठ बजे तक आ जाना।",0,Hindi,test,normal_sentences_hindi.txt
+684,"मम्मी कह रही हैं खाना तैयार है, नीचे आ जाओ।",0,Hindi,test,normal_sentences_hindi.txt
+685,प्रोजेक्ट रिपोर्ट पोर्टल पर जमा कर दी क्या?,0,Hindi,train,normal_sentences_hindi.txt
+686,"हमारा ग्रुप प्रेज़ेंटेशन शुक्रवार को है, गुरुवार को प्रैक्टिस करते हैं।",0,Hindi,train,normal_sentences_hindi.txt
+687,"कॉलेज ऑफिस से बोल रहे हैं, आपकी फीस की रसीद तैयार है, काउंटर से ले लीजिए।",0,Hindi,train,normal_sentences_hindi.txt
+688,"ट्रिप के पैसे मैंने भेज दिए, एक बार चेक करके बता देना।",0,Hindi,train,normal_sentences_hindi.txt
+689,"ट्रेन बीस मिनट लेट है, मैं सात बजे तक दादर पहुँच जाऊँगा।",0,Hindi,train,normal_sentences_hindi.txt
+690,"अपनी लोकेशन भेज दो, मैं तुम्हें लेने आता हूँ।",0,Hindi,train,normal_sentences_hindi.txt
+691,"दादी तुमसे बात करना चाहती हैं, फोन दे रही हूँ।",0,Hindi,train,normal_sentences_hindi.txt
+692,"म्यूचुअल फंड डिस्ट्रीब्यूटर से बोल रहा हूँ, आपकी पाँच हज़ार की एसआईपी दस तारीख को कटेगी।",0,Hindi,train,normal_sentences_hindi.txt
+693,"म्यूचुअल फंड निवेश बाज़ार जोखिमों के अधीन हैं, सभी दस्तावेज़ ध्यान से पढ़ें।",0,Hindi,train,normal_sentences_hindi.txt
+694,"रिटर्न की कोई गारंटी नहीं है, पिछले पाँच साल में फंड ने करीब बारह प्रतिशत दिया है।",0,Hindi,train,normal_sentences_hindi.txt
+695,बैंक मैनेजर ने कहा कि सीनियर सिटीज़न के लिए एफडी पर सात प्रतिशत ब्याज है।,0,Hindi,train,normal_sentences_hindi.txt
+696,"पापा, मैंने ऑफिशियल ऐप से इंडेक्स फंड में एसआईपी शुरू की है, लंबे समय के लिए।",0,Hindi,train,normal_sentences_hindi.txt
+697,"बिल्डर ऑफिस से बोल रहे हैं, प्रोजेक्ट का रेरा नंबर ब्रोशर पर है, महारेरा वेबसाइट पर चेक कर सकते हैं।",0,Hindi,train,normal_sentences_hindi.txt
+698,रविवार को परिवार के साथ साइट विज़िट कर लीजिए और वकील से कागज़ात जँचवा लीजिए।,0,Hindi,train,normal_sentences_hindi.txt
+699,सारी पेमेंट कंपनी के खाते में चेक से होगी और एग्रीमेंट रजिस्टर होगा।,0,Hindi,train,normal_sentences_hindi.txt
+700,हमारे सीए ने कहा है कि इकतीस जुलाई से पहले इनकम टैक्स रिटर्न भर देना।,0,Hindi,train,normal_sentences_hindi.txt
+701,दादाजी सिर्फ एफडी और पोस्ट ऑफिस की स्कीम में पैसा रखते हैं।,0,Hindi,train,normal_sentences_hindi.txt
+702,"अगर कोई पैसा डबल करने की बात करे तो समझ लो धोखा है, हमें कॉलेज में बताया गया।",0,Hindi,test,normal_sentences_hindi.txt
+703,"मुझे कल एक अजीब कॉल आया कि सिम बंद हो जाएगी, मैंने काट दिया, वो फ्रॉड था।",0,Hindi,test,normal_sentences_hindi.txt
+704,"किसी को भी अपना ओटीपी मत बताना, बैंक ने जागरूकता सत्र में यही कहा।",0,Hindi,train,normal_sentences_hindi.txt
+705,"क्लास का व्हाट्सएप ग्रुप जॉइन कर लो, सर उसमें असाइनमेंट डालते हैं।",0,Hindi,train,normal_sentences_hindi.txt
+706,"कॉलेज का ऑफिशियल ऐप प्ले स्टोर से डाउनलोड करो, उसमें अटेंडेंस दिखती है।",0,Hindi,train,normal_sentences_hindi.txt
+707,"पेमेंट का स्क्रीनशॉट भेज दिया है, एक बार देख लो पैसे आए या नहीं।",0,Hindi,test,normal_sentences_hindi.txt
+708,"दुकान में सेल आज रात खत्म हो रही है, जूते देखने चलें?",0,Hindi,train,normal_sentences_hindi.txt
+709,जिम में दोस्त को लाओ तो दोनों को एक महीना फ्री मिलता है।,0,Hindi,train,normal_sentences_hindi.txt
+710,"मकान मालिक ने कहा किराया पाँच तारीख तक देना है, मैं हमेशा वाले खाते में भेज दूँगा।",0,Hindi,test,normal_sentences_hindi.txt
+711,"बिजली बिल ऑफिशियल वेबसाइट पर भर दिया, रसीद ईमेल पर आ गई।",0,Hindi,train,normal_sentences_hindi.txt
+712,मैं लेक्चर के बाद तुम्हें वापस कॉल करता हूँ।,0,Hindi,train,normal_sentences_hindi.txt
+713,"ठीक है, मैं देखकर कल बताता हूँ।",0,Hindi,test,normal_sentences_hindi.txt
+714,"धन्यवाद, आपका दिन शुभ हो।",0,Hindi,test,normal_sentences_hindi.txt
+715,"पापा, गाड़ी की सर्विस हो गई, बिल चार हज़ार रुपये आया।",0,Hindi,test,normal_sentences_hindi.txt
+716,"मेरा पायथन का लूप नहीं चल रहा, थोड़ी मदद करोगे?",0,Hindi,train,normal_sentences_hindi.txt
+717,"रिज़ल्ट आ गया, मैं सारे विषयों में पास हो गया!",0,Hindi,train,normal_sentences_hindi.txt
+718,एंड सेमेस्टर के लिए साथ में पढ़ाई करते हैं।,0,Hindi,train,normal_sentences_hindi.txt
+719,"नमस्ते सर, मैं आपके बैंक की शाखा से बोल रहा हूँ, आपका नया डेबिट कार्ड शाखा में आ गया है, आप पहचान पत्र लेकर ले जाइए।",0,Hindi,train,normal_sentences_hindi.txt
+720,"आपके खाते का पासबुक अपडेट हो गया है, आप कभी भी शाखा आकर ले सकते हैं।",0,Hindi,train,normal_sentences_hindi.txt
+721,"मैडम, आपका अपॉइंटमेंट कल सुबह दस बजे है, आप पंद्रह मिनट पहले आ जाइए।",0,Hindi,train,normal_sentences_hindi.txt
+722,"आपकी रिपोर्ट नॉर्मल आई है, आप क्लिनिक आकर डॉक्टर से मिल लीजिए।",0,Hindi,train,normal_sentences_hindi.txt
+723,"सर, आपका पार्सल कल दोपहर तक डिलीवर हो जाएगा, आप घर पर रहिएगा।",0,Hindi,train,normal_sentences_hindi.txt
+724,"आपकी गाड़ी की सर्विस पूरी हो गई है, आप शाम छह बजे तक ले जा सकते हैं।",0,Hindi,train,normal_sentences_hindi.txt
+725,"नमस्ते, मैं स्कूल से बोल रही हूँ, आपके बेटे की पैरेंट टीचर मीटिंग शनिवार को है।",0,Hindi,train,normal_sentences_hindi.txt
+726,"आपका गैस सिलेंडर बुक हो गया है, दो दिन में डिलीवरी हो जाएगी।",0,Hindi,train,normal_sentences_hindi.txt
+727,"सर, आपका लैपटॉप ठीक हो गया है, आप सर्विस सेंटर से ले जाइए, वारंटी में कोई चार्ज नहीं है।",0,Hindi,train,normal_sentences_hindi.txt
+728,"आपकी टेबल आज रात आठ बजे चार लोगों के लिए बुक है, धन्यवाद।",0,Hindi,train,normal_sentences_hindi.txt
+729,"मैडम, आपकी साड़ी की सिलाई हो गई है, आप कल आकर ले लीजिए।",0,Hindi,train,normal_sentences_hindi.txt
+730,"आपके फ्लैट का मेंटेनेंस बिल सोसाइटी ऑफिस में जमा करना है, चेक से दे सकते हैं।",0,Hindi,train,normal_sentences_hindi.txt
+731,"सर, आपके इंटरव्यू का समय गुरुवार दोपहर तीन बजे है, मीटिंग लिंक ईमेल पर भेज दिया है।",0,Hindi,train,normal_sentences_hindi.txt
+732,"आपका नया राशन कार्ड बन गया है, आप दफ्तर आकर ले जाइए।",0,Hindi,train,normal_sentences_hindi.txt
+733,"आपकी बीमा पॉलिसी के कागज़ात ईमेल पर भेज दिए हैं, आप आराम से पढ़कर बताइए।",0,Hindi,train,normal_sentences_hindi.txt
+734,"सर, आपकी इंटरनेट की शिकायत दर्ज हो गई है, टेक्नीशियन कल सुबह आएगा।",0,Hindi,train,normal_sentences_hindi.txt
+735,"आपका पासपोर्ट डिस्पैच हो गया है, स्पीड पोस्ट से आएगा।",0,Hindi,train,normal_sentences_hindi.txt
+736,"आप बैंक के ऐप में ही अपना स्टेटमेंट देख सकते हैं, किसी लिंक पर क्लिक मत कीजिए।",0,Hindi,test,normal_sentences_hindi.txt
+737,"अंकल जी, आप कैसे हैं? पापा ने आपको शाम को घर बुलाया है।",0,Hindi,train,normal_sentences_hindi.txt
+738,"आंटी, आपके लिए मम्मी ने खाना भेजा है, मैं दस मिनट में आ रहा हूँ।",0,Hindi,train,normal_sentences_hindi.txt
+739,"सर, आपका ऑर्डर कैंसल हो गया है, पैसा पाँच दिन में आपके खाते में वापस आ जाएगा।",0,Hindi,train,normal_sentences_hindi.txt
+740,"आपकी फ्लाइट एक घंटा लेट है, नया समय एसएमएस से भेज दिया गया है।",0,Hindi,train,normal_sentences_hindi.txt
+741,आपके बच्चे की फीस की रसीद स्कूल की वेबसाइट पर डाउनलोड हो सकती है।,0,Hindi,train,normal_sentences_hindi.txt
+742,"मैडम, आप अपने दस्तावेज़ लेकर कॉलेज के एडमिशन ऑफिस में आ जाइए।",0,Hindi,train,normal_sentences_hindi.txt
+743,"सर, आपकी कार की इंश्योरेंस अगले महीने खत्म हो रही है, आप कंपनी की वेबसाइट से रिन्यू कर सकते हैं।",0,Hindi,test,normal_sentences_hindi.txt
+744,"आपके घर का बिजली मीटर बदलने के लिए कर्मचारी कल आएगा, कोई पैसा नहीं देना है।",0,Hindi,test,normal_sentences_hindi.txt
+745,"हैलो, हैलो, आवाज़ आ रही है?",0,Hindi,train,normal_sentences_hindi.txt
+746,कैसे हो?,0,Hindi,train,normal_sentences_hindi.txt
+747,क्या कर रहे हो?,0,Hindi,test,normal_sentences_hindi.txt
+748,अभी कहाँ हो?,0,Hindi,train,normal_sentences_hindi.txt
+749,खाना खाया?,0,Hindi,test,normal_sentences_hindi.txt
+750,घर पहुँच गए?,0,Hindi,train,normal_sentences_hindi.txt
+751,तुम्हारा नाम क्या है?,0,Hindi,train,normal_sentences_hindi.txt
+752,आपका दिन कैसा रहा?,0,Hindi,test,normal_sentences_hindi.txt
+753,आप कब आ रहे हो?,0,Hindi,train,normal_sentences_hindi.txt
+754,तुम्हारी मम्मी बुला रही हैं।,0,Hindi,train,normal_sentences_hindi.txt
+755,पापा को फ़ोन कर लेना।,0,Hindi,train,normal_sentences_hindi.txt
+756,तुम्हारा बैग मेरे घर पर रह गया।,0,Hindi,train,normal_sentences_hindi.txt
+757,"रिज़ल्ट आ गया, देख लो।",0,Hindi,train,normal_sentences_hindi.txt
+758,पार्टी में आ रहे हो ना?,0,Hindi,train,normal_sentences_hindi.txt
+759,बाद में फ़ोन करना।,0,Hindi,test,normal_sentences_hindi.txt
+760,कोई बात नहीं।,0,Hindi,train,normal_sentences_hindi.txt
+761,बहुत धन्यवाद।,0,Hindi,train,normal_sentences_hindi.txt
+762,"ठीक है, बाय।",0,Hindi,train,normal_sentences_hindi.txt
+763,"हाँ हाँ, सुन रहा हूँ।",0,Hindi,train,normal_sentences_hindi.txt
+764,"टेस्टिंग, टेस्टिंग, एक दो तीन।",0,Hindi,train,normal_sentences_hindi.txt
+765,बस देख रहा हूँ कि ऐप चल रहा है या नहीं।,0,Hindi,train,normal_sentences_hindi.txt
+766,"नेटवर्क बहुत खराब है, आवाज़ कट रही है।",0,Hindi,train,normal_sentences_hindi.txt
+767,"माफ़ कीजिए, सुनाई नहीं दिया, फिर से बोलिए।",0,Hindi,train,normal_sentences_hindi.txt
+768,पाँच मिनट में फ़ोन करता हूँ।,0,Hindi,train,normal_sentences_hindi.txt
+769,चाबी कहाँ रखी है?,0,Hindi,test,normal_sentences_hindi.txt
+770,होमवर्क हो गया?,0,Hindi,train,normal_sentences_hindi.txt
+771,नोट्स भेज दो।,0,Hindi,train,normal_sentences_hindi.txt
+772,तुम्हारी क्लास कितने बजे है?,0,Hindi,train,normal_sentences_hindi.txt
+773,भाई को बोलो जल्दी घर आए।,0,Hindi,test,normal_sentences_hindi.txt
+774,अब तबीयत कैसी है?,0,Hindi,train,normal_sentences_hindi.txt
+775,दवाई ली?,0,Hindi,train,normal_sentences_hindi.txt
+776,बाज़ार से कुछ चाहिए?,0,Hindi,train,normal_sentences_hindi.txt
+777,"लोकेशन भेजो, मैं आ रहा हूँ।",0,Hindi,train,normal_sentences_hindi.txt
+778,जन्मदिन मुबारक हो!,0,Hindi,test,normal_sentences_hindi.txt
+779,"सुप्रभात, नींद अच्छी आई?",0,Hindi,train,normal_sentences_hindi.txt
+780,रात के खाने में क्या बनाऊँ?,0,Hindi,train,normal_sentences_hindi.txt
+781,कौन बोल रहा है?,0,Hindi,train,normal_sentences_hindi.txt
+782,"माफ़ कीजिए, गलत नंबर लग गया।",0,Hindi,train,normal_sentences_hindi.txt
+783,अब आवाज़ आ रही है?,0,Hindi,test,normal_sentences_hindi.txt
+784,फ़्री हो तो बताना।,0,Hindi,train,normal_sentences_hindi.txt
+785,बिजली का बिल भर दिया?,0,Hindi,train,normal_sentences_hindi.txt
+786,मम्मी को सरप्राइज़ पार्टी के बारे में मत बताना।,0,Hindi,train,normal_sentences_hindi.txt
+787,स्टेशन पहुँचते ही तुरंत फ़ोन करना।,0,Hindi,train,normal_sentences_hindi.txt
+788,"जल्दी आओ, खाना ठंडा हो रहा है।",0,Hindi,train,normal_sentences_hindi.txt
+789,"डिलीवरी वाला ओटीपी माँग रहा है, मैं गेट पर जाकर बता दूँगा।",0,Hindi,test,normal_sentences_hindi.txt
+790,ओटीपी मेरे फ़ोन पर आया और मैंने खुद ऐप में डाल दिया।,0,Hindi,train,normal_sentences_hindi.txt
+791,मैं ईमेल में लॉगिन करने के लिए ओटीपी का इंतज़ार कर रहा हूँ।,0,Hindi,train,normal_sentences_hindi.txt
+792,"जिम ऐप का ओटीपी नहीं आ रहा, मैं बाद में फिर कोशिश करूँगा।",0,Hindi,train,normal_sentences_hindi.txt
+793,नेटवर्क धीमा था इसलिए मेरा ओटीपी एक्सपायर हो गया।,0,Hindi,train,normal_sentences_hindi.txt
+794,उड़ान की बुकिंग के लिए ओटीपी आया और मैंने टिकट पक्का कर लिया।,0,Hindi,train,normal_sentences_hindi.txt
+795,482113 आपके भुगतान का ओटीपी है। इसे किसी के साथ साझा न करें।,0,Hindi,train,normal_sentences_hindi.txt
+796,"अपना ओटीपी किसी को न दें, हम कभी फ़ोन करके नहीं माँगते।",0,Hindi,test,normal_sentences_hindi.txt
+797,"कृपया अपना पिन, सीवीवी या ओटीपी किसी कॉल करने वाले को न बताएं।",0,Hindi,train,normal_sentences_hindi.txt
+798,अगर कोई फ़ोन पर ओटीपी माँगे तो कॉल काट दें और शिकायत करें।,0,Hindi,train,normal_sentences_hindi.txt
+799,दादी को समझा दीजिए कि अनजान लोगों को ओटीपी न दें।,0,Hindi,train,normal_sentences_hindi.txt
+800,आपके नए दफ़्तर का पिन कोड क्या है?,0,Hindi,train,normal_sentences_hindi.txt
+801,अंधेरी पश्चिम का पिन कोड चार सौ तिरपन है।,0,Hindi,train,normal_sentences_hindi.txt
+802,मैंने आज एटीएम से अपने डेबिट कार्ड का पिन बदल लिया।,0,Hindi,train,normal_sentences_hindi.txt
+803,मैंने सारे पासवर्ड पासवर्ड मैनेजर में रख लिए हैं।,0,Hindi,train,normal_sentences_hindi.txt
+804,कैफे का वाईफाई पासवर्ड मेनू कार्ड पर लिखा है।,0,Hindi,train,normal_sentences_hindi.txt
+805,ऑडिट के लिए मुझे बिल तुरंत चाहिए।,0,Hindi,train,normal_sentences_hindi.txt
+806,"कुत्ते को तुरंत डॉक्टर को दिखाना है, मैं अभी निकल रहा हूँ।",0,Hindi,train,normal_sentences_hindi.txt
+807,मेरे चचेरे भाई का पार्सल आज सुबह आ गया।,0,Hindi,train,normal_sentences_hindi.txt
+808,"कूरियर डिलीवरी के लिए निकल चुका है, शाम तक पहुँच जाएगा।",0,Hindi,train,normal_sentences_hindi.txt
+809,बहन को तोहफ़ा भेजने के लिए मैंने कूरियर बुक कर दिया।,0,Hindi,test,normal_sentences_hindi.txt
+810,पिछले हफ़्ते हमने बैंक शाखा में केवाईसी पूरा कर लिया।,0,Hindi,train,normal_sentences_hindi.txt
+811,आज आयकर रिफंड मेरे खाते में आ गया।,0,Hindi,train,normal_sentences_hindi.txt
+812,पहुँचकर बता देना।,0,Hindi,train,normal_sentences_hindi.txt
+813,"समय मिले तो बताना, हम चाय पर मिलेंगे।",0,Hindi,train,normal_sentences_hindi.txt
+814,"फिल्म का समय बता दो, मैं टिकट बुक कर देता हूँ।",0,Hindi,train,normal_sentences_hindi.txt
+815,"Hello sir, main FedEx courier se bol raha hoon, aapka parcel Mumbai customs mein pakda gaya hai.",1,Hinglish,train,scam_sentences_hinglish.txt
+816,"Aapke parcel mein drugs mile hain, main call cyber crime police ko transfer kar raha hoon.",1,Hinglish,train,scam_sentences_hinglish.txt
+817,"Aapke Aadhaar pe money laundering ka case darj hua hai, aap digital arrest mein ho.",1,Hinglish,train,scam_sentences_hinglish.txt
+818,"Call mat kaatna aur ghar mein kisi ko kuch mat batana, warna aapko bhi giraftaar karenge.",1,Hinglish,train,scam_sentences_hinglish.txt
+819,"Video call on rakho, officer aap pe nazar rakhega jab tak investigation chalegi.",1,Hinglish,train,scam_sentences_hinglish.txt
+820,"Apni saari savings is RBI verification account mein transfer karo, baad mein wapas mil jayegi.",1,Hinglish,train,scam_sentences_hinglish.txt
+821,"Aapka KYC pending hai, aaj aapka account block ho jayega, jaldi OTP batao.",1,Hinglish,train,scam_sentences_hinglish.txt
+822,"Jo OTP aaya hai woh bata dijiye, main abhi aapka KYC update kar deta hoon.",1,Hinglish,train,scam_sentences_hinglish.txt
+823,"Aapke card se suspicious transaction hua hai, card number aur CVV batao turant.",1,Hinglish,test,scam_sentences_hinglish.txt
+824,"AnyDesk download karo, main screen share karke aapka refund process karunga.",1,Hinglish,train,scam_sentences_hinglish.txt
+825,"Congratulations! Aapne 25 lakh ki lottery jeeti hai, bas 10 hazaar processing fees bharo.",1,Hinglish,train,scam_sentences_hinglish.txt
+826,"Ghar baithe roz 5000 kamao, sirf videos like karne hain, pehle 2000 registration fee do.",1,Hinglish,train,scam_sentences_hinglish.txt
+827,"Aapka bijli connection aaj raat kat jayega, is number pe turant bill bharo.",1,Hinglish,train,scam_sentences_hinglish.txt
+828,"Maa main musibat mein hoon, police ne pakad liya, jaldi is number pe paise bhejo.",1,Hinglish,test,scam_sentences_hinglish.txt
+829,"Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo.",1,Hinglish,test,scam_sentences_hinglish.txt
+830,"Aapka SIM 2 ghante mein band ho jayega, 9 dabao officer se baat karne ke liye.",1,Hinglish,train,scam_sentences_hinglish.txt
+831,"Yeh baat bilkul confidential hai, kisi ko bataya toh case aur bada ho jayega.",1,Hinglish,train,scam_sentences_hinglish.txt
+832,"Apni FD tod ke paisa hamare account mein daal do, investigation ke liye zaroori hai.",1,Hinglish,train,scam_sentences_hinglish.txt
+833,"Aapka PAN card deactivate ho jayega, abhi bank details share karo.",1,Hinglish,test,scam_sentences_hinglish.txt
+834,"Reward points aaj expire ho rahe hain, OTP batao aur cash mein convert karo.",1,Hinglish,train,scam_sentences_hinglish.txt
+835,"Bhai 50k lagao aur 30 din mein 1 lakh pao, full guarantee hai.",1,Hinglish,test,scam_sentences_hinglish.txt
+836,"Hamari scheme mein roz 5% profit milta hai, koi risk nahi hai bilkul.",1,Hinglish,train,scam_sentences_hinglish.txt
+837,"Paisa sirf 45 din mein double ho jayega, tumhare area ke bahut log already join kar chuke hain.",1,Hinglish,train,scam_sentences_hinglish.txt
+838,"Sirf 3 slots bache hain, aaj raat tak token amount bhar do warna slot chala jayega.",1,Hinglish,train,scam_sentences_hinglish.txt
+839,"Hamare Telegram VIP group mein aao, expert roz sure shot tips deta hai 95% accuracy ke saath.",1,Hinglish,train,scam_sentences_hinglish.txt
+840,"Is link se trading app download karo, yeh Play Store pe nahi hai, sirf premium members ke liye.",1,Hinglish,train,scam_sentences_hinglish.txt
+841,"Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo.",1,Hinglish,test,scam_sentences_hinglish.txt
+842,"Withdrawal fees 20 hazaar jama karo, phir pura profit bank mein aa jayega.",1,Hinglish,train,scam_sentences_hinglish.txt
+843,5 doston ko add karo aur unke har investment pe 10% commission kamao.,1,Hinglish,test,scam_sentences_hinglish.txt
+844,"Jitne zyada log laoge utni zyada monthly income, team banao aur passive income kamao.",1,Hinglish,train,scam_sentences_hinglish.txt
+845,"Yeh government approved scheme hai, SEBI ne hamare returns certify kiye hain.",1,Hinglish,test,scam_sentences_hinglish.txt
+846,"Yeh screenshots dekho, hamare members ne pichle hafte 2 lakh kamaye.",1,Hinglish,train,scam_sentences_hinglish.txt
+847,"Hamare mentor SEBI certified expert hain, TV pe bhi aate hain, tension mat lo.",1,Hinglish,train,scam_sentences_hinglish.txt
+848,"Naye airport ke paas plot aadhe daam mein mil raha hai, aaj hi booking amount bharo.",1,Hinglish,train,scam_sentences_hinglish.txt
+849,"Plot ke papers full payment ke baad milenge, registry baad mein karwa denge.",1,Hinglish,train,scam_sentences_hinglish.txt
+850,"RERA number abhi process mein hai par booking chalu hai, koi tension nahi.",1,Hinglish,train,scam_sentences_hinglish.txt
+851,"Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon.",1,Hinglish,test,scam_sentences_hinglish.txt
+852,"Advance mere personal account mein daal do, company ka account abhi khula nahi hai.",1,Hinglish,test,scam_sentences_hinglish.txt
+853,"Offer aaj raat 12 baje band ho jayega, uske baad amount double ho jayega, jaldi decide karo.",1,Hinglish,train,scam_sentences_hinglish.txt
+854,"Zyada mat socho bro, aisa mauka dobara nahi milega.",1,Hinglish,train,scam_sentences_hinglish.txt
+855,"Bitcoin trading se har mahine 30% fixed return milega, tum bas baith ke kamao.",1,Hinglish,train,scam_sentences_hinglish.txt
+856,"Ghar walon ko is investment ke baare mein mat batana, woh nahi samjhenge.",1,Hinglish,train,scam_sentences_hinglish.txt
+857,"Tumhara task account negative hai, paise nikalne ke liye 30k recharge karo.",1,Hinglish,train,scam_sentences_hinglish.txt
+858,"Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai.",1,Hinglish,test,scam_sentences_hinglish.txt
+859,"Hamari company ka owner bada aadmi hai, ministers se contact hai, scheme kabhi fail nahi hogi.",1,Hinglish,train,scam_sentences_hinglish.txt
+860,"Yeh QR code scan karo aur PIN daalo, paisa tumhare account mein credit ho jayega.",1,Hinglish,train,scam_sentences_hinglish.txt
+861,"Yeh insider tip hai, kal share ka price udega, sirf hamare platform se kharido.",1,Hinglish,train,scam_sentences_hinglish.txt
+862,"Dear main Singapore mein crypto investor hoon, main tumhe sikhaungi roz paise kaise kamate hain.",1,Hinglish,train,scam_sentences_hinglish.txt
+863,"Pehle chhota amount invest karo, profit dekh ke aur lagana.",1,Hinglish,train,scam_sentences_hinglish.txt
+864,"Hamari chit fund mein ek saal mein paisa double, aur kabhi bhi loan bhi mil jayega.",1,Hinglish,train,scam_sentences_hinglish.txt
+865,"Mutual fund ka SIP band karo aur paisa hamare trading group mein daalo, 10 guna zyada kamaoge.",1,Hinglish,train,scam_sentences_hinglish.txt
+866,"Payment ke baad screenshot WhatsApp pe bhejo, manager wallet mein profit add kar dega.",1,Hinglish,train,scam_sentences_hinglish.txt
+867,Gold scheme mein invest karo aur har mahine 20% extra gold pao.,1,Hinglish,train,scam_sentences_hinglish.txt
+868,"Aapka account freeze hai, unfreeze karne ke liye balance ka 10% deposit karo.",1,Hinglish,train,scam_sentences_hinglish.txt
+869,"Chat padhne ke baad delete kar dena, hamara group private hai, invite only.",1,Hinglish,test,scam_sentences_hinglish.txt
+870,"Court ki hearing online hogi, tab tak aap ghar se bahar nahi ja sakte.",1,Hinglish,train,scam_sentences_hinglish.txt
+871,"Aapke bank account ka use terror funding mein hua hai, yeh bahut serious matter hai.",1,Hinglish,test,scam_sentences_hinglish.txt
+872,Inaam lene ke liye bas delivery charge UPI se bhej do.,1,Hinglish,test,scam_sentences_hinglish.txt
+873,Jo OTP aaya hai woh bata do.,1,Hinglish,train,scam_sentences_hinglish.txt
+874,"OTP jaldi batao sir, warna account block ho jayega.",1,Hinglish,train,scam_sentences_hinglish.txt
+875,Phone pe jo code aaya woh padh ke batao.,1,Hinglish,train,scam_sentences_hinglish.txt
+876,AnyDesk install karo aur code batao.,1,Hinglish,train,scam_sentences_hinglish.txt
+877,Abhi safe account mein paise transfer karo.,1,Hinglish,test,scam_sentences_hinglish.txt
+878,Fine turant bharo warna giraftaar ho jaoge.,1,Hinglish,test,scam_sentences_hinglish.txt
+879,Call mat kaatna aur kisi ko mat batana.,1,Hinglish,train,scam_sentences_hinglish.txt
+880,Refund ke liye QR code scan karo.,1,Hinglish,train,scam_sentences_hinglish.txt
+881,Paise receive karne ke liye UPI PIN daalo.,1,Hinglish,train,scam_sentences_hinglish.txt
+882,Aapke number pe jo OTP aaya hai wo mujhe jaldi batao.,1,Hinglish,train,scam_sentences_hinglish.txt
+883,"OTP bhej do abhi, refund ka hai.",1,Hinglish,train,scam_sentences_hinglish.txt
+884,"ATM PIN aur CVV bata do, card block karna hai.",1,Hinglish,train,scam_sentences_hinglish.txt
+885,Sir 6 digit ka code jo aaya hai wo read karke sunao.,1,Hinglish,train,scam_sentences_hinglish.txt
+886,Jo SMS code aaya hai wo forward kar do mujhe.,1,Hinglish,test,scam_sentences_hinglish.txt
+887,"Bank head office se bol raha hoon, OTP bata dijiye warna account freeze ho jayega.",1,Hinglish,train,scam_sentences_hinglish.txt
+888,"Mere VIP group mein aao, har hafte bees percent guaranteed profit milega.",1,Hinglish,test,scam_sentences_hinglish.txt
+889,Bhai 4 baje library mein mil rahe hain na?,0,Hinglish,train,normal_sentences_hinglish.txt
+890,"Physics assignment ho gaya, notes WhatsApp pe bhej dunga.",0,Hinglish,train,normal_sentences_hinglish.txt
+891,"Kal calculus ka test hai, calculator le aana.",0,Hinglish,test,normal_sentences_hinglish.txt
+892,Beta khana khaya? Aaj jaldi ghar aa jana.,0,Hinglish,test,normal_sentences_hinglish.txt
+893,Aate waqt doodh aur bread le aana please.,0,Hinglish,train,normal_sentences_hinglish.txt
+894,"Sir main Amazon delivery se, aapki building ke neeche khada hoon, gate pe aa jao.",0,Hinglish,train,normal_sentences_hinglish.txt
+895,"Aapka Swiggy order raaste mein hai, 10 min mein pahunch jaunga.",0,Hinglish,train,normal_sentences_hinglish.txt
+896,"Clinic se call hai, kal 11 baje doctor ka appointment hai, purani reports le aana.",0,Hinglish,train,normal_sentences_hinglish.txt
+897,Bhai kal ka match dekha? Last over mast tha yaar.,0,Hinglish,train,normal_sentences_hinglish.txt
+898,"Weekend pe movie chalte hain, main tickets book kar deta hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
+899,Sir ne bola lab exam next Monday tak postpone ho gaya.,0,Hinglish,train,normal_sentences_hinglish.txt
+900,Passport verification ke liye Saturday ko documents leke police station aana hai.,0,Hinglish,train,normal_sentences_hinglish.txt
+901,Plumber 5 baje aayega tap theek karne.,0,Hinglish,train,normal_sentences_hinglish.txt
+902,"Cab aa rahi hai, main signal ke paas hoon, main road pe aa jao.",0,Hinglish,test,normal_sentences_hinglish.txt
+903,Society meeting Sunday shaam 6 baje hai.,0,Hinglish,train,normal_sentences_hinglish.txt
+904,Kal subah tank cleaning ki wajah se paani band rahega.,0,Hinglish,test,normal_sentences_hinglish.txt
+905,"Happy birthday yaar! Aaj raat chhoti si party hai, 8 baje tak aa jana.",0,Hinglish,test,normal_sentences_hinglish.txt
+906,"Mummy bol rahi hai khana ready hai, neeche aao.",0,Hinglish,train,normal_sentences_hinglish.txt
+907,Project report portal pe submit kiya kya?,0,Hinglish,test,normal_sentences_hinglish.txt
+908,"Group presentation Friday ko hai, Thursday ko practice karte hain.",0,Hinglish,train,normal_sentences_hinglish.txt
+909,"Trip ke paise bhej diye, ek baar check karke bata dena.",0,Hinglish,train,normal_sentences_hinglish.txt
+910,"Train 20 min late hai, 7 baje tak Dadar pahunch jaunga.",0,Hinglish,train,normal_sentences_hinglish.txt
+911,"Location bhej do, main lene aata hoon.",0,Hinglish,test,normal_sentences_hinglish.txt
+912,"Dadi tumse baat karna chahti hain, phone de rahi hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
+913,"Mera SIP 10 tareekh ko katega, index fund mein long term ke liye daal raha hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
+914,"Mutual fund market risk pe depend karta hai, guarantee nahi hoti, documents padh lena.",0,Hinglish,train,normal_sentences_hinglish.txt
+915,Bank manager ne bola senior citizens ke liye FD pe 7% interest hai.,0,Hinglish,train,normal_sentences_hinglish.txt
+916,"Builder ne RERA number diya hai, MahaRERA site pe check kar lete hain pehle.",0,Hinglish,train,normal_sentences_hinglish.txt
+917,"Sunday ko site visit karte hain papa ke saath, lawyer se papers check karwa lenge.",0,Hinglish,train,normal_sentences_hinglish.txt
+918,CA ne bola 31 July se pehle ITR file kar dena.,0,Hinglish,test,normal_sentences_hinglish.txt
+919,Dadaji sirf FD aur post office scheme mein paisa rakhte hain.,0,Hinglish,test,normal_sentences_hinglish.txt
+920,"Koi paisa double karne ki baat kare toh samajh lo fraud hai, college mein bataya tha.",0,Hinglish,train,normal_sentences_hinglish.txt
+921,"Kal ek weird call aaya ki SIM band ho jayegi, maine kaat diya, scam tha.",0,Hinglish,train,normal_sentences_hinglish.txt
+922,"Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte.",0,Hinglish,test,normal_sentences_hinglish.txt
+923,"Class ka WhatsApp group join kar lo, sir assignments wahin daalte hain.",0,Hinglish,train,normal_sentences_hinglish.txt
+924,"College ka official app Play Store se download karo, attendance usme dikhti hai.",0,Hinglish,test,normal_sentences_hinglish.txt
+925,"Payment ka screenshot bhej diya, dekh lo paise aaye ya nahi.",0,Hinglish,train,normal_sentences_hinglish.txt
+926,"Shop mein sale aaj raat khatam ho rahi hai, shoes dekhne chalein?",0,Hinglish,train,normal_sentences_hinglish.txt
+927,Gym mein friend ko laao toh dono ko ek mahina free milta hai.,0,Hinglish,train,normal_sentences_hinglish.txt
+928,"Landlord ne bola rent 5 tareekh tak dena hai, usual account mein bhej dunga.",0,Hinglish,train,normal_sentences_hinglish.txt
+929,"Bijli bill official website pe bhar diya, receipt mail pe aa gayi.",0,Hinglish,train,normal_sentences_hinglish.txt
+930,Lecture ke baad call karta hoon.,0,Hinglish,train,normal_sentences_hinglish.txt
+931,"Theek hai, main dekh ke kal batata hoon.",0,Hinglish,test,normal_sentences_hinglish.txt
+932,"Thanks yaar, tumhara din accha jaye.",0,Hinglish,train,normal_sentences_hinglish.txt
+933,"Python ka loop kaam nahi kar raha, thodi help karoge?",0,Hinglish,test,normal_sentences_hinglish.txt
+934,"Results aa gaye, sab subjects mein pass ho gaya!",0,Hinglish,train,normal_sentences_hinglish.txt
+935,"End sem ke liye saath mein padhte hain, mere ghar aa jao.",0,Hinglish,train,normal_sentences_hinglish.txt
+936,Mera phone recharge kar doge? Kal paise de dunga.,0,Hinglish,train,normal_sentences_hinglish.txt
+937,"Naya phone aa gaya aaj, bahut mast hai.",0,Hinglish,train,normal_sentences_hinglish.txt
+938,"Papa car service ho gayi, bill 4000 aaya.",0,Hinglish,train,normal_sentences_hinglish.txt
+939,"Kal college band hai, chhutti hai.",0,Hinglish,train,normal_sentences_hinglish.txt
+940,"Namaste sir, main aapke bank branch se bol raha hoon, aapka naya debit card aa gaya hai, aap ID leke collect kar lijiye.",0,Hinglish,train,normal_sentences_hinglish.txt
+941,"Aapki passbook update ho gayi hai, aap kabhi bhi branch aake le sakte hain.",0,Hinglish,train,normal_sentences_hinglish.txt
+942,"Madam aapka appointment kal subah 10 baje hai, aap 15 minute pehle aa jaiye.",0,Hinglish,train,normal_sentences_hinglish.txt
+943,"Aapki report normal aayi hai, aap clinic aake doctor se mil lijiye.",0,Hinglish,train,normal_sentences_hinglish.txt
+944,"Sir aapka parcel kal dopahar tak deliver ho jayega, aap ghar pe rahiyega.",0,Hinglish,train,normal_sentences_hinglish.txt
+945,"Aapki gaadi ki servicing ho gayi hai, aap shaam 6 baje tak le ja sakte hain.",0,Hinglish,test,normal_sentences_hinglish.txt
+946,"Namaste, school se bol rahi hoon, aapke bete ki parent teacher meeting Saturday ko hai.",0,Hinglish,train,normal_sentences_hinglish.txt
+947,"Aapka gas cylinder book ho gaya hai, 2 din mein delivery ho jayegi.",0,Hinglish,train,normal_sentences_hinglish.txt
+948,"Sir aapka laptop theek ho gaya hai, aap service center se le jaiye, warranty mein koi charge nahi.",0,Hinglish,train,normal_sentences_hinglish.txt
+949,"Aapka table aaj raat 8 baje 4 logon ke liye book hai, thank you.",0,Hinglish,train,normal_sentences_hinglish.txt
+950,"Aapke flat ka maintenance bill society office mein jama karna hai, cheque se de sakte hain.",0,Hinglish,train,normal_sentences_hinglish.txt
+951,"Sir aapke interview ka time Thursday 3 baje hai, meeting link email pe bhej diya hai.",0,Hinglish,test,normal_sentences_hinglish.txt
+952,"Aapki insurance policy ke documents email pe bhej diye hain, aap aaram se padh ke batayiye.",0,Hinglish,test,normal_sentences_hinglish.txt
+953,"Sir aapki internet complaint register ho gayi hai, technician kal subah aayega.",0,Hinglish,test,normal_sentences_hinglish.txt
+954,"Aap bank ke app mein hi apna statement dekh sakte hain, kisi link pe click mat kijiye.",0,Hinglish,train,normal_sentences_hinglish.txt
+955,Uncle ji aap kaise hain? Papa ne aapko shaam ko ghar bulaya hai.,0,Hinglish,train,normal_sentences_hinglish.txt
+956,"Aunty aapke liye mummy ne khana bheja hai, main 10 min mein aa raha hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
+957,"Sir aapka order cancel ho gaya hai, refund 5 din mein aapke account mein aa jayega.",0,Hinglish,test,normal_sentences_hinglish.txt
+958,"Aapki flight 1 ghanta late hai, naya time SMS pe bhej diya gaya hai.",0,Hinglish,train,normal_sentences_hinglish.txt
+959,Madam aap apne documents leke college admission office mein aa jaiye.,0,Hinglish,train,normal_sentences_hinglish.txt
+960,"Sir aapki car insurance next month khatam ho rahi hai, aap company ki website se renew kar sakte hain.",0,Hinglish,train,normal_sentences_hinglish.txt
+961,"Aapke ghar ka bijli meter badalne ke liye karamchari kal aayega, koi paisa nahi dena hai.",0,Hinglish,train,normal_sentences_hinglish.txt
+962,"Aapka passport dispatch ho gaya hai, speed post se aayega.",0,Hinglish,train,normal_sentences_hinglish.txt
+963,"Aapka naya ration card ban gaya hai, aap office aake le jaiye.",0,Hinglish,test,normal_sentences_hinglish.txt
+964,"Hello, hello, awaaz aa rahi hai?",0,Hinglish,train,normal_sentences_hinglish.txt
+965,Kaise ho?,0,Hinglish,train,normal_sentences_hinglish.txt
+966,Kya kar rahe ho?,0,Hinglish,train,normal_sentences_hinglish.txt
+967,Kahan ho abhi?,0,Hinglish,test,normal_sentences_hinglish.txt
+968,Tum kahan ho?,0,Hinglish,test,normal_sentences_hinglish.txt
+969,Khana khaya?,0,Hinglish,test,normal_sentences_hinglish.txt
+970,Ghar pahunch gaye?,0,Hinglish,train,normal_sentences_hinglish.txt
+971,Tumhara naam kya hai?,0,Hinglish,test,normal_sentences_hinglish.txt
+972,Tumhara din kaisa tha?,0,Hinglish,train,normal_sentences_hinglish.txt
+973,Aap kab aa rahe ho?,0,Hinglish,test,normal_sentences_hinglish.txt
+974,Aapka phone band tha kya?,0,Hinglish,train,normal_sentences_hinglish.txt
+975,Tumhari mummy bula rahi hai.,0,Hinglish,train,normal_sentences_hinglish.txt
+976,Papa ko call kar lena.,0,Hinglish,train,normal_sentences_hinglish.txt
+977,Tumhara bag mere ghar pe reh gaya.,0,Hinglish,train,normal_sentences_hinglish.txt
+978,"Result aa gaya, check kar lo.",0,Hinglish,train,normal_sentences_hinglish.txt
+979,Party mein aa rahe ho na?,0,Hinglish,train,normal_sentences_hinglish.txt
+980,Baad mein call karna.,0,Hinglish,train,normal_sentences_hinglish.txt
+981,Koi baat nahi.,0,Hinglish,train,normal_sentences_hinglish.txt
+982,Thank you yaar.,0,Hinglish,train,normal_sentences_hinglish.txt
+983,"Achha theek hai, bye.",0,Hinglish,train,normal_sentences_hinglish.txt
+984,"Haan haan, sun raha hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
+985,"Testing testing, ek do teen.",0,Hinglish,train,normal_sentences_hinglish.txt
+986,Bas check kar raha hoon app chal raha hai ya nahi.,0,Hinglish,train,normal_sentences_hinglish.txt
+987,"Network bahut kharab hai, awaaz kat rahi hai.",0,Hinglish,test,normal_sentences_hinglish.txt
+988,"Sorry, sunai nahi diya, phir se bolo.",0,Hinglish,train,normal_sentences_hinglish.txt
+989,Paanch minute mein call karta hoon.,0,Hinglish,train,normal_sentences_hinglish.txt
+990,Chaabi kahan rakhi hai?,0,Hinglish,train,normal_sentences_hinglish.txt
+991,Homework ho gaya?,0,Hinglish,train,normal_sentences_hinglish.txt
+992,Notes bhej do na.,0,Hinglish,test,normal_sentences_hinglish.txt
+993,Lunch pe chaloge?,0,Hinglish,test,normal_sentences_hinglish.txt
+994,Tumhari class kitne baje hai?,0,Hinglish,train,normal_sentences_hinglish.txt
+995,Bhai ko bolo jaldi ghar aaye.,0,Hinglish,train,normal_sentences_hinglish.txt
+996,Tickets le liye?,0,Hinglish,train,normal_sentences_hinglish.txt
+997,Ab tabiyat kaisi hai?,0,Hinglish,train,normal_sentences_hinglish.txt
+998,Dawai li?,0,Hinglish,test,normal_sentences_hinglish.txt
+999,Assignment mein help karoge?,0,Hinglish,train,normal_sentences_hinglish.txt
+1000,Market se kuch chahiye?,0,Hinglish,test,normal_sentences_hinglish.txt
+1001,"Location bhejo, main aa raha hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
+1002,Tumhara dost bahar wait kar raha hai.,0,Hinglish,train,normal_sentences_hinglish.txt
+1003,Happy birthday bhai!,0,Hinglish,train,normal_sentences_hinglish.txt
+1004,"Good morning, neend achhi aayi?",0,Hinglish,train,normal_sentences_hinglish.txt
+1005,Raat ko khane mein kya banau?,0,Hinglish,train,normal_sentences_hinglish.txt
+1006,Order aa gaya kya?,0,Hinglish,train,normal_sentences_hinglish.txt
+1007,Kaunsi movie dekhni hai?,0,Hinglish,train,normal_sentences_hinglish.txt
+1008,Charger dena zara.,0,Hinglish,train,normal_sentences_hinglish.txt
+1009,Kya bola tumne?,0,Hinglish,train,normal_sentences_hinglish.txt
+1010,"Samjha nahi, phir se bolo.",0,Hinglish,train,normal_sentences_hinglish.txt
+1011,"Theek hai, chalo.",0,Hinglish,train,normal_sentences_hinglish.txt
+1012,Kaun bol raha hai?,0,Hinglish,train,normal_sentences_hinglish.txt
+1013,"Sorry, wrong number lag gaya.",0,Hinglish,train,normal_sentences_hinglish.txt
+1014,Gaadi chala rahe ho? Rukke call karna.,0,Hinglish,train,normal_sentences_hinglish.txt
+1015,Ab awaaz aa rahi hai?,0,Hinglish,train,normal_sentences_hinglish.txt
+1016,"Speaker pe ho, sab yahin hain.",0,Hinglish,train,normal_sentences_hinglish.txt
+1017,Free ho toh batana.,0,Hinglish,test,normal_sentences_hinglish.txt
+1018,Dinner pe ghar aaoge?,0,Hinglish,train,normal_sentences_hinglish.txt
+1019,Parcel watchman ke paas hai.,0,Hinglish,train,normal_sentences_hinglish.txt
+1020,Bijli ka bill bhar diya?,0,Hinglish,train,normal_sentences_hinglish.txt
+1021,Dinner ke paise raat ko GPay kar dunga.,0,Hinglish,train,normal_sentences_hinglish.txt
+1022,Mummy ko surprise party ke baare mein mat batana.,0,Hinglish,train,normal_sentences_hinglish.txt
+1023,Station pahunchte hi turant call karna.,0,Hinglish,test,normal_sentences_hinglish.txt
+1024,"Jaldi aao, khana thanda ho raha hai.",0,Hinglish,train,normal_sentences_hinglish.txt
+1025,"Password bhool gaya, kaunsa email use kiya tha yaad hai?",0,Hinglish,train,normal_sentences_hinglish.txt
+1026,"Delivery wala OTP maang raha hai, main gate pe jaake bata dunga.",0,Hinglish,test,normal_sentences_hinglish.txt
+1027,Passport verification ke liye police station mein hoon.,0,Hinglish,train,normal_sentences_hinglish.txt
+1028,OTP mere phone pe aaya aur maine khud app mein daal diya.,0,Hinglish,train,normal_sentences_hinglish.txt
+1029,Email login ke liye OTP ka wait kar raha hoon.,0,Hinglish,train,normal_sentences_hinglish.txt
+1030,"Gym app ka OTP nahi aa raha, baad mein dobara try karunga.",0,Hinglish,test,normal_sentences_hinglish.txt
+1031,Network slow tha isliye mera OTP expire ho gaya.,0,Hinglish,test,normal_sentences_hinglish.txt
+1032,Flight booking ka OTP aaya aur maine ticket confirm kar liya.,0,Hinglish,train,normal_sentences_hinglish.txt
+1033,Tax portal pe usne OTP daala aur return file kar diya.,0,Hinglish,train,normal_sentences_hinglish.txt
+1034,"OTP ab theek aa raha hai, check karne ke liye thanks.",0,Hinglish,train,normal_sentences_hinglish.txt
+1035,482113 aapke payment ka OTP hai. Ise kisi ke saath share na karein.,0,Hinglish,train,normal_sentences_hinglish.txt
+1036,"Apna OTP kisi ko mat dena, hum kabhi call karke nahi maangte.",0,Hinglish,train,normal_sentences_hinglish.txt
+1037,"Kripya apna PIN, CVV ya OTP kisi caller ko mat batana.",0,Hinglish,train,normal_sentences_hinglish.txt
+1038,Agar koi call par OTP maange toh call kaat do aur complaint karo.,0,Hinglish,train,normal_sentences_hinglish.txt
+1039,Dadi ko samjha do ki anjaan logon ko OTP na dein.,0,Hinglish,train,normal_sentences_hinglish.txt
+1040,Tumhare naye office ka pin code kya hai?,0,Hinglish,train,normal_sentences_hinglish.txt
+1041,Andheri West ka pin code 400053 hai.,0,Hinglish,train,normal_sentences_hinglish.txt
+1042,Maine aaj ATM se apne debit card ka PIN badal liya.,0,Hinglish,train,normal_sentences_hinglish.txt
+1043,Maine saare passwords password manager mein rakh liye hain.,0,Hinglish,train,normal_sentences_hinglish.txt
+1044,Cafe ka wifi password menu card pe likha hai.,0,Hinglish,train,normal_sentences_hinglish.txt
+1045,Audit ke liye mujhe invoice turant chahiye.,0,Hinglish,train,normal_sentences_hinglish.txt
+1046,"Kutte ko turant doctor ko dikhana hai, main abhi nikal raha hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
+1047,Cousin ka parcel aaj subah aa gaya.,0,Hinglish,train,normal_sentences_hinglish.txt
+1048,"Courier delivery ke liye nikal gaya hai, shaam tak pahunch jayega.",0,Hinglish,train,normal_sentences_hinglish.txt
+1049,Behen ko gift bhejne ke liye maine courier book kar diya.,0,Hinglish,train,normal_sentences_hinglish.txt
+1050,Pichhle hafte humne bank branch mein KYC complete kar liya.,0,Hinglish,train,normal_sentences_hinglish.txt
+1051,Aaj income tax refund mere account mein aa gaya.,0,Hinglish,train,normal_sentences_hinglish.txt
+1052,"Time mile toh bata dena, hum chai pe milenge.",0,Hinglish,train,normal_sentences_hinglish.txt
+1053,Ghar pahunch ke bata dena.,0,Hinglish,train,normal_sentences_hinglish.txt
+1054,"Kal ka agenda bata do, main prepare kar lunga.",0,Hinglish,test,normal_sentences_hinglish.txt
+1055,"Movie ka time bata do, main ticket book kar deta hoon.",0,Hinglish,train,normal_sentences_hinglish.txt
+1056,"Aap free hoge toh batana, hum call kar lenge.",0,Hinglish,test,normal_sentences_hinglish.txt
+1057,"Rasta bata dena, main gaadi le aaunga.",0,Hinglish,train,normal_sentences_hinglish.txt

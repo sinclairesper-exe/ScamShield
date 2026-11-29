@@ -10,7 +10,7 @@ import android.service.notification.StatusBarNotification
 
 /**
  * Reads the text of incoming notifications (WhatsApp, SMS, Telegram, Instagram, email…)
- * and checks it with the same AI model used for calls.
+ * and checks it with the on-phone AI model.
  *
  * The user must allow it once in: Settings → Notification access → ScamShield.
  * Everything stays on the phone; no message is saved or uploaded.
@@ -54,7 +54,9 @@ object MessageScanner {
     /** Last 5 messages per chat, so the AI sees the conversation, not just one line. */
     private val history = HashMap<String, ArrayDeque<String>>()
     /** Highest alert already shown per chat, so we don't keep buzzing for the same chat. */
-    private val alertedLevel = HashMap<String, String>()
+    private val alertedLevel = HashMap<String, Pair<String, Long>>()
+    /** After this long a chat may alert again (so one old false alarm can't silence a real scam later). */
+    private const val ALERT_MEMORY_MS = 12 * 3_600_000L
     /** SEBI / RERA numbers, company names and senders already checked online. */
     private val lookedUp = HashSet<String>()
 
@@ -101,14 +103,19 @@ object MessageScanner {
         // 1. AI: the new message alone AND together with the recent chat; keep the riskier one.
         val single = ScamDetector.analyze(text)
         val together = ScamDetector.analyze(chatText)
-        var r = if (single.score >= together.score) single else together
+        // The chat's earlier messages only count when THIS message carries a signal itself. Otherwise a harmless
+        // "ok thanks" after one risky message would inherit its score (a ratchet that never falls).
+        val addsSignal = single.signals > 0 || single.level != "LOW"
+        var r = if (addsSignal && together.score > single.score) together else single
         // 2. Stranger check: not in contacts, first contact, money topic, group / link lure
         val who = UnknownSender.inspect(c, sender)
         val first = who.unknown && UnknownSender.firstContact(c, pkg, sender)
         r = UnknownSender.adjust(who, first, r, chatText)
         // 3. Number check: number type, numbers the user marked, reviewed scam list
         r = NumberCheck.adjust(c, r, who.number, chatText)
-        // 3b. Scam radar: +10 while a matching Critical scam is active in the user's city
+        // 3b. Scam radar: +10 only for a message that already has real scam signals and matches the trend.
+        //     The radar only ever counts the result from BEFORE this boost (no feedback loop).
+        val beforeBoost = r
         r = TrendAlerts.boost(c, r, chatText)
         // 4. Normal OTP / bank alert / order SMS from a business sender → not a scam
         //    (unless the community list or the user flagged the sender: score 85+ stays).
@@ -124,11 +131,13 @@ object MessageScanner {
         GuardBus.publish()
 
         if (r.level == "LOW") return
-        val already = alertedLevel[chatKey]
+        val now = System.currentTimeMillis()
+        val already = alertedLevel[chatKey]?.takeIf { now - it.second < ALERT_MEMORY_MS }?.first
         if (already == "HIGH" || already == r.level) return
-        alertedLevel[chatKey] = r.level
-        // feeds the Scam radar: matching risky messages app users get raise the trend's score
-        if (!pkg.startsWith("demo.")) TrendRepo.recordMatch(c, chatText, r)
+        alertedLevel[chatKey] = r.level to now
+        // Feeds the Scam radar: only a genuine HIGH that has strong red flags (not just OTP / pin / urgent words),
+        // using the score before the radar boost, once per chat per scam type per day.
+        if (!pkg.startsWith("demo.")) TrendRepo.recordMatch(c, chatText, beforeBoost, chatKey)
 
         val flags = r.reasons.joinToString("\n") { "• " + it.substringBefore("  (") }
         val loud = r.level == "HIGH"
@@ -157,16 +166,18 @@ object MessageScanner {
                 (familyNote?.let { "\n\n$it" } ?: ""),
             loud = loud,
             familyText = if (loud && familyNote == null) FamilyAlert.message(source, r) else null,
-            actions = actionsFor(c, chatKey.hashCode(), who.number, chatText, promo),
+            actions = actionsFor(c, chatKey.hashCode(), who.number, chatText, promo, r.signals > 0 || r.score >= 85),
         )
     }
 
     /** Max 3 buttons on a notification: Report to everyone, Check SEBI / RERA, Call 1930. */
-    private fun actionsFor(c: Context, id: Int, number: String, text: String, promo: Boolean): List<Notification.Action> {
+    private fun actionsFor(c: Context, id: Int, number: String, text: String, promo: Boolean,
+                           realSignals: Boolean): List<Notification.Action> {
         val out = ArrayList<Notification.Action>()
         fun act(icon: Int, label: String, pi: PendingIntent) =
             Notification.Action.Builder(Icon.createWithResource(c, icon), label, pi).build()
-        if (number.isNotBlank()) {
+        // "Report to everyone" is only offered when the warning rests on real scam signals (not a vague AI feeling)
+        if (number.isNotBlank() && realSignals) {
             val i = Intent(c, MainActivity::class.java).putExtra(EXTRA_REPORT_NUMBER, number)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             out += act(android.R.drawable.ic_menu_share, "Report to everyone",

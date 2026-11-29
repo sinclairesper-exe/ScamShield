@@ -423,6 +423,7 @@ object TrendRepo {
     private const val PREFS = "scam_radar"
     private const val FILE = "trend_incidents.json"
     private const val SIGNALS = "user_signals"
+    private const val OWN_USERS_CAP = 3
 
     fun lang(c: Context) = prefs(c).getString("lang", TrendCatalog.EN)!!
     fun setLang(c: Context, l: String) = prefs(c).edit().putString("lang", l).apply()
@@ -470,14 +471,33 @@ object TrendRepo {
         return (live(c) + si) to (ownSignals(c) + ss)
     }
 
-    // ---- This phone's own HIGH-risk calls / messages that match a scam kind (feeds the trend score) ----
-    fun recordMatch(c: Context, text: String, r: ScamResult) {
-        if (r.score < 40) return
+    // ---- This phone's own HIGH-risk messages that match a scam kind (feeds the trend score) ----
+    /** Only a genuine HIGH with a strong red flag counts, and a chat counts once per scam type per day. */
+    internal fun qualifies(r: ScamResult) = r.level == "HIGH" && r.signals >= TrendAlerts.MIN_SIGNALS
+
+    /**
+     * Adds one signal to [list] unless this chat already counted for this scam type in the last 24 h.
+     * [r] must be the result BEFORE the radar boost, so the radar never counts its own +10. Returns true if added.
+     */
+    internal fun addSignal(list: JSONArray, kind: String, r: ScamResult, chatId: String, city: String, state: String, now: Long): Boolean {
+        if (!qualifies(r)) return false
+        val chat = chatId.hashCode().toString()           // only a hash: no sender names or numbers are stored
+        for (i in 0 until list.length()) {
+            val o = list.getJSONObject(i)
+            if (o.optString("chat") == chat && o.optString("kind") == kind && now - o.getLong("at") < 86_400_000L) return false
+        }
+        list.put(JSONObject().put("kind", kind).put("score", r.score).put("at", now).put("chat", chat)
+            .put("city", city).put("state", state))
+        return true
+    }
+
+    @Synchronized
+    fun recordMatch(c: Context, text: String, r: ScamResult, chatId: String) {
+        if (!qualifies(r)) return
         val kind = TrendCatalog.classify(text)
         if (kind == TrendCatalog.OTHER) return
         val a = try { JSONArray(prefs(c).getString(SIGNALS, "[]")) } catch (e: Exception) { JSONArray() }
-        a.put(JSONObject().put("kind", kind.id).put("score", r.score).put("at", System.currentTimeMillis())
-            .put("city", UserLocation.city(c)).put("state", UserLocation.state(c)))
+        if (!addSignal(a, kind.id, r, chatId, UserLocation.city(c), UserLocation.state(c), System.currentTimeMillis())) return
         val keep = JSONArray(); val from = maxOf(0, a.length() - 200)
         for (i in from until a.length()) keep.put(a.get(i))
         prefs(c).edit().putString(SIGNALS, keep.toString()).apply()
@@ -485,10 +505,16 @@ object TrendRepo {
 
     private fun ownSignals(c: Context): List<UserSignal> {
         val a = try { JSONArray(prefs(c).getString(SIGNALS, "[]")) } catch (e: Exception) { return emptyList() }
-        val week = System.currentTimeMillis() - 7 * 86_400_000L
+        return groupOwn(a, System.currentTimeMillis())
+    }
+
+    /** This phone's recorded signals of the last 7 days, grouped by scam type and city. */
+    internal fun groupOwn(a: JSONArray, now: Long): List<UserSignal> {
+        val week = now - 7 * 86_400_000L
         return List(a.length()) { a.getJSONObject(it) }.filter { it.getLong("at") > week }
             .groupBy { it.getString("kind") + "|" + it.getString("city") }.map { (_, g) ->
-                UserSignal(g[0].getString("kind"), g[0].getString("city"), g[0].getString("state"), g.size,
+                // one phone is one user: it can never alone look like the "10+ app users" that make a scam Critical
+                UserSignal(g[0].getString("kind"), g[0].getString("city"), g[0].getString("state"), minOf(g.size, OWN_USERS_CAP),
                     g.sumOf { it.getInt("score") } / g.size, g.count { it.getInt("score") >= 70 }, g.maxOf { it.getLong("at") })
             }
     }
@@ -681,20 +707,30 @@ object TrendAlerts {
         c.getSystemService(NotificationManager::class.java).notify(id, b.build())
     }
 
-    /** +10 on a call / message that matches a Critical scam active in the user's city right now. */
+    /** A result needs at least one STRONG red flag (see [ScamResult.signals]) before the radar may touch it. */
+    const val MIN_SIGNALS = 30
+
+    /** +10 on a message that already has real scam signals AND matches a Critical scam active in the user's city. */
     fun boost(c: Context, r: ScamResult, text: String): ScamResult {
-        // Only boosts a result that is already suspicious: a scam trending in the city is no reason
-        // to warn about a normal call.
-        if (text.isBlank() || r.score == 0 || r.level == "LOW") return r
         val critical = prefs(c).getStringSet("critical_city", emptySet()) ?: return r
-        if (critical.isEmpty()) return r
+        return boostWith(critical, r, text) { UserLocation.city(c) }
+    }
+
+    /**
+     * The boost, without Android. Never boosts: a LOW result, a result with no strong red flag (OTP / pin /
+     * urgent / parcel words only, or just the AI's feeling), a text of another scam type, or a result that
+     * was already boosted. So a normal message can never be pushed up just because a scam is trending.
+     */
+    internal fun boostWith(critical: Set<String>, r: ScamResult, text: String, city: () -> String): ScamResult {
+        if (text.isBlank() || r.level == "LOW" || r.signals < MIN_SIGNALS) return r
+        if (critical.isEmpty() || r.reasons.any { it.contains("(Scam radar)") }) return r
         val kind = TrendCatalog.classify(text)
         if (kind.id !in critical) return r
         val score = (r.score + 10).coerceAtMost(99)
         val level = if (r.usedAi) when { score >= 70 -> "HIGH"; score >= 40 -> "MEDIUM"; else -> "LOW" }
                     else when { score >= 60 -> "HIGH"; score >= 30 -> "MEDIUM"; else -> "LOW" }
         return r.copy(score = score, level = level,
-            reasons = r.reasons + "📡 Matches a scam active in ${UserLocation.city(c)} right now (+10)  (Scam radar)")
+            reasons = r.reasons + "📡 Matches a scam active in ${city()} right now (+10)  (Scam radar)")
     }
 }
 

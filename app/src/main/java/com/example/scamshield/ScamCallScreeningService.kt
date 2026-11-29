@@ -44,7 +44,7 @@ class ScamCallScreeningService : CallScreeningService() {
                         else "👥 Incoming call: reported as scam by ${v.scam} users",
                 shortText = "${NumberCheck.classify(number).number} – don't share OTP or send money.",
                 longText = "${NumberCheck.classify(number).number}\n" + lines.joinToString("\n") +
-                    "\n\nDon't share OTP, PIN or money. If you answer, keep the call on speaker.",
+                    "\n\nDon't share OTP, PIN or money with this caller.",
                 loud = true,
             )
         }.start()
@@ -58,7 +58,7 @@ class ScamCallScreeningService : CallScreeningService() {
                 title = "⛔ Incoming call from a number you reported as a SCAM",
                 shortText = "${info.number} – don't share OTP or send money. / OTP या पैसे न दें।",
                 longText = "${info.number} is in your reported-scam list.\nDon't share OTP, PIN or money. " +
-                    "If you answer, ScamShield will keep listening (keep the call on speaker).",
+                    "ScamShield only checks the number, it cannot hear the call.",
                 loud = true,
             )
             info.kind == NumberCheck.Kind.INTERNATIONAL -> Alerts.show(

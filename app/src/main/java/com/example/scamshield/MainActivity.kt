@@ -113,7 +113,7 @@ class MainActivity : Activity() {
             val box = findViewById<EditText>(R.id.manualInput)
             scrollTo(box)
             box.requestFocus()
-            Toast.makeText(this, "Paste the message or call words here and tap Analyse.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Paste the message here and tap Check this text.", Toast.LENGTH_LONG).show()
             return
         }
         if (!number.isNullOrBlank()) {
@@ -202,7 +202,7 @@ class MainActivity : Activity() {
     }
 
     /**
-     * Red flags explain a warning. On a LOW result we say it looks normal: a genuine call can
+     * Red flags explain a warning. On a LOW result we say it looks normal: a genuine message can
      * mention "OTP" or "police" (delivery OTP, passport verification) and the AI judges the context.
      */
     private fun explain(r: ScamResult): String = when {
@@ -231,8 +231,8 @@ class MainActivity : Activity() {
             r.usedAi -> "Scam risk: LOW\n✅ ${r.score}% – looks normal"
             else -> "Scam risk: ${r.level}  (${r.score}/100, rules only)"
         }
-        riskText.setBackgroundColor(if (r.waiting && r.score == 0) 0xFF757575.toInt() else colorFor(r.level))
-        reasonsText.text = if (r.waiting && r.score == 0) "" else explain(r)
+        riskText.setBackgroundColor(colorFor(r.level))
+        reasonsText.text = explain(r)
         // SEBI / RERA checks and the report button appear only for MEDIUM / HIGH risk
         val risky = r.level != "LOW"
         val callerLine = if (shownCaller.isBlank()) emptyList() else
@@ -514,7 +514,7 @@ class MainActivity : Activity() {
     }
 
     private fun copyReport() {
-        // the most recent warning: from a call/demo on this screen, or from a message alert
+        // the most recent warning: from a check or demo on this screen, or from a message alert
         val text = if (GuardBus.lastReportTime > currentReportTime) GuardBus.lastReport else currentReport
         if (text.isBlank()) {
             Toast.makeText(this, "No warning yet – nothing to report.", Toast.LENGTH_SHORT).show()

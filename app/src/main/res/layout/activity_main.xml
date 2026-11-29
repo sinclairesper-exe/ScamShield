@@ -191,7 +191,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="On a HIGH-risk call or message, a family member gets an SMS so they can call and stop the scam. The SMS has only the risk score and warning signs, never your conversation." />
+            android:text="On a HIGH-risk message, a family member gets an SMS so they can call and stop the scam. The SMS has only the risk score and warning signs, never your conversation." />
 
         <EditText
             android:id="@+id/familyName"

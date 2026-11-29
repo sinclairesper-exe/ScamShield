@@ -9,9 +9,9 @@ import android.os.Build
 import android.telephony.SmsManager
 
 /**
- * Family alert: when a HIGH-risk scam call or message is detected, a trusted family member
+ * Family alert: when a HIGH-risk scam message is detected, a trusted family member
  * gets an automatic SMS, so they can call and break the scammer's hold.
- * (Digital-arrest scammers keep victims isolated on a video call for hours or days.)
+ * (Scammers keep victims isolated for hours or days; a family member calling breaks that.)
  *
  * The SMS contains only the risk score and red flags – never the conversation itself.
  */
@@ -19,7 +19,7 @@ object FamilyAlert {
     private const val KEY_NAME = "family_name"
     private const val KEY_PHONE = "family_phone"
     private const val KEY_AUTO = "family_auto_sms"
-    private const val COOLDOWN_MS = 15 * 60 * 1000L   // max one SMS per call/chat every 15 minutes
+    private const val COOLDOWN_MS = 15 * 60 * 1000L   // max one SMS per chat every 15 minutes
 
     private val lastSent = HashMap<String, Long>()
 

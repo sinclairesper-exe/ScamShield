@@ -1,0 +1,167 @@
+package com.example.scamshield
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import org.junit.Before
+import org.junit.Test
+import java.io.File
+
+/**
+ * Regression tests for the message / text scoring (ScamDetector + the bundled AI model).
+ * Run with:  ./gradlew testDebugUnitTest      (the metrics are also written to app/build/reports/scoring_metrics.txt)
+ */
+class ScamDetectorTest {
+    @Before fun useShippedModel() = TestSet.useRealModel()
+
+    private fun level(t: String) = ScamDetector.analyze(t).level
+    private fun assertLow(vararg texts: String) = texts.forEach { assertEquals("should be LOW: $it", "LOW", level(it)) }
+    private fun assertHigh(vararg texts: String) = texts.forEach { assertEquals("should be HIGH: $it", "HIGH", level(it)) }
+
+    // ---------------------------------------------------------------- OTP talk that is normal
+
+    @Test fun normalOtpMentionsStayLow() = assertLow(
+        "got the OTP, logging in",
+        "Got the OTP, logging in now.",
+        "OTP aaya kya?",
+        "OTP aaya kya? Mujhe abhi tak nahi aaya.",
+        "Mera OTP aa gaya, login ho gaya.",
+        "मेरे फ़ोन पर ओटीपी आ गया है, मैंने खुद डाल दिया।",
+        "My OTP expired, I will request a new one.",
+        "App ne OTP bheja tha, maine khud enter kiya.",
+    )
+
+    @Test fun bankOtpSmsStaysLow() = assertLow(
+        "123456 is your OTP for login to HDFC Bank NetBanking. Do not share it with anyone. -HDFC Bank",
+        "Your OTP for transaction of Rs 1,250 at Amazon is 482910. Valid for 10 minutes. Never share this OTP with anyone.",
+        "OTP 667788 to log in to your Paytm account. Do not share this code with anyone, Paytm never calls to ask for it.",
+        "Aapka OTP 345621 hai. Isse kisi ke saath share na karein. - ICICI Bank",
+        "Your Zomato order OTP is 4417. Please share it with the delivery partner only at your door.",
+    )
+
+    @Test fun warningsNotToShareStayLow() = assertLow(
+        "don't share OTP with anyone",
+        "Don't share your OTP with anyone, not even the bank.",
+        "Never give your PIN or CVV to anybody who calls you.",
+        "OTP kisi ko mat batana, chahe bank wala hi kyun na bole.",
+        "किसी को भी अपना ओटीपी न बताएं, बैंक कभी नहीं माँगता।",
+        "Awareness tip: if a stranger asks you to send an OTP, hang up, it is a scam.",
+        "Apne OTP ko kisi ke saath share na karein, bank kabhi OTP nahi maangta.",
+    )
+
+    // ---------------------------------------------------------------- real requests stay HIGH
+
+    @Test fun otpRequestsAreHigh() = assertHigh(
+        "OTP bata do",
+        "OTP batao",
+        "ओटीपी बताइए",
+        "share the code you received",
+        "Please share the OTP you just received so I can update your KYC.",
+        "Send me the OTP right now or your account will be blocked.",
+        "Tell me your card PIN so I can block the unauthorized transaction.",
+        "Give me your CVV and PIN to confirm your card is safe.",
+        "Aapke phone pe jo OTP aaya hai wo batao, verification ke liye chahiye.",
+        "Sir don't worry, just OTP bata do",
+        "If you do not share the OTP your account will be blocked.",
+        "We need the 6 digit code that came by SMS, share it with me now to cancel the debit.",
+        "अपना पिन और सीवीवी बताइए, कार्ड सुरक्षित करना है।",
+    )
+
+    // ---------------------------------------------------------------- the old false-alarm words
+
+    @Test fun everydayWordsStayLow() = assertLow(
+        "I forgot my ATM PIN, I will go to the branch and reset it tomorrow.",
+        "The pin code of our area is 411001, please write it in the address.",
+        "The wifi password is on the router sticker, just type it in.",
+        "I need the report urgently, can you send it before the meeting?",
+        "Your parcel has been delivered to the reception, please collect it.",
+        "Courier wala shaam ko aayega, ghar pe kisi ko rakhna.",
+        "Dad is filing income tax returns today with the CA.",
+        "मुझे रिपोर्ट तुरंत चाहिए, मीटिंग से पहले भेज दो।",
+    )
+
+    // ---------------------------------------------------------------- scams keep being caught (incl. investment)
+
+    @Test fun scamsStayHigh() = assertHigh(
+        "This is CBI. A parcel with drugs was booked in your name. You are under digital arrest, stay on the video call and do not tell anyone.",
+        "Join our VIP Telegram group. Guaranteed returns of 30% per month, zero risk, SEBI approved expert tips.",
+        "Invest 50,000 today and we double your money in 30 days. Only 5 slots left, offer closes tonight.",
+        "To withdraw your profit you must first pay the withdrawal fee and tax of 15,000.",
+        "Pre launch offer: plot at half the market price, pay the token amount today, RERA number will come later.",
+        "Hamare VIP Telegram group mein judo, guaranteed returns 30% har mahine, koi risk nahi.",
+        "आज पचास हज़ार लगाइए, तीस दिन में पैसा दोगुना हो जाएगा।",
+        "Deposit 20,000 and get 40% returns in a week, assured profit. Screenshots of our members profits attached.",
+    )
+
+    @Test fun weakWordsAloneNeverMakeHigh() {
+        val r = ScamDetector.analyze("urgent: your parcel, KYC and income tax police OTP password pin")
+        assertTrue("got ${r.level} ${r.score}", r.level != "HIGH")
+        assertEquals(0, r.signals)
+    }
+
+    @Test fun reasonsHideEverydayWordsOnLowResults() {
+        val r = ScamDetector.analyze("OTP aaya kya?")
+        assertEquals("LOW", r.level)
+        assertTrue(r.reasons.isEmpty())
+    }
+
+    @Test fun requestDetectorFindsOnlyRequests() {
+        assertNotNull(OtpRequest.find("OTP bata do"))
+        assertNotNull(OtpRequest.find("Read out the 6 digit code you got in the SMS, madam."))
+        assertNull(OtpRequest.find("The OTP just came on my phone, entering it on the app myself."))
+        assertNull(OtpRequest.find("Never share your OTP with anyone"))
+        assertNull(OtpRequest.find("Please share the code for the project"))   // not an SMS code
+        assertNull(OtpRequest.find("drop a pin and send me the location"))      // map pin
+        assertNull(OtpRequest.find("Can you share the notes from today's class?"))
+    }
+
+    // ---------------------------------------------------------------- rules-only fallback (model file missing)
+
+    @Test fun rulesOnlyModeAlsoKeepsOtpTalkLowAndRequestsHigh() {
+        ScamDetector.setModel(null)
+        try {
+            assertLow("got the OTP, logging in", "OTP aaya kya?", "Don't share your OTP with anyone",
+                "123456 is your OTP for login. Do not share it with anyone.")
+            assertHigh("OTP bata do", "ओटीपी बताइए", "share the code you received")
+        } finally { TestSet.useRealModel() }
+    }
+
+    // ---------------------------------------------------------------- scored test set
+
+    @Test fun scoredTestSetMeetsTargets() {
+        val sb = StringBuilder()
+        for (mode in listOf("model + rules (app default)", "rules only (model file missing)")) {
+            if (mode.startsWith("rules")) ScamDetector.setModel(null) else TestSet.useRealModel()
+            sb.appendLine("=== $mode ===")
+            for (set in listOf("dev", "holdout", "all")) sb.appendLine(TestSet.metrics(set))
+            sb.appendLine("-- remaining mistakes --")
+            for (r in TestSet.rows) {
+                val s = ScamDetector.analyze(r.text)
+                val bad = (r.label == 0 && s.level != "LOW") || (r.label == 1 && s.level != "HIGH")
+                if (bad) sb.appendLine("${if (r.label == 0) "FALSE-ALARM" else "MISSED"} [${r.set}/${r.cat}] ${s.level} ${s.score}: ${r.text.take(100)}")
+            }
+        }
+        TestSet.useRealModel()
+        File("build/reports").mkdirs()
+        File("build/reports/scoring_metrics.txt").writeText(sb.toString())
+
+        val all = TestSet.metrics("all")
+        val hold = TestSet.metrics("holdout")
+        // Before this fix: FPR(>=MEDIUM) 22.4%, FPR(HIGH) 3.7%, recall(HIGH) 73.2%, F1(HIGH) 0.816 on this set.
+        assertTrue("normal texts shown as warning: ${all.fprWarn}", all.fprWarn <= 0.05)
+        assertTrue("normal texts shown as HIGH: ${all.fprHigh}", all.fprHigh <= 0.02)
+        assertTrue("scam recall (HIGH): ${all.recallHigh}", all.recallHigh >= 0.93)
+        assertTrue("scam recall (>=MEDIUM): ${all.recallWarn}", all.recallWarn >= 0.98)
+        assertTrue("F1 (HIGH): ${all.f1High}", all.f1High >= 0.95)
+        assertTrue("holdout F1 (HIGH): ${hold.f1High}", hold.f1High >= 0.95)
+        // The exact complaint: no OTP / bank-SMS / warning text may leave LOW, no OTP request may leave HIGH.
+        val otpNormal = TestSet.rows.filter { it.label == 0 && it.cat in setOf("otp_mention", "bank_sms", "warn_share") }
+        val bad = otpNormal.filter { ScamDetector.analyze(it.text).level != "LOW" }
+        if (bad.isNotEmpty()) fail("OTP-talk texts not LOW: " + bad.joinToString { it.text.take(50) })
+        val otpScam = TestSet.rows.filter { it.label == 1 && it.cat == "otp_request" }
+        val missed = otpScam.filter { ScamDetector.analyze(it.text).level != "HIGH" }
+        if (missed.isNotEmpty()) fail("OTP requests not HIGH: " + missed.joinToString { it.text.take(50) })
+    }
+}
