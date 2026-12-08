@@ -4,18 +4,18 @@
 
 **Scam-word gate was dropping real incidents** — coded by Cursor agent. Branch `cursor/radar-scamword-gate-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/6
 
-- **What changed.** The radar used to ignore a story, before the model saw it, unless the headline already said scam, fraud, or ठगी. Hindi and Hinglish loss verbs now pass too (हड़प, theg, ganwaye, vanishes, doob gaye, gayab, saaf kar diya, uda liye, and the main family stems such as OTP, SIM block, SIM swap, customer care, a wedding-card APK, भर्ती, hack). A score of 50% or more is always kept, including a real victim story that also mentions a layoff, a survey, or a consumer forum. Study, statistics, and report wording, a compensation order (मुआवजा and मुआवजे), a sentencing note, a gold-price line, and a 1930 refund are dropped only while the model is unsure (30% to 50%). A regulator or company note about a rule, a deadline, a proposal, an advisory, or an update is dropped in that same band when nobody lost money. Survey and layoff are not exclusion words.
+- **What changed.** The radar used to ignore a story, before the model saw it, unless the headline already said scam, fraud, or ठगी. Hindi and Hinglish loss verbs now pass too (हड़प, theg, ganwaye, vanishes, doob gaye, gayab, saaf kar diya, uda liye, and the main family stems such as OTP, SIM block, SIM swap, customer care, a wedding-card APK, भर्ती, hack). An announcement is dropped at any score when nobody was cheated and no sum was lost: a company, bank, telecom firm, or regulator warning people, advising them, or rolling out a rule, a deadline, an alert, or a helpline; a study, a khulasa, or a statistics note; money returned or refunded; a rescue; a verdict. A victim story stays, even if it also names a company, a court, or a refund attempt. Survey and layoff are not exclusion words.
 - **Why.** About a third of real victim stories never reached the model. Missing those is how people lose money.
-- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ml/news/` (wider stems, extra lines, a new 55-line pipeline check in `gate_check.py`), `trend_model.json`, `RadarFixtureTest.kt`.
+- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ml/news/` (announcement lines as negatives, a new 56-line pipeline check in `announce_check.py`), `trend_model.json`, `RadarFixtureTest.kt`.
 - **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (77 unit tests, 0 failures). No APK was released. The saved Pune feeds still pass, including the drug-bust and economy headlines that must stay out.
-- **Numbers, full pipeline, a new 55-line check the trainer never saw** (34 incidents). Main is `6ae33de`. A line counts only if the pre-filter lets it through and the threat rule keeps it.
+- **Numbers, full pipeline, a new 56-line check the trainer never saw** (35 incidents). Main is `6ae33de`. A line counts only if the pre-filter lets it through and the threat rule keeps it.
 
-  | | Precision | Real-incident recall | Hindi real-incident recall |
-  | --- | --- | --- | --- |
-  | Main | 100% | 6% (34) | 0% (10) |
-  | This branch | 100% | 100% (34) | 100% (10) |
+  | | Precision | Real-incident recall | Hindi real-incident recall | Background false positives |
+  | --- | --- | --- | --- | --- |
+  | Main | 100% | 14% (35) | 11% (9) | 0 |
+  | This branch | 100% | 100% (35) | 100% (9) | 0 |
 
-  Main's pre-filter dropped almost all of these, because they never say "scam". This branch lets them through. A sure score stays, even when the line also mentions a forum or a layoff. In the unsure band it still drops a study, a compensation order, a gold quote, a 1930 refund, and a company deadline with no victim.
+  Main's pre-filter dropped almost all of the victim lines, because they never say "scam". This branch keeps them, including a loss that also mentions a company, a court, or a refund that never came. On this set the announcement lines scored under 50%, so both pipelines had no background false positive. The same lines are still dropped when the score is 70% or 85%, as long as nobody was cheated and no sum was lost.
 - **Vision.** A railway-job text, a fake SIM warning, or a hacked chat asking for money should reach the warning, in Hindi and in Hinglish, before anyone pays.
 - **Still open.** ScamShield Dev's check on private headlines.
 

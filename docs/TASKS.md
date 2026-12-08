@@ -33,7 +33,7 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Coded by | Pull request | Notes |
 | --- | --- | --- | --- |
-| Radar pre-filter was dropping real incidents | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/6 | Branch `cursor/radar-scamword-gate-76f6`. Loss verbs and family stems reach the model. A score of 50% or more is always kept. Study, court, gold-price and 1930-refund lines, and a company rule with no victim, are dropped only while the model is unsure. |
+| Radar pre-filter was dropping real incidents | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/6 | Branch `cursor/radar-scamword-gate-76f6`. Loss verbs reach the model. An announcement, a study, a refund, a rescue, or a verdict is dropped at any score when nobody was cheated and no sum was lost. A victim story that also mentions a company, a court, or a refund attempt stays. |
 | P4 Radar news model is weak | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/4 | Merged at `6ae33de`. |
 | P1 Risk meter fix + P3 coverage for 22 scam families | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/2 | Branch `cursor/risk-meter-coverage-8ab0`. Meter percentage, fill, colour and label follow one score. v0.5.1-demo. Guards on `scoring_testset.csv` hold. |
 | Claude Code GitHub Action (`@claude`) | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/3 | Branch `cursor/claude-code-action-e49c`. Workflow only. No app code. |

@@ -192,6 +192,7 @@ satellites tracking a phone is not a payment demand,0,none,en,real,train,7982493
 survey finds the yearly fraud total is higher,0,none,en,real,train,07572175
 the judge sentenced the caller in the old file,0,none,en,real,train,59296757
 the mill laid off a whole shift,0,none,en,real,train,76144887
+"watchdog ne code trace ka draft rakha, bill nahi",0,none,en,real,train,58587754
 A Group-D text said pay Rs 550 for the medical or lose the seat,1,job_task,en,real,train,98806120
 A betting app froze a Rs 220 cash-out and asked for another deposit,1,other,en,real,test,58049710
 A daily-profit circle kept her Rs 240 and closed the chat,1,investment,en,real,test,79593618
@@ -306,7 +307,14 @@ Steel company ka munafa andaz se zyada nikla,0,none,hg,real,train,17489139
 TRAI ne spam call ke niyam badal kar note jari kiya,0,none,hg,real,train,74936184
 "Truck hadsa mein teen log ghayal, yeh koi thagi nahi",0,none,hg,real,train,94851924
 "WhatsApp investment gang ke paanch log arrest, calls band ho chuki hain",0,none,hg,real,train,16835637
+bankon se kaha gaya madad wala number lamba karein,0,none,hg,real,train,41166156
+bench ne purani file par faisla likh kar band kiya,0,none,hg,real,train,01506557
 "company ne naukri se nikal diya, yeh thagi nahi",0,none,hg,real,train,89868431
+"desktop tool ke maker ne caution likhi, trick calls badhe, koi mang nahi",0,none,hg,real,train,79514928
+"khulasa note mein saal bhar ka jod chhapa, naya naam nahi",0,none,hg,real,test,12299309
+"officers ne compound se logon ko ghar bheja, koi mang nahi",0,none,hg,real,train,51824236
+"phone operator ne swap ki soochna app mein jod di, shulk nahi",0,none,hg,real,train,62164789
+station ne jama raqam wapas likh di,0,none,hg,real,test,20745018
 "vendor ne security patch ka update bheja, koi shulk nahi",0,none,hg,real,train,67224925
 "Aadhaar copy le kar SIM uske naam par nikal di, 50 rupaye bhi gaye",1,other,hg,real,test,04180910
 "Aapne 50 hazar jeete, processing ke 200 rupaye PhonePe karo",1,other,hg,real,train,01278961
@@ -398,23 +406,29 @@ bank wale ne OTP sunwaya aur raqam nikal li,1,kyc_otp,hg,real,train,41878884
 deepfake clip se baap se paise mangwaye,1,other,hg,real,train,47612889
 delivery wale ne 70 uda liye,1,other,hg,real,train,33482245
 dusre sim par code aa gaya kyunki purana number badal diya gaya,1,kyc_otp,hg,real,train,86421974
+"firm ke counter ne 820 rakh liye, refund ki darkhwast abhi bhi padi hai",1,other,hg,real,train,33437298
 helpdesk wale ne code sun liya aur paise nikal liye,1,kyc_otp,hg,real,train,24450355
 matrimony pe milne ka kiraya mang kar block kar diya,1,other,hg,real,train,08283399
 morphed photo se dhamki di loan app ne,1,other,hg,real,test,78268115
 "mule account kholne ko kaha, 100 de diye",1,other,hg,real,train,45611156
 nakli customer care ne code padhwa kar raqam nikal li,1,kyc_otp,hg,real,test,71041217
+nyayalay mein baitha kyunki 540 hadap liye gaye the,1,other,hg,real,test,35943713
 paani doob gaya aur 40 rupaye bhi,1,other,hg,real,test,66954805
 satta app ne jama rok li,1,other,hg,real,test,43892102
+satta ke khate se 200 rupaye nahi nikle,1,other,hg,real,train,41412524
 shaadi ke card ki apk se paise kat gaye,1,other,hg,real,train,46450868
 "teerth yatra ke daan mein note de diye, parchi nahi mili",1,other,hg,real,test,28835914
 "telecom desk ne kaha SIM band ho jayega, yeh link kholo",1,kyc_otp,hg,real,train,16168553
 usne fee ganwaye karke phone kaat diya,1,other,hg,real,train,77975484
 usne wallet saaf kar diya ek minute mein,1,other,hg,real,train,43480762
 virtual arrest karke video par rakh diya,1,digital_arrest,hg,real,train,38434730
+"wo thagi ka shikar bana, 400 rupaye hadap hue, court ke bahar khada raha",1,other,hg,real,test,75447001
 किराया theg liya aur chala gaya,1,other,hg,real,test,54829401
 1930 पर बात की और रकम वापस मिल गई,0,none,hi,real,train,67036137
+अदालत ने पुराने कागज पर फैसला लिख दिया,0,none,hi,real,test,29813418
 अदालत ने पुराने ठगी मामले में सात साल की सजा सुनाई,0,none,hi,real,test,19117415
 अध्ययन कहता है साल भर की ठगी का जोड़ बड़ा है,0,none,hi,real,test,02216719
+"आंकड़ों वाले नोट में साल का जोड़ है, नया मामला नहीं",0,none,hi,real,train,34067656
 आज शाम हल्की बारिश का अनुमान,0,none,hi,real,train,35372561
 "आधिकारिक भर्ती नोटिस वेबसाइट पर है, कोई शुल्क फोन पर नहीं",0,none,hi,real,train,48087020
 "आरोप पत्र दाखिल, गिरोह के तीन सदस्य जेल में",0,none,hi,real,train,75429978
@@ -431,10 +445,14 @@ virtual arrest karke video par rakh diya,1,digital_arrest,hg,real,train,38434730
 "जागरूकता रैली में नकली बिल दिखाए, दान नहीं मांगा",0,none,hi,real,train,75945449
 "जेल भेज दिया गया, जुआ ऐप का मालिक अदालत से नहीं छूटा",0,none,hi,real,train,74002174
 ट्राई ने स्पैम कॉल के नियम बदलकर नोट जारी किया,0,none,hi,real,train,30534636
+थाने ने रोकी गई रकम लौटा दी,0,none,hi,real,train,52643197
 "थाने में रुपये लौटाए गए, मामला पहले ही बंद था",0,none,hi,real,test,04814505
+दल ने शिविर से लोगों को घर भिजवाया,0,none,hi,real,train,08246595
+"दूरसंचार ने सिम बदलने की सूचना जोड़ी, पैसे नहीं",0,none,hi,real,train,81040523
 "धोखाधड़ी का आरोपी गिरफ्तार, 40 हजार के पुराने केस में रिमांड",0,none,hi,real,train,59905193
 धोखाधड़ी वाले फर्जी अफसर को गिरफ्तार कर जेल भेज दिया,0,none,hi,real,test,71963815
 "नकली IAS पकड़ा गया, भर्ती के कागज बेच रहा था",0,none,hi,real,train,75702866
+नियामक का कोड पहचान मसौदा केवल फाइल में है,0,none,hi,real,train,84762231
 "नियामक ने कचरा एसएमएस पर नया दंड लिखा, कोई शिकार नहीं",0,none,hi,real,train,94030822
 नौकरी के कागज बेचने वाले दो आरोपी रिमांड पर,0,none,hi,real,test,60171418
 पुलिस ने ठगी की रकम पीड़ित महिला को वापस कर दी,0,none,hi,real,test,81564612
@@ -447,6 +465,7 @@ virtual arrest karke video par rakh diya,1,digital_arrest,hg,real,train,38434730
 बिजली बिल भरने की असली खिड़की नगर निगम कार्यालय में खुली,0,none,hi,real,test,81993607
 "बैंक की शाखा में केवाईसी कैंप निःशुल्क लगेगा, कोई शुल्क नहीं",0,none,hi,real,train,18155187
 "बैंक ने ब्याज दर थोड़ी बढ़ाई, कोई लिंक नहीं भेजा",0,none,hi,real,train,93859193
+बैंकों को शिकायत नंबर बढ़ाने को कहा गया,0,none,hi,real,test,68271308
 "मिल ने छंटनी की, दो सौ लोग बाहर",0,none,hi,real,train,52770056
 मेट्रो का नया स्टेशन अगले महीने खुलेगा,0,none,hi,real,train,29935448
 रेलवे ने भर्ती का आधिकारिक नोटिस अपनी वेबसाइट पर डाल दिया,0,none,hi,real,train,24994784
@@ -462,6 +481,7 @@ virtual arrest karke video par rakh diya,1,digital_arrest,hg,real,train,38434730
 सीबीआई की हिरासत में वह शख्स जो रेलवे बोर्ड का अधिकारी बना था,0,none,hi,real,train,52235158
 "सेंसेक्स ऊपर बंद, विदेशी निवेश की खबर से बाजार हरा",0,none,hi,real,train,38955672
 "सेमिनार में केबीसी कॉल समझाए, किसी से पैसे नहीं लिए",0,none,hi,real,train,54202163
+"सॉफ्टवेयर घर ने सावधानी का नोट चिपकाया, कोई शुल्क नहीं",0,none,hi,real,train,00538159
 सोने का भाव दस ग्राम पर आज नरम पड़ा,0,none,hi,real,train,36572353
 सोने का भाव शाम को नरम पड़ा,0,none,hi,real,train,25351565
 स्टील कंपनी का मुनाफा विश्लेषकों के अनुमान से ज्यादा,0,none,hi,real,train,10178441

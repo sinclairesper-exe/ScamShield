@@ -268,7 +268,9 @@ class RadarFixtureTest {
         assertTrue(TrendRepo.countsAsThreat("lost money after layoff to a fake placement scam", 0.85))
         assertTrue(TrendRepo.countsAsThreat("survey task scam duped of Rs 500", 0.85))
         assertTrue(TrendRepo.countsAsThreat("gold-loan fraud victim went to a consumer forum", 0.85))
-        assertTrue(TrendRepo.countsAsThreat("अध्ययन के मुताबिक साइबर ठगी 50 करोड़", 0.85))
+        assertTrue(TrendRepo.countsAsThreat("she lost Rs 750 to the firm and the refund never came", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("duped of Rs 640, he sat in court the next morning", 0.80))
+        assertFalse(TrendRepo.countsAsThreat("अध्ययन के मुताबिक साइबर ठगी 50 करोड़", 0.85))
     }
 
     @Test fun uncertainBandDropsStudiesCourtsPricesAndRefunds() {
@@ -281,10 +283,14 @@ class RadarFixtureTest {
         assertTrue(TrendRepo.countsAsThreat("survey task scam duped of Rs 400", 0.42))
     }
 
-    @Test fun policyNotesWithoutALossStayOutOnlyWhileUnsure() {
+    @Test fun announcementsDropAtAnyScoreUnlessSomeoneLostMoney() {
         val rule = "TRAI published an OTP traceability rule for companies"
         assertFalse(TrendRepo.countsAsThreat(rule, 0.42))
-        assertTrue(TrendRepo.countsAsThreat(rule, 0.62))
+        assertFalse(TrendRepo.countsAsThreat(rule, 0.72))
+        assertFalse(TrendRepo.countsAsThreat("the vendor warns users that trick calls are rising", 0.80))
+        assertFalse(TrendRepo.countsAsThreat("banks told to add a helpline for complaints", 0.70))
+        assertFalse(TrendRepo.countsAsThreat("Police returned Rs 400 to the victim", 0.75))
+        assertFalse(TrendRepo.countsAsThreat("the company notice pushed the SIM KYC deadline out", 0.68))
         for (t in listOf(
             "paani doob gaye uske",
             "balance gayab ho gaya",

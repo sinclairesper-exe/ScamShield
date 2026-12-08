@@ -232,7 +232,7 @@ def _score_set(rows: list[dict], keep) -> dict:
 def _pipeline_report(train_rows: list[dict], shipped, old_pred) -> dict:
     """Full radar gate: pre-filter, then the threat rule. Compared with main."""
     from decide import counts_as_threat
-    from gate_check import load as load_unseen
+    from announce_check import load as load_unseen
     from split import jaccard, tokens
     from story_filter import is_scam_story, is_scam_story_old
 
@@ -279,13 +279,19 @@ def _pipeline_report(train_rows: list[dict], shipped, old_pred) -> dict:
     for name, stats in (("main pipeline", main_stats), ("this branch", new_stats)):
         print(f"  {name}: precision {stats['precision']:.3f}  recall {stats['recall']:.3f}  "
               f"real recall {stats['real_recall']:.3f} ({stats['real_n']})  "
-              f"hindi real {stats['hindi_real_recall']:.3f} ({stats['hindi_real_n']})")
+              f"hindi real {stats['hindi_real_recall']:.3f} ({stats['hindi_real_n']})  "
+              f"background false positives {stats['fp']}")
+    lost = []
     for row in unseen:
         if row["label"] == 1 and keep_main_real(row) and not keep_new(row):
+            lost.append(row["text"])
             print(f"  lost vs main {shipped(row['text']):.3f} {row['text'][:110]}")
         if row["label"] == 0 and keep_new(row):
             print(f"  kept background {shipped(row['text']):.3f} {row['text'][:110]}")
-    ok = new_stats["real_recall"] + 1e-9 >= main_stats["real_recall"] and new_stats["precision"] >= 0.85
+    ok = (new_stats["real_recall"] + 1e-9 >= main_stats["real_recall"]
+          and new_stats["precision"] >= 0.85
+          and new_stats["fp"] <= main_stats["fp"]
+          and not lost)
     return {"ok": ok, "n": len(unseen), "main": _pack(main_stats), "new": _pack(new_stats)}
 
 
