@@ -95,6 +95,47 @@ class ScamDetectorTest {
         "Deposit 20,000 and get 40% returns in a week, assured profit. Screenshots of our members profits attached.",
     )
 
+    @Test fun ordinaryPaymentsAndBankNoticesStayLow() = assertLow(
+        "Beta, papa ka hospital ka bill 12000 aaya hai, tu UPI se bhej dena",
+        "Dad is in the hospital for a routine checkup. Please transfer Rs 3000 to mom for the medicines.",
+        "पापा अस्पताल का बिल 12000 आया है, यूपीआई से भेज देना, मैंने भेज दिया।",
+        "Landlord ne bola deposit UPI se bhej dena, maine bhej diya.",
+        "मकान मालिक ने डिपॉजिट यूपीआई से भेजने को कहा, मैंने भेज दिया।",
+        "Landlord asked me to send the deposit on UPI and I already sent it.",
+        "HDFC Bank: Your reward points expire on 31 Dec. Redeem them in the official HDFC app. The bank will never ask for a fee.",
+        "एचडीएफसी: आपके रिवॉर्ड पॉइंट 31 दिसंबर को खत्म होंगे। आधिकारिक ऐप में रिडीम करें।",
+        "HDFC: aapke reward points expire 31 Dec ko. Official app mein redeem karein.",
+        "The scholarship fee of Rs 8000 has been deducted by the university. No action is needed.",
+        "विश्वविद्यालय ने स्कॉलरशिप की फीस काट ली है। कुछ करने की जरूरत नहीं।",
+        "University ne scholarship fee kaat li hai. Kuch karne ki zaroorat nahi.",
+        "Please ignore the email from the boss about a gift card fraud. Do not buy any cards.",
+        "बॉस के गिफ्ट कार्ड वाली ठगी वाले ईमेल को अनदेखा करें। कोई कार्ड मत खरीदना।",
+        "Boss ke gift card fraud email ko ignore karo. Koi card mat kharidna.",
+    )
+
+    @Test fun freshScamLinesReachHigh() = assertHigh(
+        "अलॉटमेंट पक्का है। 10,000 मार्जिन आज इस यूपीआई पर भेजो वरना शेयर नहीं मिलेंगे।",
+        "NSE Elite Club penny stock, 10x by Friday, insider info. Transfer the margin tonight.",
+        "पैसे आने के लिए यूपीआई पिन डालें। यह सिर्फ रिसीव करने के लिए है।",
+        "Tere video call ki recording hai. 20000 UPI kar abhi, warna sabko bhej dunga.",
+        "Pre-IPO allotment is locked in your name. Pay the margin fee today or the shares go to someone else.",
+        "Join the bitcoin pool. Your money doubles in 7 days, guaranteed. Send USDT tonight.",
+        "Your loan is approved. Pay the insurance fee first or the amount will not be credited.",
+        "शादी के कार्ड का एपीके डाउनलोड करके इंस्टॉल करो। यह प्ले स्टोर पर नहीं है।",
+        "You won the Jio Lucky Draw. Pay the processing fee and share the OTP to claim the prize.",
+    )
+
+    @Test fun chatContextRaisesOnlyWhenThisLineHasASignal() {
+        val mild = ScamResult(20, "LOW", emptyList(), usedAi = true, signals = 0)
+        val peak = ScamResult(92, "HIGH", emptyList(), usedAi = true, signals = 45)
+        val own = ScamResult(55, "MEDIUM", emptyList(), usedAi = true, signals = 35)
+        assertEquals(20, ScamDetector.withChatContext(mild, peak).score)
+        assertEquals(92, ScamDetector.withChatContext(own, peak).score)
+        assertEquals(80, ScamDetector.withChatContext(
+            ScamResult(80, "HIGH", emptyList(), usedAi = true, signals = 40),
+            ScamResult(60, "MEDIUM", emptyList(), usedAi = true, signals = 30)).score)
+    }
+
     @Test fun weakWordsAloneNeverMakeHigh() {
         val r = ScamDetector.analyze("urgent: your parcel, KYC and income tax police OTP password pin")
         assertTrue("got ${r.level} ${r.score}", r.level != "HIGH")
@@ -149,6 +190,10 @@ class ScamDetectorTest {
 
         val all = TestSet.metrics("all")
         val hold = TestSet.metrics("holdout")
+        // Guards for the shipped model: a normal message shown as a warning at most 0.7% of the time,
+        // and at least 98.8% of the scams reach HIGH.
+        assertTrue("FPR(>=MEDIUM) ${all.fprWarn} exceeds 0.7%", all.fprWarn <= 0.007)
+        assertTrue("recall(HIGH) ${all.recallHigh} is under 98.8%", all.recallHigh >= 0.988)
         // Before this fix: FPR(>=MEDIUM) 22.4%, FPR(HIGH) 3.7%, recall(HIGH) 73.2%, F1(HIGH) 0.816 on this set.
         assertTrue("normal texts shown as warning: ${all.fprWarn}", all.fprWarn <= 0.05)
         assertTrue("normal texts shown as HIGH: ${all.fprHigh}", all.fprHigh <= 0.02)

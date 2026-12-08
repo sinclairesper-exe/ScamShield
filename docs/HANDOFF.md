@@ -2,12 +2,12 @@
 
 ## Needs review — radar news model (P4)
 
-**Radar news model is weak** — coded by Cursor agent. Branch `cursor/radar-news-model-76f6`.
+**Radar news model is weak** — coded by Cursor agent. Branch `cursor/radar-news-model-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/4
 
 - **What changed.** The scam radar's news model used to give almost any cyber story about 60%, so the keyword list did the real filtering and the threat level did not mean much. It is now trained on labelled headlines, in English, Hindi and Hinglish, to tell a scam an ordinary person could still fall for apart from an arrest roundup, a market story, a tech story or an awareness camp. Investment and trading scams, which were 77% of India's reported cyber-fraud losses in 2025 (I4C), get the biggest extra step on the threat score. Credit-card stories use the existing KYC safety card. Level colours, the NEW tag, new-scam cards, Tricks & tips, tip of the day, and the Hindi and Hinglish cards are unchanged. The message model (`scam_model.json`, `ScamDetector`) was not touched.
 - **Why.** A radar that shouts at every cyber headline stops being a warning. People should see the tricks they might pay into, with investment scams at the top, before the money moves.
 - **Files.** `app/src/main/assets/trend_model.json`, `ml/news/` (its own trainer, not the message-model scripts), `ml/train_trend_model.py` (now just calls that trainer), `TrendScorer` in `ScamTrends.kt`, credit and debit card lines in `TrendCatalog.kt`, `RadarFixtureTest.kt`.
-- **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (57 unit tests, 0 failures). No APK was released. The saved Pune feeds still keep a real scam list of the same shape, including the Saharanpur digital-arrest case and the Pune boss-message case, and they still never show Critical from the news alone.
+- **Tests.** After merging `origin/main` (the risk-meter work, pull request 2), `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (70 unit tests, 0 failures). No APK was released. The saved Pune feeds still keep a real scam list of the same shape, including the Saharanpur digital-arrest case and the Pune boss-message case, and they still never show Critical from the news alone.
 - **Numbers, same held-out headlines (283 lines the measured model had not trained on).** A story counts as a scam when the model is at least 50% sure.
 
   | | Precision | Recall | Average score, real incident | Average score, other news |
@@ -27,6 +27,12 @@
 
 - **Vision.** Investment scams are the ones that take most of the money in India. The radar can now rank that kind above a similar small story, in English and Hindi, and it can stay quiet on news that is not a trick someone is about to pay into.
 - **Still open.** ScamShield Dev's emulator check of the radar. The real-headline held-out slice is 23 lines, so those 88% figures are a smaller check than the 283-line table.
+
+## Needs review — risk meter and scam coverage (v0.5.1-demo)
+
+The scam-risk meter now shows the score of the message you just checked. The percentage, the fill bar, the colour and the word (HIGH / MEDIUM / LOW, or उच्च / मध्यम / कम in Hindi) all come from that one number. A short line such as “OTP bata do” updates the meter. The last five lines of a chat can still raise the score, and only when this line itself has a strong red flag. A hospital bill, a landlord deposit you already sent, a bank reward-points notice, a scholarship fee the university already cut, and a warning about a gift-card email stay LOW. Fresh IPO, penny-stock, UPI-PIN, sextortion, bitcoin-pool, loan-insurance, wedding-APK and lucky-draw lines reach HIGH.
+
+Branch `cursor/risk-meter-coverage-8ab0`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/2
 
 ## Needs review — Claude on GitHub
 
@@ -50,7 +56,7 @@ The app on `main` is **v0.5-demo**, plus the MCP server in `mcp/`. That code lan
 - **Files.** `ScamTrends.kt`, `ScamRadarActivity.kt`, `TrendTipsTest.kt`, `RadarFixtureTest.kt`.
 - **Tests.** After merging `origin/main` (`8d7d254`), `./gradlew testDebugUnitTest`, `lintDebug` and `assembleDebug` passed. No APK was released.
 - **Vision.** People in India should see a new kind of scam (for example a fake pension-card app) before they pay, in English, Hindi and Hinglish. Known scams keep the cards they already have.
-- **Still open.** ScamShield Dev’s emulator check of the radar. The news model (P4) is still weak; that was left alone.
+- **Still open.** ScamShield Dev’s emulator check of the radar. The news model is in review on pull request 4.
 
 ## Done (on main)
 
@@ -65,9 +71,7 @@ The `sd13-bugfix` risk-meter and coverage work is **stopped and will not continu
 
 ## Free tasks, in priority order
 
-1. **P1 — Risk meter fix.** The meter display must match the computed score: consistent fill, colour and label, no stale or ratcheting values, and correct Hindi labels.
-2. **P3 — Risk-meter coverage** for about 30 scam types. Investment scams first, plus student/exam scams (paper leaks, fake admission seats, marks changes, fake scholarships), in English, Hindi and Hinglish, with benign look-alikes. Guards on `scoring_testset.csv`: false-alarm rate at MEDIUM or above **≤ 0.7%**, and recall at HIGH **≥ 98.8%**.
-3. **P4 — Weak radar news model.** It rates almost any cyber story around 60%, so keyword rules do most of the filtering. The news model file is `trend_model.json`.
+Nothing is free. P4 (radar news model) is in review on pull request 4. P1 (risk meter) and P3 (coverage) are in review on pull request 2. P2 (new-scam cards) is in review on pull request 1.
 
 ## Blocked — waiting on Esper
 
