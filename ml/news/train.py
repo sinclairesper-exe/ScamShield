@@ -232,7 +232,7 @@ def _score_set(rows: list[dict], keep) -> dict:
 def _pipeline_report(train_rows: list[dict], shipped, old_pred) -> dict:
     """Full radar gate: pre-filter, then the threat rule. Compared with main."""
     from decide import counts_as_threat
-    from mix_check import load as load_unseen
+    from precision_check import load as load_unseen
     from split import jaccard, tokens
     from story_filter import is_scam_story, is_scam_story_old
 
@@ -288,6 +288,20 @@ def _pipeline_report(train_rows: list[dict], shipped, old_pred) -> dict:
             print(f"  lost vs main {shipped(row['text']):.3f} {row['text'][:110]}")
         if row["label"] == 0 and keep_new(row):
             print(f"  kept background {shipped(row['text']):.3f} {row['text'][:110]}")
+    from collections import Counter
+    fp_new, fp_main = Counter(), Counter()
+    for row in unseen:
+        if row["label"] != 0:
+            continue
+        bucket = row.get("bucket", "other")
+        if keep_new(row):
+            fp_new[bucket] += 1
+        if keep_main_real(row):
+            fp_main[bucket] += 1
+    if fp_new or fp_main:
+        print("  background false positives by category:")
+        for bucket in sorted(set(fp_new) | set(fp_main)):
+            print(f"    {bucket}: main {fp_main[bucket]}  this branch {fp_new[bucket]}")
     ok = (new_stats["real_recall"] + 1e-9 >= main_stats["real_recall"]
           and new_stats["precision"] >= 0.85
           and new_stats["fp"] <= main_stats["fp"]

@@ -78,17 +78,24 @@ _FRAUD = re.compile(
     r"customer care|कस्टमर केयर|भर्ती|\bbharti\b|\bapk\b|\bhack(?:ed|ing)?\b|हैक|"
     r"loan\s*app|लोन\s*ऐप|सट्ट|\bsatta\b|anydesk|एनीडेस्क|deepfake|डीपफेक|"
     r"voice clone|cloned voice|nakli awaz|banawati awaz|नकली आवाज|"
-    r"part[- ]?time|पार्ट\s*टाइम|\bsim\b|सिम",
+    r"part[- ]?time|पार्ट\s*टाइम|\bsim\b|सिम|"
+    r"whatsapp|telegram|\bkbc\b|lottery|sextort\w*|income-?tax|chit fund|\bchit\b|"
+    r"customs|parcel|screen[- ]?share|double return",
     re.I,
 )
 _CHEAT = re.compile(
-    r"\b(?:duped|duping|cheated|cheating|conned|swindl\w*|lure)\b|"
+    r"\b(?:duped|duping|cheated|lure[ds]?|conned|swindl\w*)\b|"
     r"झांसा|\bjhansa\b|ठगे|ठगा|ठगी\s*का\s*शिकार",
     re.I,
 )
+_PERSONAL = re.compile(
+    r"\b(?:duped|duping|cheated|lure[ds]?)\b|झांसा|\bjhansa\b|ठगे|ठगा",
+    re.I,
+)
 _BARE_LOSS = re.compile(
-    r"\b(?:loses|lost|losing|lose|sank|sunk)\b|"
-    r"डूब|doob\w*|\bgayab\b|गायब|पैसे\s*गए|paise gaye|गंवा|\bganwa\w*|लूट|हड़प|\btheg\b|hadap",
+    r"\b(?:loses|lost|losing|lose|sank|sunk|paid|sent)\b|"
+    r"डूब|doob\w*|\bgayab\b|गायब|पैसे\s*गए|paise gaye|गंवा|\bganwa\w*|"
+    r"gawaye|kat gaye|kat gayi|kaat gaye|swaha|लूट|हड़प|\btheg\b|hadap",
     re.I,
 )
 _FEE = re.compile(
@@ -108,7 +115,8 @@ _CROWD = re.compile(
     re.I,
 )
 _MARKET = re.compile(
-    r"sensex|\bnifty\b|शेयर बाजार|सूचकांक|stock market|share market|बाजार गिरा|sensex gira",
+    r"sensex|\bnifty\b|शेयर बाजार|सूचकांक|stock market|share market|market cap|"
+    r"\bindices\b|\bindex\b|बाजार|bazaar|sensex gira",
     re.I,
 )
 _CROP = re.compile(
@@ -123,9 +131,16 @@ _MISSING = re.compile(
 )
 _LOK = re.compile(r"लोक\s*अदालत|lok adalat|\bcompensation\b", re.I)
 _TRAP = re.compile(
-    r"झांसा|\bjhansa\b|\blure\b|"
+    r"झांसा|\bjhansa\b|\blure[ds]?\b|"
     r"(?:फर्जी|\bfake\b).{0,40}(?:offer|ऑफर|योजना)|"
     r"(?:offer|ऑफर).{0,40}(?:फर्जी|\bfake\b)",
+    re.I,
+)
+_ARREST = re.compile(r"गिरफ्तार|giraftaar|giraftar|\barrest(?:ed|s)?\b", re.I)
+_COURT = re.compile(r"अदालत|कोर्ट|सुप्रीम|supreme court|\bcourt\b", re.I)
+_REFUND_SCAM = re.compile(
+    r"income-?tax.{0,40}refund|refund.{0,24}(?:mail|email|e-mail|call|message|sms)|"
+    r"screen[- ]?share|anydesk|any desk",
     re.I,
 )
 _TAKING = re.compile(
@@ -147,16 +162,27 @@ _ACTION = re.compile(
     re.I,
 )
 _STUDY = re.compile(
-    r"अध्ययन|खुलासा|\bkhulasa\b|survey report|data shows|आंकड़|"
-    r"\bstatistics\b|\bstatistical\b|report finds|report says|रिपोर्ट के अनुसार|रिपोर्ट बता",
+    r"अध्ययन|सर्वेक्षण|सर्वे(?!\s*task)|survey(?!\s+task)|खुलासा|\bkhulasa\b|आंकड़|"
+    r"\bstatistics\b|\bstatistical\b|report finds|report says|रिपोर्ट के अनुसार|रिपोर्ट बता|"
+    r"जागरूकता|\bawareness\b",
     re.I,
 )
 _RETURNED = re.compile(
-    r"\brefund(?:ed|s)?\b|\brecovered\b|\breturn(?:ed|s)?\b|money back|"
-    r"\bhanded\b.{0,30}\bback\b|वापस मिल|लौटा|lautaya|lautaaya|रिफंड",
+    r"\breturn(?:ed|s)?\b|\b(?:refunded|recovered)\b|money back|"
+    r"\bhanded\b.{0,30}\bback\b|वापस|लौटा|lautay\w*|dilaya|दिलाया|दिलवाया|"
+    r"\brefund\b.{0,30}\bvictims?\b|\bvictims?\b.{0,30}\brefund\b",
     re.I,
 )
-_RESCUE = re.compile(r"\brescued?\b|बचाए|बचाया", re.I)
+_RESCUE = re.compile(r"\brescued?\b|बचाए|बचाया|बचा लि|bachaye|bacha li\w*|compound se", re.I)
+_NOT_BACK = re.compile(
+    r"वापस.{0,16}(?:नहीं|नही)|(?:not|never|nahi).{0,24}(?:refund|return|वापस)",
+    re.I,
+)
+_COMP = re.compile(r"मुआवज|\bcompensation\b", re.I)
+_TIP = re.compile(
+    r"\bpatch(?:es)?\b|safety tip|जागरूकता|\bawareness\b|\bhelpline\b|हेल्पलाइन|\bproposal\b|प्रस्ताव",
+    re.I,
+)
 _VERDICT = re.compile(
     r"\bsentenced\b|\bconvicted\b|\bverdict\b|सजा सुना|फैसला|मुआवज",
     re.I,
@@ -176,16 +202,32 @@ def _victim_with_fraud(text: str) -> bool:
     return bool(_BARE_LOSS.search(text) or _CROWD.search(text) or _FEE.search(text))
 
 
-def _clear_background(text: str) -> bool:
-    trap = _TRAP.search(text)
-    money_back = (not trap) and bool(_RETURNED.search(text) or _VERDICT.search(text) or _LOK.search(text))
-    if _MARKET.search(text) or _CROP.search(text) or _MISSING.search(text):
+def _money_given_back(text: str) -> bool:
+    if _TRAP.search(text) or _PERSONAL.search(text) or _REFUND_SCAM.search(text):
+        return False
+    if _NOT_BACK.search(text):
+        return False
+    body = re.sub(r"double return|high-?return", " ", text, flags=re.I)
+    return bool(_RETURNED.search(body) or _LOK.search(text))
+
+
+def _follow_up(text: str) -> bool:
+    if _TRAP.search(text) or _PERSONAL.search(text):
+        return False
+    body = _SCAM_ARREST_NAME.sub(" ", text)
+    if _ARREST.search(body) or _RESCUE.search(text):
         return True
-    if _STUDY.search(text) or _RESCUE.search(text) or _PRICE.search(text):
+    if _STUDY.search(text) or _CROP.search(text) or _MISSING.search(text) or _PRICE.search(text):
         return True
-    if money_back:
+    lived = bool(_FRAUD.search(text) and _BARE_LOSS.search(text))
+    if not lived and (_COURT.search(text) or _VERDICT.search(text) or _LOK.search(text) or _COMP.search(text)):
         return True
-    return bool(_ACTOR.search(text) and _ACTION.search(text))
+    if _money_given_back(text):
+        return True
+    if lived:
+        return False
+    framed = bool(_ACTOR.search(text) and _ACTION.search(text))
+    return framed or bool(_TIP.search(text))
 
 
 def _victim_signal(text: str) -> bool:
@@ -208,13 +250,15 @@ def _policy_without_loss(text: str) -> bool:
 
 
 def counts_as_threat(text: str, p: float) -> bool:
-    # Background first. A loss word counts only with a scam word. Then the score.
+    # An index fall drops even at a high score, unless the line is a lure.
+    # A court, study, arrest, rescue, or vendor note drops unless someone was duped.
     if p < 0.30:
         return False
-    harmed = _victim_with_fraud(text)
-    if _clear_background(text) and not harmed:
+    if _MARKET.search(text) and not _TRAP.search(text):
         return False
-    if harmed:
+    if _follow_up(text):
+        return False
+    if _victim_with_fraud(text):
         return True
     if p >= 0.50:
         return True

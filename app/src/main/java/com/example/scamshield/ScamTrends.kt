@@ -332,7 +332,7 @@ object NewsTagger {
     private val newMethod = r("new (trick|modus operandi|method|type|scam)|novel|first[- ]of[- ]its[- ]kind|नया तरीका|नए तरीके|naya tarika")
     private val scamWord = r("scam|fraud|dupe[ds]?\\b|duping|cheat|con(ned)?\\b|swindl|thug|phishing|extort|sextortion|honey ?trap|impersonat|posing as|digital(ly)? arrest|fake(?! news)|cyber ?(crime|criminal|slavery)|\\blos(e|es|t|ing)\\b.{0,30}(rs\\.?|₹|lakh|crore|money)|ठगी|धोखाधड़ी|ठग|झांसा|साइबर अपराध|डिजिटल अरेस्ट|गंवा|thagi")
     /** Victim verbs and family stems the old list missed. Precision is the model's job, and the threat gate's. */
-    private val scamStem = r("हड़प|लूट|फँस|फंस|चूना|शिकार|डूब|उड़ा|\\btheg\\b|\\bthag\\b|ganwaye|ganvaye|\\bganwa\\w*|hadap|doob\\w*|\\bjhansa\\b|\\blure\\b|paise gaye|\\bgayab\\b|saaf kar|uda li|vanish(?:es|ed)?|fleeced|siphon|morphed|blackmail|ओटीपी|\\botp\\b|केवाईसी|\\bkyc\\b|सिम\\s*बंद|\\bsim\\b.{0,30}\\b(?:block|band|swap)|sim swap|सिम स्वैप|एनीडेस्क|\\banydesk\\b|सेक्सटॉर्शन|क्यूआर|लोन\\s*ऐप|loan\\s*app|सट्ट|\\bsatta\\b|\\bbharti\\b|मैट्रिमोनि|deepfake|डीपफेक|part[- ]?time|पार्ट\\s*टाइम|भर्ती|हैक|\\bhack(?:ed|ing)?\\b|फर्जी|नकली|वर्चुअल अरेस्ट|virtual arrest|voice clone|cloned voice|nakli awaz|banawati awaz|नकली आवाज|customer care|कस्टमर केयर|\\bhelpdesk\\b|care team|wedding card|शादी का कार्ड|shaadi card|\\bapk\\b|swap(?:ped)?(?:\\s+\\w+){0,4}\\s+sim\\b|taken[- ]over chat")
+    private val scamStem = r("हड़प|लूट|फँस|फंस|चूना|शिकार|डूब|उड़ा|\\btheg\\b|\\bthag\\b|ganwaye|ganvaye|\\bganwa\\w*|hadap|doob\\w*|\\bjhansa\\b|\\blure\\b|paise gaye|\\bgayab\\b|saaf kar|uda li|vanish(?:es|ed)?|fleeced|siphon|morphed|blackmail|ओटीपी|\\botp\\b|केवाईसी|\\bkyc\\b|सिम\\s*बंद|\\bsim\\b.{0,30}\\b(?:block|band|swap)|sim swap|सिम स्वैप|एनीडेस्क|\\banydesk\\b|सेक्सटॉर्शन|क्यूआर|लोन\\s*ऐप|loan\\s*app|सट्ट|\\bsatta\\b|\\bbharti\\b|मैट्रिमोनि|deepfake|डीपफेक|part[- ]?time|पार्ट\\s*टाइम|भर्ती|हैक|\\bhack(?:ed|ing)?\\b|फर्जी|नकली|वर्चुअल अरेस्ट|virtual arrest|voice clone|cloned voice|nakli awaz|banawati awaz|नकली आवाज|customer care|कस्टमर केयर|\\bhelpdesk\\b|care team|wedding card|शादी का कार्ड|shaadi card|\\bapk\\b|swap(?:ped)?(?:\\s+\\w+){0,4}\\s+sim\\b|taken[- ]over chat|\\blure[ds]?\\b|gawaye|kat gaye|kat gayi|swaha|\\bkbc\\b|lottery|sextort\\w*|income-?tax|whatsapp|telegram|chit fund|screen[- ]?share|customs|parcel")
     private val foreignMoney = r("[$£€]|\\busd\\b|\\bdollars?\\b")
     private val indian = r("\\b(india|indian|rs\\.?|inr|lakh|crore)\\b|₹")
 
@@ -800,28 +800,33 @@ object TrendRepo {
     private val scamVerbCue = Regex("\\b(?:scam|fraud|cheat\\w*|fake)\\b|ठगी|थगी|फर्जी|नकली|\\bnakli\\b|\\bthagi\\b", RegexOption.IGNORE_CASE)
     private val amountCue = Regex("(?:rs\\.?|₹)\\s*\\d|\\d[\\d,]*\\s*(?:रुपये|रुपए|rupaye|rupay)(?!\\p{L})", RegexOption.IGNORE_CASE)
     /** A scam word or a known family (OTP, KYC, a task, a trading trick, digital arrest). */
-    private val fraudContext = Regex("\\b(?:scam|fraud|fake|thagi|jhansa|nakli|cheat\\w*)\\b|ठगी|थगी|फर्जी|नकली|झांसा|ठग|\\botp\\b|ओटीपी|\\bkyc\\b|केवाईसी|\\btask\\b|digital(?:ly)? arrest|virtual arrest|डिजिटल अरेस्ट|वर्चुअल अरेस्ट|customer care|कस्टमर केयर|भर्ती|\\bbharti\\b|\\bapk\\b|\\bhack(?:ed|ing)?\\b|हैक|loan\\s*app|लोन\\s*ऐप|सट्ट|\\bsatta\\b|anydesk|एनीडेस्क|deepfake|डीपफेक|voice clone|cloned voice|nakli awaz|banawati awaz|नकली आवाज|part[- ]?time|पार्ट\\s*टाइम|\\bsim\\b|सिम", RegexOption.IGNORE_CASE)
+    private val fraudContext = Regex("\\b(?:scam|fraud|fake|thagi|jhansa|nakli|cheat\\w*)\\b|ठगी|थगी|फर्जी|नकली|झांसा|ठग|\\botp\\b|ओटीपी|\\bkyc\\b|केवाईसी|\\btask\\b|digital(?:ly)? arrest|virtual arrest|डिजिटल अरेस्ट|वर्चुअल अरेस्ट|customer care|कस्टमर केयर|भर्ती|\\bbharti\\b|\\bapk\\b|\\bhack(?:ed|ing)?\\b|हैक|loan\\s*app|लोन\\s*ऐप|सट्ट|\\bsatta\\b|anydesk|एनीडेस्क|deepfake|डीपफेक|voice clone|cloned voice|nakli awaz|banawati awaz|नकली आवाज|part[- ]?time|पार्ट\\s*टाइम|\\bsim\\b|सिम|whatsapp|telegram|\\bkbc\\b|lottery|sextort\\w*|income-?tax|chit fund|\\bchit\\b|customs|parcel|screen[- ]?share|double return", RegexOption.IGNORE_CASE)
     /** Cheated, duped, a lure. These are a victim on their own. */
-    private val cheatWord = Regex("\\b(?:duped|duping|cheated|cheating|conned|swindl\\w*|lure)\\b|झांसा|\\bjhansa\\b|ठगे|ठगा|ठगी\\s*का\\s*शिकार", RegexOption.IGNORE_CASE)
-    /** A loss word with no scam next to it: a market fall, a flood, a missing person. */
-    private val bareLoss = Regex("\\b(?:loses|lost|losing|lose|sank|sunk)\\b|डूब|doob\\w*|\\bgayab\\b|गायब|पैसे\\s*गए|paise gaye|गंवा|\\bganwa\\w*|लूट|हड़प|\\btheg\\b|hadap", RegexOption.IGNORE_CASE)
+    private val cheatWord = Regex("\\b(?:duped|duping|cheated|lure[ds]?|conned|swindl\\w*)\\b|झांसा|\\bjhansa\\b|ठगे|ठगा|ठगी\\s*का\\s*शिकार", RegexOption.IGNORE_CASE)
+    /** Duped, lured, or ठगे. An arrest report that only says "cheating" is not this. */
+    private val personalCheat = Regex("\\b(?:duped|duping|cheated|lure[ds]?)\\b|झांसा|\\bjhansa\\b|ठगे|ठगा", RegexOption.IGNORE_CASE)
+    /** A loss word. "Lost" or "डूबे" still needs a scam beside it, unless it is a lure. */
+    private val bareLoss = Regex("\\b(?:loses|lost|losing|lose|sank|sunk|paid|sent)\\b|डूब|doob\\w*|\\bgayab\\b|गायब|पैसे\\s*गए|paise gaye|गंवा|\\bganwa\\w*|gawaye|kat gaye|kat gayi|kaat gaye|swaha|लूट|हड़प|\\btheg\\b|hadap", RegexOption.IGNORE_CASE)
     private val feeWord = Regex("registration fee|रजिस्ट्रेशन\\s*(?:फीस|शुल्क)|पंजीकरण\\s*शुल्क|शुल्क\\s*मांग", RegexOption.IGNORE_CASE)
     /** Money moving: a demand to pay, or a balance that fell. Not a market "lost". */
     private val balanceDrop = Regex("बैलेंस\\s*\\d|\\bbalance\\b.{0,20}\\d", RegexOption.IGNORE_CASE)
     private val sumWord = Regex("(?:rs\\.?|₹)\\s*\\d|\\d[\\d,]*\\s*(?:रुपये|रुपए|rupaye|rupay|lakh|lakhs|crore|crores|लाख|करोड़)|\\b(?:lakh|lakhs|crore|crores)\\b|लाख|करोड़", RegexOption.IGNORE_CASE)
     private val crowdWord = Regex("हजारों|हज़ारों|\\bthousands\\b|\\bdozens\\b|\\d+\\s+(?:[\\p{L}]+\\s+){0,2}?(?:people|persons|customers|investors|victims|users|लोग\\w*|ग्राहक\\w*|निवेशक\\w*|log\\w*)", RegexOption.IGNORE_CASE)
-    private val marketCue = Regex("sensex|\\bnifty\\b|शेयर बाजार|सूचकांक|stock market|share market|बाजार गिरा|sensex gira", RegexOption.IGNORE_CASE)
+    private val marketCue = Regex("sensex|\\bnifty\\b|शेयर बाजार|सूचकांक|stock market|share market|market cap|\\bindices\\b|\\bindex\\b|बाजार|bazaar|sensex gira", RegexOption.IGNORE_CASE)
     private val cropCue = Regex("बाढ़|फसल|चक्रवात|\\bfloods?\\b|\\bcyclones?\\b|\\bcrops?\\b|\\bmonsoon\\b|खेत", RegexOption.IGNORE_CASE)
     private val missingCue = Regex("लापता|गुमशुदा|missing (?:person|girl|boy|man|woman|youth)|युवक.{0,24}गायब|लड़की.{0,24}गायब|\\b(?:ladka|ladki|yuva).{0,30}\\bgayab\\b", RegexOption.IGNORE_CASE)
     private val lokAdalat = Regex("लोक\\s*अदालत|lok adalat|\\bcompensation\\b", RegexOption.IGNORE_CASE)
     /** A refund or compensation lure is a scam, not a court order. */
-    private val trapCue = Regex("झांसा|\\bjhansa\\b|\\blure\\b|(?:फर्जी|\\bfake\\b).{0,40}(?:offer|ऑफर|योजना)|(?:offer|ऑफर).{0,40}(?:फर्जी|\\bfake\\b)", RegexOption.IGNORE_CASE)
+    private val trapCue = Regex("झांसा|\\bjhansa\\b|\\blure[ds]?\\b|(?:फर्जी|\\bfake\\b).{0,40}(?:offer|ऑफर|योजना)|(?:offer|ऑफर).{0,40}(?:फर्जी|\\bfake\\b)", RegexOption.IGNORE_CASE)
+    private val arrestCue = Regex("गिरफ्तार|giraftaar|giraftar|\\barrest(?:ed|s)?\\b", RegexOption.IGNORE_CASE)
+    private val courtCue = Regex("अदालत|कोर्ट|सुप्रीम|supreme court|\\bcourt\\b", RegexOption.IGNORE_CASE)
+    private val refundScam = Regex("income-?tax.{0,40}refund|refund.{0,24}(?:mail|email|e-mail|call|message|sms)|screen[- ]?share|anydesk|any desk", RegexOption.IGNORE_CASE)
     private val takingCue = Regex("हड़प|\\btheg\\b|\\bthag\\b|\\bdoob\\b|\\bgayab\\b|saaf kar|uda li|vanish|fleeced|siphon|भेज|मांग|गंवा|चूना|hadap|ganwa|\\b(?:paid|pay|sent|send|kept|took|add)\\b", RegexOption.IGNORE_CASE)
     private val announceActor = Regex("regulator|\\btrai\\b|\\brbi\\b|\\bsebi\\b|\\bdot\\b|\\bcompan(?:y|ies)\\b|vendor|\\bfirm\\b|\\bbanks?\\b|\\btelecom\\b|नियामक|ट्राई|सेबी|कंपनी|कम्पनी|वेंडर|बैंक|दूरसंचार", RegexOption.IGNORE_CASE)
     private val announceAction = Regex("warns? users|warning users|\\bwarnings?\\b|\\badvis(?:e|es|ed|ory)\\b|told to|\\bto add\\b|rolls? out|rolled out|new feature|\\balert(?:s|ing|ed)?\\b|helpline|\\bproposal\\b|\\brules?\\b|\\bdeadline\\b|चेतावनी|आगाह|सलाह|कहा गया|नया फीचर|अलर्ट|हेल्पलाइन|प्रस्ताव|नियम|समय[- ]?सीमा|जोड़ दी|jod di", RegexOption.IGNORE_CASE)
-    private val studyCue = Regex("अध्ययन|खुलासा|\\bkhulasa\\b|survey report|data shows|आंकड़|\\bstatistics\\b|\\bstatistical\\b|report finds|report says|रिपोर्ट के अनुसार|रिपोर्ट बता", RegexOption.IGNORE_CASE)
-    private val returnedCue = Regex("\\brefund(?:ed|s)?\\b|\\brecovered\\b|\\breturn(?:ed|s)?\\b|money back|\\bhanded\\b.{0,30}\\bback\\b|वापस मिल|लौटा|lautaya|lautaaya|रिफंड", RegexOption.IGNORE_CASE)
-    private val rescueCue = Regex("\\brescued?\\b|बचाए|बचाया", RegexOption.IGNORE_CASE)
+    private val studyCue = Regex("अध्ययन|सर्वेक्षण|सर्वे(?!\\s*task)|survey(?!\\s+task)|खुलासा|\\bkhulasa\\b|आंकड़|\\bstatistics\\b|\\bstatistical\\b|report finds|report says|रिपोर्ट के अनुसार|रिपोर्ट बता|जागरूकता|\\bawareness\\b", RegexOption.IGNORE_CASE)
+    private val returnedCue = Regex("\\breturn(?:ed|s)?\\b|\\b(?:refunded|recovered)\\b|money back|\\bhanded\\b.{0,30}\\bback\\b|वापस|लौटा|lautay\\w*|dilaya|दिलाया|दिलवाया|\\brefund\\b.{0,30}\\bvictims?\\b|\\bvictims?\\b.{0,30}\\brefund\\b", RegexOption.IGNORE_CASE)
+    private val rescueCue = Regex("\\brescued?\\b|बचाए|बचाया|बचा लि|bachaye|bacha li\\w*|compound se", RegexOption.IGNORE_CASE)
     private val verdictCue = Regex("\\bsentenced\\b|\\bconvicted\\b|\\bverdict\\b|सजा सुना|फैसला|मुआवज", RegexOption.IGNORE_CASE)
     private val priceCue = Regex("सोने का भाव|gold price|gold rate|\\bbullion\\b", RegexOption.IGNORE_CASE)
     /**
@@ -854,18 +859,33 @@ object TrendRepo {
             feeWord.containsMatchIn(text)
     }
 
+    /** Money that was actually handed back, not a refund call, a refund mail, or a lure. */
+    private fun moneyGivenBack(text: String): Boolean {
+        if (trapCue.containsMatchIn(text) || personalCheat.containsMatchIn(text) || refundScam.containsMatchIn(text)) return false
+        if (Regex("वापस.{0,16}(?:नहीं|नही)|(?:not|never|nahi).{0,24}(?:refund|return|वापस)", RegexOption.IGNORE_CASE).containsMatchIn(text)) return false
+        val body = Regex("double return|high-?return", RegexOption.IGNORE_CASE).replace(text, " ")
+        return returnedCue.containsMatchIn(body) || lokAdalat.containsMatchIn(text)
+    }
+
     /**
-     * Market, weather, a missing person, a refund, a study, a rescue, a verdict,
-     * or a vendor notice. A lure is not a refund. A scam victim is not this.
+     * A follow-up, not a new victim. A market line drops whenever there is no lure.
+     * A court, a study, an arrest, a rescue, or a vendor note drops unless someone
+     * was duped or lured, or a scam family sits next to a loss.
      */
-    private fun clearBackground(text: String): Boolean {
-        val trap = trapCue.containsMatchIn(text)
-        val moneyBack = !trap && (returnedCue.containsMatchIn(text) || verdictCue.containsMatchIn(text) ||
-            lokAdalat.containsMatchIn(text))
-        if (marketCue.containsMatchIn(text) || cropCue.containsMatchIn(text) || missingCue.containsMatchIn(text)) return true
-        if (studyCue.containsMatchIn(text) || rescueCue.containsMatchIn(text) || priceCue.containsMatchIn(text)) return true
-        if (moneyBack) return true
-        return announceActor.containsMatchIn(text) && announceAction.containsMatchIn(text)
+    private fun followUp(text: String): Boolean {
+        if (trapCue.containsMatchIn(text) || personalCheat.containsMatchIn(text)) return false
+        val body = scamArrestName.replace(text, " ")
+        if (arrestCue.containsMatchIn(body) || rescueCue.containsMatchIn(text)) return true
+        if (studyCue.containsMatchIn(text) || cropCue.containsMatchIn(text) ||
+            missingCue.containsMatchIn(text) || priceCue.containsMatchIn(text)) return true
+        val lived = fraudContext.containsMatchIn(text) && bareLoss.containsMatchIn(text)
+        if (!lived && (courtCue.containsMatchIn(text) || verdictCue.containsMatchIn(text) ||
+                lokAdalat.containsMatchIn(text) || Regex("मुआवज|\\bcompensation\\b", RegexOption.IGNORE_CASE).containsMatchIn(text))) return true
+        if (moneyGivenBack(text)) return true
+        if (lived) return false
+        val framed = announceActor.containsMatchIn(text) && announceAction.containsMatchIn(text)
+        val tip = Regex("\\bpatch(?:es)?\\b|safety tip|जागरूकता|\\bawareness\\b|\\bhelpline\\b|हेल्पलाइन|\\bproposal\\b|प्रस्ताव", RegexOption.IGNORE_CASE).containsMatchIn(text)
+        return framed || tip
     }
 
     /** A victim lost money to a scam. A raid or a real refund still does not. */
@@ -891,9 +911,10 @@ object TrendRepo {
      */
     internal fun countsAsThreat(text: String, p: Double): Boolean {
         if (p < 0.30) return false
-        val harmed = victimWithFraud(text)
-        if (clearBackground(text) && !harmed) return false
-        if (harmed) return true
+        // An index fall drops even at a high score, unless the line is a lure.
+        if (marketCue.containsMatchIn(text) && !trapCue.containsMatchIn(text)) return false
+        if (followUp(text)) return false
+        if (victimWithFraud(text)) return true
         if (p >= 0.50) return true
         if (backgroundCue.containsMatchIn(text) || policyWithoutLoss(text)) return false
         return describesVictim(text)
