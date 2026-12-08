@@ -70,27 +70,58 @@ _POLICY_ACTION = re.compile(
 )
 
 
-# Stems, not exact words. A bare "victims" in a helpline note is not enough.
-_LOSS = re.compile(
-    r"\b(?:duped|duping|loses|lost|losing|lose|cheated|conned|swindl\w*|sank|sunk)\b|"
-    r"\bcosts?\b.{0,24}(?:rs\.?|₹|\d)|"
-    r"ठगे|ठगा|ठगी\s*की|ठगी\s*के|गंवा|डूब|पैसे\s*गए|लूट|हड़प|"
-    r"paise gaye|doob\w*|\btheg(?:\s+li\w*)?|\bganwa\w*|\bgayab\b|"
-    r"ठगी\s*का\s*शिकार|शिकार|"
-    r"\b(?:thagi ka shikar|shikaar|shikar)\b",
+_FRAUD = re.compile(
+    r"\b(?:scam|fraud|fake|thagi|jhansa|nakli|cheat\w*)\b|"
+    r"ठगी|थगी|फर्जी|नकली|झांसा|ठग|"
+    r"\botp\b|ओटीपी|\bkyc\b|केवाईसी|\btask\b|"
+    r"digital(?:ly)? arrest|virtual arrest|डिजिटल अरेस्ट|वर्चुअल अरेस्ट|"
+    r"customer care|कस्टमर केयर|भर्ती|\bbharti\b|\bapk\b|\bhack(?:ed|ing)?\b|हैक|"
+    r"loan\s*app|लोन\s*ऐप|सट्ट|\bsatta\b|anydesk|एनीडेस्क|deepfake|डीपफेक|"
+    r"voice clone|cloned voice|nakli awaz|banawati awaz|नकली आवाज|"
+    r"part[- ]?time|पार्ट\s*टाइम|\bsim\b|सिम",
     re.I,
 )
+_CHEAT = re.compile(
+    r"\b(?:duped|duping|cheated|cheating|conned|swindl\w*|lure)\b|"
+    r"झांसा|\bjhansa\b|ठगे|ठगा|ठगी\s*का\s*शिकार",
+    re.I,
+)
+_BARE_LOSS = re.compile(
+    r"\b(?:loses|lost|losing|lose|sank|sunk)\b|"
+    r"डूब|doob\w*|\bgayab\b|गायब|पैसे\s*गए|paise gaye|गंवा|\bganwa\w*|लूट|हड़प|\btheg\b|hadap",
+    re.I,
+)
+_FEE = re.compile(
+    r"registration fee|रजिस्ट्रेशन\s*(?:फीस|शुल्क)|पंजीकरण\s*शुल्क|शुल्क\s*मांग",
+    re.I,
+)
+_BALANCE = re.compile(r"बैलेंस\s*\d|\bbalance\b.{0,20}\d", re.I)
 _SUM = re.compile(
     r"(?:rs\.?|₹)\s*\d|\d[\d,]*\s*(?:रुपये|रुपए|rupaye|rupay|lakh|lakhs|crore|crores|लाख|करोड़)|"
     r"\b(?:lakh|lakhs|crore|crores)\b|लाख|करोड़",
     re.I,
 )
 _CROWD = re.compile(
-    r"\d+\s+(?:\S+\s+){0,4}?(?:people|persons|customers|investors|victims|users|"
-    r"लोग\w*|ग्राहक\w*|निवेशक\w*|log\w*)|"
-    r"dozens of (?:people|customers|investors|victims|users)",
+    r"हजारों|हज़ारों|\bthousands\b|\bdozens\b|"
+    r"\d+\s+(?:[^\W\d_]+\s+){0,2}?(?:people|persons|customers|investors|victims|users|"
+    r"लोग\w*|ग्राहक\w*|निवेशक\w*|log\w*)",
     re.I,
 )
+_MARKET = re.compile(
+    r"sensex|\bnifty\b|शेयर बाजार|सूचकांक|stock market|share market|बाजार गिरा|sensex gira",
+    re.I,
+)
+_CROP = re.compile(
+    r"बाढ़|फसल|चक्रवात|\bfloods?\b|\bcyclones?\b|\bcrops?\b|\bmonsoon\b|खेत",
+    re.I,
+)
+_MISSING = re.compile(
+    r"लापता|गुमशुदा|missing (?:person|girl|boy|man|woman|youth)|"
+    r"युवक.{0,24}गायब|लड़की.{0,24}गायब|"
+    r"\b(?:ladka|ladki|yuva).{0,30}\bgayab\b",
+    re.I,
+)
+_LOK = re.compile(r"लोक\s*अदालत|lok adalat|\bcompensation\b", re.I)
 _TRAP = re.compile(
     r"झांसा|\bjhansa\b|\blure\b|"
     r"(?:फर्जी|\bfake\b).{0,40}(?:offer|ऑफर|योजना)|"
@@ -121,7 +152,7 @@ _STUDY = re.compile(
     re.I,
 )
 _RETURNED = re.compile(
-    r"\brefund(?:ed|s)?\b|\brecovered\b|\breturned\b|money back|"
+    r"\brefund(?:ed|s)?\b|\brecovered\b|\breturn(?:ed|s)?\b|money back|"
     r"\bhanded\b.{0,30}\bback\b|वापस मिल|लौटा|lautaya|lautaaya|रिफंड",
     re.I,
 )
@@ -137,36 +168,33 @@ def _amount_was_lost(text: str) -> bool:
     return bool(_AMOUNT.search(text) and _TAKING.search(text))
 
 
-def _crowd_lost(text: str) -> bool:
-    return bool(_SUM.search(text) and _CROWD.search(text))
-
-
-def _someone_harmed(text: str) -> bool:
-    return bool(_LOSS.search(text) or _amount_was_lost(text) or _crowd_lost(text))
-
-
-def _pure_policy(text: str) -> bool:
-    if _someone_harmed(text) or _SUM.search(text) or _AMOUNT.search(text):
-        return False
-    return bool(_ACTOR.search(text) and _ACTION.search(text))
-
-
-def _announcement_or_background(text: str) -> bool:
-    if _someone_harmed(text):
-        return False
-    if _ACTOR.search(text) and _ACTION.search(text):
+def _victim_with_fraud(text: str) -> bool:
+    if _CHEAT.search(text) or _amount_was_lost(text) or _BALANCE.search(text):
         return True
-    money_back = (not _TRAP.search(text)) and bool(_RETURNED.search(text) or _VERDICT.search(text))
-    return bool(_STUDY.search(text) or money_back or _RESCUE.search(text) or _PRICE.search(text))
+    if not _FRAUD.search(text):
+        return False
+    return bool(_BARE_LOSS.search(text) or _CROWD.search(text) or _FEE.search(text))
+
+
+def _clear_background(text: str) -> bool:
+    trap = _TRAP.search(text)
+    money_back = (not trap) and bool(_RETURNED.search(text) or _VERDICT.search(text) or _LOK.search(text))
+    if _MARKET.search(text) or _CROP.search(text) or _MISSING.search(text):
+        return True
+    if _STUDY.search(text) or _RESCUE.search(text) or _PRICE.search(text):
+        return True
+    if money_back:
+        return True
+    return bool(_ACTOR.search(text) and _ACTION.search(text))
 
 
 def _victim_signal(text: str) -> bool:
     body = _SCAM_ARREST_NAME.sub(" ", text)
-    if _someone_harmed(body) or _TRAP.search(body):
+    if _victim_with_fraud(body):
         return True
     if _ENFORCEMENT.search(body) or _RECOVERY.search(body):
         return False
-    if _VICTIM.search(body):
+    if _FRAUD.search(body) and _VICTIM.search(body):
         return True
     return bool(_SCAM_VERB.search(body) and _AMOUNT.search(body))
 
@@ -180,15 +208,15 @@ def _policy_without_loss(text: str) -> bool:
 
 
 def counts_as_threat(text: str, p: float) -> bool:
-    # Below 0.30 is a no. From 0.90 up, only a pure feature or policy note with
-    # no sum is dropped. Any line that describes a victim or a loss stays.
+    # Background first. A loss word counts only with a scam word. Then the score.
     if p < 0.30:
         return False
-    if p >= 0.90 and not _pure_policy(text):
-        return True
-    if _announcement_or_background(text):
+    harmed = _victim_with_fraud(text)
+    if _clear_background(text) and not harmed:
         return False
-    if p >= 0.50 or _someone_harmed(text):
+    if harmed:
+        return True
+    if p >= 0.50:
         return True
     if _BACKGROUND.search(text) or _policy_without_loss(text):
         return False

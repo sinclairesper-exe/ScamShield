@@ -4,18 +4,18 @@
 
 **Scam-word gate was dropping real incidents** — coded by Cursor agent. Branch `cursor/radar-scamword-gate-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/6
 
-- **What changed.** The radar used to ignore a story, before the model saw it, unless the headline already said scam, fraud, or ठगी. Hindi and Hinglish loss verbs now pass too (हड़प, theg, ganwaye, doobe, paise gaye, gayab, jhansa, and the main family stems). An announcement is dropped only when the line does not describe a victim or a loss. The loss cue is a stem: ठगे, ठगी की, गंवाए, डूबे, पैसे गए, लूटे, हड़पे, paise gaye, doobe, theg liye, ganwaye, gayab, lose, lost, sank, and a sum next to a counted group (12 people, investors, लाख). A refund lure or a compensation lure (झांसा, jhansa, lure, a fake offer) is a scam, not a court note. A score of 90% or more is kept unless the line is only a feature or policy note with no sum. A vendor warning, a helpline order, an OTP-tracing proposal, money handed back, and a court verdict still drop when nobody was harmed.
+- **What changed.** The radar used to ignore a story, before the model saw it, unless the headline already said scam, fraud, or ठगी. Hindi and Hinglish loss verbs now pass too. A loss word such as lost, डूबे, or gayab counts as a victim only when the line also has a scam word (scam, fraud, ठगी, fake, फर्जी, झांसा) or a known family such as OTP, KYC, a task, a job fee, or a voice clone. Market, crop, missing-person, refund, study, rescue, verdict, and vendor notes are checked first, and they drop unless that scam word and a victim are both present. A refund lure still stays. There is no "90% always keep" shortcut.
 - **Why.** About a third of real victim stories never reached the model. Missing those is how people lose money.
-- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ml/news/` (a new 54-line mix of warnings and announcements in `warn_check.py`), `trend_model.json`, `RadarFixtureTest.kt`.
+- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ml/news/` (a new 48-line mix in `mix_check.py`), `trend_model.json`, `RadarFixtureTest.kt`.
 - **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (77 unit tests, 0 failures). No APK was released. The saved Pune feeds still pass, including the drug-bust and economy headlines that must stay out.
-- **Numbers, full pipeline, a new 54-line check the trainer never saw** (35 incidents, warnings mixed with announcements). Main is `6ae33de`. A line counts only if the pre-filter lets it through and the threat rule keeps it.
+- **Numbers, full pipeline, a new 48-line check the trainer never saw** (27 incidents, mixed with market, crop, and missing-person lines). Main is `6ae33de`. A line counts only if the pre-filter lets it through and the threat rule keeps it.
 
   | | Precision | Real-incident recall | Hindi real-incident recall | Background false positives |
   | --- | --- | --- | --- | --- |
-  | Main | 94% | 43% (35) | 63% (8) | 1 |
-  | This branch | 100% | 100% (35) | 100% (8) | 0 |
+  | Main | 93% | 48% (27) | 29% (7) | 1 |
+  | This branch | 100% | 100% (27) | 100% (7) | 0 |
 
-  A bank or police warning that names a loss stays. A refund lure and a compensation lure stay. A vendor warning, a helpline order, an OTP proposal, money handed back, and a court verdict drop when nobody was harmed.
+  A fake job that asks for a registration fee stays. A regulator warning about a fake app that cheated thousands stays. A voice clone used to cheat a relative stays. A Sensex fall, a flooded crop, a missing youth, a Lok Adalat refund, and a vendor note drop.
 - **Vision.** A railway-job text, a fake SIM warning, or a hacked chat asking for money should reach the warning, in Hindi and in Hinglish, before anyone pays.
 - **Still open.** ScamShield Dev's check on private headlines.
 

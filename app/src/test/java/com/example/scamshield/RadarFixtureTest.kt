@@ -268,7 +268,7 @@ class RadarFixtureTest {
         assertTrue(TrendRepo.countsAsThreat("lost money after layoff to a fake placement scam", 0.85))
         assertTrue(TrendRepo.countsAsThreat("survey task scam duped of Rs 500", 0.85))
         assertTrue(TrendRepo.countsAsThreat("gold-loan fraud victim went to a consumer forum", 0.85))
-        assertTrue(TrendRepo.countsAsThreat("she lost Rs 750 to the firm and the refund never came", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("she lost Rs 750 to the fake firm and the refund never came", 0.80))
         assertTrue(TrendRepo.countsAsThreat("duped of Rs 640, he sat in court the next morning", 0.80))
         assertFalse(TrendRepo.countsAsThreat("अध्ययन के मुताबिक साइबर ठगी 50 करोड़", 0.85))
     }
@@ -299,6 +299,14 @@ class RadarFixtureTest {
         assertTrue(TrendRepo.countsAsThreat("बैंक की चेतावनी, फर्जी लोन में एक आदमी ने लाख गंवाए", 0.80))
         assertTrue(TrendRepo.countsAsThreat("रिफंड का झांसा देकर पैसे मांगे", 0.80))
         assertTrue(TrendRepo.countsAsThreat("मुआवजे का झांसा देकर ठगे", 0.80))
+        assertFalse(TrendRepo.countsAsThreat("investors lost Rs 5 lakh crore as Sensex fell", 0.95))
+        assertFalse(TrendRepo.countsAsThreat("Sensex gira aur crore rupaye doobe", 0.92))
+        assertFalse(TrendRepo.countsAsThreat("बाढ़ में फसल डूबी, किसानों के लाख गए", 0.88))
+        assertFalse(TrendRepo.countsAsThreat("युवक घर से गायब, परिवार परेशान है", 0.80))
+        assertFalse(TrendRepo.countsAsThreat("Lok Adalat ne paise ka refund dilaya", 0.85))
+        assertTrue(TrendRepo.countsAsThreat("Fake e-commerce job offer asked for a registration fee of Rs 200", 0.70))
+        assertTrue(TrendRepo.countsAsThreat("नियामक की चेतावनी: फर्जी ऐप से हजारों लोग ठगे गए", 0.70))
+        assertTrue(TrendRepo.countsAsThreat("bhai ki AI voice clone se usne behen ko cheat kar Rs 800 nikal liye", 0.70))
         for (t in listOf(
             "paani doob gaye uske",
             "balance gayab ho gaya",

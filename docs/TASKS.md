@@ -33,7 +33,7 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Coded by | Pull request | Notes |
 | --- | --- | --- | --- |
-| Radar pre-filter was dropping real incidents | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/6 | Branch `cursor/radar-scamword-gate-76f6`. A warning that names a loss stays, including Hindi and Hinglish stems. A refund lure is not treated as a refund. A vendor note, a helpline order, or a court verdict drops only when nobody was harmed. |
+| Radar pre-filter was dropping real incidents | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/6 | Branch `cursor/radar-scamword-gate-76f6`. A loss word counts only next to a scam word. Market, crop, and missing-person lines drop. A fake job fee, a fake-app warning, and a voice-clone cheat stay. |
 | P4 Radar news model is weak | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/4 | Merged at `6ae33de`. |
 | P1 Risk meter fix + P3 coverage for 22 scam families | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/2 | Branch `cursor/risk-meter-coverage-8ab0`. Meter percentage, fill, colour and label follow one score. v0.5.1-demo. Guards on `scoring_testset.csv` hold. |
 | Claude Code GitHub Action (`@claude`) | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/3 | Branch `cursor/claude-code-action-e49c`. Workflow only. No app code. |

@@ -63,6 +63,11 @@ _INC = [
     ("thana ki chetavni, nakli clerk ne 6 logon se lakh theg liye", "other", "hg"),
     ("board ki salah, nakli exchange se crore doob gaye", "other", "hg"),
     ("refund jhansa dekar 250 mang liye usne", "other", "hg"),
+    ("dukaan wale app ne naukri di, form ke 90 rupaye alag account", "job_task", "hg"),
+    ("board ne kaha nakli button se hazaron log thage gaye", "other", "hg"),
+    ("chacha ki banawati awaz se bhanji se note liye", "other", "hg"),
+    ("online screen ne profit ka jhansa diya, pehle 300 de do", "other", "hg"),
+    ("satta window ne jama rok kar 150 rakh liye", "other", "hg"),
 ]
 _BG = [
     ("अध्ययन कहता है साल भर की ठगी का जोड़ बड़ा है", "hi"),
@@ -100,4 +105,8 @@ _BG = [
     ("थाने ने रोकी गई रकम लौटा दी", "hi"),
     ("दल ने शिविर से लोगों को घर भिजवाया", "hi"),
     ("अदालत ने पुराने कागज पर फैसला लिख दिया", "hi"),
+    ("nifty girne se bade niveshakon ka crore doob gaya", "hg"),
+    ("barsaat ne khet dooba diya, koi mang nahi", "hg"),
+    ("ladki subah se lapata hai, ghar wale dhoondh rahe", "hg"),
+    ("lok adalat ne purana hisaab lautaya", "hg"),
 ]

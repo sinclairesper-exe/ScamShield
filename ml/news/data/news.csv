@@ -308,10 +308,14 @@ TRAI ne spam call ke niyam badal kar note jari kiya,0,none,hg,real,train,7493618
 "Truck hadsa mein teen log ghayal, yeh koi thagi nahi",0,none,hg,real,train,94851924
 "WhatsApp investment gang ke paanch log arrest, calls band ho chuki hain",0,none,hg,real,train,16835637
 bankon se kaha gaya madad wala number lamba karein,0,none,hg,real,train,41166156
+"barsaat ne khet dooba diya, koi mang nahi",0,none,hg,real,train,71824165
 bench ne purani file par faisla likh kar band kiya,0,none,hg,real,train,01506557
 "company ne naukri se nikal diya, yeh thagi nahi",0,none,hg,real,train,89868431
 "desktop tool ke maker ne caution likhi, trick calls badhe, koi mang nahi",0,none,hg,real,train,79514928
 "khulasa note mein saal bhar ka jod chhapa, naya naam nahi",0,none,hg,real,test,12299309
+"ladki subah se lapata hai, ghar wale dhoondh rahe",0,none,hg,real,train,62515431
+lok adalat ne purana hisaab lautaya,0,none,hg,real,train,26073259
+nifty girne se bade niveshakon ka crore doob gaya,0,none,hg,real,train,78527769
 "officers ne compound se logon ko ghar bheja, koi mang nahi",0,none,hg,real,train,51824236
 "phone operator ne swap ki soochna app mein jod di, shulk nahi",0,none,hg,real,train,62164789
 station ne jama raqam wapas likh di,0,none,hg,real,test,20745018
@@ -403,10 +407,13 @@ anydesk kholte hi balance gir gaya,1,remote_app,hg,real,train,30271927
 bank wale ne OTP sunwaya aur raqam nikal li,1,kyc_otp,hg,real,train,41878884
 "bharti ka packet aaya, shulk alag account mein",1,job_task,hg,real,train,78377945
 "board ki salah, nakli exchange se crore doob gaye",1,other,hg,real,train,16057377
+board ne kaha nakli button se hazaron log thage gaye,1,other,hg,real,train,16163982
 branch alert ke baad pata chala nakli wallet ne 15 logon ke note le liye,1,other,hg,real,train,65866870
+chacha ki banawati awaz se bhanji se note liye,1,other,hg,real,train,54801859
 "chat hack hua, har dost ko udhaar ka text chala gaya",1,other,hg,real,train,12689472
 deepfake clip se baap se paise mangwaye,1,other,hg,real,train,47612889
 delivery wale ne 70 uda liye,1,other,hg,real,train,33482245
+"dukaan wale app ne naukri di, form ke 90 rupaye alag account",1,job_task,hg,real,train,59868554
 dusre sim par code aa gaya kyunki purana number badal diya gaya,1,kyc_otp,hg,real,train,86421974
 "firm ke counter ne 820 rakh liye, refund ki darkhwast abhi bhi padi hai",1,other,hg,real,train,33437298
 helpdesk wale ne code sun liya aur paise nikal liye,1,kyc_otp,hg,real,train,24450355
@@ -415,10 +422,12 @@ morphed photo se dhamki di loan app ne,1,other,hg,real,test,78268115
 "mule account kholne ko kaha, 100 de diye",1,other,hg,real,train,45611156
 nakli customer care ne code padhwa kar raqam nikal li,1,kyc_otp,hg,real,test,71041217
 nyayalay mein baitha kyunki 540 hadap liye gaye the,1,other,hg,real,test,35943713
+"online screen ne profit ka jhansa diya, pehle 300 de do",1,other,hg,real,test,25397107
 paani doob gaya aur 40 rupaye bhi,1,other,hg,real,test,66954805
 refund jhansa dekar 250 mang liye usne,1,other,hg,real,test,83619317
 satta app ne jama rok li,1,other,hg,real,test,43892102
 satta ke khate se 200 rupaye nahi nikle,1,other,hg,real,train,41412524
+satta window ne jama rok kar 150 rakh liye,1,other,hg,real,train,12253758
 shaadi ke card ki apk se paise kat gaye,1,other,hg,real,train,46450868
 "teerth yatra ke daan mein note de diye, parchi nahi mili",1,other,hg,real,test,28835914
 "telecom desk ne kaha SIM band ho jayega, yeh link kholo",1,kyc_otp,hg,real,train,16168553

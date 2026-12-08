@@ -20,7 +20,8 @@ _STEM = re.compile(
     r"ओटीपी|\botp\b|केवाईसी|\bkyc\b|सिम\s*बंद|\bsim\b.{0,30}\b(?:block|band|swap)|"
     r"एनीडेस्क|\banydesk\b|सेक्सटॉर्शन|क्यूआर|लोन\s*ऐप|loan\s*app|सट्टा|"
     r"सट्ट|\bsatta\b|\bbharti\b|मैट्रिमोनि|deepfake|डीपफेक|part[- ]?time|पार्ट\s*टाइम|भर्ती|"
-    r"हैक|\bhack(?:ed|ing)?\b|वर्चुअल अरेस्ट|virtual arrest|"
+    r"हैक|\bhack(?:ed|ing)?\b|फर्जी|नकली|वर्चुअल अरेस्ट|virtual arrest|"
+    r"voice clone|cloned voice|nakli awaz|banawati awaz|नकली आवाज|"
     r"\bdoob\b|\bgayab\b|saaf kar|uda li|customer care|कस्टमर केयर|\bhelpdesk\b|care team|"
     r"wedding card|शादी का कार्ड|shaadi card|\bapk\b|sim swap|सिम स्वैप|"
     r"swap(?:ped)?(?:\s+\w+){0,4}\s+sim\b|taken[- ]over chat",
