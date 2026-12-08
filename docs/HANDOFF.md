@@ -2,7 +2,7 @@
 
 ## Needs review — radar pre-filter
 
-**Scam-word gate was dropping real incidents** — coded by Cursor agent. Branch `cursor/radar-scamword-gate-76f6`.
+**Scam-word gate was dropping real incidents** — coded by Cursor agent. Branch `cursor/radar-scamword-gate-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/6
 
 - **What changed.** The radar used to ignore a story, before the model saw it, unless the headline already said scam, fraud, or ठगी. Hindi and Hinglish loss verbs now pass too (हड़प, theg, ganwaye, vanishes, and the main family stems such as OTP, SIM block, भर्ती, hack). A study, a consumer-court compensation order, a sentencing report, a gold-price line, a 1930 refund, or a layoff is not kept even if the model is sure. The 50% cut stays. From 30% to 50%, a clear victim is still kept, and a raid or a refund is not.
 - **Why.** About a third of real victim stories never reached the model. Missing those is how people lose money.
