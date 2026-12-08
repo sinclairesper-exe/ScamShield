@@ -34,6 +34,12 @@ Features 16 (live community reports) and 19 (scam radar) must work for the exhib
 - Do not build or ship APKs unless Esper asks.
 - Esper is a beginner: explain the change in plain words.
 
+## How to give Claude a task
+
+Open an issue describing the bug and write @claude. It replies and opens a PR. ScamShield Dev reviews. Esper approves the merge.
+
+Only the repo owner, an organization member, or a collaborator can start that run. A comment from anyone else, even one that contains @claude, does not run.
+
 ## How a Cursor or Claude change gets reviewed
 
 1. Finish the change on your own branch. Run the tests. Open a pull request. Do not push to `main`.

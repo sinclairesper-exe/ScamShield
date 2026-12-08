@@ -2,17 +2,33 @@
 
 ## Needs review — risk meter and scam coverage (v0.5.1-demo)
 
-The scam-risk meter now shows the score of the message you just checked. The percentage, the fill bar, the colour and the word (HIGH / MEDIUM / LOW, or उच्च / मध्यम / कम in Hindi) all come from that one number. A later, safer message can show a lower number. A short line such as “OTP bata do” updates the meter instead of leaving the previous warning on screen.
+The scam-risk meter now shows the score of the message you just checked. The percentage, the fill bar, the colour and the word (HIGH / MEDIUM / LOW, or उच्च / मध्यम / कम in Hindi) all come from that one number. A short line such as “OTP bata do” updates the meter. The last five lines of a chat can still raise the score, and only when this line itself has a scam signal.
 
-Branch `cursor/risk-meter-coverage-8ab0`. Files: `RiskMeter.kt`, `MainActivity.kt`, `activity_main.xml`, `NotificationScanService.kt`, `ScamDetector.kt`, `NumberCheck.kt`, `UnknownSender.kt`, `app/build.gradle.kts`, `coverage_testset.csv`, tests. `ScamTrends.kt` was not edited.
+Branch `cursor/risk-meter-coverage-8ab0`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/2
 
-Tests: `testDebugUnitTest` (62 tests), `lintDebug` and `assembleDebug` passed. On `scoring_testset.csv` with the shipped model: false alarms at MEDIUM or above **0%** (guard ≤ 0.7%), scams at HIGH **100%** (guard ≥ 98.8%). The coverage set (22 families, English / Hindi / Hinglish) catches every labelled scam at least at MEDIUM; investment and crypto are all HIGH. Benign look-alikes stay LOW.
+## Needs review — Claude on GitHub
 
-This fits the vision: investment and crypto scams are caught first, in Hindi and Hinglish, before money is sent.
+**Ask Claude from an issue** — coded by Cursor agent. Branch `cursor/claude-code-action-e49c`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/3
 
-Still open: the new-scam tag and the weak news model in the radar (notes in the pull request). Do not fix those in this branch. The on-device model file was not retrained; phrase rules were enough and kept the guards.
+- **What changed.** Writing `@claude` in an issue, issue comment, PR comment, or PR review starts the official Claude Code Action. Claude replies on that thread, works on its own branch, and opens a pull request. A comment from someone who is not the owner, an organization member, or a collaborator does not start a run.
+- **Why.** Esper can hand Claude a bug without giving a stranger a way to spend the Claude quota. The fix still waits for ScamShield Dev's review and Esper's merge.
+- **Files.** `.github/workflows/claude.yml`, `docs/TEAM.md`. No app code.
+- **Tests.** App unit tests were not re-run. This change does not touch the app, and this machine has no Android SDK. The workflow file was checked as YAML.
+- **Vision.** A bug in how investment scams are caught (English, Hindi, Hinglish) can be sent to Claude and reviewed before it reaches `main`. Scoring itself is unchanged.
+- **Still open.** After Esper merges this, `@claude` uses the workflow on `main`. The repository secret `CLAUDE_CODE_OAUTH_TOKEN` must stay in place, and the Claude GitHub App must be installed on the repo, or Claude cannot comment or open the pull request.
 
 The app on `main` is **v0.5-demo**, plus the MCP server in `mcp/`. That code landed at `07a9a1f`. A later docs-only commit recorded the team split.
+
+## Needs review
+
+**New-scam cards on the scam radar** — coded by Cursor agent. Branch `cursor/new-scam-radar-cards-238d`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/1
+
+- **What changed.** A scam that matches none of the six known types shows as a new-scam card again when at least one report is from the last 2 days. The card title is “A new online trick” (and the Hindi and Hinglish lines from version 0.2), with the blue NEW tag. A known type, such as fake KYC, is not marked new. An unknown story older than 2 days, on its own, stays the plain “Online fraud in the news” card.
+- **Why.** In 0.2 every unknown story was marked a new method. In 0.4 that flag became “only if the article says it is new”, which is right for the score. In 0.5 a 2-day window was added, but it looked at the oldest unknown story. One older ordinary report hid a fresh new scam, so the card stopped showing. The fix counts each report on its own. It does not turn the score flag back on, so ordinary news does not get extra points or a TV “new trick” signal.
+- **Files.** `ScamTrends.kt`, `ScamRadarActivity.kt`, `TrendTipsTest.kt`, `RadarFixtureTest.kt`.
+- **Tests.** After merging `origin/main` (`8d7d254`), `./gradlew testDebugUnitTest`, `lintDebug` and `assembleDebug` passed. No APK was released.
+- **Vision.** People in India should see a new kind of scam (for example a fake pension-card app) before they pay, in English, Hindi and Hinglish. Known scams keep the cards they already have.
+- **Still open.** ScamShield Dev’s emulator check of the radar. The news model (P4) is still weak; that was left alone.
 
 ## Done (on main)
 
@@ -27,10 +43,7 @@ The `sd13-bugfix` risk-meter and coverage work is **stopped and will not continu
 
 ## Free tasks, in priority order
 
-1. **P1 — Risk meter fix.** The meter display must match the computed score: consistent fill, colour and label, no stale or ratcheting values, and correct Hindi labels.
-2. **P2 — New-scam regression** in `ScamTrends.kt`. In 0.2, a story whose kind was `OTHER` was marked new. In 0.4 that became regex-only (`newMethod`). In 0.5 a 48-hour window was added for unknown kinds (`isNewScam`).
-3. **P3 — Risk-meter coverage** for about 30 scam types. Investment scams first, plus student/exam scams (paper leaks, fake admission seats, marks changes, fake scholarships), in English, Hindi and Hinglish, with benign look-alikes. Guards on `scoring_testset.csv`: false-alarm rate at MEDIUM or above **≤ 0.7%**, and recall at HIGH **≥ 98.8%**.
-4. **P4 — Weak radar news model.** It rates almost any cyber story around 60%, so keyword rules do most of the filtering. The news model file is `trend_model.json`.
+1. **P4 — Weak radar news model.** It rates almost any cyber story around 60%, so keyword rules do most of the filtering. The news model file is `trend_model.json`. P1 (risk meter) and P3 (coverage) are in review on pull request 2. P2 (new-scam cards) is in review on pull request 1.
 
 ## Blocked — waiting on Esper
 

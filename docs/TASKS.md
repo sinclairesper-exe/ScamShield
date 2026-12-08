@@ -20,7 +20,6 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Priority | Feature | Files | Notes |
 | --- | --- | --- | --- |
-| P2 | New-scam detection regression | `app/src/main/java/com/example/scamshield/ScamTrends.kt` | 0.2 marked `kind == OTHER` as new. 0.4 made it regex-only. 0.5 added a 48-hour window. |
 | P4 | Radar news model is weak | `app/src/main/assets/trend_model.json`; news-model training | About 60% for any cyber story. The message model was not retrained for the meter work. |
 
 ## Blocked
@@ -34,7 +33,9 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Coded by | Pull request | Notes |
 | --- | --- | --- | --- |
-| P1 Risk meter fix + P3 coverage for 22 scam families | Cursor agent | branch `cursor/risk-meter-coverage-8ab0` | Meter percentage, fill, colour and label follow the current message. v0.5.1-demo. Guards on `scoring_testset.csv` hold. `ScamTrends.kt` was not edited. |
+| P1 Risk meter fix + P3 coverage for 22 scam families | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/2 | Branch `cursor/risk-meter-coverage-8ab0`. Meter percentage, fill, colour and label follow one score. v0.5.1-demo. Guards on `scoring_testset.csv` hold. |
+| Claude Code GitHub Action (`@claude`) | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/3 | Branch `cursor/claude-code-action-e49c`. Workflow only. No app code. |
+| New-scam detection regression | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/1 | Branch `cursor/new-scam-radar-cards-238d`. A fresh unknown scam shows as new again. A known type does not. Old ordinary news on its own does not. |
 
 ## Done
 
