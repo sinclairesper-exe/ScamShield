@@ -1,0 +1,103 @@
+# Lets the repo owner or a collaborator ask Claude to work on ScamShield
+# by writing @claude in an issue, an issue comment, a PR comment, or a PR review.
+# GitHub reads this file from main, so @claude starts working only after this
+# workflow is merged.
+#
+# Claude signs in with the repository secret CLAUDE_CODE_OAUTH_TOKEN (a Claude
+# Code OAuth token, not an API key). Comments, branches, and pull requests use
+# the Claude GitHub App: this job's id-token permission lets the action exchange
+# a short-lived token for that app. The app must be installed on this repo.
+#
+# Action: anthropics/claude-code-action@v1 (major v1; latest patch checked
+# 8 Dec 2026 was v1.0.296). Inputs below match action.yml and docs/usage.md.
+# The prompt input is left unset on purpose. Setting it switches the action
+# from tag mode (reply to @claude) into agent mode and drops the comment as
+# the task. Standing instructions go in claude_args --append-system-prompt.
+# settings allows the Gradle checks and opening a pull request.
+
+name: Claude Code
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+  issues:
+    types: [opened, assigned]
+
+jobs:
+  claude:
+    # Strangers must not start a run. OWNER, MEMBER, and COLLABORATOR have
+    # write access. CONTRIBUTOR and NONE do not, so their @claude does not run.
+    # For a new or assigned issue there is no comment; the issue author's
+    # association is checked instead.
+    if: |
+      (
+        github.event_name == 'issue_comment' &&
+        contains(github.event.comment.body || '', '@claude') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+      ) || (
+        github.event_name == 'pull_request_review_comment' &&
+        contains(github.event.comment.body || '', '@claude') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+      ) || (
+        github.event_name == 'pull_request_review' &&
+        contains(github.event.review.body || '', '@claude') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.review.author_association)
+      ) || (
+        github.event_name == 'issues' &&
+        (
+          contains(github.event.issue.body || '', '@claude') ||
+          contains(github.event.issue.title || '', '@claude')
+        ) &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Run Claude Code
+        id: claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          trigger_phrase: "@claude"
+          base_branch: main
+          additional_permissions: |
+            actions: read
+          claude_args: |
+            --append-system-prompt 'Follow AGENTS.md and CLAUDE.md. Stay on the branch this action already checked out. Do not create a second branch. When you change code, open a pull request with gh pr create against main. Never push to main. Never force-push. Never merge. Never commit secrets: the Firebase key, tokens, passwords, .env files, and keystores. Fix bugs only. Keep working features as they are. Do not rewrite them. Claim the work in docs/TASKS.md before editing, and do not edit files someone else has claimed. Before you commit, run ./gradlew testDebugUnitTest and ./gradlew lintDebug. JDK 17 and the Android SDK are already installed. Explain the change in plain words. Leave a short note in docs/HANDOFF.md. ScamShield Dev reviews the pull request. Esper approves the merge.'
+            --allowedTools 'Bash(./gradlew testDebugUnitTest),Bash(./gradlew testDebugUnitTest:*),Bash(./gradlew lintDebug),Bash(./gradlew lintDebug:*),Bash(gh pr create:*)'
+          settings: |
+            {
+              "permissions": {
+                "allow": [
+                  "Bash(./gradlew testDebugUnitTest)",
+                  "Bash(./gradlew testDebugUnitTest:*)",
+                  "Bash(./gradlew lintDebug)",
+                  "Bash(./gradlew lintDebug:*)",
+                  "Bash(gh pr create:*)"
+                ]
+              }
+            }
