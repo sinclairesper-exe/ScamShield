@@ -149,6 +149,10 @@ class ScamDetectorTest {
 
         val all = TestSet.metrics("all")
         val hold = TestSet.metrics("holdout")
+        // Guards for the shipped model: a normal message shown as a warning at most 0.7% of the time,
+        // and at least 98.8% of the scams reach HIGH.
+        assertTrue("FPR(>=MEDIUM) ${all.fprWarn} exceeds 0.7%", all.fprWarn <= 0.007)
+        assertTrue("recall(HIGH) ${all.recallHigh} is under 98.8%", all.recallHigh >= 0.988)
         // Before this fix: FPR(>=MEDIUM) 22.4%, FPR(HIGH) 3.7%, recall(HIGH) 73.2%, F1(HIGH) 0.816 on this set.
         assertTrue("normal texts shown as warning: ${all.fprWarn}", all.fprWarn <= 0.05)
         assertTrue("normal texts shown as HIGH: ${all.fprHigh}", all.fprHigh <= 0.02)

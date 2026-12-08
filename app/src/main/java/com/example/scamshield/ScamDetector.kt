@@ -62,7 +62,7 @@ object OtpRequest {
             "\\b(bata ?do|batao|bataiye|bataiyega|bataye|batayein|bata ?dijiye|bata ?de|bata ?dena|batana|" +
             "bhejo|bhejiye|bhejie|bhej ?do|bhej ?dijiye|bhej ?de|bhej ?dena|bhejna|" +
             "de ?do|dedo|dijiye|dijie|dena|dein|den|sunao|suna ?do|sunaiye|padh ?ke|padhkar|padho|likh ?do|likho)\\b|" +
-            "बताइए|बताइये|बताईए|बताओ|बता ?दो|बता ?दीजिए|बता ?दें|बताना|बताएं|बताएँ|" +
+            "बताइए|बताइये|बताईए|बताओ|बता ?दो|बता ?दीजिए|बता ?दें|बता ?देना|बताना|बताएं|बताएँ|" +
             "भेजो|भेजिए|भेजिये|भेज ?दो|भेज ?दीजिए|भेज ?दें|भेजना|" +
             "दीजिए|दीजिये|दे ?दो|दे ?दीजिए|सुनाइए|सुना ?दो|पढ़कर|पढ़िए|पढ़ो|शेयर|साझा|लिख ?दो", I)
 
@@ -262,6 +262,145 @@ object ScamDetector {
             "sim .{0,30}(deactivat|block)", "सिम .{0,30}बंद", "(call|contact) this number", "is number par call"
         )),
 
+        // ---- more Indian scam types (Chakshu families). One clear hit is enough for a loud warning. ----
+        Rule("UPI collect, QR-to-receive, or a personal handle", 45, p(
+            "upi collect", "collect request", "कलेक्ट रिक्वेस्ट",
+            "(scan|स्कैन).{0,25}(qr|क्यूआर).{0,40}(receive|credit|refund|paise aa|पैसे आ)",
+            "(enter|type|daal|डाल).{0,16}(upi |यूपीआई )?(pin|पिन).{0,40}(receive|credit|aayega|milega|aa jay|पाने|मिल)",
+            "(pin|पिन).{0,12}(daal|enter).{0,30}(receive|aa jay|milega|पैसे आ)",
+            "(galti se|by mistake|accidentally|गलती से).{0,50}(transfer|भेज|bhej).{0,40}(refund|वापस|wapas|extra)",
+            "scratch ?card.{0,40}(pin|prize|इनाम)",
+            "payment screenshot", "पेमेंट स्क्रीनशॉट",
+            "[a-z0-9._-]{3,}@(okaxis|okhdfcbank|okicici|oksbi|paytm|ybl|ibl|axl)\\b"
+        )),
+        Rule("Task job, mule account, or a fee before the work starts", 45, p(
+            "prepaid task", "प्रीपेड टास्क",
+            "(registration|joining|portfolio) fee", "रजिस्ट्रेशन फीस", "प्रोसेसिंग फीस",
+            "(task|rating).{0,30}(fee|deposit).{0,20}(unlock|start|पहले|pehle)",
+            "rent (your |my |apna )?(bank )?account", "खाता.{0,24}किराए", "account .{0,12}rent",
+            "(data entry|work from home).{0,40}(penalty|deposit)",
+            "(overseas|foreign) job.{0,30}(visa fee|agent)",
+            "(internship|इंटर्नशिप).{0,40}(deposit|fee|स्टाइपेंड खाता)",
+            "(modelling|modeling|audition).{0,30}(registration fee|portfolio)",
+            "franchise.{0,30}(registration fee|guaranteed income)", "फ्रैंचाइज़",
+            "(mobile tower|मोबाइल टावर).{0,30}(rent|token|roof|छत)"
+        )),
+        Rule("Utility cut-off, fake subsidy, or a fee on a government scheme", 45, p(
+            "(bijli|electricity|power|बिजली).{0,50}(disconnect|cut off|kaat|काट)",
+            "(lpg|indane|इंडेन).{0,40}(subsidy|bonus).{0,30}(fee|link|hold|रुका)",
+            "(lic|एलआईसी).{0,30}(bonus|maturity).{0,30}(fee|link|processing)",
+            "(pm-?kisan|पीएम किसान).{0,40}(fee|link|held|रुकी)",
+            "(customer care|कस्टमर केयर).{0,40}(anydesk|screen share|स्क्रीन शेयर)",
+            "refund agent", "रिफंड एजेंट"
+        )),
+        Rule("Fake tax notice, Aadhaar block, or SIM block in hours", 45, p(
+            "(income tax|gst|इनकम टैक्स|जीएसटी).{0,40}(notice|penalty|raid|जुर्माना|नोटिस)",
+            "(aadhaar|aadhar|आधार).{0,40}(misuse|blocked|दुरुपयोग|ब्लॉक)",
+            "(sim|सिम).{0,25}(block|बंद).{0,25}(hour|घंटे|2 ghante)",
+            "(trai|dot).{0,40}(sim|सिम).{0,30}(block|link|otp)"
+        )),
+        Rule("Customs parcel held, or India Post fee link", 45, p(
+            "(customs|fedex|कस्टम्स).{0,40}(duty|clearance|detained|drugs|रोक|ड्यूटी)",
+            "(parcel|पार्सल).{0,30}(drugs|ड्रग्स|customs duty|clearance fee)",
+            "(india post|भारतीय डाक|speed post).{0,40}(rs\\.? ?\\d+|fee|रुपये).{0,25}(link|customs|release)"
+        )),
+        Rule("Family in trouble, or a boss demanding gift cards", 45, p(
+            "(new number|naya number|नया नंबर).{0,40}(accident|hospital|हादसा|अस्पताल)",
+            "(accident|hospital|arrested|police station|पुलिस स्टेशन|हादसा|गिरफ्तार).{0,50}(pay|transfer|bhej|भेज|upi|यूपीआई)",
+            "(boss|बॉस).{0,30}(gift card|गिफ्ट कार्ड)",
+            "(hacked|hack हो).{0,30}(otp|pay|upi|भेज)"
+        )),
+        Rule("Card clone, AePS, cheque excess, or expiring reward points", 45, p(
+            "(card|कार्ड).{0,20}(cloned|clone|क्लोन)",
+            "aeps.{0,30}(otp|pin|withdraw)", "एईपीएस",
+            "(cheque|चेक).{0,30}(cleared|clear|क्लियर).{0,30}(extra|refund|वापस|wapas)",
+            "reward points.{0,30}(expir|redeem)",
+            "(sim swap|e-?sim).{0,20}(otp|qr)"
+        )),
+        Rule("Trading group, IPO fee, fund recovery, or a fake SEBI expert", 45, p(
+            "institutional (trading )?account", "इंस्टिट्यूशनल ट्रेडिंग",
+            "(ipo allotment|आईपीओ अलॉटमेंट).{0,40}(fee|tax|margin|फीस|टैक्स|मार्जिन)",
+            "(recover|वापस दिल|wapas dil).{0,60}(fee|फीस|upi|यूपीआई|lost|money)",
+            "legal fee", "लीगल फीस",
+            "(forex|binary option).{0,30}(guaranteed|signal|sure)",
+            "(sebi registered expert|सेबी रजिस्टर्ड|finfluencer|फिनफ्लुएंसर)",
+            "(refer|invite).{0,20}(friends|members).{0,40}(commission|passive)",
+            "passive income for life",
+            "(chit fund|चिट फंड).{0,30}(guaranteed|double|installment|किस्त)"
+        )),
+        Rule("Crypto wallet drain or cloud mining", 45, p(
+            "(seed phrase|recovery phrase|private key|सीड फ्रेज)",
+            "(usdt|crypto).{0,40}(withdrawal fee|guaranteed|seed)",
+            "(airdrop|rug pull|रग पुल|pump and dump).{0,30}(wallet|seed|invest|bonus|बोनस)",
+            "cloud mining"
+        )),
+        Rule("Exam paper, quota seat, scholarship fee, or a fake degree", 45, p(
+            "(question paper|paper leak|पेपर लीक|प्रश्न पत्र).{0,40}(pay|upi|sell|bech|पैसे|बेच)",
+            "(management quota|मैनेजमेंट कोटा).{0,30}(pay|donation|डोनेशन|seat|सीट)",
+            "(scholarship|स्कॉलरशिप).{0,30}(processing fee|fee|फीस)",
+            "(degree certificate|डिग्री).{0,30}(without exam|बिना परीक्षा|fee|फीस)"
+        )),
+        Rule("Loan fee, CIBIL repair, or a fake credit card", 45, p(
+            "(pre-?approved|instant) loan.{0,30}(fee|advance)",
+            "(cibil|सिबिल).{0,30}(repair|ठीक|improve|fee|फीस)",
+            "(loan app|लोन ऐप).{0,30}(processing fee|contacts|फीस)",
+            "credit card.{0,30}(processing fee|higher limit|ज्यादा लिमिट)"
+        )),
+        Rule("OLX advance, fake shop, or ticket resale", 45, p(
+            "(army|military) officer.{0,40}(olx|advance|courier|ओएलएक्स|एडवांस)",
+            "आर्मी अफसर.{0,40}(ओएलएक्स|एडवांस|कूरियर)",
+            "(olx|ओएलएक्स).{0,30}(advance|token|एडवांस|टोकन)",
+            "cash on delivery brushing", "ब्रशिंग ऑफर",
+            "(concert|ticket).{0,20}(resale|half price|आधे दाम)",
+            "pay the full amount on this upi"
+        )),
+        Rule("Malicious APK, chalans, or a social-media login phish", 45, p(
+            "(e-?challan|चालान).{0,30}(apk|download|install|डाउनलोड)",
+            "(wedding (card|invite)|शादी का कार्ड).{0,30}(apk|install|डाउनलोड)",
+            "(instagram|इंस्टाग्राम).{0,30}(copyright|blue tick|कॉपीराइट|ब्लू टिक)",
+            "antivirus apk", "एंटीवायरस एपीके"
+        )),
+        Rule("Sextortion, morphed photo, or deepfake nudes", 45, p(
+            "sextortion", "honey ?trap", "हनी ट्रैप",
+            "(nude|morphed|morph|नग्न|मॉर्फ).{0,40}(pay|viral|upi|पैसे|वायरल)",
+            "(deepfake|डीपफेक).{0,80}(nude|pay|publish|paise|नग्न|पैसे|प्रकाशित)",
+            "webcam video"
+        )),
+        Rule("Lottery, KBC, or inheritance fee", 45, p(
+            "(kbc|kaun banega|कौन बनेगा).{0,40}(winner|prize|fee|tax|विनर|इनाम|फीस)",
+            "(lottery|लॉटरी|giveaway|गिवअवे).{0,40}(claim fee|processing|fee|क्लेम|फीस|इनाम)",
+            "(inheritance|विरासत).{0,30}(fee|tax|lawyer|फीस|वकील)",
+            "you have won.{0,30}(fee|processing)"
+        )),
+        Rule("Call forwarding, IVR press-1, or a wangiri callback", 45, p(
+            "\\*401\\*", "call ?forwarding", "कॉल फॉरवर्ड",
+            "(press|dabao|दबा).{0,6}1.{0,40}(account|block|otp|खाता|ब्लॉक)",
+            "(wangiri|वांगिरी).{0,20}(prize|lottery|इनाम|लॉटरी)"
+        )),
+        Rule("Fake rent, darshan, visa, or airline refund", 45, p(
+            "(landlord|मकान मालिक|rental deposit|किराया डिपॉजिट).{0,70}(token|deposit|टोकन|डिपॉजिट|upi|यूपीआई)",
+            "(token|टोकन|deposit|डिपॉजिट).{0,40}(upi|यूपीआई).{0,40}(visit|landlord|देख|मकान)",
+            "किराया डिपॉजिट", "rental deposit",
+            "(darshan|दर्शन|helicopter|हेलीकॉप्टर).{0,30}(booking|advance|बुकिंग|एडवांस)",
+            "(visa).{0,20}(guaranteed|file fee|फीस)", "वीजा फाइल",
+            "(flight|airline|फ्लाइट).{0,25}(refund|cancelled|रद्द).{0,30}(fee|otp|फीस)"
+        )),
+        Rule("Fake donation, medicine, health card, betting, or game top-up", 45, p(
+            "(relief fund|राहत कोष|crowdfunding|क्राउडफंडिंग).{0,40}(upi|fee|donation|चंदा|फीस)",
+            "(ayushman|आयुष्मान|health card).{0,30}(expired|fee|renew|एक्सपायर|फीस)",
+            "(cancer|कैंसर) medicine.{0,25}(guaranteed|pay|courier|गारंटी)",
+            "(betting app|सट्टा|colour prediction|color prediction).{0,30}(guaranteed|recharge|invest|गारंटी)",
+            "(free fire|bgmi).{0,25}(uc|diamond|डायमंड)",
+            "(dream11|ड्रीम11).{0,25}(sure team|पक्की टीम|guaranteed)"
+        )),
+        Rule("Voice clone, AI girlfriend, or a doorstep fee demand", 45, p(
+            "(voice clone|आवाज़ क्लोन).{0,80}(transfer|pay|भेज|पैसे|paise)",
+            "(ai girlfriend|एआई गर्लफ्रेंड).{0,30}(pay|subscription|fee|भरो)",
+            "(jewellery|गहने).{0,30}(token|polish|टोकन|पॉलिश)",
+            "(aadhaar|आधार) camp.{0,30}(fee|otp|फीस)",
+            "atm helper"
+        )),
+
         // ---- weak flags: everyday words. They explain a score but never make a text HIGH by themselves ----
         Rule("Mentions an OTP / PIN / password", 10, p(
             "\\botp\\b", "one time password", "\\bcvv\\b", "verification code", "security code",
@@ -328,15 +467,40 @@ object ScamDetector {
         } else {
             score = (strongPts + minOf(weakPts, 20)).coerceAtMost(100)
         }
-        val level = when {
-            score >= 70 && usedAi || score >= 60 && !usedAi -> "HIGH"
-            score >= 40 && usedAi || score >= 30 && !usedAi -> "MEDIUM"
-            else -> "LOW"
-        }
+        // Ordinary money talk (an index ETF, a bill on the official app, a subsidy already credited)
+        // is not a demand. Without a strong red flag the model must not push it into a warning.
+        if (request == null && strongPts == 0 && ordinaryMoneyTalk(text)) score = minOf(score, 30)
+        val level = levelFor(score, usedAi)
         // weak flags are only worth showing next to a strong one, or when they still lead to a warning
         val reasons = strongReasons + if (strongReasons.isNotEmpty() || level != "LOW") weakReasons else emptyList()
         return ScamResult(score, level, reasons, usedAi = usedAi, signals = strongPts)
     }
 
     private const val REQUEST_WEIGHT = 60
+
+    /**
+     * Personal finance and official notices that look a little like scams to the model:
+     * a real bill, a credited subsidy, a date sheet, an index fund. Not a payment demand.
+     */
+    private fun ordinaryMoneyTalk(text: String) = ORDINARY_MONEY.containsMatchIn(text)
+
+    private val ORDINARY_MONEY = Regex(
+        "index (fund|etf)|bought \\d+ shares|" +
+            "no action is needed|kuch karne ki zaroorat nahi|कुछ करने की जरूरत नहीं|" +
+            "authorised centre|अधिकृत केंद्र|" +
+            "official website|आधिकारिक वेबसाइट|" +
+            "date sheet|डेट शीट|counselling list|काउंसलिंग सूची|" +
+            "contract note|कॉन्ट्रैक्ट नोट",
+        RegexOption.IGNORE_CASE)
+
+    /**
+     * The same cut-offs the meter, the alerts and the rules use.
+     * With the AI model: LOW under 40, MEDIUM from 40, HIGH from 70.
+     * Rules only (model file missing): LOW under 30, MEDIUM from 30, HIGH from 60.
+     */
+    fun levelFor(score: Int, usedAi: Boolean): String = when {
+        (score >= 70 && usedAi) || (score >= 60 && !usedAi) -> "HIGH"
+        (score >= 40 && usedAi) || (score >= 30 && !usedAi) -> "MEDIUM"
+        else -> "LOW"
+    }
 }

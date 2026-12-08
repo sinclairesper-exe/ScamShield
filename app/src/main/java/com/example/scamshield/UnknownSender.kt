@@ -108,7 +108,7 @@ object UnknownSender {
             score = if (info.unknown) maxOf(score + 15, 60) else score + 10
         }
         score = score.coerceAtMost(99)
-        val level = when { score >= 70 -> "HIGH"; score >= 40 -> "MEDIUM"; else -> "LOW" }
+        val level = ScamDetector.levelFor(score, r.usedAi)
         return r.copy(score = score, level = level, reasons = reasons + r.reasons)
     }
 }

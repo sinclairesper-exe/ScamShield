@@ -48,11 +48,14 @@ class NotificationScanService : NotificationListenerService() {
     }
 }
 
-/** The message check itself – used by the notification reader and by the demo buttons. */
+/**
+ * The message check itself – used by the notification reader and by the demo buttons.
+ * The meter shows the score of the message that just arrived. It does not keep a higher score from earlier lines.
+ */
 object MessageScanner {
 
-    /** Last 5 messages per chat, so the AI sees the conversation, not just one line. */
-    private val history = HashMap<String, ArrayDeque<String>>()
+    /** The last text seen in each chat, so the same notification is not scored twice. */
+    private val lastText = HashMap<String, String>()
     /** Highest alert already shown per chat, so we don't keep buzzing for the same chat. */
     private val alertedLevel = HashMap<String, Pair<String, Long>>()
     /** After this long a chat may alert again (so one old false alarm can't silence a real scam later). */
@@ -81,49 +84,47 @@ object MessageScanner {
     /** Forgets the demo chats so a demo button can be pressed again. */
     @Synchronized
     fun resetDemo() {
-        history.keys.removeAll { it.startsWith("demo.") }
+        lastText.keys.removeAll { it.startsWith("demo.") }
         alertedLevel.keys.removeAll { it.startsWith("demo.") }
     }
 
     @Synchronized
     fun scan(c: Context, pkg: String, sender: String, text: String, appLabel: String? = null) {
-        if (text.length < 15) return                             // too short to judge
+        // A blank notification is not a new score. A short one still is: "OTP bata do" is only 11
+        // characters, and dropping it left the previous message's percentage on the meter.
+        if (!RiskMeter.acceptsForScoring(text)) return
         val app = appLabel ?: knownApps[pkg] ?: pkg
         val chatKey = "$pkg|$sender"
         // The listener runs for days: forget old chats so memory doesn't grow without limit.
-        if (history.size > MAX_CHATS && chatKey !in history) { history.clear(); alertedLevel.clear() }
+        if (lastText.size > MAX_CHATS && chatKey !in lastText) { lastText.clear(); alertedLevel.clear() }
         if (lookedUp.size > MAX_LOOKED_UP) lookedUp.clear()
 
-        val chat = history.getOrPut(chatKey) { ArrayDeque() }
-        if (chat.lastOrNull() == text) return                    // same message re-posted
-        chat.addLast(text)
-        while (chat.size > 5) chat.removeFirst()
-        val chatText = chat.joinToString(" ")
+        if (lastText[chatKey] == text) return                    // same message re-posted
+        lastText[chatKey] = text
 
-        // 1. AI: the new message alone AND together with the recent chat; keep the riskier one.
+        // 1. Score THIS message only. Joining the last few lines and keeping the higher number
+        //    made the meter ratchet: a milder follow-up still showed the earlier peak.
         val single = ScamDetector.analyze(text)
-        val together = ScamDetector.analyze(chatText)
-        // The chat's earlier messages only count when THIS message carries a signal itself. Otherwise a harmless
-        // "ok thanks" after one risky message would inherit its score (a ratchet that never falls).
-        val addsSignal = single.signals > 0 || single.level != "LOW"
-        var r = if (addsSignal && together.score > single.score) together else single
+        var r = RiskMeter.forCurrentMessage(single, GuardBus.messageResult)
         // 2. Stranger check: not in contacts, first contact, money topic, group / link lure
         val who = UnknownSender.inspect(c, sender)
         val first = who.unknown && UnknownSender.firstContact(c, pkg, sender)
-        r = UnknownSender.adjust(who, first, r, chatText)
+        r = UnknownSender.adjust(who, first, r, text)
         // 3. Number check: number type, numbers the user marked, reviewed scam list
-        r = NumberCheck.adjust(c, r, who.number, chatText)
+        r = NumberCheck.adjust(c, r, who.number, text)
         // 3b. Scam radar: +10 only for a message that already has real scam signals and matches the trend.
         //     The radar only ever counts the result from BEFORE this boost (no feedback loop).
         val beforeBoost = r
-        r = TrendAlerts.boost(c, r, chatText)
+        r = TrendAlerts.boost(c, r, text)
         // 4. Normal OTP / bank alert / order SMS from a business sender → not a scam
         //    (unless the community list or the user flagged the sender: score 85+ stays).
         if (TransactionalSms.isService(pkg, sender, text) && r.score < 85) {
             r = r.copy(score = minOf(r.score, 15), level = "LOW",
                 reasons = listOf("✅ Normal service SMS (OTP / bank alert / order update) from a business sender"))
         }
-        lookupOnline(c, app, sender, chatText, who.number)
+        // One cut-off for the number the meter will show, so the colour and the word match the percentage.
+        r = r.copy(level = ScamDetector.levelFor(r.score, r.usedAi))
+        lookupOnline(c, app, sender, text, who.number)
 
         GuardBus.lastMessage = "$app • $sender:\n$text"
         GuardBus.messageResult = r
@@ -137,16 +138,16 @@ object MessageScanner {
         alertedLevel[chatKey] = r.level to now
         // Feeds the Scam radar: only a genuine HIGH that has strong red flags (not just OTP / pin / urgent words),
         // using the score before the radar boost, once per chat per scam type per day.
-        if (!pkg.startsWith("demo.")) TrendRepo.recordMatch(c, chatText, beforeBoost, chatKey)
+        if (!pkg.startsWith("demo.")) TrendRepo.recordMatch(c, text, beforeBoost, chatKey)
 
         val flags = r.reasons.joinToString("\n") { "• " + it.substringBefore("  (") }
         val loud = r.level == "HIGH"
         val source = "$app message"
-        GuardBus.lastReport = Report.buildText(source, sender, r, chatText)
+        GuardBus.lastReport = Report.buildText(source, sender, r, text)
         GuardBus.publish()
         val familyNote = FamilyAlert.maybeSend(c, chatKey, source, r)
-        val checks = Verifier.check(chatText)
-        val promo = UnknownSender.isPromo(chatText)
+        val checks = Verifier.check(text)
+        val promo = UnknownSender.isPromo(text)
         Alerts.show(
             context = c,
             id = chatKey.hashCode(),
@@ -166,7 +167,7 @@ object MessageScanner {
                 (familyNote?.let { "\n\n$it" } ?: ""),
             loud = loud,
             familyText = if (loud && familyNote == null) FamilyAlert.message(source, r) else null,
-            actions = actionsFor(c, chatKey.hashCode(), who.number, chatText, promo, r.signals > 0 || r.score >= 85),
+            actions = actionsFor(c, chatKey.hashCode(), who.number, text, promo, r.signals > 0 || r.score >= 85),
         )
     }
 

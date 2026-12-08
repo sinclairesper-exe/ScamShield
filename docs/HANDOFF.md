@@ -1,5 +1,17 @@
 # Handoff — where things stand (8 Dec 2026)
 
+## Needs review — risk meter and scam coverage (v0.5.1-demo)
+
+The scam-risk meter now shows the score of the message you just checked. The percentage, the fill bar, the colour and the word (HIGH / MEDIUM / LOW, or उच्च / मध्यम / कम in Hindi) all come from that one number. A later, safer message can show a lower number. A short line such as “OTP bata do” updates the meter instead of leaving the previous warning on screen.
+
+Branch `cursor/risk-meter-coverage-8ab0`. Files: `RiskMeter.kt`, `MainActivity.kt`, `activity_main.xml`, `NotificationScanService.kt`, `ScamDetector.kt`, `NumberCheck.kt`, `UnknownSender.kt`, `app/build.gradle.kts`, `coverage_testset.csv`, tests. `ScamTrends.kt` was not edited.
+
+Tests: `testDebugUnitTest` (62 tests), `lintDebug` and `assembleDebug` passed. On `scoring_testset.csv` with the shipped model: false alarms at MEDIUM or above **0%** (guard ≤ 0.7%), scams at HIGH **100%** (guard ≥ 98.8%). The coverage set (22 families, English / Hindi / Hinglish) catches every labelled scam at least at MEDIUM; investment and crypto are all HIGH. Benign look-alikes stay LOW.
+
+This fits the vision: investment and crypto scams are caught first, in Hindi and Hinglish, before money is sent.
+
+Still open: the new-scam tag and the weak news model in the radar (notes in the pull request). Do not fix those in this branch. The on-device model file was not retrained; phrase rules were enough and kept the guards.
+
 The app on `main` is **v0.5-demo**, plus the MCP server in `mcp/`. That code landed at `07a9a1f`. A later docs-only commit recorded the team split.
 
 ## Done (on main)
