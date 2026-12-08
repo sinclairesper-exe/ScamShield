@@ -425,6 +425,23 @@ object TrendScorer {
     /** Probability (0–1) that a story is an active scam threat; 0.6 if the model is missing (keep it). */
     fun threat(text: String): Double = model?.predict(text) ?: 0.6
 
+    /**
+     * Extra points for the scam kinds that cost people in India the most (I4C 2025 loss share).
+     * Investment is the top step. A single small story stays under High: the bump is at most 8,
+     * and [score] does not let this step cross 85.
+     */
+    private fun lossSharePrior(kind: String, text: String): Pair<Int, String>? = when {
+        kind == "investment" -> 8 to "Investment or trading scam — the largest share of cyber-fraud losses in India"
+        creditThreat.containsMatchIn(text) -> 4 to "Credit or debit card scam"
+        sextThreat.containsMatchIn(text) -> 2 to "Sextortion"
+        ecomThreat.containsMatchIn(text) -> 1 to "Online shopping or fake customer-care scam"
+        else -> null
+    }
+
+    private val creditThreat = Regex("credit card|debit card|क्रेडिट कार्ड|डेबिट कार्ड", RegexOption.IGNORE_CASE)
+    private val sextThreat = Regex("sextortion|honey ?trap|सेक्सटॉर्शन|अश्लील वीडियो", RegexOption.IGNORE_CASE)
+    private val ecomThreat = Regex("e-?commerce|\\bolx\\b|used car|online shopping|ऑनलाइन शॉपिंग|पुरानी कार", RegexOption.IGNORE_CASE)
+
     fun score(t: Trend): TrendScore {
         val text = t.text
         val steps = mutableListOf<String>()
@@ -438,11 +455,12 @@ object TrendScorer {
             why += "${f.label} (\"${m.value}\")"
         }
 
-        // Step 1: AI base score – same char n-gram model type as calls, trained on scam news
+        // Step 1: the news model says how likely this is a real incident people could fall for,
+        // not an arrest roundup, a market story or an awareness camp. A sure incident starts
+        // in Medium (base at most 45). High and Critical still come from the evidence below,
+        // so one headline cannot become Critical on its own.
         val ai = model
-        // The AI only says how sure it is that this is a scam story (it is 50 %+ for almost every cyber-crime story),
-        // so it sets a modest base of 10–60. What makes a scam Medium / High / Critical is the evidence added below.
-        var s = if (ai != null && text.isNotBlank()) ai.predict(text).let { p -> (10 + (p - 0.5) * 100).roundToInt().coerceIn(0, 60).also { steps += "AI news model: ${(p * 100).roundToInt()}% sure → base $it" } }
+        var s = if (ai != null && text.isNotBlank()) ai.predict(text).let { p -> (10 + (p - 0.5) * 70).roundToInt().coerceIn(0, 45).also { steps += "AI news model: ${(p * 100).roundToInt()}% sure → base $it" } }
                 else rulePoints.coerceAtMost(60).also { steps += "Red-flag rules (AI model unavailable): $it" }
         if (ai != null && rulePoints > 0) steps += "Red flags found: ${why.size} (explain the alert, not scored)"
 
@@ -491,6 +509,19 @@ object TrendScorer {
             )
         }.maxByOrNull { it.size } ?: emptyList()
         if (tvSignals.size >= 3) atLeast(85, "TV-worthy: ${tvSignals.size} of 5 signals – " + tvSignals.joinToString(", ") { it.substringBefore(" (") })
+
+        // I4C 2025: investment and trading were 77% of reported cyber-fraud losses, credit-card
+        // fraud 7%, sextortion 4%, online shopping 3%, digital arrest 8%. Digital arrest already
+        // rises when the story names the elderly or a fake officer. This prior lifts the kinds
+        // that those rules were treating like any other cyber story. It stops at 84, so it
+        // cannot by itself make the level Critical.
+        if (ai != null && s < 84) {
+            val prior = lossSharePrior(t.kind.id, text)
+            if (prior != null) {
+                val bump = minOf(prior.first, 84 - s)
+                if (bump > 0) add(bump, prior.second)
+            }
+        }
 
         s = s.coerceIn(0, 99)
         steps += "= $s / 99"
@@ -754,6 +785,32 @@ object TrendRepo {
         return info
     }
 
+    private val scamArrestName = Regex("digital(?:ly)? arrest|virtual arrest|डिजिटल अरेस्ट|वर्चुअल अरेस्ट", RegexOption.IGNORE_CASE)
+    private val enforcementCue = Regex("\\barrest(?:ed|s)?\\b|\\bwere held\\b|\\bheld in\\b|\\bheld for\\b|\\bbust(?:ed|s)?\\b|\\bseiz\\w*\\b|\\battaches\\b|\\battached\\b|\\bcustody\\b|charge sheet|\\brescued?\\b|गिरफ्तार|जब्त|कुर्क|हिरासत|रिहा|बचाए|अरेस्ट", RegexOption.IGNORE_CASE)
+    private val recoveryCue = Regex("\\brefund(?:ed|s)?\\b|\\brecovered\\b|\\breturned\\b|money back|paise wapas|wapas kiya|\\bgave\\b.{0,40}\\bback\\b|\\bhanded\\b.{0,30}\\bback\\b|वापस|लौटा|lautaya|lautaaya", RegexOption.IGNORE_CASE)
+    private val victimCue = Regex("\\b(?:duped|duping|loses|lost|cheated|conned|swindl\\w*|extort\\w*)\\b|ठगी|ठगे|ठगा|गंवा|चूना|झांसा|शिकार|\\b(?:thagi|thage|ganva\\w*|jhansa|shikaar|shikar)\\b|मांग|भेज|रख लि|रखे|रखा|रक्ख|\\brakh\\b|बैलेंस\\s*\\d|\\bbalance\\b.{0,20}\\d|\\b(?:kept|took|paid|pay|sent|send)\\b.{0,40}(?:rs\\.?|₹|\\d)|(?:rs\\.?|₹)\\s*\\d.{0,40}\\b(?:paid|pay|sent|send|kept|took)\\b", RegexOption.IGNORE_CASE)
+    private val scamVerbCue = Regex("\\b(?:scam|fraud|cheat\\w*|fake)\\b|ठगी|थगी|फर्जी|नकली|\\bnakli\\b|\\bthagi\\b", RegexOption.IGNORE_CASE)
+    private val amountCue = Regex("(?:rs\\.?|₹)\\s*\\d|\\d[\\d,]*\\s*(?:रुपये|रुपए|rupaye|rupay)\\b", RegexOption.IGNORE_CASE)
+
+    /**
+     * 0.50 or more is a yes. From 0.30 up to 0.50, keep a story only when it shows a victim
+     * and money, and it is not a raid, a rescue or a refund. "Digital arrest" is a scam name,
+     * so that phrase is removed before the raid check. Mirrors ml/news/decide.py.
+     */
+    /** A victim lost money, and the line is not a raid, a rescue or a refund. */
+    internal fun describesVictim(text: String): Boolean {
+        val body = scamArrestName.replace(text, " ")
+        if (enforcementCue.containsMatchIn(body) || recoveryCue.containsMatchIn(body)) return false
+        if (victimCue.containsMatchIn(body)) return true
+        return scamVerbCue.containsMatchIn(body) && amountCue.containsMatchIn(body)
+    }
+
+    internal fun countsAsThreat(text: String, p: Double): Boolean {
+        if (p >= 0.50) return true
+        if (p < 0.30) return false
+        return describesVictim(text)
+    }
+
     private val victimWord = Regex("dupe|lose|loses|lost|cheated|conned|trapped|swindl|ठगी|गंवा|शिकार", RegexOption.IGNORE_CASE)
     private const val MAX_AGE_MS = 14 * 86_400_000L
 
@@ -771,11 +828,13 @@ object TrendRepo {
             // a date in the future (bad feed) counts as "now"; a story older than the window is ignored
             val date = if (it.date > 0) minOf(it.date, now) else now
             if (now - date > MAX_AGE_MS) continue
-            // the AI news model decides whether the story is an active threat at all
-            if (threat(text) < 0.5) continue
+            // 0.50 is a clear yes. Between 0.30 and 0.50, keep only a story that
+            // names a victim and an amount, and that is not a raid, a rescue or a refund.
+            if (!countsAsThreat(text, threat(text))) continue
             val inc = NewsTagger.tag(it.title, it.desc, it.source, it.link, date, city, state)
             // an unknown kind of story must report a victim (money lost / people duped), not an arrest, a hackathon or an awareness drive
-            if (inc.kind == TrendCatalog.OTHER.id && inc.totalLoss == 0L && inc.victims <= 1 && !victimWord.containsMatchIn(text)) continue
+            if (inc.kind == TrendCatalog.OTHER.id && inc.totalLoss == 0L && inc.victims <= 1
+                && !victimWord.containsMatchIn(text) && !describesVictim(text)) continue
             kept++
             val same = list.firstOrNull { o -> NewsTagger.sameIncident(o, inc) }
             if (same == null) list += inc else {

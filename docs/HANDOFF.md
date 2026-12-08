@@ -1,5 +1,24 @@
 # Handoff — where things stand (8 Dec 2026)
 
+## Needs review — radar news model (P4)
+
+**Radar news model is weak** — coded by Cursor agent. Branch `cursor/radar-news-model-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/4
+
+- **What changed.** More hand-written victim lines, across the scam families (jobs, a rented flat, a telecom SIM warning, a fake-police video call, a hacked chat asking friends for money, marriage sites, a service jacket on a marketplace, betting apps, a loan app that twists a photo). Background lines cover gold and share prices, money handed back, people brought home from a scam compound, a lending draft, and spam-rule notes. A story at 50% or more is kept. From 30% up to 50%, it is kept only when the words show a victim and money, and not a raid, a rescue or a refund. Near-copy headlines still share a fold. Investment scams still get the top extra step. Level colours, the NEW tag, new-scam cards, Tricks & tips, tip of the day, and the Hindi and Hinglish cards are unchanged. The message model and the meter were not touched.
+- **Why.** Missing a real victim scam is the costly error. A raid, a refund, or a market line should still stay quiet.
+- **Files.** `trend_model.json`, `ml/news/` (including `decide.py` and a 75-line unseen check), `countsAsThreat` in `ScamTrends.kt`, `RadarFixtureTest.kt`.
+- **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (73 unit tests, 0 failures). No APK was released. The saved Pune feeds still keep the same shape of list, including Saharanpur and the Pune boss-message case, and they still never show Critical from the news alone.
+- **Numbers on 75 fresh headlines the trainer never saw** (54 incidents, none within a 0.6 word-overlap of a training line). Main is the model on `main`, at a 50% cut. This branch uses the same cut. On this set the 30–50% victim rule did not change the count.
+
+  | | Precision | Real-incident recall | Hindi real-incident recall |
+  | --- | --- | --- | --- |
+  | Main | 72% | 76% (54) | 100% (18) |
+  | This branch | 100% | 98% (54) | 100% (18) |
+
+  One incident on that fresh set still sits under 50%. An ED attachment scores about 40% and is not kept, because it is a seizure. A fake IAS officer who was arrested scores about 8%.
+- **Vision.** A small job text, a fake bill, or a marriage-site trick should warn someone before they pay, in Hindi and in Hinglish. A price quote or a rescue story should not.
+- **Still open.** ScamShield Dev's emulator check, and a re-score on the reviewer's private headlines.
+
 ## Needs review — risk meter and scam coverage (v0.5.1-demo)
 
 The scam-risk meter now shows the score of the message you just checked. The percentage, the fill bar, the colour and the word (HIGH / MEDIUM / LOW, or उच्च / मध्यम / कम in Hindi) all come from that one number. A short line such as “OTP bata do” updates the meter. The last five lines of a chat can still raise the score, and only when this line itself has a strong red flag. A hospital bill, a landlord deposit you already sent, a bank reward-points notice, a scholarship fee the university already cut, and a warning about a gift-card email stay LOW. Fresh IPO, penny-stock, UPI-PIN, sextortion, bitcoin-pool, loan-insurance, wedding-APK and lucky-draw lines reach HIGH.
@@ -28,7 +47,7 @@ The app on `main` is **v0.5-demo**, plus the MCP server in `mcp/`. That code lan
 - **Files.** `ScamTrends.kt`, `ScamRadarActivity.kt`, `TrendTipsTest.kt`, `RadarFixtureTest.kt`.
 - **Tests.** After merging `origin/main` (`8d7d254`), `./gradlew testDebugUnitTest`, `lintDebug` and `assembleDebug` passed. No APK was released.
 - **Vision.** People in India should see a new kind of scam (for example a fake pension-card app) before they pay, in English, Hindi and Hinglish. Known scams keep the cards they already have.
-- **Still open.** ScamShield Dev’s emulator check of the radar. The news model (P4) is still weak; that was left alone.
+- **Still open.** ScamShield Dev’s emulator check of the radar. The news model is in review on pull request 4.
 
 ## Done (on main)
 
@@ -43,7 +62,7 @@ The `sd13-bugfix` risk-meter and coverage work is **stopped and will not continu
 
 ## Free tasks, in priority order
 
-1. **P4 — Weak radar news model.** It rates almost any cyber story around 60%, so keyword rules do most of the filtering. The news model file is `trend_model.json`. P1 (risk meter) and P3 (coverage) are in review on pull request 2. P2 (new-scam cards) is in review on pull request 1.
+Nothing is free. P4 (radar news model) is in review on pull request 4. P1 (risk meter) and P3 (coverage) are in review on pull request 2. P2 (new-scam cards) is in review on pull request 1.
 
 ## Blocked — waiting on Esper
 

@@ -74,7 +74,7 @@ object TrendCatalog {
     val KYC_OTP = ScamKind(
         "kyc_otp", "Asks for OTP / KYC update", 40,
         p("\\bkyc\\b", "\\botp\\b", "account (will be )?(blocked|suspended|frozen)", "sim (will be )?(blocked|deactivated)",
-            "केवाईसी", "ओटीपी", "खाता बंद"),
+            "केवाईसी", "ओटीपी", "खाता बंद", "credit card", "debit card", "क्रेडिट कार्ड", "डेबिट कार्ड"),
         mapOf(
             EN to SafetyCard("Fake KYC / OTP calls",
                 "Someone says your bank account or SIM will be blocked unless you update KYC. They send a link or ask for the OTP that comes to your phone.",

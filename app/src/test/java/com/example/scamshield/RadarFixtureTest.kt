@@ -228,6 +228,60 @@ class RadarFixtureTest {
         assertEquals(99, score(inc("e", "digital_arrest", "Pune", 90_000_000, victims = 500, vuln = true, new = true, imp = true), sig = sig).score)
     }
 
+    @Test fun newsModelSeparatesIncidentsFromBackground() {
+        val trading = TrendScorer.threat("Pune man loses Rs 18 lakh in fake stock trading scam")
+        val arrest = TrendScorer.threat("Pune police arrest three in cyber fraud case")
+        val market = TrendScorer.threat("Sensex rises as foreign investment picks up")
+        val hi = TrendScorer.threat("पुणे में बुजुर्ग से शेयर ट्रेडिंग में 18 लाख की ठगी")
+        val hiArrest = TrendScorer.threat("पुणे में साइबर ठगी के चार आरोपी गिरफ्तार")
+        assertTrue("trading $trading", trading >= 0.75)
+        assertTrue("arrest $arrest", arrest <= 0.40)
+        assertTrue("market $market", market <= 0.40)
+        assertTrue("hindi incident $hi", hi >= 0.75)
+        assertTrue("hindi arrest $hiArrest", hiArrest <= 0.40)
+        assertTrue(trading > arrest + 0.4 && hi > hiArrest + 0.4)
+    }
+
+    @Test fun investmentWeighsMoreThanASimilarSmallStory() {
+        val trading = score(inc("Man loses ₹50,000 in fake stock trading scam", "investment", "Pune", 50_000), kind = "investment")
+        val arrest = score(inc("Man loses ₹50,000 in digital arrest scam", "digital_arrest", "Pune", 50_000))
+        assertTrue("${trading.score} vs ${arrest.score}", trading.score > arrest.score)
+        assertTrue("one trading story stays under High: ${trading.steps}", trading.score < 70 && trading.level != TrendLevel.CRITICAL)
+        assertTrue("one small digital-arrest story stays under 55: ${arrest.steps}", arrest.score < 55)
+        assertTrue(trading.why.any { "Investment or trading" in it })
+    }
+
+    @Test fun uncertainScoreKeepsAVictimAndDropsARaid() {
+        assertTrue(TrendRepo.countsAsThreat("Woman duped of Rs 400 by a caller", 0.42))
+        assertTrue(TrendRepo.countsAsThreat("डिजिटल अरेस्ट की कॉल पर 300 रुपये भेजने पड़े", 0.36))
+        assertFalse(TrendRepo.countsAsThreat("Police arrested five in a Rs 400 scam", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("Police returned Rs 400 to the victim", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("Gold price moved by Rs 400", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("Woman duped of Rs 400 by a caller", 0.22))
+        assertTrue(TrendRepo.countsAsThreat("Any headline the model is sure about", 0.62))
+    }
+
+    @Test fun arrestAndSeizureNewsIsNotALiveThreat() {
+        val ed = "ED attaches Rs 90 crore of operators of illegal trading app"
+        val ias = "Fake IAS officer arrested for cheating job aspirants"
+        assertTrue(TrendScorer.threat(ed) < 0.50)
+        assertTrue(TrendScorer.threat(ias) < 0.50)
+        assertFalse(TrendRepo.countsAsThreat(ed, TrendScorer.threat(ed)))
+        assertFalse(TrendRepo.countsAsThreat(ias, TrendScorer.threat(ias)))
+    }
+
+    @Test fun everydayVictimScamsStayAboveTheCut() {
+        assertTrue(TrendScorer.threat("KBC lottery call asked her to send Rs 320 before the prize cheque") >= 0.55)
+        assertTrue(TrendScorer.threat("A fake QR code pasted at the tea stall took Rs 65") >= 0.55)
+        assertTrue(TrendScorer.threat("फर्जी रेलवे नौकरी: मेडिकल टेस्ट के 480 रुपये गूगल पे पर मांगे") >= 0.55)
+        assertTrue(TrendScorer.threat("Railway naukri ka message, form ke 280 rupaye abhi bhejo warna cancel") >= 0.55)
+    }
+
+    @Test fun creditAndDebitCardNewsUsesTheKycCard() {
+        assertEquals("kyc_otp", tag("Chennai man loses Rs 90,000 in a credit card scam").kind)
+        assertEquals("kyc_otp", tag("मुंबई में क्रेडिट कार्ड से 40 हजार की ठगी").kind)
+    }
+
     @Test fun scoreWithoutAiModelUsesRedFlagRules() {
         TrendScorer.setModel(null)
         val s = score(inc("Man duped in digital arrest scam by fake CBI", "digital_arrest", "Pune", 50_000))
