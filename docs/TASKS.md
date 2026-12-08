@@ -1,22 +1,28 @@
 # ScamShield task board
 
-Work happens on **main**. Before editing, claim a feature here (owner + files).
+Claim a feature here before you edit (owner, branch, files).
 Do not edit files listed under someone else's in-progress feature.
 Times are in Asia/Calcutta.
 
-After a coding change, leave a note in [HANDOFF.md](HANDOFF.md) and mark the row **needs review** so ScamShield Dev can review and test it.
+Each agent works on its own branch and opens a pull request. Do not push to `main`. Never force-push.
+After a coding change, leave a note in [HANDOFF.md](HANDOFF.md) and mark the row **needs review**.
+ScamShield Dev reviews against the vision. Esper approves the merge.
+
+The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 ## Claimed (in progress)
 
-| Feature | Owner | Files | Started | Notes |
+| Feature | Owner | Branch | Files | Notes |
 | --- | --- | --- | --- | --- |
-| Scam risk meter fix + all-scam coverage retrain | ScamShield Dev | `ScamDetector.kt`; scoring and meter UI; `app/src/main/assets/scam_model.json`; `ml/` training | branch `sd13-bugfix`, not on main | Others must not touch these files until this lands. |
+|  |  |  |  |  |
 
-## Free to claim
+## Free to claim (priority order)
 
-| Feature | Status | Files | Notes |
+| Priority | Feature | Files | Notes |
 | --- | --- | --- | --- |
-| Radar news model is weak | free | `app/src/main/assets/trend_model.json`; news-model training | About 60% for any cyber story. Do not touch message-model training (`scam_model.json`, `ml/` training) while `sd13-bugfix` is open. |
+| P1 | Risk meter fix | Scoring and meter UI; `ScamDetector.kt` if the displayed level comes from there | Meter display matches the computed score: consistent fill, colour and label; no stale or ratcheting values; correct Hindi labels. |
+| P3 | Risk-meter coverage, about 30 scam types | `ScamDetector.kt`; `ml/` training; `app/src/main/assets/scam_model.json`; test set | Investment scams first, plus student/exam scams (paper leaks, fake admission seats, marks changes, fake scholarships). English, Hindi and Hinglish, with benign look-alikes. Guards on `scoring_testset.csv`: false-alarm rate at MEDIUM or above ≤ 0.7%; recall at HIGH ≥ 98.8%. |
+| P4 | Radar news model is weak | `app/src/main/assets/trend_model.json`; news-model training | About 60% for any cyber story. |
 
 ## Blocked
 
@@ -27,9 +33,9 @@ After a coding change, leave a note in [HANDOFF.md](HANDOFF.md) and mark the row
 
 ## Needs review
 
-| Feature | Coded by | Notes |
-| --- | --- | --- |
-| New-scam detection regression | Cursor agent | Branch `cursor/new-scam-radar-cards-238d`. A fresh unknown scam shows as new again. A known type does not. Old ordinary news on its own does not. |
+| Feature | Coded by | Pull request | Notes |
+| --- | --- | --- | --- |
+| New-scam detection regression | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/1 | Branch `cursor/new-scam-radar-cards-238d`. A fresh unknown scam shows as new again. A known type does not. Old ordinary news on its own does not. |
 
 ## Done
 

@@ -1,17 +1,17 @@
 # Handoff — where things stand (8 Dec 2026)
 
-`main` is at **`07a9a1f`**: app **v0.5-demo**, plus the MCP server in `mcp/`.
+The app on `main` is **v0.5-demo**, plus the MCP server in `mcp/`. That code landed at `07a9a1f`. A later docs-only commit recorded the team split.
 
 ## Needs review
 
-**New-scam cards on the scam radar** — coded by Cursor agent, branch `cursor/new-scam-radar-cards-238d`. Not on `main`.
+**New-scam cards on the scam radar** — coded by Cursor agent. Branch `cursor/new-scam-radar-cards-238d`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/1
 
 - **What changed.** A scam that matches none of the six known types shows as a new-scam card again when at least one report is from the last 2 days. The card title is “A new online trick” (and the Hindi and Hinglish lines from version 0.2), with the blue NEW tag. A known type, such as fake KYC, is not marked new. An unknown story older than 2 days, on its own, stays the plain “Online fraud in the news” card.
 - **Why.** In 0.2 every unknown story was marked a new method. In 0.4 that flag became “only if the article says it is new”, which is right for the score. In 0.5 a 2-day window was added, but it looked at the oldest unknown story. One older ordinary report hid a fresh new scam, so the card stopped showing. The fix counts each report on its own. It does not turn the score flag back on, so ordinary news does not get extra points or a TV “new trick” signal.
 - **Files.** `ScamTrends.kt`, `ScamRadarActivity.kt`, `TrendTipsTest.kt`, `RadarFixtureTest.kt`.
-- **Tests.** `./gradlew testDebugUnitTest`, `lintDebug` and `assembleDebug` all passed. No APK was released.
+- **Tests.** After merging `origin/main` (`8d7d254`), `./gradlew testDebugUnitTest`, `lintDebug` and `assembleDebug` passed. No APK was released.
 - **Vision.** People in India should see a new kind of scam (for example a fake pension-card app) before they pay, in English, Hindi and Hinglish. Known scams keep the cards they already have.
-- **Still open.** ScamShield Dev review, including an emulator check of the radar. The news model is still weak; that was left alone.
+- **Still open.** ScamShield Dev’s emulator check of the radar. The news model (P4) is still weak; that was left alone.
 
 ## Done (on main)
 
@@ -20,25 +20,24 @@
 - **Colour badges, NEW tag, and tricks-and-tips cards** (v0.5 / SD-7). New scams keep the blue shade with a “NEW” tag. Level colours stay on the score.
 - **MCP server** (`mcp/`): local stdio and Streamable HTTP, token from an environment variable, never committed. Cloud/HTTP mode does not commit or push.
 
-## In progress — claimed by ScamShield Dev
+## Stopped
 
-**Scam risk meter fix and all-scam coverage retrain**, on branch **`sd13-bugfix`**. Not on `main` yet.
+The `sd13-bugfix` risk-meter and coverage work is **stopped and will not continue**. It is not a claim. Cursor agents fix all bugs, including the risk meter. There is no restriction on `ScamDetector.kt`, the scoring and meter UI, `scam_model.json`, or `ml/` training.
 
-Until that lands, do **not** edit:
+## Free tasks, in priority order
 
-- `ScamDetector.kt`
-- the scoring and meter UI
-- `app/src/main/assets/scam_model.json`
-- `ml/` training
-
-## Free to claim
-
-- **Radar news model is weak.** It rates almost any cyber story around 60%, so keyword rules do most of the filtering. Free to claim. Do not retrain `ml/` or replace `scam_model.json` while `sd13-bugfix` is open; the news model is `trend_model.json`. If a news-model change would also touch message-model training, wait.
+1. **P1 — Risk meter fix.** The meter display must match the computed score: consistent fill, colour and label, no stale or ratcheting values, and correct Hindi labels.
+2. **P3 — Risk-meter coverage** for about 30 scam types. Investment scams first, plus student/exam scams (paper leaks, fake admission seats, marks changes, fake scholarships), in English, Hindi and Hinglish, with benign look-alikes. Guards on `scoring_testset.csv`: false-alarm rate at MEDIUM or above **≤ 0.7%**, and recall at HIGH **≥ 98.8%**.
+3. **P4 — Weak radar news model.** It rates almost any cyber story around 60%, so keyword rules do most of the filtering. The news model file is `trend_model.json`.
 
 ## Blocked — waiting on Esper
 
 - **Firebase community reports (feature 16).** Waiting on Esper’s Firebase login. Needed for the exhibition.
 - **Cloud MCP on Render.** Waiting on Esper giving the Render GitHub app access to the private repo. No Render service has been created yet.
+
+## How changes land
+
+Each agent works on its own branch and opens a pull request. Do not push to `main`. Never force-push. ScamShield Dev reviews against the vision. Esper approves the merge.
 
 ## Exhibition
 
