@@ -4,21 +4,19 @@
 
 **Radar news model is weak** — coded by Cursor agent. Branch `cursor/radar-news-model-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/4
 
-- **What changed.** The news model is retrained on hand-written headlines (lottery and KBC calls, OTP sharing, a fake bill text, OLX and a fake army buyer, a marriage-site fraud, a swapped QR, a railway job offer, a fake KYC text), mostly Hindi and Hinglish, plus the saved feeds. Templates are now about 30% of the rows, down from about 94%. Near-copy headlines (digits normalised, word overlap 0.6 or more) stay in the same train or test fold. The highest overlap between a test line and a training line is 0.50. Arrest and seizure news, including an ED attachment and a fake IAS officer who was arrested, is trained as not a live threat. The threat cut-off stays at 50%: dropping it to 40% caught every real incident but precision fell under 90%. Investment scams still get the top extra step. Level colours, the NEW tag, new-scam cards, Tricks & tips, tip of the day, and the Hindi and Hinglish cards are unchanged. The message model was not touched.
-- **Why.** A score that looks perfect because the test lines are copies of the training lines does not warn anyone. People should still be warned about the small, everyday tricks, and not about a raid or an arrest.
-- **Files.** `app/src/main/assets/trend_model.json`, `ml/news/` (dataset, hand-written lines, grouped split, trainer), `TrendScorer` and the ingest note in `ScamTrends.kt`, `RadarFixtureTest.kt`.
-- **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (72 unit tests, 0 failures). No APK was released. The saved Pune feeds still keep the same shape of scam list, including Saharanpur and the Pune boss-message case, and they still never show Critical from the news alone.
-- **Numbers, template-aware held-out fold (115 headlines the measured model had not trained on).** A story counts as a scam at 50% or more. "Real incidents" are the hand-written lines and the saved feeds, not the templates.
+- **What changed.** More hand-written victim lines, across the scam families (jobs, a rented flat, a telecom SIM warning, a fake-police video call, a hacked chat asking friends for money, marriage sites, a service jacket on a marketplace, betting apps, a loan app that twists a photo). Background lines cover gold and share prices, money handed back, people brought home from a scam compound, a lending draft, and spam-rule notes. A story at 50% or more is kept. From 30% up to 50%, it is kept only when the words show a victim and money, and not a raid, a rescue or a refund. Near-copy headlines still share a fold. Investment scams still get the top extra step. Level colours, the NEW tag, new-scam cards, Tricks & tips, tip of the day, and the Hindi and Hinglish cards are unchanged. The message model and the meter were not touched.
+- **Why.** Missing a real victim scam is the costly error. A raid, a refund, or a market line should still stay quiet.
+- **Files.** `trend_model.json`, `ml/news/` (including `decide.py` and a 75-line unseen check), `countsAsThreat` in `ScamTrends.kt`, `RadarFixtureTest.kt`.
+- **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (73 unit tests, 0 failures). No APK was released. The saved Pune feeds still keep the same shape of list, including Saharanpur and the Pune boss-message case, and they still never show Critical from the news alone.
+- **Numbers on 75 fresh headlines the trainer never saw** (54 incidents, none within a 0.6 word-overlap of a training line). Main is the model on `main`, at a 50% cut. This branch uses the same cut. On this set the 30–50% victim rule did not change the count.
 
-  | | Precision | Recall | Real-incident recall | Hindi real-incident recall |
-  | --- | --- | --- | --- | --- |
-  | Before (model on main) | 49% | 96% | 94% (32) | 93% (15) |
-  | After, cut 0.50 | 98% | 98% | 100% (32) | 100% (15) |
-  | After, cut 0.45 | 96% | 98% | 100% | 100% |
-  | After, cut 0.40 | 89% | 100% | 100% | 100% |
+  | | Precision | Real-incident recall | Hindi real-incident recall |
+  | --- | --- | --- | --- |
+  | Main | 72% | 76% (54) | 100% (18) |
+  | This branch | 100% | 98% (54) | 100% (18) |
 
-  The cut stays at 0.50. At 0.40, precision falls under 90%. On the model shipped in the app, "ED attaches Rs 90 crore of operators of illegal trading app" scores 37% and "Fake IAS officer arrested for cheating job aspirants" scores 7%. Everyday victim lines that were not in the training file (a bill text, an OLX army buyer, a marriage-site fraud, a KBC call, a bank OTP, a fake QR, a railway job in Hindi and in Hinglish) all score above 80%.
-- **Vision.** A small KBC call, a fake bill, or a railway job text should still warn someone before they pay, in Hindi and in Hinglish. A raid or an arrest should not.
+  One incident on that fresh set still sits under 50%. An ED attachment scores about 40% and is not kept, because it is a seizure. A fake IAS officer who was arrested scores about 8%.
+- **Vision.** A small job text, a fake bill, or a marriage-site trick should warn someone before they pay, in Hindi and in Hinglish. A price quote or a rescue story should not.
 - **Still open.** ScamShield Dev's emulator check, and a re-score on the reviewer's private headlines.
 
 ## Needs review — risk meter and scam coverage (v0.5.1-demo)

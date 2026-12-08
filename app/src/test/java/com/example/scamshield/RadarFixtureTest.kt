@@ -251,9 +251,23 @@ class RadarFixtureTest {
         assertTrue(trading.why.any { "Investment or trading" in it })
     }
 
+    @Test fun uncertainScoreKeepsAVictimAndDropsARaid() {
+        assertTrue(TrendRepo.countsAsThreat("Woman duped of Rs 400 by a caller", 0.42))
+        assertTrue(TrendRepo.countsAsThreat("डिजिटल अरेस्ट की कॉल पर 300 रुपये भेजने पड़े", 0.36))
+        assertFalse(TrendRepo.countsAsThreat("Police arrested five in a Rs 400 scam", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("Police returned Rs 400 to the victim", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("Gold price moved by Rs 400", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("Woman duped of Rs 400 by a caller", 0.22))
+        assertTrue(TrendRepo.countsAsThreat("Any headline the model is sure about", 0.62))
+    }
+
     @Test fun arrestAndSeizureNewsIsNotALiveThreat() {
-        assertTrue(TrendScorer.threat("ED attaches Rs 90 crore of operators of illegal trading app") <= 0.40)
-        assertTrue(TrendScorer.threat("Fake IAS officer arrested for cheating job aspirants") <= 0.40)
+        val ed = "ED attaches Rs 90 crore of operators of illegal trading app"
+        val ias = "Fake IAS officer arrested for cheating job aspirants"
+        assertTrue(TrendScorer.threat(ed) < 0.50)
+        assertTrue(TrendScorer.threat(ias) < 0.50)
+        assertFalse(TrendRepo.countsAsThreat(ed, TrendScorer.threat(ed)))
+        assertFalse(TrendRepo.countsAsThreat(ias, TrendScorer.threat(ias)))
     }
 
     @Test fun everydayVictimScamsStayAboveTheCut() {

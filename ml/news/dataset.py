@@ -501,6 +501,7 @@ def _templates(rng: random.Random) -> list[dict]:
 
 
 def build(seed: int = 7) -> list[dict]:
+    from families import load as load_families
     from real_headlines import load as load_real
     from split import assign_splits
 
@@ -508,7 +509,7 @@ def build(seed: int = 7) -> list[dict]:
     by_text: dict[str, dict] = {}
     for row in _templates(rng):
         by_text.setdefault(row["text"], row)
-    for item in load_real():
+    for item in load_real() + load_families():
         row = _row(item["text"], item["label"], item["scam_type"], item["language"], "real")
         by_text.setdefault(row["text"], row)
     for row in load_fixtures():

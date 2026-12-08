@@ -144,7 +144,7 @@ _INCIDENTS: list[tuple[str, str, str]] = [
     ("Bharti wali didi boli seat rokni hai to 325 rupaye do", "job_task", "hg"),
     # Victim first, an arrest only mentioned afterwards. The loss is the story.
     ("शेयर ऐप में 800 रुपये गंवाए, पुलिस ने अगले दिन एक आदमी पकड़ा", "investment", "hi"),
-    ("डिजिटल अरेस्ट की कॉल पर मां रोती रही, बाद में एक को पकड़ा गया", "digital_arrest", "hi"),
+    ("डिजिटल अरेस्ट की कॉल पर मां रोती रही, 200 रुपये भेजने पड़े", "digital_arrest", "hi"),
     ("केबीसी वाले को 200 रुपये भेज चुकी थी, थाने ने हफ्ते बाद कार्रवाई लिखी", "other", "hi"),
     ("Video call pe biwi ko dikhana pada, digital arrest bola, baad mein ek pakda gaya", "digital_arrest", "hg"),
     ("Trading app mein 600 rupaye fase, police ne agle hafte ek aadmi pakda", "investment", "hg"),
