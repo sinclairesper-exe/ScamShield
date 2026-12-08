@@ -21,8 +21,7 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 | Priority | Feature | Files | Notes |
 | --- | --- | --- | --- |
 | P1 | Risk meter fix | Scoring and meter UI; `ScamDetector.kt` if the displayed level comes from there | Meter display matches the computed score: consistent fill, colour and label; no stale or ratcheting values; correct Hindi labels. |
-| P3 | Risk-meter coverage, about 30 scam types | `ScamDetector.kt`; `ml/` training; `app/src/main/assets/scam_model.json`; test set | Investment scams first, plus student/exam scams (paper leaks, fake admission seats, marks changes, fake scholarships). English, Hindi and Hinglish, with benign look-alikes. Guards on `scoring_testset.csv`: false-alarm rate at MEDIUM or above ≤ 0.7%; recall at HIGH ≥ 98.8%. |
-| P4 | Radar news model is weak | `app/src/main/assets/trend_model.json`; news-model training | About 60% for any cyber story. |
+| P3 | Risk-meter coverage, about 30 scam types | `ScamDetector.kt`; `ml/` message training; `app/src/main/assets/scam_model.json`; test set | Investment scams first, plus student/exam scams (paper leaks, fake admission seats, marks changes, fake scholarships). English, Hindi and Hinglish, with benign look-alikes. Guards on `scoring_testset.csv`: false-alarm rate at MEDIUM or above ≤ 0.7%; recall at HIGH ≥ 98.8%. Message-model files only — not the news model. |
 
 ## Blocked
 
@@ -35,6 +34,7 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Coded by | Pull request | Notes |
 | --- | --- | --- | --- |
+| P4 Radar news model is weak | Cursor agent | (opened from `cursor/radar-news-model-76f6`) | News model separates a real incident from arrest, market and awareness stories, in English and Hindi. Investment scams get the top threat step. Message model not touched. |
 | Claude Code GitHub Action (`@claude`) | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/3 | Branch `cursor/claude-code-action-e49c`. Workflow only. No app code. |
 | New-scam detection regression | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/1 | Branch `cursor/new-scam-radar-cards-238d`. A fresh unknown scam shows as new again. A known type does not. Old ordinary news on its own does not. |
 

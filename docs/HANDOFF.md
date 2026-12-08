@@ -1,5 +1,33 @@
 # Handoff — where things stand (8 Dec 2026)
 
+## Needs review — radar news model (P4)
+
+**Radar news model is weak** — coded by Cursor agent. Branch `cursor/radar-news-model-76f6`.
+
+- **What changed.** The scam radar's news model used to give almost any cyber story about 60%, so the keyword list did the real filtering and the threat level did not mean much. It is now trained on labelled headlines, in English, Hindi and Hinglish, to tell a scam an ordinary person could still fall for apart from an arrest roundup, a market story, a tech story or an awareness camp. Investment and trading scams, which were 77% of India's reported cyber-fraud losses in 2025 (I4C), get the biggest extra step on the threat score. Credit-card stories use the existing KYC safety card. Level colours, the NEW tag, new-scam cards, Tricks & tips, tip of the day, and the Hindi and Hinglish cards are unchanged. The message model (`scam_model.json`, `ScamDetector`) was not touched.
+- **Why.** A radar that shouts at every cyber headline stops being a warning. People should see the tricks they might pay into, with investment scams at the top, before the money moves.
+- **Files.** `app/src/main/assets/trend_model.json`, `ml/news/` (its own trainer, not the message-model scripts), `ml/train_trend_model.py` (now just calls that trainer), `TrendScorer` in `ScamTrends.kt`, credit and debit card lines in `TrendCatalog.kt`, `RadarFixtureTest.kt`.
+- **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (57 unit tests, 0 failures). No APK was released. The saved Pune feeds still keep a real scam list of the same shape, including the Saharanpur digital-arrest case and the Pune boss-message case, and they still never show Critical from the news alone.
+- **Numbers, same held-out headlines (283 lines the measured model had not trained on).** A story counts as a scam when the model is at least 50% sure.
+
+  | | Precision | Recall | Average score, real incident | Average score, other news |
+  | --- | --- | --- | --- | --- |
+  | Before | 74% | 97% | 67% | 48% |
+  | After | 99% | 99% | 96% | 6% |
+
+  Hindi other-news went from 55% to 6%. On the 23 real fixture headlines that landed in that held-out split (8 of them incidents), precision and recall were both 88%, with incidents averaging 80% and other news 18%. One miss each way: an arrest story that also describes a WhatsApp investment scam, and a digital-arrest story that never says money was lost. The model shipped in the app is trained on every labelled line, including those feeds: all 33 fixture incidents score as threats, and all 95 other fixture headlines score under 50%.
+
+  Scam type, on 165 held-out incidents. The phone still names the type with its keyword lists.
+
+  | | Type accuracy |
+  | --- | --- |
+  | Keyword tagger before | 78% |
+  | Keyword tagger after (credit and debit cards use the KYC card) | 84% |
+  | Separate type model, measured only, not put in the app | 98% |
+
+- **Vision.** Investment scams are the ones that take most of the money in India. The radar can now rank that kind above a similar small story, in English and Hindi, and it can stay quiet on news that is not a trick someone is about to pay into.
+- **Still open.** ScamShield Dev's emulator check of the radar. The real-headline held-out slice is 23 lines, so those 88% figures are a smaller check than the 283-line table.
+
 ## Needs review — Claude on GitHub
 
 **Ask Claude from an issue** — coded by Cursor agent. Branch `cursor/claude-code-action-e49c`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/3
