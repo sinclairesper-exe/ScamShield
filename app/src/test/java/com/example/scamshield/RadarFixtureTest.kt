@@ -251,6 +251,18 @@ class RadarFixtureTest {
         assertTrue(trading.why.any { "Investment or trading" in it })
     }
 
+    @Test fun arrestAndSeizureNewsIsNotALiveThreat() {
+        assertTrue(TrendScorer.threat("ED attaches Rs 90 crore of operators of illegal trading app") <= 0.40)
+        assertTrue(TrendScorer.threat("Fake IAS officer arrested for cheating job aspirants") <= 0.40)
+    }
+
+    @Test fun everydayVictimScamsStayAboveTheCut() {
+        assertTrue(TrendScorer.threat("KBC lottery call asked her to send Rs 320 before the prize cheque") >= 0.55)
+        assertTrue(TrendScorer.threat("A fake QR code pasted at the tea stall took Rs 65") >= 0.55)
+        assertTrue(TrendScorer.threat("फर्जी रेलवे नौकरी: मेडिकल टेस्ट के 480 रुपये गूगल पे पर मांगे") >= 0.55)
+        assertTrue(TrendScorer.threat("Railway naukri ka message, form ke 280 rupaye abhi bhejo warna cancel") >= 0.55)
+    }
+
     @Test fun creditAndDebitCardNewsUsesTheKycCard() {
         assertEquals("kyc_otp", tag("Chennai man loses Rs 90,000 in a credit card scam").kind)
         assertEquals("kyc_otp", tag("मुंबई में क्रेडिट कार्ड से 40 हजार की ठगी").kind)

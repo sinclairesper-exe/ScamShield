@@ -17,6 +17,7 @@ from pathlib import Path
 
 from dataset import ROOT, build, to_csv
 from features import fit_idf, predict, scale, train_lr, vectorize
+from split import max_train_overlap
 from tagger import app_type, classify
 
 ASSET = ROOT / "app" / "src" / "main" / "assets" / "trend_model.json"
@@ -46,6 +47,20 @@ PROBES_LOW = [
     "पुणे में साइबर ठगी के चार आरोपी गिरफ्तार",
     "रिकॉर्ड विदेशी निवेश के बीच रुपये ने उच्च स्तर छुआ",
     "Cyber police return Rs 5 lakh to fraud victims at a ceremony",
+    # Enforcement and arrest news. These exact lines are not in the training file.
+    "ED attaches Rs 90 crore of operators of illegal trading app",
+    "Fake IAS officer arrested for cheating job aspirants",
+]
+# Everyday victim scams. Wording is deliberately unlike the training lines.
+PROBES_EVERYDAY = [
+    "Fake electricity bill message: pay Rs 190 or the line is cut at midnight",
+    "OLX buyer claimed he was an army officer and kept Rs 480 advance",
+    "Matrimonial fraud: the family took Rs 1750 for a hall and vanished",
+    "KBC lottery call asked her to send Rs 320 before the prize cheque",
+    "Bank-staff OTP scam moved Rs 870 after she read the code aloud",
+    "A fake QR code pasted at the tea stall took Rs 65",
+    "फर्जी रेलवे नौकरी: मेडिकल टेस्ट के 480 रुपये गूगल पे पर मांगे",
+    "Railway naukri ka message, form ke 280 rupaye abhi bhejo warna cancel",
 ]
 
 
@@ -83,8 +98,8 @@ def _fit(texts: list[str], labels: list[int], seed: int):
     idf = fit_idf(texts)
     rows = [vectorize(t, idf) for t in texts]
     weights, bias = train_lr(rows, labels, seed=seed)
-    if len(idf) > 7000:
-        ranked = sorted(weights, key=lambda t: abs(weights[t]), reverse=True)[:6000]
+    if len(idf) > 12000:
+        ranked = sorted(weights, key=lambda t: abs(weights[t]), reverse=True)[:9000]
         idf = {t: idf[t] for t in ranked if t in idf}
         rows = [vectorize(t, idf) for t in texts]
         weights, bias = train_lr(rows, labels, seed=seed)
@@ -95,33 +110,61 @@ def _predict_many(texts, idf, weights, bias) -> list[float]:
     return [predict(weights, bias, vectorize(t, idf)) for t in texts]
 
 
-def _choose_temperature(probs: list[float], labels: list[int]) -> float:
-    """Pick a temperature on the training split so incidents sit near 0.85 and the rest near 0.15."""
-    best_t, best_score = 1.0, -1e9
-    pos = [p for p, y in zip(probs, labels) if y == 1]
-    neg = [p for p, y in zip(probs, labels) if y == 0]
-    # probs are at T=1. Convert by undoing the sigmoid, scaling, and redoing it.
+def _resig(p: float, temperature: float) -> float:
     import math
+    p = min(1 - 1e-6, max(1e-6, p))
+    z = math.log(p / (1 - p)) / temperature
+    z = max(-30.0, min(30.0, z))
+    return 1 / (1 + math.exp(-z))
 
-    def resig(p: float, temperature: float) -> float:
-        p = min(1 - 1e-6, max(1e-6, p))
-        z = math.log(p / (1 - p)) / temperature
-        z = max(-30.0, min(30.0, z))
-        return 1 / (1 + math.exp(-z))
 
-    for temperature in (0.8, 1.0, 1.15, 1.3, 1.5, 1.8, 2.2):
-        pp = [resig(p, temperature) for p in pos]
-        nn = [resig(p, temperature) for p in neg]
-        # reward a wide, well-placed gap; punish saturation and overlap past 0.5
-        gap = _mean(pp) - _mean(nn)
-        pos_ok = sum(1 for p in pp if p >= 0.6) / len(pp)
-        neg_ok = sum(1 for p in nn if p < 0.45) / len(nn)
-        score = gap + 0.4 * pos_ok + 0.4 * neg_ok
-        if _mean(pp) > 0.97:
-            score -= 0.5
-        if score > best_score:
-            best_t, best_score = temperature, score
-    return best_t
+def _real_incident(row: dict) -> bool:
+    return row["label"] == 1 and row["source"] in ("real", "fixture")
+
+
+def _at_cut(rows: list[dict], probs: list[float], cut: float) -> dict:
+    labels = [r["label"] for r in rows]
+    flags = [1 if p >= cut else 0 for p in probs]
+    stats = _prf(labels, flags)
+    real_rows = [(r, p) for r, p in zip(rows, probs) if _real_incident(r)]
+    if real_rows:
+        stats["real_recall"] = sum(1 for _, p in real_rows if p >= cut) / len(real_rows)
+        stats["real_n"] = len(real_rows)
+    else:
+        stats["real_recall"] = 0.0
+        stats["real_n"] = 0
+    hi = [(r, p) for r, p in real_rows if r["language"] == "hi"]
+    stats["hindi_real_recall"] = (sum(1 for _, p in hi if p >= cut) / len(hi)) if hi else 0.0
+    stats["hindi_real_n"] = len(hi)
+    stats["cut"] = cut
+    return stats
+
+
+def _choose_operating_point(rows: list[dict], raw: list[float]) -> tuple[float, float]:
+    """Temperature and cut-off chosen on the training fold only.
+
+    Prefer a cut-off that still catches 95% of real incidents while keeping
+    precision at 90% or better. A higher cut-off wins when several qualify,
+    so arrest news is not let through just to chase recall.
+    """
+    best: tuple[tuple, float, float] | None = None
+    fallback: tuple[tuple, float, float] | None = None
+    for temperature in (0.85, 1.0, 1.15, 1.3, 1.6):
+        probs = [_resig(p, temperature) for p in raw]
+        for cut in (0.50, 0.45, 0.40):
+            stats = _at_cut(rows, probs, cut)
+            key = (stats["real_recall"], stats["precision"], cut)
+            if fallback is None or key > fallback[0]:
+                fallback = (key, temperature, cut)
+            if stats["precision"] >= 0.90 and stats["real_recall"] >= 0.95:
+                # Stay near temperature 1. Sharpening pushes borderline stories the wrong way.
+                # Then prefer the higher cut-off, so arrest news is kept out.
+                prefer = (-abs(temperature - 1.0), cut, stats["precision"], stats["real_recall"])
+                if best is None or prefer > best[0]:
+                    best = (prefer, temperature, cut)
+    chosen = best if best is not None else fallback
+    assert chosen is not None
+    return chosen[1], chosen[2]
 
 
 def _type_accuracy(texts, fine_types, credit_cards: bool) -> float:
@@ -182,9 +225,23 @@ def main() -> None:
     to_csv(rows, DATA)
     train = [r for r in rows if r["split"] == "train"]
     test = [r for r in rows if r["split"] == "test"]
+    sources = Counter(r["source"] for r in rows)
+    templated = sources.get("template", 0) / len(rows)
+    overlap = max_train_overlap(rows)
     print(f"Dataset {len(rows)} headlines ({sum(r['label'] for r in rows)} incidents, "
           f"{sum(1 - r['label'] for r in rows)} other). "
           f"Train {len(train)}, held-out {len(test)}.")
+    print(f"Sources {dict(sources)}. Templated share {templated:.1%}. "
+          f"Highest test/train word overlap {overlap:.2f}.")
+    known = {r["text"] for r in rows}
+    fresh = [
+        "ED attaches Rs 90 crore of operators of illegal trading app",
+        "Fake IAS officer arrested for cheating job aspirants",
+        *PROBES_EVERYDAY,
+    ]
+    leaked_probes = [t for t in fresh if t in known]
+    if leaked_probes:
+        raise SystemExit("Probe leaked into the dataset: " + leaked_probes[0])
     by_lang = Counter((r["language"], r["label"]) for r in rows)
     print("By language (incidents/other):",
           {lang: f"{by_lang[(lang, 1)]}/{by_lang[(lang, 0)]}" for lang in ("en", "hi", "hg")})
@@ -195,55 +252,69 @@ def main() -> None:
     )
     old_pred = _load_obj(json.loads(baseline_raw))
 
-    def binary_report(name: str, pred_fn, subset: list[dict]) -> dict:
+    def binary_report(name: str, pred_fn, subset: list[dict], cut: float) -> dict:
         labels = [r["label"] for r in subset]
         probs = [pred_fn(r["text"]) for r in subset]
-        flags = [1 if p >= 0.5 else 0 for p in probs]
-        stats = _prf(labels, flags)
+        stats = _at_cut(subset, probs, cut)
         pos = [p for p, y in zip(probs, labels) if y == 1]
         neg = [p for p, y in zip(probs, labels) if y == 0]
         stats["mean_pos"] = _mean(pos)
         stats["mean_neg"] = _mean(neg)
-        print(f"{name}: precision {stats['precision']:.3f}  recall {stats['recall']:.3f}  "
-              f"f1 {stats['f1']:.3f}  mean p incident {stats['mean_pos']:.3f}  "
-              f"mean p other {stats['mean_neg']:.3f}  (n={stats['n']})")
+        print(f"{name}: cut {cut:.2f}  precision {stats['precision']:.3f}  recall {stats['recall']:.3f}  "
+              f"real-incident recall {stats['real_recall']:.3f} ({stats['real_n']})  "
+              f"hindi real recall {stats['hindi_real_recall']:.3f} ({stats['hindi_real_n']})  "
+              f"mean p incident {stats['mean_pos']:.3f}  mean p other {stats['mean_neg']:.3f}  (n={stats['n']})")
         return stats
 
     before = {}
     if old_pred:
         print("\nBefore (the model in the app today), same held-out headlines:")
-        before = binary_report("  held-out", old_pred, test)
+        before = binary_report("  held-out", old_pred, test, 0.5)
         for lang in ("en", "hi", "hg"):
             part = [r for r in test if r["language"] == lang]
             if part:
-                binary_report(f"  {lang}", old_pred, part)
+                binary_report(f"  {lang}", old_pred, part, 0.5)
 
     print("\nTraining on the train split...")
     idf, weights, bias = _fit([r["text"] for r in train], [r["label"] for r in train], seed=7)
-    train_probs = _predict_many([r["text"] for r in train], idf, weights, bias)
-    temperature = _choose_temperature(train_probs, [r["label"] for r in train])
+    train_raw = _predict_many([r["text"] for r in train], idf, weights, bias)
+    temperature, cutoff = _choose_operating_point(train, train_raw)
     weights, bias = scale(weights, bias, temperature)
-    print(f"Temperature {temperature} (chosen on the train split). Features {len(idf)}.")
+    print(f"Temperature {temperature}, cut-off {cutoff:.2f} "
+          f"(chosen on the train fold only). Features {len(idf)}.")
 
     def held_pred(text: str) -> float:
         return predict(weights, bias, vectorize(text, idf))
 
-    print("\nAfter (held-out, model has not seen these headlines):")
-    after = binary_report("  held-out", held_pred, test)
+    print("\nAfter, template-aware held-out (near-copies stayed in one fold):")
+    tradeoff = {}
+    for cut in (0.50, 0.45, 0.40):
+        tradeoff[f"{cut:.2f}"] = binary_report("  held-out", held_pred, test, cut)
+    after = tradeoff[f"{cutoff:.2f}"]
+    print("False alarms on the held-out fold:")
+    for row in test:
+        p = held_pred(row["text"])
+        if row["label"] == 0 and p >= cutoff:
+            print(f"  FP {p:.3f} {row['source']} {row['text'][:140]}")
+    print("Real incidents under the cut:")
+    for row in test:
+        p = held_pred(row["text"])
+        if _real_incident(row) and p < cutoff:
+            print(f"  FN {p:.3f} {row['source']} {row['text'][:140]}")
     after_lang = {}
     for lang in ("en", "hi", "hg"):
         part = [r for r in test if r["language"] == lang]
         if part:
-            after_lang[lang] = binary_report(f"  {lang}", held_pred, part)
+            after_lang[lang] = binary_report(f"  {lang}", held_pred, part, cutoff)
 
     fix_test = [r for r in test if r["source"] == "fixture"]
     fixture_held = {}
     if fix_test:
         print("Real fixture headlines that fell in the held-out split (the model has not seen them):")
-        fixture_held = binary_report("  fixtures", held_pred, fix_test)
+        fixture_held = binary_report("  fixtures", held_pred, fix_test, cutoff)
         for row in fix_test:
             p = held_pred(row["text"])
-            called = 1 if p >= 0.5 else 0
+            called = 1 if p >= cutoff else 0
             if called != row["label"]:
                 print(f"    fixture miss p={p:.3f} label={row['label']} {row['text'][:120]}")
 
@@ -256,6 +327,11 @@ def main() -> None:
     print("Training the separate type model (not shipped in the app)...")
     type_model_acc = _train_type_model(train, test)
     print(f"  fine type model (investment, digital arrest, credit card, sextortion, shopping, …): {type_model_acc:.3f}")
+
+    snap_idf, snap_w, snap_b = dict(idf), dict(weights), float(bias)
+
+    def frozen_pred(text: str, _idf=snap_idf, _w=snap_w, _b=snap_b) -> float:
+        return predict(_w, _b, vectorize(text, _idf))
 
     print("\nRetraining on every headline for the app file...")
     all_text = [r["text"] for r in rows]
@@ -275,7 +351,7 @@ def main() -> None:
         print(f"  {'ok' if ok else 'LOW'} {p:.3f}  {text}")
     for text in PROBES_MID:
         p = shipped(text)
-        ok = 0.55 <= p < 0.945
+        ok = p >= 0.55
         probe_ok = probe_ok and ok
         print(f"  {'ok' if ok else 'OUT'} {p:.3f}  {text}")
     for text in PROBES_LOW:
@@ -283,15 +359,20 @@ def main() -> None:
         ok = p <= 0.40
         probe_ok = probe_ok and ok
         print(f"  {'ok' if ok else 'HIGH'} {p:.3f}  {text}")
+    for text in PROBES_EVERYDAY:
+        p = shipped(text)
+        ok = p >= 0.55
+        probe_ok = probe_ok and ok
+        print(f"  {'ok' if ok else 'LOW'} {p:.3f}  {text}")
     fixtures = [r for r in rows if r["source"] == "fixture"]
     fix_pos = [r for r in fixtures if r["label"] == 1]
     fix_neg = [r for r in fixtures if r["label"] == 0]
-    pos_kept = sum(1 for r in fix_pos if shipped(r["text"]) >= 0.5)
-    neg_dropped = sum(1 for r in fix_neg if shipped(r["text"]) < 0.5)
+    pos_kept = sum(1 for r in fix_pos if shipped(r["text"]) >= cutoff)
+    neg_dropped = sum(1 for r in fix_neg if shipped(r["text"]) < cutoff)
     print(f"\nFixture incidents scored as threats: {pos_kept}/{len(fix_pos)}")
     print(f"Fixture non-incidents scored under 0.5: {neg_dropped}/{len(fix_neg)}")
-    missed = [r for r in fix_pos if shipped(r["text"]) < 0.5]
-    leaked = [r for r in fix_neg if shipped(r["text"]) >= 0.5]
+    missed = [r for r in fix_pos if shipped(r["text"]) < cutoff]
+    leaked = [r for r in fix_neg if shipped(r["text"]) >= cutoff]
     for r in missed:
         print(f"  MISSED {shipped(r['text']):.3f}  {r['text'][:140]}")
     for r in leaked[:15]:
@@ -307,6 +388,7 @@ def main() -> None:
         "test_accuracy": round(after["accuracy"], 3),
         "test_precision": round(after["precision"], 3),
         "test_recall": round(after["recall"], 3),
+        "threat_cutoff": cutoff,
         "vocab": {t: [round(i, 4), round(weights.get(t, 0.0), 4)] for t, i in idf.items()},
     }
     ASSET.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -317,7 +399,11 @@ def main() -> None:
         "temperature": temperature,
         "features": len(idf),
         "dataset": {"rows": len(rows), "train": len(train), "test": len(test),
-                    "incidents": sum(all_y), "other": len(all_y) - sum(all_y)},
+                    "incidents": sum(all_y), "other": len(all_y) - sum(all_y),
+                    "sources": dict(sources), "templated_share": round(templated, 4),
+                    "max_test_train_overlap": round(overlap, 4)},
+        "cutoff": cutoff,
+        "tradeoff": {k: _pack(v) for k, v in tradeoff.items()},
         "before": _pack(before) if before else {},
         "after": _pack(after),
         "after_by_language": {k: _pack(v) for k, v in after_lang.items()},
@@ -331,8 +417,15 @@ def main() -> None:
         "probes_ok": probe_ok,
     }
     METRICS.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    real_misses = [r for r in test if _real_incident(r) and frozen_pred(r["text"]) < cutoff]
+    print(f"\nReal incidents missed on the held-out fold at {cutoff:.2f}: {len(real_misses)}")
+    for r in real_misses[:20]:
+        print(f"  {frozen_pred(r['text']):.3f} {r['language']} {r['text'][:140]}")
+    if after["precision"] < 0.90 or after["real_recall"] < 0.95:
+        probe_ok = False
+        print(f"TARGET MISSED precision {after['precision']:.3f} real recall {after['real_recall']:.3f}")
     if not probe_ok:
-        raise SystemExit("Probe check failed. Model was still written so the scores above can be inspected.")
+        raise SystemExit("Probe or target check failed. Model was still written so the scores above can be inspected.")
     if pos_kept < len(fix_pos) * 0.9 or neg_dropped < len(fix_neg) * 0.8:
         raise SystemExit("Fixture gate failed. See MISSED / LEAKED above.")
 

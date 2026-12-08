@@ -803,6 +803,7 @@ object TrendRepo {
             val date = if (it.date > 0) minOf(it.date, now) else now
             if (now - date > MAX_AGE_MS) continue
             // the AI news model decides whether the story is an active threat at all
+            // Kept at 0.50: 0.40 caught more incidents but precision fell under 90%.
             if (threat(text) < 0.5) continue
             val inc = NewsTagger.tag(it.title, it.desc, it.source, it.link, date, city, state)
             // an unknown kind of story must report a victim (money lost / people duped), not an arrest, a hackathon or an awareness drive

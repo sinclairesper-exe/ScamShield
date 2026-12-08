@@ -472,31 +472,49 @@ _NEG: dict[str, dict[str, list[str]]] = {
 }
 
 
-def _authored(rng: random.Random) -> list[dict]:
+def _one_each(rng: random.Random, templates: list[str], hi: bool) -> list[str]:
+    """One filled headline per template. Extra fills were near-copies and leaked into the test fold."""
+    cities = CITIES_HI if hi else CITIES
+    who = WHO_HI if hi else WHO
+    amts = AMTS_HI if hi else AMTS
+    out = []
+    for template in templates:
+        out.append(template.format(
+            city=rng.choice(cities), who=rng.choice(who), amt=rng.choice(amts), n=rng.choice(NS),
+        ))
+    return out
+
+
+def _templates(rng: random.Random) -> list[dict]:
     rows: list[dict] = []
-    counts = {"en": 36, "hi": 24, "hg": 16}
     for kind, langs in _POS.items():
         for lang, templates in langs.items():
             hi = lang == "hi"
-            for text in _fill(rng, templates, counts[lang], hi):
-                rows.append(_row(text, 1, kind, "hi" if hi else ("hg" if lang == "hg" else "en"), "authored"))
-    neg_counts = {"en": 48, "hi": 36, "hg": 24}
+            for text in _one_each(rng, templates, hi):
+                rows.append(_row(text, 1, kind, "hi" if hi else ("hg" if lang == "hg" else "en"), "template"))
     for _group, langs in _NEG.items():
         for lang, templates in langs.items():
             hi = lang == "hi"
-            for text in _fill(rng, templates, neg_counts[lang], hi):
-                rows.append(_row(text, 0, "none", "hi" if hi else ("hg" if lang == "hg" else "en"), "authored"))
+            for text in _one_each(rng, templates, hi):
+                rows.append(_row(text, 0, "none", "hi" if hi else ("hg" if lang == "hg" else "en"), "template"))
     return rows
 
 
 def build(seed: int = 7) -> list[dict]:
+    from real_headlines import load as load_real
+    from split import assign_splits
+
     rng = random.Random(seed)
     by_text: dict[str, dict] = {}
-    for row in _authored(rng):
+    for row in _templates(rng):
+        by_text.setdefault(row["text"], row)
+    for item in load_real():
+        row = _row(item["text"], item["label"], item["scam_type"], item["language"], "real")
         by_text.setdefault(row["text"], row)
     for row in load_fixtures():
-        by_text[row["text"]] = row  # a real headline keeps its hand label
+        by_text[row["text"]] = row  # a saved feed headline keeps its hand label
     rows = list(by_text.values())
+    assign_splits(rows)
     rows.sort(key=lambda r: (r["source"], r["language"], r["label"], r["text"]))
     return rows
 
@@ -505,7 +523,9 @@ def to_csv(rows: list[dict], path: Path) -> None:
     import csv
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["text", "label", "scam_type", "language", "source", "split"])
+        writer = csv.DictWriter(
+            f, fieldnames=["text", "label", "scam_type", "language", "source", "split", "group"],
+        )
         writer.writeheader()
         writer.writerows(rows)
 

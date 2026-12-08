@@ -4,29 +4,22 @@
 
 **Radar news model is weak** — coded by Cursor agent. Branch `cursor/radar-news-model-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/4
 
-- **What changed.** The scam radar's news model used to give almost any cyber story about 60%, so the keyword list did the real filtering and the threat level did not mean much. It is now trained on labelled headlines, in English, Hindi and Hinglish, to tell a scam an ordinary person could still fall for apart from an arrest roundup, a market story, a tech story or an awareness camp. Investment and trading scams, which were 77% of India's reported cyber-fraud losses in 2025 (I4C), get the biggest extra step on the threat score. Credit-card stories use the existing KYC safety card. Level colours, the NEW tag, new-scam cards, Tricks & tips, tip of the day, and the Hindi and Hinglish cards are unchanged. The message model (`scam_model.json`, `ScamDetector`) was not touched.
-- **Why.** A radar that shouts at every cyber headline stops being a warning. People should see the tricks they might pay into, with investment scams at the top, before the money moves.
-- **Files.** `app/src/main/assets/trend_model.json`, `ml/news/` (its own trainer, not the message-model scripts), `ml/train_trend_model.py` (now just calls that trainer), `TrendScorer` in `ScamTrends.kt`, credit and debit card lines in `TrendCatalog.kt`, `RadarFixtureTest.kt`.
-- **Tests.** After merging `origin/main` (the risk-meter work, pull request 2), `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (70 unit tests, 0 failures). No APK was released. The saved Pune feeds still keep a real scam list of the same shape, including the Saharanpur digital-arrest case and the Pune boss-message case, and they still never show Critical from the news alone.
-- **Numbers, same held-out headlines (283 lines the measured model had not trained on).** A story counts as a scam when the model is at least 50% sure.
+- **What changed.** The news model is retrained on hand-written headlines (lottery and KBC calls, OTP sharing, a fake bill text, OLX and a fake army buyer, a marriage-site fraud, a swapped QR, a railway job offer, a fake KYC text), mostly Hindi and Hinglish, plus the saved feeds. Templates are now about 30% of the rows, down from about 94%. Near-copy headlines (digits normalised, word overlap 0.6 or more) stay in the same train or test fold. The highest overlap between a test line and a training line is 0.50. Arrest and seizure news, including an ED attachment and a fake IAS officer who was arrested, is trained as not a live threat. The threat cut-off stays at 50%: dropping it to 40% caught every real incident but precision fell under 90%. Investment scams still get the top extra step. Level colours, the NEW tag, new-scam cards, Tricks & tips, tip of the day, and the Hindi and Hinglish cards are unchanged. The message model was not touched.
+- **Why.** A score that looks perfect because the test lines are copies of the training lines does not warn anyone. People should still be warned about the small, everyday tricks, and not about a raid or an arrest.
+- **Files.** `app/src/main/assets/trend_model.json`, `ml/news/` (dataset, hand-written lines, grouped split, trainer), `TrendScorer` and the ingest note in `ScamTrends.kt`, `RadarFixtureTest.kt`.
+- **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (72 unit tests, 0 failures). No APK was released. The saved Pune feeds still keep the same shape of scam list, including Saharanpur and the Pune boss-message case, and they still never show Critical from the news alone.
+- **Numbers, template-aware held-out fold (115 headlines the measured model had not trained on).** A story counts as a scam at 50% or more. "Real incidents" are the hand-written lines and the saved feeds, not the templates.
 
-  | | Precision | Recall | Average score, real incident | Average score, other news |
+  | | Precision | Recall | Real-incident recall | Hindi real-incident recall |
   | --- | --- | --- | --- | --- |
-  | Before | 74% | 97% | 67% | 48% |
-  | After | 99% | 99% | 96% | 6% |
+  | Before (model on main) | 49% | 96% | 94% (32) | 93% (15) |
+  | After, cut 0.50 | 98% | 98% | 100% (32) | 100% (15) |
+  | After, cut 0.45 | 96% | 98% | 100% | 100% |
+  | After, cut 0.40 | 89% | 100% | 100% | 100% |
 
-  Hindi other-news went from 55% to 6%. On the 23 real fixture headlines that landed in that held-out split (8 of them incidents), precision and recall were both 88%, with incidents averaging 80% and other news 18%. One miss each way: an arrest story that also describes a WhatsApp investment scam, and a digital-arrest story that never says money was lost. The model shipped in the app is trained on every labelled line, including those feeds: all 33 fixture incidents score as threats, and all 95 other fixture headlines score under 50%.
-
-  Scam type, on 165 held-out incidents. The phone still names the type with its keyword lists.
-
-  | | Type accuracy |
-  | --- | --- |
-  | Keyword tagger before | 78% |
-  | Keyword tagger after (credit and debit cards use the KYC card) | 84% |
-  | Separate type model, measured only, not put in the app | 98% |
-
-- **Vision.** Investment scams are the ones that take most of the money in India. The radar can now rank that kind above a similar small story, in English and Hindi, and it can stay quiet on news that is not a trick someone is about to pay into.
-- **Still open.** ScamShield Dev's emulator check of the radar. The real-headline held-out slice is 23 lines, so those 88% figures are a smaller check than the 283-line table.
+  The cut stays at 0.50. At 0.40, precision falls under 90%. On the model shipped in the app, "ED attaches Rs 90 crore of operators of illegal trading app" scores 37% and "Fake IAS officer arrested for cheating job aspirants" scores 7%. Everyday victim lines that were not in the training file (a bill text, an OLX army buyer, a marriage-site fraud, a KBC call, a bank OTP, a fake QR, a railway job in Hindi and in Hinglish) all score above 80%.
+- **Vision.** A small KBC call, a fake bill, or a railway job text should still warn someone before they pay, in Hindi and in Hinglish. A raid or an arrest should not.
+- **Still open.** ScamShield Dev's emulator check, and a re-score on the reviewer's private headlines.
 
 ## Needs review — risk meter and scam coverage (v0.5.1-demo)
 
