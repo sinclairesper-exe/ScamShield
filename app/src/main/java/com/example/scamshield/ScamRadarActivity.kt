@@ -153,9 +153,13 @@ object ScamRadar {
     fun rounded(color: Int, radius: Float, stroke: Int? = null) = GradientDrawable().apply {
         setColor(color); cornerRadius = radius; stroke?.let { setStroke(3, it) }
     }
-    fun Context.pill(s: String, color: Int) = text(s, 12f, true, Color.WHITE).apply {
+    fun Context.pill(s: String, color: Int, textColor: Int = Color.WHITE) = text(s, 12f, true, textColor).apply {
         background = rounded(color, 40f); setPadding(dp(10), dp(3), dp(10), dp(3))
     }
+
+    /** The blue "NEW" tag of a new scam (blue = the app's existing accent, 5.7 : 1 with white text). */
+    const val NEW_BLUE = 0xFF1565C0.toInt()
+    fun Context.newPill(lang: String) = pill(TrendTips.heading(lang, "new"), NEW_BLUE)
 }
 
 // =================================================================================================
@@ -316,10 +320,11 @@ class ScamRadarActivity : Activity() {
             setOnClickListener { startActivity(SafetyCardActivity.intent(this@ScamRadarActivity, t.kind.id, t.scope)) }
         }
         val top = LinearLayout(this@ScamRadarActivity).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        top.addView(pill("${levelName(t.score.level, lang)} · ${t.score.score}", t.score.level.color))
+        top.addView(pill("${levelName(t.score.level, lang)} · ${t.score.score}", t.score.level.color, t.score.level.textColor))
+        if (t.isNew) top.addView(newPill(lang).apply { (this as View).layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { leftMargin = dp(6) } })
         if (t.sample) top.addView(text("  offline sample", 11f, color = 0xFF90A4AE.toInt()))
         box.addView(top)
-        box.addView(text(c.name, 18f, true).apply { setPadding(0, dp(6), 0, 0) })
+        box.addView(text(c.name, 18f, true, if (t.isNew) NEW_BLUE else 0xFF263238.toInt()).apply { setPadding(0, dp(6), 0, 0) })
         val tv = if (t.incidents.any { it.onTv }) " · 📺 on TV" else ""
         box.addView(text("👥 ${t.victims} people · 📰 ${t.sources.size} sources$tv · 🏙️ ${t.cities.joinToString().ifBlank { t.area }}", 13f, color = 0xFF546E7A.toInt()))
         box.addView(text("“${t.incidents.maxBy { it.lastUpdate }.title}”", 13f, color = 0xFF37474F.toInt()).apply { setPadding(0, dp(4), 0, 0) })
@@ -350,7 +355,8 @@ class SafetyCardActivity : Activity() {
         val card = ScamRadar.cardFor(kind, lang, t)
         with(ScamRadar) {
             val root = LinearLayout(this@SafetyCardActivity).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(18), dp(14), dp(18), dp(28)) }
-            if (t != null) root.addView(pill("${levelName(t.score.level, lang)} · ${t.score.score}/99 · ${t.area}", t.score.level.color))
+            if (t != null) root.addView(pill("${levelName(t.score.level, lang)} · ${t.score.score}/99 · ${t.area}", t.score.level.color, t.score.level.textColor))
+            if (t != null && t.isNew) root.addView(newPill(lang).apply { layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(6) } })
             root.addView(text(card.name, 24f, true, 0xFF1565C0.toInt()).apply { setPadding(0, dp(8), 0, dp(6)) })
 
             fun section(head: String, lines: List<String>, bullet: String, color: Int = 0xFF263238.toInt()) {
@@ -365,6 +371,22 @@ class SafetyCardActivity : Activity() {
                 background = rounded(0xFFF3E5F5.toInt(), 24f); setPadding(dp(12), dp(10), dp(12), dp(10))
                 layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(14) }
             })
+
+            // SD-7: "Tricks & tips" = how the scammer's script goes + 5 ways to stay safe (added after the existing card)
+            val tips = TrendTips.build(kind, lang, t?.let { TrendTips.storyOf(it.incidents) } ?: "")
+            val tipsBox = LinearLayout(this@SafetyCardActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                background = rounded(0xFFF5F9FF.toInt(), 24f, 0xFFDDE5EE.toInt())
+                setPadding(dp(12), dp(10), dp(12), dp(10))
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(14) }
+            }
+            tipsBox.addView(text("🎓 " + TrendTips.heading(lang, "title"), 18f, true, NEW_BLUE))
+            tipsBox.addView(text(TrendTips.heading(lang, "how"), 15f, true).apply { setPadding(0, dp(8), 0, dp(2)) })
+            tips.script.forEach { tipsBox.addView(text("🎭 $it", 15f).apply { setPadding(0, dp(2), 0, dp(2)) }) }
+            tipsBox.addView(text(TrendTips.heading(lang, "safe"), 15f, true).apply { setPadding(0, dp(8), 0, dp(2)) })
+            tips.safe.forEach { tipsBox.addView(text("🛡️ $it", 15f, color = 0xFF1B5E20.toInt()).apply { setPadding(0, dp(2), 0, dp(2)) }) }
+            tipsBox.addView(text(TrendTips.heading(lang, if (tips.generated) "generated" else "reviewed"), 12f, color = 0xFF546E7A.toInt()).apply { setPadding(0, dp(8), 0, 0) })
+            root.addView(tipsBox)
 
             val buttons = listOf(
                 TrendCatalog.label(lang, "btn_check") to { startActivity(Intent(this@SafetyCardActivity, MainActivity::class.java)

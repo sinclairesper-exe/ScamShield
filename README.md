@@ -224,3 +224,11 @@ SIPs, bank FDs, RERA-registered site visits). New red-flag rules explain the war
 
 **Demo idea:** save your own second number as the family contact, turn on automatic SMS, tap a
 message demo button (or get a friend to WhatsApp you a scam-style message), and show the SMS arriving.
+
+
+## Scam radar v0.5: colour badges and "Tricks & tips"
+
+- **Level badge** (radar list, safety card, home summary line, alert accent colour): Low = green, Medium = amber, High = orange, Critical = red. The level word is always written on the badge, and the badge text is dark or white so that it passes a 4.5 : 1 contrast check (`TrendLevel` in `ScamTrends.kt`, tested in `TrendTipsTest`).
+- **NEW** (blue, the app's usual blue `0xFF1565C0`): shown on a trend when the news calls the trick a new method, or when it fits none of the six known types and showed up in the last 2 days (`isNewScam`).
+- **Tricks & tips** box at the bottom of the safety card (`Tips.kt`): "How the trick works" (the scammer's script) and "How to stay safe". The six reviewed scams have written tips in English, Hindi and Hinglish. A new scam gets tips made from its news story (a few themes, else generic) and is labelled "made from the news story".
+- **Tip of the day** on the home screen, rotating daily.
