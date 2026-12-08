@@ -165,6 +165,24 @@ class ScamDetectorTest {
         "निफ्टी फंड की किस्त सफलतापूर्वक प्रोसेस हो चुकी है।",
     )
 
+    @Test fun politeReturnAfterAMistakeStaysHigh() = assertHigh(
+        "Maine paise galti se bhej diya. Kripya wapas bhej dijiye is number par.",
+        "The extra transfer was my mistake. Kindly send it back today.",
+        "रकम भूल से चली गई और मैंने भेज दिया। कृपया वापस भेज दीजिए।",
+    )
+
+    @Test fun finishedRefundWithALinkStaysHigh() = assertHigh(
+        "Your cashback has been processed. Tap here to claim it: http://cashback-pay.example/in",
+        "Refund process ho chuka hai. Ye link kholo: http://refund-now.example/get",
+        "रिफंड पूरा हो चुका है। यहाँ क्लिक कीजिए: http://wapas.example/paise",
+    )
+
+    @Test fun confirmationInAnyWordOrderStaysLow() = assertLow(
+        "Broker note: your index-fund SIP was processed successfully. Nothing else is required.",
+        "Aapki SIP credit successfully ho chuki hai. Koi kadam nahi.",
+        "ब्रोकर संदेश: एसआईपी डेबिट सफल रहा। कोई कदम जरूरी नहीं।",
+    )
+
     @Test fun widerPitchesStayHigh() = assertHigh(
         "For the pre-IPO allocation, wire Rs 75000 to the escrow account we opened.",
         "Is token presale mein 10 guna milta hai, USDT bhej de aaj.",

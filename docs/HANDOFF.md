@@ -2,7 +2,7 @@
 
 ## Needs review — ordinary talk is no longer a phrase list
 
-A model score that is already MEDIUM or HIGH is no longer cut down to 30 just because a phrase was missed. Saying you already sent something by mistake, or “rehne do”, is not a demand to pay it back. Advice such as “beware”, “savdhan”, “agar koi… confirm karo” stays low. A processed, credited or debited confirmation with no ask stays low, including a Zerodha SIP. A real return request, a new number in an emergency, a pre-IPO wire to escrow, a “10 guna, USDT bhej de” presale, and a daily-percent “जमा कीजिए” pitch reach HIGH.
+A past note or a finished confirmation can lower a score only when the message asks nothing. It does not apply if there is a link, an APK, an OTP or PIN, a phone or UPI id, an ask in any polite form (bhej dijiye, भेजिए, please, kindly, click here), or if the model alone is already 85 or more. “Processed successfully” and “successfully processed” are the same quiet confirmation, in English, Hindi and Hinglish. “Wapas bhej dijiye” after “I already sent it” stays HIGH. “Refund processed, click here” with a link stays HIGH.
 
 Branch `cursor/ordinary-talk-cap-8ab0`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/5. Files: `ScamDetector.kt` and `ScamDetectorTest.kt`. Radar files and `scam_model.json` were not changed. No APK was built.
 

@@ -274,12 +274,15 @@ object ScamDetector {
             "(enter|type|daal|डाल).{0,16}(upi |यूपीआई )?(pin|पिन).{0,40}(receive|credit|aayega|milega|aa jay|पाने|मिल)",
             "(pin|पिन).{0,12}(daal|enter|डाल).{0,30}(receive|aa jay|milega|पैसे आ)",
             "(पैसे आने|paise aane).{0,25}(यूपीआई पिन|upi pin)",
-            "(galti|bhool|galat|mistake|mistaken|error|wrong(ly)?|गलत|गलती|भूल|त्रुटि).{0,80}(wapas\\s*(kar|bhej)|वापस\\s*(कर|भेज)|वापसी\\s*कर|लौटा\\s*(दीज|दो|कर)|please refund|kindly refund|refund it|return kar|send (it )?back)",
+            "(galti|bhool|galat|mistake|mistaken|error|wrong(ly)?|गलत|गलती|भूल|त्रुटि).{0,80}(wapas\\s*(kar|bhej)|वापस\\s*(कर|भेज)|वापसी\\s*कर|लौटा\\s*(दीज|दो|कर)|please refund|kindly refund|refund it|return kar|send (it )?back|bhej\\s*dijiy\\w*|भेज\\s*दीज)",
             "(please refund|kindly refund|wapas kar|return kar|वापस भेज|वापस कर|लौटा दीज).{0,40}(galti|bhool|mistake|error|wrong|गलत|गलती|भूल)",
             "(wrong|गलत).{0,25}(account|खाते|खाता).{0,50}(return kar|refund|wapas kar|वापस भेज|वापस कर|लौटा|send (it )?back)",
             "scratch ?card.{0,40}(pin|prize|इनाम)",
             "payment screenshot", "पेमेंट स्क्रीनशॉट",
-            "[a-z0-9._-]{3,}@(okaxis|okhdfcbank|okicici|oksbi|paytm|ybl|ibl|axl)\\b"
+            "[a-z0-9._-]{3,}@(okaxis|okhdfcbank|okicici|oksbi|paytm|ybl|ibl|axl)\\b",
+            "(refund|cashback|रिफंड|कैशबैक).{0,80}(processed|completed|process ho|credited|सफल|पूरा हो|पूरी हो).{0,80}(click|tap|https?://|\\blink\\b|लिंक|क्लिक|receive|claim)",
+            "(refund|cashback|रिफंड|कैशबैक).{0,60}(click|tap|https?://|लिंक|क्लिक|receive|claim)",
+            "(click here|tap here|https?://).{0,80}(refund|cashback|रिफंड|receive it|claim it)"
         )),
         Rule("Task job, mule account, or a fee before the work starts", 45, p(
             "prepaid task", "प्रीपेड टास्क",
@@ -497,9 +500,10 @@ object ScamDetector {
             score = (strongPts + minOf(weakPts, 20)).coerceAtMost(100)
         }
         val ask = request != null || demandsFromReader(text)
-        // A missing phrase is not evidence. Only a past report, a fraud warning, or a known
-        // business notice may pull a score down to LOW.
-        if (!ask && clearBenignContext(text)) score = minOf(score, 30)
+        // A past report or a finished confirmation may pull a score down to LOW, but only when
+        // the message asks nothing, carries no link or payee, and the model itself is not already sure.
+        val benign = clearBenignContext(text)
+        if (benign && !capWouldHideAScam(text, modelScore, ask)) score = minOf(score, 30)
         else if (usedAi && modelScore >= 40 && !weakOnly) score = maxOf(score, modelScore)
         val level = levelFor(score, usedAi)
         // weak flags are only worth showing next to a strong one, or when they still lead to a warning
@@ -509,13 +513,13 @@ object ScamDetector {
 
     private const val REQUEST_WEIGHT = 60
 
-    /** The sender is asking the reader to pay, send money, invest, or open their link. A negated "don't pay" is not a demand. */
+    /**
+     * The sender is asking the reader to pay, send money, invest, or open their link.
+     * Verb stems count with polite endings (bhej dijiye, भेजिए, bhejo), not with a past
+     * "bhej diya". A negated "don't pay" is not a demand.
+     */
     private fun demandsFromReader(text: String): Boolean {
-        val asked = READER_DEMAND.findAll(text).any { m ->
-            val from = (m.range.first - 16).coerceAtLeast(0)
-            !NEGATED_ASK.containsMatchIn(text.substring(from, m.range.first))
-        }
-        if (!asked) return false
+        if (!anyAsk(text)) return false
         // "Pay in the official app / authorised centre" is the company's own counter, not a stranger.
         val official = Regex(
             "official (app|website|site|portal)|authorised centre|authorized center|आधिकारिक ऐप|आधिकारिक वेबसाइट|अधिकृत केंद्र",
@@ -526,21 +530,96 @@ object ScamDetector {
         return !official || privateChannel
     }
 
-    private val READER_DEMAND = Regex(
-        // English imperatives, with an amount, an account, or the thing to hand over
-        "\\b(pay|send|deposit|join|invest|transfer)\\b.{0,40}(\\d|rs\\b|rupee|account|upi|fee|fund|money|gift)|" +
+    /** True when lowering the score would hide a link, a payee, an ask, or a model that is already sure. */
+    private fun capWouldHideAScam(text: String, modelScore: Int, ask: Boolean): Boolean {
+        if (modelScore >= 85) return true
+        if (ask) return true
+        if (CHANNEL.containsMatchIn(text)) return true
+        if (SECRET_WORD.containsMatchIn(text)) return true
+        if (PAYEE.containsMatchIn(text)) return true
+        return false
+    }
+
+    private val CHANNEL = Regex(
+        "https?://|www\\.|\\bbit\\.ly/|\\bt\\.me/|\\bwa\\.me/|" +
+            "\\bclick here\\b|\\btap here\\b|\\blink\\b|लिंक|" +
+            "\\.apk\\b|\\bapk\\b|एपीके",
+        RegexOption.IGNORE_CASE)
+
+    private val SECRET_WORD = Regex(
+        "\\botp\\b|\\bo\\.t\\.p\\b|ओटीपी|\\bcvv\\b|सीवीवी|\\bpin\\b(?!\\s?code)|पिन(?!\\s?कोड)",
+        RegexOption.IGNORE_CASE)
+
+    private val PAYEE = Regex(
+        "[a-z0-9._-]{2,}@(okaxis|okhdfcbank|okicici|oksbi|paytm|ybl|ibl|axl)\\b|" +
+            "\\b[6-9]\\d{9}\\b|\\+91[\\s-]?[6-9]\\d{9}",
+        RegexOption.IGNORE_CASE)
+
+    private fun anyAsk(text: String): Boolean {
+        if (FIXED_ASK.findAll(text).any { !negatedBefore(text, it.range.first) }) return true
+        return hinglishStemAsk(text)
+    }
+
+    private fun negatedBefore(text: String, at: Int): Boolean {
+        val from = (at - 16).coerceAtLeast(0)
+        return NEGATED_ASK.containsMatchIn(text.substring(from, at))
+    }
+
+    private val FIXED_ASK = Regex(
+        "\\b(please|kindly|kripya)\\s+\\w{0,16}\\s*(send|pay|transfer|refund|return|deposit|share|click|open|tap|download|install|invest|wire|call|receive|claim|forward|bhej)\\w*|" +
+            "\\b(click|tap)\\s+(here|this|the|on)\\b|" +
+            "\\bopen\\s+(this|the|here|link)\\b|" +
+            "\\b(claim|receive)\\s+(it|your|the|this)\\b|" +
+            "\\bto receive\\b|" +
+            "\\bsend\\s+(it\\s+|the money\\s+|them\\s+)?back\\b|" +
+            "\\b(pay|send|deposit|join|invest|transfer|wire)\\b.{0,40}(\\d|rs\\.?\\b|rupee|account|upi|fee|fund|money|gift|escrow)|" +
             "\\badd funds\\b|\\bfund add\\b|" +
-            // Hinglish imperatives
-            "\\b(bhejo|bhej do|bhej dena|bhej de|bhejiye|daal do|daal de|daalo|jama karo|jama kar|lagao|laga do)\\b|" +
+            "\\b(return|refund)\\s+kar\\w*|" +
+            "\\b(receive|claim|open|tap|click)\\s+kar\\w*|" +
             "upi karo|daal ke dekh|" +
-            // Hindi imperatives
-            "भेजिए|भेजो|भेजें|भेज दो|भेज देना|जमा करें|जमा करो|जमा कीजिए|निवेश कीजिए|निवेश करें|लगाइए|लगाओ|डालिए|डालो|डालें|भरिए|भरें|" +
-            "paisa daal|paise daal|पैसे डाल|daal de|" +
             "pay with (a |the )?gift cards?|payment with gift cards?|" +
             "share (your |the )?(otp|pin|login|password|demat)|" +
-            "click (the |this )?(link|लिंक)|\\b(download|install)\\b|डाउनलोड|इंस्टॉल|" +
-            "wapas kar|वापस कर|वापसी कर|लौटा दीज|send (it )?back",
+            "\\b(download|install)\\b|डाउनलोड|इंस्टॉल|" +
+            "भेज(िए|िये|ो|ें|ना|\\s*दो|\\s*देना|\\s*दीजिए|\\s*दीजिये)|" +
+            "जमा\\s*(करें|करो|कीजिए|कीजिये)|निवेश\\s*(कीजिए|करें|करो)|" +
+            "लौटा(इए|इये|\\s*दीजिए|\\s*दो)|वापस\\s*(भेज|कर)|वापसी\\s*कर|" +
+            "डाल(िए|िये|ो|ें)|लगा(इए|इये|ओ)|भर(िए|िये|ें|ो)|" +
+            "यहाँ\\s*क्लिक|यहां\\s*क्लिक|क्लिक\\s*(करें|करो|कीजिए)|खोलिए|खोलो|" +
+            "पैसे डाल|paisa daal|paise daal|daal de",
         RegexOption.IGNORE_CASE)
+
+    /** Hinglish money verbs plus a polite ending. "bhej diya" is past and is not an ask. */
+    private fun hinglishStemAsk(text: String): Boolean {
+        val words = Regex("[A-Za-z]+").findAll(text).toList()
+        for (i in words.indices) {
+            val word = words[i].value
+            val at = words[i].range.first
+            if (IMPERATIVE_WORD.matches(word)) {
+                if (!negatedBefore(text, at)) return true
+                continue
+            }
+            if (!STEM_ONLY.matches(word)) continue
+            val next = words.getOrNull(i + 1)?.value?.lowercase() ?: continue
+            val next2 = words.getOrNull(i + 2)?.value?.lowercase()
+            if (next in PAST_WORD || (next in HELPER && next2 in PAST_WORD)) continue
+            val polite = next in POLITE_WORD || (next == "kar" && next2 in POLITE_WORD)
+            if (polite && !negatedBefore(text, at)) return true
+        }
+        return false
+    }
+
+    private val STEM_ONLY = Regex(
+        "bhej|daal|dal|jama|laga|lagaa|bhar|lauta|laut|lota|bata|wapas|vaapas",
+        RegexOption.IGNORE_CASE)
+    private val IMPERATIVE_WORD = Regex(
+        "(bhej|daal|dal|jama|laga|lagaa|bhar|lauta|lota|bata)" +
+            "(o|iye|iyega|ijiye|ijiyega|na|do|de|dena|dijiye|dijiyega)",
+        RegexOption.IGNORE_CASE)
+    private val PAST_WORD = setOf(
+        "diya", "diye", "dia", "di", "chuka", "chuki", "chuke", "gaya", "gayi", "gaye", "tha", "thi", "the")
+    private val HELPER = setOf("kar", "do", "de")
+    private val POLITE_WORD = setOf(
+        "do", "de", "dena", "dijiye", "dijiyega", "deejiye", "karo", "kijiye", "kijiyega", "karna", "na", "iye", "iyega")
 
     private val NEGATED_ASK = Regex(
         "(don't|do not|never|mat|nahi|nahin)\\s*$|(नहीं|मत|न)\\s*$",
@@ -552,15 +631,29 @@ object ScamDetector {
      * A missing "please pay" is not this evidence.
      */
     private fun clearBenignContext(text: String) =
-        warnsTheReader(text) || someoneElseLost(text) || pastReport(text) || knownBusiness(text)
+        warnsTheReader(text) || someoneElseLost(text) || pastReport(text) ||
+            knownBusiness(text) || quietConfirmation(text)
 
     private fun pastReport(text: String) = PAST_REPORT.containsMatchIn(text)
 
     private val PAST_REPORT = Regex(
-        "\\b(bought|purchased|kharida|kharide|kharidi|deducted|kaat li|already (sent|paid)|bhej diya|no action)\\b|" +
-            "काट ली|जमा हो गई|आ गई है|आ गया है|मैंने भेज दिया|maine bhej diya|" +
-            "has been (processed|credited|debited)|successfully (processed|credited|debited)|" +
-            "process ho chuk|credit ho chuk|debit ho chuk|सफलतापूर्वक",
+        "\\b(bought|purchased|kharida|kharide|kharidi|deducted|kaat li|already (sent|paid)|bhej diya|bhej diye|no action)\\b|" +
+            "काट ली|जमा हो गई|आ गई है|आ गया है|मैंने भेज दिया|भेज दिए|maine bhej diya",
+        RegexOption.IGNORE_CASE)
+
+    /**
+     * A finished payment, in any word order: "processed successfully" and "successfully processed"
+     * are the same fact. Bare "process" (still in progress) is not.
+     */
+    private fun quietConfirmation(text: String) = QUIET_CONFIRMATION.containsMatchIn(text)
+
+    private val QUIET_CONFIRMATION = Regex(
+        "\\b(processed|credited|debited|successful|successfully|completed)\\b|" +
+            "\\b(process|credit|debit|complete)\\b.{0,24}\\bho\\s+(chuk\\w*|gaya|gayi|gaye)\\b|" +
+            "सफलतापूर्वक|सफल रहा|सफल हुई|सफल हुआ|" +
+            "प्रोसेस हो चुकी|प्रोसेस हो चुका|प्रोसेस हो गया|प्रोसेस हो गई|" +
+            "क्रेडिट हो चुका|क्रेडिट हो गया|डेबिट हो चुका|डेबिट हो गया|" +
+            "पूरा हो चुका|पूरी हो चुकी|पूर्ण हो चुका",
         RegexOption.IGNORE_CASE)
 
     private fun knownBusiness(text: String): Boolean {
