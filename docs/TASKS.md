@@ -16,7 +16,6 @@ After a coding change, leave a note in [HANDOFF.md](HANDOFF.md) and mark the row
 
 | Feature | Status | Files | Notes |
 | --- | --- | --- | --- |
-| New-scam detection regression | free | `app/src/main/java/com/example/scamshield/ScamTrends.kt` | 0.2 marked `kind == OTHER` as new. 0.4 made it regex-only. 0.5 added a 48-hour window. |
 | Radar news model is weak | free | `app/src/main/assets/trend_model.json`; news-model training | About 60% for any cyber story. Do not touch message-model training (`scam_model.json`, `ml/` training) while `sd13-bugfix` is open. |
 
 ## Blocked
@@ -30,7 +29,7 @@ After a coding change, leave a note in [HANDOFF.md](HANDOFF.md) and mark the row
 
 | Feature | Coded by | Notes |
 | --- | --- | --- |
-|  |  |  |
+| New-scam detection regression | Cursor agent | Branch `cursor/new-scam-radar-cards-238d`. A fresh unknown scam shows as new again. A known type does not. Old ordinary news on its own does not. |
 
 ## Done
 

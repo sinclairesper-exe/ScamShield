@@ -40,27 +40,33 @@ object ScamRadar {
     const val APP_LINK = "https://play.google.com/store/apps/details?id=com.example.scamshield"
 
     /**
-     * The "How to stay safe" card. Known scams use the reviewed card (RBI / I4C / police advice);
-     * a new kind of scam gets a card built from the trick described in the news.
+     * The "How to stay safe" card. Known scams use the reviewed card (RBI / I4C / police advice).
+     * A new kind of scam (unknown type reported in the last 2 days, or the news calls it new) gets
+     * the "new trick" card built from the story. An older unknown story keeps the plain fraud card,
+     * so ordinary news is not labelled a new scam.
      */
     fun cardFor(kind: ScamKind, lang: String, t: Trend? = null): SafetyCard {
         kind.cards[lang]?.let { return it }
         kind.cards[TrendCatalog.EN]?.let { return it }
         val trick = t?.incidents?.maxByOrNull { it.victims }?.trick?.takeIf { it.isNotBlank() }
             ?: "A new trick reported in the news."
+        val newKind = t?.isNew == true
         return when (lang) {
-            TrendCatalog.HI -> SafetyCard("ऑनलाइन ठगी की ख़बरें", trick,
+            TrendCatalog.HI -> SafetyCard(if (newKind) "नया ऑनलाइन ठगी का तरीका" else "ऑनलाइन ठगी की ख़बरें", trick,
                 listOf("अनजान व्यक्ति पैसे या लिंक की बात करे", "जल्दी करने का दबाव", "ओटीपी, पिन या ऐप इंस्टॉल करने को कहना"),
                 listOf("कुछ भी भेजने से पहले रुकें और परिवार से पूछें।", "बैंक / कंपनी को उनके ऑफ़िशियल नंबर पर कॉल करें।", "पैसे लेने के लिए पिन कभी नहीं डालना पड़ता।"),
-                "जल्दी = ख़तरा। रुकें, सोचें, फिर करें।", "पैसे भेजने से पहले रुककर जाँच लें।", "ऑनलाइन ठगी की कोशिशें")
-            TrendCatalog.HINGLISH -> SafetyCard("Online thagi ki khabrein", trick,
+                "जल्दी = ख़तरा। रुकें, सोचें, फिर करें।", "पैसे भेजने से पहले रुककर जाँच लें।",
+                if (newKind) "एक नया ठगी का तरीका" else "ऑनलाइन ठगी की कोशिशें")
+            TrendCatalog.HINGLISH -> SafetyCard(if (newKind) "Naya online thagi ka tarika" else "Online thagi ki khabrein", trick,
                 listOf("Anjaan vyakti paise ya link ki baat kare", "Jaldi karne ka pressure", "OTP, PIN ya app install karne ko kehna"),
                 listOf("Kuch bhi bhejne se pehle rukein aur family se poochein.", "Bank / company ko official number par call karein.", "Paise lene ke liye PIN kabhi nahi daalna padta."),
-                "Jaldi = khatra. Rukein, sochein, phir karein.", "Paise bhejne se pehle ruk kar check karein.", "online thagi ki koshishein")
-            else -> SafetyCard("Online fraud in the news", trick,
+                "Jaldi = khatra. Rukein, sochein, phir karein.", "Paise bhejne se pehle ruk kar check karein.",
+                if (newKind) "ek naya thagi ka tarika" else "online thagi ki koshishein")
+            else -> SafetyCard(if (newKind) "A new online trick" else "Online fraud in the news", trick,
                 listOf("A stranger brings up money or a link", "Pressure to act fast", "Asked for an OTP, PIN or to install an app"),
                 listOf("Pause before sending anything and ask family.", "Call the bank or company on its official number.", "You never need a PIN to RECEIVE money."),
-                "Rush = risk. Pause, think, then act.", "Pause and check before you send money.", "online fraud attempts")
+                "Rush = risk. Pause, think, then act.", "Pause and check before you send money.",
+                if (newKind) "messages about a new trick" else "online fraud attempts")
         }
     }
 

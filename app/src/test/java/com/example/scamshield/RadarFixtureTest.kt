@@ -114,6 +114,21 @@ class RadarFixtureTest {
         return list
     }
 
+    @Test fun freshUnknownScamInRealNewsShowsAsNew() {
+        val list = pipeline()
+        val other = list.filter { it.kind == TrendCatalog.OTHER.id }
+        assertTrue("saved news kept an unknown-kind scam", other.isNotEmpty())
+        assertTrue("a fresh unknown scam shows as new even when older ordinary stories share the card",
+            isNewScam(other, TrendCatalog.OTHER, now))
+        assertTrue("the news did not call these a new method, so they must not all raise the score", other.none { it.newMethod })
+        val stale = other.filter { now - it.firstSeen >= NEW_SCAM_WINDOW_MS }
+        assertTrue(stale.isNotEmpty())
+        assertFalse("old ordinary news alone is not a new scam", isNewScam(stale, TrendCatalog.OTHER, now))
+        val known = list.filter { it.kind != TrendCatalog.OTHER.id }.groupBy { it.kind }
+        assertTrue(known.isNotEmpty())
+        for ((k, g) in known) assertFalse("$k", isNewScam(g, TrendCatalog.byId(k), now))
+    }
+
     @Test fun pipelineKeepsRealScamsAndMergesDuplicates() {
         val list = pipeline()
         val read = listOf("pune_cyber_fraud_en.xml", "maharashtra_cyber_crime_en.xml", "pune_thagi_hi.xml").sumOf { feed(it).size }
