@@ -35,6 +35,7 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Coded by | Pull request | Notes |
 | --- | --- | --- | --- |
+| Claude Code GitHub Action (`@claude`) | Cursor agent | (this pull request) | Branch `cursor/claude-code-action-e49c`. Workflow only. No app code. |
 | New-scam detection regression | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/1 | Branch `cursor/new-scam-radar-cards-238d`. A fresh unknown scam shows as new again. A known type does not. Old ordinary news on its own does not. |
 
 ## Done
