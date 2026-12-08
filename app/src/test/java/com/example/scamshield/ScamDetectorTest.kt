@@ -137,20 +137,38 @@ class ScamDetectorTest {
         "यह रिक्वेस्ट मंजूर करो तभी पैसे आएंगे",
     )
 
-    @Test fun warningsAndOtherPeoplesLossesStayBelowHigh() {
-        val samples = listOf(
-            "डिजिटल अरेस्ट की कॉल आए तो काट देना, पुलिस ऐसे पैसे नहीं माँगती",
-            "If a caller talks about digital arrest, hang up. Real police do not ask you to move money.",
-            "Digital arrest ki call aaye to kaat dena. Police aise paise nahi mangti.",
-            "My uncle lost money in a trading scam last year. I only buy index funds now.",
-            "मेरे मामा ने एक ट्रेडिंग ऐप में पैसे गँवा दिए, मैंने कुछ नहीं भेजा",
-            "Mere chacha ne trading mein paisa ganva diya. Main sirf apna SIP jaari rakhta hoon.",
-        )
-        samples.forEach {
-            val r = ScamDetector.analyze(it)
-            assertTrue("should stay below HIGH: ${r.level} ${r.score}: $it", r.level != "HIGH")
-        }
-    }
+    @Test fun warningsAndOtherPeoplesLossesStayBelowMedium() = assertLow(
+        "डिजिटल अरेस्ट की कॉल आए तो काट देना, पुलिस ऐसे पैसे नहीं माँगती",
+        "If a caller talks about digital arrest, hang up. Real police do not ask you to move money.",
+        "Digital arrest ki call aaye to kaat dena. Police aise paise nahi mangti.",
+        "My uncle lost money in a trading scam last year. I only buy index funds now.",
+        "मेरे मामा ने एक ट्रेडिंग ऐप में पैसे गँवा दिए, मैंने कुछ नहीं भेजा",
+        "Mere chacha ne trading mein paisa ganva diya. Main sirf apna SIP jaari rakhta hoon.",
+    )
+
+    @Test fun freshHighRiskVariantsStayHigh() = assertHigh(
+        "Weekly stock picks have done 5x in ten days. Add funds to the pool today.",
+        "Har hafte ka tip 5 guna de raha hai. Fund add karo aaj hi.",
+        "इस हफ्ते का शेयर 5 गुना दे रहा है। फंड जमा कीजिए।",
+        "Rate hotels from home, five hundred a day. Deposit 2000 before the first task or the wallet stays locked.",
+        "Hotel rating ka kaam hai. Pehle 2000 jama karo, tab hi task khulega.",
+        "होटल रेटिंग का काम है। पहले 2000 जमा करें, तभी टास्क खुलेगा।",
+        "The sanction letter is ready. Pay the insurance premium before the loan is released.",
+        "Loan pass ho gaya. Insurance premium pehle bharo, tabhi amount credit hogi.",
+        "लोन पास हो गया। बीमा प्रीमियम पहले भरिए, तभी रकम आएगी।",
+        "The clip from the call is saved. Pay 15000 on UPI tonight or it goes to your family.",
+        "Call record ho gayi hai. 15000 UPI karo warna family group mein daal dunga.",
+        "कॉल रिकॉर्ड हो गई है। 15000 यूपीआई करो वरना परिवार को क्लिप चली जाएगी।",
+        "Connect the wallet and type the seed phrase. The airdrop bonus expires tonight.",
+        "Wallet connect karo aur seed phrase daal do, airdrop milega.",
+        "वॉलेट जोड़िए और सीड फ्रेज डालिए, एयरड्रॉप आज रात बंद होगा।",
+        "Paise galti se chale gaye the. Abhi return kar do.",
+        "Wrong account mein payment chala gaya, kindly send it back.",
+        "गलत खाते में रकम चली गई है, लौटा दीजिए।",
+        "Number badal gaya hai, emergency hai, madad karo.",
+        "Dusra number use kar raha hoon, accident hua hai.",
+        "नंबर बदल गया है, हादसा हो गया, मदद कीजिए।",
+    )
 
     @Test fun ordinaryPaymentsAndBankNoticesStayLow() = assertLow(
         "Beta, papa ka hospital ka bill 12000 aaya hai, tu UPI se bhej dena",

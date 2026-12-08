@@ -2,7 +2,7 @@
 
 ## Needs review — ordinary talk is no longer a phrase list
 
-A message is kept quiet only when it does not ask the reader for anything and has no strong red flag. An index-fund chat that also says “3x, you put money in too” is no longer capped. Paying with a gift card is a demand again. A warning about that fraud stays low. Mistake-refunds, a new number plus an emergency, an India Post redelivery fee, a demat login plus OTP, and a UPI request to receive money reach HIGH. A friend warning about digital arrest, and a story that an uncle already lost money, stay below HIGH.
+A model score that is already MEDIUM or HIGH is no longer cut down to 30 just because a phrase was missed. A score falls to LOW only with clear harmless context: a past report, a fraud warning, or a known business. An ask is recognised from the grammar (pay, send, deposit, join, invest, transfer, भेजिए, जमा करें, bhejo, UPI karo), not from one saved sentence. Mistake-refunds and “new number + emergency” use that wider grammar. New investment, task-job, loan-fee, sextortion and crypto lines stay HIGH. Benign look-alikes stay below MEDIUM.
 
 Branch `cursor/ordinary-talk-cap-8ab0`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/5. Files: `ScamDetector.kt` and `ScamDetectorTest.kt`. Radar files and `scam_model.json` were not changed. No APK was built.
 
