@@ -4,7 +4,7 @@
 
 A message is kept quiet only when it does not ask the reader for anything and has no strong red flag. An index-fund chat that also says “3x, you put money in too” is no longer capped. Paying with a gift card is a demand again. A warning about that fraud stays low. Mistake-refunds, a new number plus an emergency, an India Post redelivery fee, a demat login plus OTP, and a UPI request to receive money reach HIGH. A friend warning about digital arrest, and a story that an uncle already lost money, stay below HIGH.
 
-Branch `cursor/ordinary-talk-cap-8ab0`. Files: `ScamDetector.kt` and `ScamDetectorTest.kt`. Radar files and `scam_model.json` were not changed. No APK was built.
+Branch `cursor/ordinary-talk-cap-8ab0`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/5. Files: `ScamDetector.kt` and `ScamDetectorTest.kt`. Radar files and `scam_model.json` were not changed. No APK was built.
 
 `testDebugUnitTest` and `lintDebug` passed. On `scoring_testset.csv`: false alarms at MEDIUM or above **0%**, scams at HIGH **100%**.
 

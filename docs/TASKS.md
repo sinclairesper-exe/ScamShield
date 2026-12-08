@@ -33,7 +33,7 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Coded by | Pull request | Notes |
 | --- | --- | --- | --- |
-| Ordinary-talk cap and fresh scam phrases | Cursor agent | branch `cursor/ordinary-talk-cap-8ab0` | Cap only when there is no ask and no strong flag. Gift-card payment matches again. Mistake-refund, new-number emergency, India Post fee, demat OTP and UPI request reach HIGH. Warnings and someone else's loss stay below HIGH. |
+| Ordinary-talk cap and fresh scam phrases | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/5 | Branch `cursor/ordinary-talk-cap-8ab0`. Cap only when there is no ask and no strong flag. Gift-card payment matches again. Mistake-refund, new-number emergency, India Post fee, demat OTP and UPI request reach HIGH. Warnings and someone else's loss stay below HIGH. |
 | Claude Code GitHub Action (`@claude`) | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/3 | Branch `cursor/claude-code-action-e49c`. Workflow only. No app code. |
 | New-scam detection regression | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/1 | Branch `cursor/new-scam-radar-cards-238d`. A fresh unknown scam shows as new again. A known type does not. Old ordinary news on its own does not. |
 
