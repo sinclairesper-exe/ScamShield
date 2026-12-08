@@ -60,17 +60,14 @@ class RiskMeterTest {
         assertEquals(RiskMeter.COLOR_LOW, d.color)
     }
 
-    @Test fun aLowerScoreReplacesAHigherOne() {
-        val older = result(91, "HIGH")
-        val now = result(12, "LOW")
-        val shown = RiskMeter.forCurrentMessage(now, older)
-        assertEquals(12, shown.score)
-        val d = RiskMeter.present(shown, TrendCatalog.HI, RiskMeter.Source.TYPED)
-        assertEquals(12, d.percent)
-        assertEquals(12, d.fill)
-        assertEquals("कम", d.label)
-        assertEquals(RiskMeter.COLOR_LOW, d.color)
-        assertTrue(d.fill < RiskMeter.present(older, TrendCatalog.HI, RiskMeter.Source.TYPED).fill)
+    @Test fun aLowerScoreDrawsAShorterBar() {
+        val older = RiskMeter.present(result(91, "HIGH"), TrendCatalog.HI, RiskMeter.Source.TYPED)
+        val now = RiskMeter.present(result(12, "LOW"), TrendCatalog.HI, RiskMeter.Source.TYPED)
+        assertEquals(12, now.percent)
+        assertEquals(12, now.fill)
+        assertEquals("कम", now.label)
+        assertEquals(RiskMeter.COLOR_LOW, now.color)
+        assertTrue(now.fill < older.fill)
     }
 
     @Test fun hindiLabelsAreTheRiskWords() {

@@ -165,7 +165,9 @@ object ScamDetector {
         )),
         Rule("Asks for money to be sent or moved", 30, p(
             "transfer (the )?(money|amount|funds)", "transfer (all )?(your )?savings", "safe account",
-            "pay (a |the )?(\\w+ )?(fine|fee|penalty)", "(fine|penalty) (bharo|bhejo|jama)", "जुर्माना", "gift card", "refundable deposit", "security deposit into",
+            "pay (a |the )?(\\w+ )?(fine|fee|penalty)", "(fine|penalty) (bharo|bhejo|jama)", "जुर्माना",
+            "(buy|send|kharido).{0,20}gift cards?", "gift cards?.{0,25}(code|kharido|bhejo)",
+            "refundable deposit", "security deposit into",
             // Hindi / Hinglish
             "(पैसे|पैसा|रकम|राशि).{0,25}(ट्रांसफर|भेज|डाल)", "खाते में (डाल|ट्रांसफर|जमा)", "(paise|paisa) (bhejo|bhej do|daal do|transfer karo)", "transfer karo", "एफडी तोड़", "fd tod", "सेफ़ अकाउंट", "सेफ अकाउंट"
         )),
@@ -267,7 +269,8 @@ object ScamDetector {
             "upi collect", "collect request", "कलेक्ट रिक्वेस्ट",
             "(scan|स्कैन).{0,25}(qr|क्यूआर).{0,40}(receive|credit|refund|paise aa|पैसे आ)",
             "(enter|type|daal|डाल).{0,16}(upi |यूपीआई )?(pin|पिन).{0,40}(receive|credit|aayega|milega|aa jay|पाने|मिल)",
-            "(pin|पिन).{0,12}(daal|enter).{0,30}(receive|aa jay|milega|पैसे आ)",
+            "(pin|पिन).{0,12}(daal|enter|डाल).{0,30}(receive|aa jay|milega|पैसे आ)",
+            "(पैसे आने|paise aane).{0,25}(यूपीआई पिन|upi pin)",
             "(galti se|by mistake|accidentally|गलती से).{0,50}(transfer|भेज|bhej).{0,40}(refund|वापस|wapas|extra)",
             "scratch ?card.{0,40}(pin|prize|इनाम)",
             "payment screenshot", "पेमेंट स्क्रीनशॉट",
@@ -305,21 +308,23 @@ object ScamDetector {
             "(india post|भारतीय डाक|speed post).{0,40}(rs\\.? ?\\d+|fee|रुपये).{0,25}(link|customs|release)"
         )),
         Rule("Family in trouble, or a boss demanding gift cards", 45, p(
-            "(new number|naya number|नया नंबर).{0,40}(accident|hospital|हादसा|अस्पताल)",
-            "(accident|hospital|arrested|police station|पुलिस स्टेशन|हादसा|गिरफ्तार).{0,50}(pay|transfer|bhej|भेज|upi|यूपीआई)",
-            "(boss|बॉस).{0,30}(gift card|गिफ्ट कार्ड)",
+            "(new number|naya number|नया नंबर).{0,50}(accident|hospital|हादसा|अस्पताल|transfer|भेज)",
+            "(police station|पुलिस स्टेशन).{0,60}(do not tell|mat bat|न बता|upi|भेज|यूपीआई)",
+            "(boss|बॉस).{0,40}(buy gift card|gift cards?.{0,20}(code|kharido|bhej)|गिफ्ट कार्ड खरीद)",
             "(hacked|hack हो).{0,30}(otp|pay|upi|भेज)"
         )),
         Rule("Card clone, AePS, cheque excess, or expiring reward points", 45, p(
             "(card|कार्ड).{0,20}(cloned|clone|क्लोन)",
             "aeps.{0,30}(otp|pin|withdraw)", "एईपीएस",
             "(cheque|चेक).{0,30}(cleared|clear|क्लियर).{0,30}(extra|refund|वापस|wapas)",
-            "reward points.{0,30}(expir|redeem)",
+            "reward points.{0,45}(link|otp|processing fee|click)",
+            "रिवॉर्ड पॉइंट.{0,50}(लिंक|फीस|otp)",
             "(sim swap|e-?sim).{0,20}(otp|qr)"
         )),
         Rule("Trading group, IPO fee, fund recovery, or a fake SEBI expert", 45, p(
             "institutional (trading )?account", "इंस्टिट्यूशनल ट्रेडिंग",
-            "(ipo allotment|आईपीओ अलॉटमेंट).{0,40}(fee|tax|margin|फीस|टैक्स|मार्जिन)",
+            "(ipo allotment|आईपीओ अलॉटमेंट|pre-?ipo|अलॉटमेंट).{0,40}(fee|tax|margin|फीस|टैक्स|मार्जिन|पक्का|pakka)",
+            "(penny stock|elite club|nse elite).{0,50}(10x|insider|friday)",
             "(recover|वापस दिल|wapas dil).{0,60}(fee|फीस|upi|यूपीआई|lost|money)",
             "legal fee", "लीगल फीस",
             "(forex|binary option).{0,30}(guaranteed|signal|sure)",
@@ -330,18 +335,19 @@ object ScamDetector {
         )),
         Rule("Crypto wallet drain or cloud mining", 45, p(
             "(seed phrase|recovery phrase|private key|सीड फ्रेज)",
-            "(usdt|crypto).{0,40}(withdrawal fee|guaranteed|seed)",
+            "(usdt|crypto|bitcoin).{0,40}(withdrawal fee|guaranteed|seed|pool|doubles)",
             "(airdrop|rug pull|रग पुल|pump and dump).{0,30}(wallet|seed|invest|bonus|बोनस)",
             "cloud mining"
         )),
         Rule("Exam paper, quota seat, scholarship fee, or a fake degree", 45, p(
             "(question paper|paper leak|पेपर लीक|प्रश्न पत्र).{0,40}(pay|upi|sell|bech|पैसे|बेच)",
             "(management quota|मैनेजमेंट कोटा).{0,30}(pay|donation|डोनेशन|seat|सीट)",
-            "(scholarship|स्कॉलरशिप).{0,30}(processing fee|fee|फीस)",
+            "(scholarship|स्कॉलरशिप).{0,40}(processing fee|to claim|paane ke liye|फीस भर|प्रोसेसिंग)",
             "(degree certificate|डिग्री).{0,30}(without exam|बिना परीक्षा|fee|फीस)"
         )),
         Rule("Loan fee, CIBIL repair, or a fake credit card", 45, p(
             "(pre-?approved|instant) loan.{0,30}(fee|advance)",
+            "(loan|लोन).{0,40}(insurance fee|insurance fees|बीमा)",
             "(cibil|सिबिल).{0,30}(repair|ठीक|improve|fee|फीस)",
             "(loan app|लोन ऐप).{0,30}(processing fee|contacts|फीस)",
             "credit card.{0,30}(processing fee|higher limit|ज्यादा लिमिट)"
@@ -356,19 +362,20 @@ object ScamDetector {
         )),
         Rule("Malicious APK, chalans, or a social-media login phish", 45, p(
             "(e-?challan|चालान).{0,30}(apk|download|install|डाउनलोड)",
-            "(wedding (card|invite)|शादी का कार्ड).{0,30}(apk|install|डाउनलोड)",
+            "(wedding (card|invite)|शादी का कार्ड|शादी.{0,15}कार्ड).{0,40}(apk|install|डाउनलोड|एपीके|इंस्टॉल)",
             "(instagram|इंस्टाग्राम).{0,30}(copyright|blue tick|कॉपीराइट|ब्लू टिक)",
             "antivirus apk", "एंटीवायरस एपीके"
         )),
         Rule("Sextortion, morphed photo, or deepfake nudes", 45, p(
             "sextortion", "honey ?trap", "हनी ट्रैप",
             "(nude|morphed|morph|नग्न|मॉर्फ).{0,40}(pay|viral|upi|पैसे|वायरल)",
+            "(video call|recording).{0,70}(upi|pay|paisa|blackmail|bhej|भेज)",
             "(deepfake|डीपफेक).{0,80}(nude|pay|publish|paise|नग्न|पैसे|प्रकाशित)",
             "webcam video"
         )),
         Rule("Lottery, KBC, or inheritance fee", 45, p(
             "(kbc|kaun banega|कौन बनेगा).{0,40}(winner|prize|fee|tax|विनर|इनाम|फीस)",
-            "(lottery|लॉटरी|giveaway|गिवअवे).{0,40}(claim fee|processing|fee|क्लेम|फीस|इनाम)",
+            "(lottery|लॉटरी|giveaway|गिवअवे|lucky draw|लकी ड्रॉ).{0,50}(claim fee|processing|fee|क्लेम|फीस|इनाम|prize|otp|pay|won|जीत)",
             "(inheritance|विरासत).{0,30}(fee|tax|lawyer|फीस|वकील)",
             "you have won.{0,30}(fee|processing)"
         )),
@@ -378,9 +385,8 @@ object ScamDetector {
             "(wangiri|वांगिरी).{0,20}(prize|lottery|इनाम|लॉटरी)"
         )),
         Rule("Fake rent, darshan, visa, or airline refund", 45, p(
-            "(landlord|मकान मालिक|rental deposit|किराया डिपॉजिट).{0,70}(token|deposit|टोकन|डिपॉजिट|upi|यूपीआई)",
-            "(token|टोकन|deposit|डिपॉजिट).{0,40}(upi|यूपीआई).{0,40}(visit|landlord|देख|मकान)",
-            "किराया डिपॉजिट", "rental deposit",
+            "(देखने से पहले|dekhne se pehle|before you visit|photos only|without visit).{0,40}(upi|यूपीआई|token|टोकन)",
+            "(token|टोकन|deposit|डिपॉजिट).{0,30}(upi|यूपीआई).{0,40}(before|visit|photos|देख)",
             "(darshan|दर्शन|helicopter|हेलीकॉप्टर).{0,30}(booking|advance|बुकिंग|एडवांस)",
             "(visa).{0,20}(guaranteed|file fee|फीस)", "वीजा फाइल",
             "(flight|airline|फ्लाइट).{0,25}(refund|cancelled|रद्द).{0,30}(fee|otp|फीस)"
@@ -487,6 +493,11 @@ object ScamDetector {
     private val ORDINARY_MONEY = Regex(
         "index (fund|etf)|bought \\d+ shares|" +
             "no action is needed|kuch karne ki zaroorat nahi|कुछ करने की जरूरत नहीं|" +
+            "hospital ka bill|routine checkup|अस्पताल का बिल|नियमित जाँच|" +
+            "maine bhej diya|मैंने भेज दिया|maine bhej diya tha|" +
+            "reward points expire|रिवॉर्ड पॉइंट|" +
+            "scholarship fee.{0,40}deducted|स्कॉलरशिप.{0,20}फीस.{0,20}कट|" +
+            "gift card fraud|गिफ्ट कार्ड वाली ठगी|" +
             "authorised centre|अधिकृत केंद्र|" +
             "official website|आधिकारिक वेबसाइट|" +
             "date sheet|डेट शीट|counselling list|काउंसलिंग सूची|" +
@@ -498,6 +509,16 @@ object ScamDetector {
      * With the AI model: LOW under 40, MEDIUM from 40, HIGH from 70.
      * Rules only (model file missing): LOW under 30, MEDIUM from 30, HIGH from 60.
      */
+    /**
+     * The last few lines of a chat may raise this message's score only when this message
+     * already has a strong red flag. A line with no scam signal keeps its own score,
+     * so a milder follow-up does not stay stuck on the earlier peak.
+     */
+    fun withChatContext(current: ScamResult, chat: ScamResult): ScamResult {
+        val addsSignal = current.signals > 0
+        return if (addsSignal && chat.score > current.score) chat else current
+    }
+
     fun levelFor(score: Int, usedAi: Boolean): String = when {
         (score >= 70 && usedAi) || (score >= 60 && !usedAi) -> "HIGH"
         (score >= 40 && usedAi) || (score >= 30 && !usedAi) -> "MEDIUM"

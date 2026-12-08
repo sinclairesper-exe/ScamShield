@@ -97,13 +97,6 @@ object RiskMeter {
         }
     }
 
-    /**
-     * A new message is scored on its own. [previous] is the result already on screen.
-     * It is not kept just because its score is higher — that is what made the meter stick.
-     */
-    fun forCurrentMessage(current: ScamResult, previous: ScamResult): ScamResult =
-        if (previous.score > current.score) current else current
-
     /** Blank notifications are not a score, so they must not leave the last number on screen. */
     fun acceptsForScoring(text: String) = text.isNotBlank()
 
