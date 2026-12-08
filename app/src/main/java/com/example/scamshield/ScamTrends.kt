@@ -332,7 +332,7 @@ object NewsTagger {
     private val newMethod = r("new (trick|modus operandi|method|type|scam)|novel|first[- ]of[- ]its[- ]kind|नया तरीका|नए तरीके|naya tarika")
     private val scamWord = r("scam|fraud|dupe[ds]?\\b|duping|cheat|con(ned)?\\b|swindl|thug|phishing|extort|sextortion|honey ?trap|impersonat|posing as|digital(ly)? arrest|fake(?! news)|cyber ?(crime|criminal|slavery)|\\blos(e|es|t|ing)\\b.{0,30}(rs\\.?|₹|lakh|crore|money)|ठगी|धोखाधड़ी|ठग|झांसा|साइबर अपराध|डिजिटल अरेस्ट|गंवा|thagi")
     /** Victim verbs and family stems the old list missed. Precision is the model's job, and the threat gate's. */
-    private val scamStem = r("हड़प|लूट|फँस|फंस|चूना|शिकार|डूब|उड़ा|\\btheg\\b|\\bthag\\b|ganwaye|ganvaye|hadap|vanish(?:es|ed)?|fleeced|siphon|morphed|blackmail|ओटीपी|\\botp\\b|केवाईसी|\\bkyc\\b|सिम\\s*बंद|\\bsim\\b.{0,30}\\b(?:block|band)|एनीडेस्क|\\banydesk\\b|सेक्सटॉर्शन|क्यूआर|लोन\\s*ऐप|loan\\s*app|सट्ट|\\bsatta\\b|\\bbharti\\b|मैट्रिमोनि|deepfake|डीपफेक|part[- ]?time|पार्ट\\s*टाइम|भर्ती|हैक|\\bhack(?:ed|ing)?\\b|वर्चुअल अरेस्ट|virtual arrest")
+    private val scamStem = r("हड़प|लूट|फँस|फंस|चूना|शिकार|डूब|उड़ा|\\btheg\\b|\\bthag\\b|ganwaye|ganvaye|hadap|\\bdoob\\b|\\bgayab\\b|saaf kar|uda li|vanish(?:es|ed)?|fleeced|siphon|morphed|blackmail|ओटीपी|\\botp\\b|केवाईसी|\\bkyc\\b|सिम\\s*बंद|\\bsim\\b.{0,30}\\b(?:block|band|swap)|sim swap|सिम स्वैप|एनीडेस्क|\\banydesk\\b|सेक्सटॉर्शन|क्यूआर|लोन\\s*ऐप|loan\\s*app|सट्ट|\\bsatta\\b|\\bbharti\\b|मैट्रिमोनि|deepfake|डीपफेक|part[- ]?time|पार्ट\\s*टाइम|भर्ती|हैक|\\bhack(?:ed|ing)?\\b|वर्चुअल अरेस्ट|virtual arrest|customer care|कस्टमर केयर|\\bhelpdesk\\b|care team|wedding card|शादी का कार्ड|shaadi card|\\bapk\\b|swap(?:ped)?(?:\\s+\\w+){0,4}\\s+sim\\b|taken[- ]over chat")
     private val foreignMoney = r("[$£€]|\\busd\\b|\\bdollars?\\b")
     private val indian = r("\\b(india|indian|rs\\.?|inr|lakh|crore)\\b|₹")
 
@@ -796,11 +796,18 @@ object TrendRepo {
     private val scamArrestName = Regex("digital(?:ly)? arrest|virtual arrest|डिजिटल अरेस्ट|वर्चुअल अरेस्ट", RegexOption.IGNORE_CASE)
     private val enforcementCue = Regex("\\barrest(?:ed|s)?\\b|\\bwere held\\b|\\bheld in\\b|\\bheld for\\b|\\bbust(?:ed|s)?\\b|\\bseiz\\w*\\b|\\battaches\\b|\\battached\\b|\\bcustody\\b|charge sheet|\\brescued?\\b|गिरफ्तार|जब्त|कुर्क|हिरासत|रिहा|बचाए|अरेस्ट", RegexOption.IGNORE_CASE)
     private val recoveryCue = Regex("\\brefund(?:ed|s)?\\b|\\brecovered\\b|\\breturned\\b|money back|paise wapas|wapas kiya|\\bgave\\b.{0,40}\\bback\\b|\\bhanded\\b.{0,30}\\bback\\b|वापस|लौटा|lautaya|lautaaya", RegexOption.IGNORE_CASE)
-    private val victimCue = Regex("\\b(?:duped|duping|loses|lost|cheated|conned|swindl\\w*|extort\\w*)\\b|ठगी|ठगे|ठगा|गंवा|चूना|झांसा|शिकार|\\b(?:thagi|thage|ganva\\w*|jhansa|shikaar|shikar)\\b|मांग|भेज|रख लि|रखे|रखा|रक्ख|\\brakh\\b|\\bmaang\\b|\\btheg\\b|\\bthag\\b|ganwa|\\bmorphed\\b|\\bblackmail\\b|बैलेंस\\s*\\d|\\bbalance\\b.{0,20}\\d|\\b(?:kept|took|paid|pay|sent|send)\\b.{0,40}(?:rs\\.?|₹|\\d)|(?:rs\\.?|₹)\\s*\\d.{0,40}\\b(?:paid|pay|sent|send|kept|took)\\b", RegexOption.IGNORE_CASE)
+    private val victimCue = Regex("\\b(?:duped|duping|loses|lost|cheated|conned|swindl\\w*|extort\\w*)\\b|ठगी|ठगे|ठगा|गंवा|चूना|झांसा|शिकार|\\b(?:thagi|thage|ganva\\w*|jhansa|shikaar|shikar)\\b|मांग|भेज|रख लि|रखे|रखा|रक्ख|\\brakh\\b|\\bmaang\\b|\\btheg\\b|\\bthag\\b|ganwa|\\bmorphed\\b|\\bblackmail\\b|\\bdoob\\b|\\bgayab\\b|saaf kar|uda li|सिम\\s*बंद|sim swap|सिम स्वैप|\\bsim\\b.{0,30}\\b(?:block|band|swap)|swap(?:ped)?(?:\\s+\\w+){0,4}\\s+sim\\b|customer care|कस्टमर केयर|\\bhelpdesk\\b|बैलेंस\\s*\\d|\\bbalance\\b.{0,20}\\d|\\b(?:kept|took|paid|pay|sent|send)\\b.{0,40}(?:rs\\.?|₹|\\d)|(?:rs\\.?|₹)\\s*\\d.{0,40}\\b(?:paid|pay|sent|send|kept|took)\\b", RegexOption.IGNORE_CASE)
     private val scamVerbCue = Regex("\\b(?:scam|fraud|cheat\\w*|fake)\\b|ठगी|थगी|फर्जी|नकली|\\bnakli\\b|\\bthagi\\b", RegexOption.IGNORE_CASE)
     private val amountCue = Regex("(?:rs\\.?|₹)\\s*\\d|\\d[\\d,]*\\s*(?:रुपये|रुपए|rupaye|rupay)\\b", RegexOption.IGNORE_CASE)
-    /** Studies, court orders, price quotes, refunds and layoffs are not a live trick. */
-    private val backgroundCue = Regex("अध्ययन|सर्वेक्षण|\\bsurvey\\b|आंकड़|उपभोक्ता\\s*(?:अदालत|फोरम|कमीशन)|consumer\\s*(?:court|forum|commission)|मुआवजा|सजा सुना|\\bsentenced\\b|\\bconvicted\\b|सोने का भाव|gold price|gold rate|\\bbullion\\b|1930.{0,50}(?:वापस|वापसी|refund|returned|मिल गए)|\\blayoffs?\\b|laid off|छंटनी|नौकरी से निकाल", RegexOption.IGNORE_CASE)
+    /**
+     * Quiet background, used only while the model is unsure (30–50%).
+     * Study and statistics wording, not the word survey. Compensation uses the
+     * stem मुआवज so मुआवजा and मुआवजे both match. Layoff and छंटनी are not here:
+     * a placement scam after a job loss is still a victim story.
+     */
+    private val backgroundCue = Regex("अध्ययन|आंकड़|\\bstatistics\\b|\\bstatistical\\b|report finds|report says|रिपोर्ट के अनुसार|उपभोक्ता\\s*(?:अदालत|फोरम|कमीशन)|consumer\\s*(?:court|forum|commission)|मुआवज|सजा सुना|\\bsentenced\\b|\\bconvicted\\b|सोने का भाव|gold price|gold rate|\\bbullion\\b|1930.{0,50}(?:वापस|वापसी|refund|returned|मिल गए)", RegexOption.IGNORE_CASE)
+    private val policyActor = Regex("regulator|\\btrai\\b|\\brbi\\b|\\bsebi\\b|\\bdot\\b|company|vendor|\\bfirm\\b|नियामक|ट्राई|सेबी|कंपनी|वेंडर", RegexOption.IGNORE_CASE)
+    private val policyAction = Regex("\\brules?\\b|\\bdeadline\\b|\\bproposal\\b|\\badvisory\\b|\\bupdate\\b|\\bextended\\b|नियम|समय सीमा|प्रस्ताव|अपडेट", RegexOption.IGNORE_CASE)
 
     /**
      * 0.50 or more is a yes. From 0.30 up to 0.50, keep a story only when it shows a victim
@@ -809,17 +816,27 @@ object TrendRepo {
      */
     /** A victim lost money, and the line is not a raid, a rescue or a refund. */
     internal fun describesVictim(text: String): Boolean {
-        if (backgroundCue.containsMatchIn(text)) return false
         val body = scamArrestName.replace(text, " ")
         if (enforcementCue.containsMatchIn(body) || recoveryCue.containsMatchIn(body)) return false
         if (victimCue.containsMatchIn(body)) return true
         return scamVerbCue.containsMatchIn(body) && amountCue.containsMatchIn(body)
     }
 
+    /** A regulator or a company announcing a rule, with nobody losing money. */
+    private fun policyWithoutLoss(text: String): Boolean {
+        if (!(policyActor.containsMatchIn(text) && policyAction.containsMatchIn(text))) return false
+        if (amountCue.containsMatchIn(text) || victimCue.containsMatchIn(text)) return false
+        return !(scamVerbCue.containsMatchIn(text) && amountCue.containsMatchIn(text))
+    }
+
+    /**
+     * 0.50 or more is always a yes. Background and policy notes apply only while the
+     * model is unsure, from 0.30 up to 0.50. Mirrors ml/news/decide.py.
+     */
     internal fun countsAsThreat(text: String, p: Double): Boolean {
-        if (backgroundCue.containsMatchIn(text)) return false
         if (p >= 0.50) return true
         if (p < 0.30) return false
+        if (backgroundCue.containsMatchIn(text) || policyWithoutLoss(text)) return false
         return describesVictim(text)
     }
 

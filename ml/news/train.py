@@ -232,7 +232,7 @@ def _score_set(rows: list[dict], keep) -> dict:
 def _pipeline_report(train_rows: list[dict], shipped, old_pred) -> dict:
     """Full radar gate: pre-filter, then the threat rule. Compared with main."""
     from decide import counts_as_threat
-    from pipeline_unseen import load as load_unseen
+    from gate_check import load as load_unseen
     from split import jaccard, tokens
     from story_filter import is_scam_story, is_scam_story_old
 

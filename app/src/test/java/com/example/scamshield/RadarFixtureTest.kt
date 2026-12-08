@@ -264,13 +264,42 @@ class RadarFixtureTest {
         )) assertTrue(t, NewsTagger.isScamStory(t))
     }
 
-    @Test fun studiesCourtsPricesRefundsAndLayoffsAreNotLiveThreats() {
-        assertFalse(TrendRepo.countsAsThreat("अध्ययन के मुताबिक साइबर ठगी 50 करोड़", 0.8))
-        assertFalse(TrendRepo.countsAsThreat("उपभोक्ता अदालत ने मुआवजा देने को कहा", 0.8))
-        assertFalse(TrendRepo.countsAsThreat("कोर्ट ने डिजिटल अरेस्ट मामले में सजा सुनाई", 0.8))
-        assertFalse(TrendRepo.countsAsThreat("सोने का भाव आज बढ़ा", 0.8))
-        assertFalse(TrendRepo.countsAsThreat("1930 पर शिकायत की और पैसे वापस मिल गए", 0.8))
-        assertFalse(TrendRepo.countsAsThreat("the mill laid off 200 people", 0.8))
+    @Test fun sureScoreIsKeptEvenWithAForumASurveyOrALayoff() {
+        assertTrue(TrendRepo.countsAsThreat("lost money after layoff to a fake placement scam", 0.85))
+        assertTrue(TrendRepo.countsAsThreat("survey task scam duped of Rs 500", 0.85))
+        assertTrue(TrendRepo.countsAsThreat("gold-loan fraud victim went to a consumer forum", 0.85))
+        assertTrue(TrendRepo.countsAsThreat("अध्ययन के मुताबिक साइबर ठगी 50 करोड़", 0.85))
+    }
+
+    @Test fun uncertainBandDropsStudiesCourtsPricesAndRefunds() {
+        assertFalse(TrendRepo.countsAsThreat("अध्ययन के मुताबिक साइबर ठगी 50 करोड़", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("उपभोक्ता अदालत ने मुआवजे का जिक्र किया", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("कोर्ट ने डिजिटल अरेस्ट मामले में सजा सुनाई", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("सोने का भाव आज बढ़ा", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("1930 पर शिकायत की और पैसे वापस मिल गए", 0.42))
+        assertTrue(TrendRepo.countsAsThreat("lost money after layoff to a fake placement scam", 0.42))
+        assertTrue(TrendRepo.countsAsThreat("survey task scam duped of Rs 400", 0.42))
+    }
+
+    @Test fun policyNotesWithoutALossStayOutOnlyWhileUnsure() {
+        val rule = "TRAI published an OTP traceability rule for companies"
+        assertFalse(TrendRepo.countsAsThreat(rule, 0.42))
+        assertTrue(TrendRepo.countsAsThreat(rule, 0.62))
+        for (t in listOf(
+            "paani doob gaye uske",
+            "balance gayab ho gaya",
+            "usne paise saaf kar diye",
+            "uda liye usne 80 rupaye",
+            "fake customer care ne OTP manga",
+            "wedding card apk install mat karo",
+            "SIM swap karke code le liya",
+            "helpdesk bola main care team hoon, code padho",
+            "they swapped the SIM overnight and read the code",
+            "taken-over chat asked each saved name for Rs 25",
+        )) assertTrue(t, NewsTagger.isScamStory(t))
+        assertTrue(TrendRepo.countsAsThreat("The booth said your SIM band starts at dusk unless you open the sheet", 0.42))
+        assertTrue(TrendRepo.countsAsThreat("रात को सिम स्वैप हुआ, सुबह कोड उनके पास था", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("the company notice pushed the SIM KYC deadline out", 0.42))
     }
 
     @Test fun uncertainScoreKeepsAVictimAndDropsARaid() {
