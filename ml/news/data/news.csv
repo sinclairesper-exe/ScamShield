@@ -183,6 +183,13 @@ The share index jumped as bank shares led the session,0,none,en,real,train,49898
 The shop QR was the owner's and Rs 40 landed correctly,0,none,en,real,train,56451765
 The telecom regulator issued a note changing spam-call rules,0,none,en,real,train,63111695
 Workers were brought home from a scam compound abroad and the agents were arrested,0,none,en,real,test,33324106
+consumer forum ordered a refund of the gadget price,0,none,en,real,test,87870708
+gold rate on the bullion board was lower,0,none,en,real,test,33748002
+he rang 1930 and the sum was returned,0,none,en,real,train,48373831
+satellites tracking a phone is not a payment demand,0,none,en,real,train,79824932
+survey finds the yearly fraud total is higher,0,none,en,real,train,07572175
+the judge sentenced the caller in the old file,0,none,en,real,train,59296757
+the mill laid off a whole shift,0,none,en,real,train,76144887
 A Group-D text said pay Rs 550 for the medical or lose the seat,1,job_task,en,real,train,98806120
 A betting app froze a Rs 220 cash-out and asked for another deposit,1,other,en,real,test,58049710
 A daily-profit circle kept her Rs 240 and closed the chat,1,investment,en,real,test,79593618
@@ -245,6 +252,10 @@ They threatened the family on a night-long video call until Rs 300 was sent,1,di
 "Threatened with harm, she stayed on the digital arrest video until morning",1,digital_arrest,en,real,train,15932898
 Water-board message demanded Rs 75 on a odd UPI id,1,bill_challan,en,real,train,05557887
 Wife kept in frame while the digital arrest caller shouted for hours,1,digital_arrest,en,real,train,12924754
+fleeced the tenant of the holding sum,1,other,en,real,train,58107926
+"part time task ka message, pehle deposit",1,job_task,en,real,train,06074464
+siphoned the wallet after the code,1,kyc_otp,en,real,train,19182844
+the agent vanishes with the booking sum,1,other,en,real,test,54200007
 "Bail nahi mili, wallet pehle hi band tha",0,none,hg,real,test,40987001
 Band betting site ke office se server seize,0,none,hg,real,train,28439191
 "Bank branch mein KYC camp muft hai, koi fee nahi",0,none,hg,real,train,80972362
@@ -289,6 +300,7 @@ Steel company ka munafa andaz se zyada nikla,0,none,hg,real,train,17489139
 TRAI ne spam call ke niyam badal kar note jari kiya,0,none,hg,real,train,74936184
 "Truck hadsa mein teen log ghayal, yeh koi thagi nahi",0,none,hg,real,train,94851924
 "WhatsApp investment gang ke paanch log arrest, calls band ho chuki hain",0,none,hg,real,train,16835637
+"company ne naukri se nikal diya, yeh thagi nahi",0,none,hg,real,train,89868431
 "Aadhaar copy le kar SIM uske naam par nikal di, 50 rupaye bhi gaye",1,other,hg,real,test,04180910
 "Aapne 50 hazar jeete, processing ke 200 rupaye PhonePe karo",1,other,hg,real,train,01278961
 Amazon packing join karne se pehle uniform ke 230 rupaye mange,1,job_task,hg,real,test,70480304
@@ -370,13 +382,32 @@ Virtual arrest karke inspector ne 450 rupaye safe account mein mange,1,digital_a
 WhatsApp hack ho kar doston se 55 rupaye udhaar ka message gaya,1,other,hg,real,train,04235997
 "WhatsApp pe KBC winner likha, handling charge 450 rupaye manga",1,other,hg,real,test,98319012
 "Yatriyon se chanda liya, kagaz nahi diya",1,other,hg,real,test,98089117
+anydesk kholte hi balance gir gaya,1,remote_app,hg,real,train,30271927
+bank wale ne OTP sunwaya aur raqam nikal li,1,kyc_otp,hg,real,train,41878884
+"bharti ka packet aaya, shulk alag account mein",1,job_task,hg,real,train,78377945
+"chat hack hua, har dost ko udhaar ka text chala gaya",1,other,hg,real,train,12689472
+deepfake clip se baap se paise mangwaye,1,other,hg,real,train,47612889
+matrimony pe milne ka kiraya mang kar block kar diya,1,other,hg,real,train,08283399
+morphed photo se dhamki di loan app ne,1,other,hg,real,test,78268115
+"mule account kholne ko kaha, 100 de diye",1,other,hg,real,train,45611156
+satta app ne jama rok li,1,other,hg,real,test,43892102
+"teerth yatra ke daan mein note de diye, parchi nahi mili",1,other,hg,real,test,28835914
+"telecom desk ne kaha SIM band ho jayega, yeh link kholo",1,kyc_otp,hg,real,train,16168553
+usne fee ganwaye karke phone kaat diya,1,other,hg,real,train,77975484
+virtual arrest karke video par rakh diya,1,digital_arrest,hg,real,train,38434730
+किराया theg liya aur chala gaya,1,other,hg,real,test,54829401
+1930 पर बात की और रकम वापस मिल गई,0,none,hi,real,train,67036137
 अदालत ने पुराने ठगी मामले में सात साल की सजा सुनाई,0,none,hi,real,test,19117415
+अध्ययन कहता है साल भर की ठगी का जोड़ बड़ा है,0,none,hi,real,test,02216719
 आज शाम हल्की बारिश का अनुमान,0,none,hi,real,train,35372561
+"आधिकारिक भर्ती नोटिस वेबसाइट पर है, कोई शुल्क फोन पर नहीं",0,none,hi,real,train,48087020
 "आरोप पत्र दाखिल, गिरोह के तीन सदस्य जेल में",0,none,hi,real,train,75429978
 ईडी ने अवैध ऐप संचालकों की संपत्ति कुर्क कर दी,0,none,hi,real,train,63174753
 "ईडी ने ट्रेडिंग ऐप के संचालक की संपत्ति कुर्क की, वह पहले से जेल में है",0,none,hi,real,train,00346987
+उपभोक्ता अदालत ने दुकानदार को मुआवजा देने को कहा,0,none,hi,real,train,62135342
 "ओएलएक्स पर अपना पुराना फोन बेचा, पैसे उसी दिन आ गए",0,none,hi,real,train,77031068
 "ओटीपी किसी को न बताएं, बैंक ने ग्राहकों को पत्र लिखा",0,none,hi,real,train,62629485
+कोर्ट ने स्क्रीन कॉल वाले मामले में सजा सुनाई,0,none,hi,real,train,61005255
 "क्यूआर दुकानदार का ही था, 40 रुपये सही खाते में पहुंचे",0,none,hi,real,train,00385330
 "गिरफ्तार हुआ फर्जी अफसर, भर्ती के कागज उसके बैग में मिले",0,none,hi,real,train,20043979
 "जमानत खारिज, वॉलेट कंपनी के निदेशक पहले से हिरासत में हैं",0,none,hi,real,train,76192175
@@ -400,6 +431,7 @@ WhatsApp hack ho kar doston se 55 rupaye udhaar ka message gaya,1,other,hg,real,
 बिजली बिल भरने की असली खिड़की नगर निगम कार्यालय में खुली,0,none,hi,real,test,81993607
 "बैंक की शाखा में केवाईसी कैंप निःशुल्क लगेगा, कोई शुल्क नहीं",0,none,hi,real,train,18155187
 "बैंक ने ब्याज दर थोड़ी बढ़ाई, कोई लिंक नहीं भेजा",0,none,hi,real,train,93859193
+"मिल ने छंटनी की, दो सौ लोग बाहर",0,none,hi,real,train,52770056
 मेट्रो का नया स्टेशन अगले महीने खुलेगा,0,none,hi,real,train,29935448
 रेलवे ने भर्ती का आधिकारिक नोटिस अपनी वेबसाइट पर डाल दिया,0,none,hi,real,train,24994784
 "लॉटरी खरीदना जुआ है, सरकार ने नए नियम वेबसाइट पर रखे",0,none,hi,real,test,41275503
@@ -409,11 +441,13 @@ WhatsApp hack ho kar doston se 55 rupaye udhaar ka message gaya,1,other,hg,real,
 "शादी साइट की फीस कंपनी की साइट पर लगी है, कोई एजेंट नहीं",0,none,hi,real,test,73429707
 "शेयर सूचकांक में बड़ी छलांग, बैंक शेयर ऊपर",0,none,hi,real,train,13661443
 संसद की समिति ने डिजिटल लेंडिंग के मसौदे पर बात की,0,none,hi,real,train,29690656
+"सर्वेक्षण में ठगी के आंकड़े छपे, कोई नया मामला नहीं",0,none,hi,real,test,06006703
 "साइबर कंपाउंड से लोगों को निकालकर देश लाया, एजेंट गिरफ्तार",0,none,hi,real,train,40571662
 सीबीआई की हिरासत में वह शख्स जो रेलवे बोर्ड का अधिकारी बना था,0,none,hi,real,train,52235158
 "सेंसेक्स ऊपर बंद, विदेशी निवेश की खबर से बाजार हरा",0,none,hi,real,train,38955672
 "सेमिनार में केबीसी कॉल समझाए, किसी से पैसे नहीं लिए",0,none,hi,real,train,54202163
 सोने का भाव दस ग्राम पर आज नरम पड़ा,0,none,hi,real,train,36572353
+सोने का भाव शाम को नरम पड़ा,0,none,hi,real,train,25351565
 स्टील कंपनी का मुनाफा विश्लेषकों के अनुमान से ज्यादा,0,none,hi,real,train,10178441
 "अनजान नंबर बोला लॉटरी लग गई, कूरियर के 150 रुपये दो",1,other,hi,real,train,09771840
 अमेजन पैकिंग की जॉइनिंग से पहले 270 रुपये यूनिफॉर्म के मांगे,1,job_task,hi,real,train,31463363
@@ -435,6 +469,7 @@ WhatsApp hack ho kar doston se 55 rupaye udhaar ka message gaya,1,other,hg,real,
 ओएलएक्स पर फौजी जैकेट वाला खरीदार advances के 180 रुपये ले गया,1,ecommerce,hi,real,train,94695871
 कंपनी मेल से बॉस बनकर वेंडर को 800 रुपये तुरंत भेजने को कहा,1,other,hi,real,train,85533226
 कर्ज ऐप ने रिश्तेदारों को बदली हुई तस्वीर भेज दी,1,other,hi,real,train,75585670
+कर्मचारी ने ओटीपी सुनकर रकम निकाल ली,1,kyc_otp,hi,real,train,92383862
 "कस्टमर केयर बनकर कोड बताने को कहा, 700 रुपये गए",1,kyc_otp,hi,real,train,35918662
 "कार्ड के पीछे के तीन अंक फर्जी कॉल पर बताए, 640 रुपये गए",1,credit_card,hi,real,train,44825847
 "काल्पनिक गिफ्ट हैम्पर, डिलीवरी चार्ज 200 रुपये मांग लिया",1,other,hi,real,train,02634569
@@ -445,6 +480,7 @@ WhatsApp hack ho kar doston se 55 rupaye udhaar ka message gaya,1,other,hg,real,
 "कॉइन ऐप में डबल होने का वादा, 410 रुपये निकासी नहीं हुई",1,investment,hi,real,train,76101337
 "कॉल पर डिजिटल अरेस्ट बताया, मां के नाम पर 100 रुपये मांगे",1,digital_arrest,hi,real,train,50515572
 "कोड पढ़ते ही पैसे निकलने लगे, कुल 450 रुपये",1,kyc_otp,hi,real,train,56932796
+"क्यूआर के ऊपर स्टिकर था, चाय के पैसे गलत गए",1,other,hi,real,train,39922456
 "खरीदार बोला पोस्टिंग पर हूं, डिलीवरी से पहले 600 रुपये भेजो",1,other,hi,real,train,42558028
 "खाता बंद होने का डर दिखाकर ओटीपी लिया, 2000 रुपये साफ",1,kyc_otp,hi,real,train,75801196
 "खाता वेरिफाई करो वरना यूपीआई रुक जाएगा, नकली पेज खुला",1,kyc_otp,hi,real,train,17965523
@@ -454,6 +490,7 @@ WhatsApp hack ho kar doston se 55 rupaye udhaar ka message gaya,1,other,hg,real,
 "ग्रुप डी पक्की है, मेडिकल के 700 रुपये अभी दो",1,job_task,hi,real,test,68149713
 "चाय वाले का क्यूआर बदल चुका था, 50 रुपये उधर चले गए",1,other,hi,real,test,04946418
 "चैट हैक हुई, कॉन्टैक्ट्स को 'अभी 60 भेजो' लिखा गया",1,other,hi,real,train,51020646
+चैट हैक होकर हर नाम को उधार का संदेश गया,1,other,hi,real,train,14028296
 झांसा देकर ऑनलाइन ट्रेडिंग में 900 रुपये डूब गए,1,investment,hi,real,train,71365639
 "टिप्स ग्रुप ने रोज का मुनाफा दिखाया, 280 रुपये अटक गए",1,investment,hi,real,train,81521166
 "टीवी शो जीतने का वाट्सएप, हैंडलिंग चार्ज 600 रुपये मांगा",1,other,hi,real,test,57079306
@@ -490,6 +527,7 @@ WhatsApp hack ho kar doston se 55 rupaye udhaar ka message gaya,1,other,hg,real,
 "ब्रांच का नाम लेकर ओटीपी मांगा, 900 रुपये ट्रांसफर हो गए",1,kyc_otp,hi,real,train,81992828
 भर्ती वाली दीदी बोली सीट रोकनी है तो 275 रुपये दो,1,job_task,hi,real,test,53101106
 "मंदिर के दान पेटे में नोट डाले, पर्ची नहीं बनी",1,other,hi,real,test,99937803
+"माल डिपो की भर्ती, दस्तूर अलग खाते में मांगा",1,job_task,hi,real,train,74783483
 "मालगाड़ी विभाग की भर्ती, फॉर्म शुल्क 260 रुपये गूगल पे",1,job_task,hi,real,train,17745160
 "मीटर बॉक्स पर चिपका नकली कोड, 120 रुपये किसी और के खाते गए",1,other,hi,real,train,48704275
 मुनाफे का वादा करके ट्रेडिंग ऐप में 350 रुपये की ठगी,1,investment,hi,real,train,25602145
@@ -505,8 +543,11 @@ WhatsApp hack ho kar doston se 55 rupaye udhaar ka message gaya,1,other,hg,real,
 "लूडो ऐप ने जीत के 150 रुपये नहीं दिए, और जमा मांगा",1,other,hi,real,train,11700769
 "लोको पायलट भर्ती का मैसेज, काउंसलिंग फीस 1500 रुपये मांगी",1,job_task,hi,real,train,53143839
 लोन ऐप ने किस्त चूकते ही गंदी फोटो बनाकर धमकी दी,1,other,hi,real,train,12941292
+लोन ऐप ने तस्वीर बदलकर धमकाया,1,other,hi,real,train,01850732
+वर्चुअल अरेस्ट कहकर वर्दी वाले ने रकम मांगी,1,digital_arrest,hi,real,train,42478477
 वर्चुअल अरेस्ट बताकर इंस्पेक्टर ने 500 रुपये सेफ अकाउंट में मांगे,1,digital_arrest,hi,real,train,99274738
 "वर्दी वाली तस्वीर के बाद एडवांस नहीं लौटा, 550 रुपये",1,other,hi,real,train,74152260
+विभाग वाले ने सिम बंद करने की धमकी देकर लिंक भेजा,1,kyc_otp,hi,real,train,39853578
 वीडियो में चेहरा बदलकर बेटे ने पापा से 430 रुपये मंगवाए,1,other,hi,real,test,59034612
 व्हाट्सऐप हैक होकर सारे दोस्तों से 70 रुपये उधार का मैसेज गया,1,other,hi,real,train,61059176
 शादी वाली साइट पर मिलने का बस किराया 130 रुपये मांगकर ब्लॉक,1,other,hi,real,train,18775622
@@ -515,6 +556,7 @@ WhatsApp hack ho kar doston se 55 rupaye udhaar ka message gaya,1,other,hg,real,
 "शेयर टिप्स का झांसा, शाम तक 250 रुपये की ठगी",1,investment,hi,real,train,63035765
 सगाई से पहले अंगूठी के नाम पर 3000 रुपये उड़ गए,1,other,hi,real,train,22410596
 सट्टा ऐप में 270 रुपये जमा कराकर निकासी रोक दी,1,other,hi,real,train,30671644
+सट्टे के ऐप ने जमा रोक ली,1,other,hi,real,train,30035326
 "सिम केवाईसी का एसएमएस, पांच मिनट में नंबर बंद करने की धमकी",1,kyc_otp,hi,real,train,63996888
 सुबह नंबर बंद करने की बात काउंटर से आई,1,kyc_otp,hi,real,train,21368889
 सेना का जवान बताकर स्कूटर का टोकन 800 रुपये मांग लिया,1,other,hi,real,train,37370874
@@ -523,6 +565,7 @@ WhatsApp hack ho kar doston se 55 rupaye udhaar ka message gaya,1,other,hg,real,
 स्क्रीन खुलते ही खाते से रकम घट गई,1,remote_app,hi,real,train,20866325
 "स्टेशन पर मुलाज़िम की सीट, दस्तावेज के 340 रुपये मांगे",1,job_task,hi,real,train,56307438
 "स्टेशन मास्टर की नौकरी, दस्तावेज वेरिफाई के 900 रुपये मांग लिए",1,job_task,hi,real,train,91399589
+हलवाई से चार सौ हड़प कर भाग गए,1,other,hi,real,test,98331619
 4 students in Patna attend a cyber fraud awareness programme,0,none,en,template,test,49337513
 Bank in Surat refunds Rs 9 lakh after a cyber complaint is closed,0,none,en,template,train,50848389
 Court in Bhopal convicts the accused in a 2019 cheating case,0,none,en,template,test,39304515

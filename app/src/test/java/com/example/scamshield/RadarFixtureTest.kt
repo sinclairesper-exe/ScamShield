@@ -251,6 +251,28 @@ class RadarFixtureTest {
         assertTrue(trading.why.any { "Investment or trading" in it })
     }
 
+    @Test fun victimVerbsAndFamilyStemsReachTheModel() {
+        for (t in listOf(
+            "हलवाई से नब्बे हड़प लिए",
+            "usne kiraya theg liya",
+            "she ganwaye the fee",
+            "the courier vanishes with the cash",
+            "the desk said the SIM will be blocked tonight",
+            "staff asked her to read the OTP",
+            "रेलवे भर्ती का शुल्क भेजो",
+            "WhatsApp hack ho gaya, doston se paise maang raha",
+        )) assertTrue(t, NewsTagger.isScamStory(t))
+    }
+
+    @Test fun studiesCourtsPricesRefundsAndLayoffsAreNotLiveThreats() {
+        assertFalse(TrendRepo.countsAsThreat("अध्ययन के मुताबिक साइबर ठगी 50 करोड़", 0.8))
+        assertFalse(TrendRepo.countsAsThreat("उपभोक्ता अदालत ने मुआवजा देने को कहा", 0.8))
+        assertFalse(TrendRepo.countsAsThreat("कोर्ट ने डिजिटल अरेस्ट मामले में सजा सुनाई", 0.8))
+        assertFalse(TrendRepo.countsAsThreat("सोने का भाव आज बढ़ा", 0.8))
+        assertFalse(TrendRepo.countsAsThreat("1930 पर शिकायत की और पैसे वापस मिल गए", 0.8))
+        assertFalse(TrendRepo.countsAsThreat("the mill laid off 200 people", 0.8))
+    }
+
     @Test fun uncertainScoreKeepsAVictimAndDropsARaid() {
         assertTrue(TrendRepo.countsAsThreat("Woman duped of Rs 400 by a caller", 0.42))
         assertTrue(TrendRepo.countsAsThreat("डिजिटल अरेस्ट की कॉल पर 300 रुपये भेजने पड़े", 0.36))

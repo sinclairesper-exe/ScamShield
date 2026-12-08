@@ -29,7 +29,7 @@ _VICTIM = re.compile(
     r"\b(?:duped|duping|loses|lost|cheated|conned|swindl\w*|extort\w*)\b|"
     r"ठगी|ठगे|ठगा|गंवा|चूना|झांसा|शिकार|"
     r"\b(?:thagi|thage|ganva\w*|jhansa|shikaar|shikar)\b|"
-    r"मांग|भेज|रख लि|रखे|रखा|रक्ख|\brakh\b|"
+    r"मांग|भेज|रख लि|रखे|रखा|रक्ख|\brakh\b|\bmaang\b|\btheg\b|\bthag\b|ganwa|\bmorphed\b|\bblackmail\b|"
     r"बैलेंस\s*\d|\bbalance\b.{0,20}\d|"
     r"\b(?:kept|took|paid|pay|sent|send)\b.{0,40}(?:rs\.?|₹|\d)|"
     r"(?:rs\.?|₹)\s*\d.{0,40}\b(?:paid|pay|sent|send|kept|took)\b",
@@ -45,7 +45,20 @@ _AMOUNT = re.compile(
 )
 
 
+_BACKGROUND = re.compile(
+    r"अध्ययन|सर्वेक्षण|\bsurvey\b|आंकड़|"
+    r"उपभोक्ता\s*(?:अदालत|फोरम|कमीशन)|consumer\s*(?:court|forum|commission)|मुआवजा|"
+    r"सजा सुना|\bsentenced\b|\bconvicted\b|"
+    r"सोने का भाव|gold price|gold rate|\bbullion\b|"
+    r"1930.{0,50}(?:वापस|वापसी|refund|returned|मिल गए)|"
+    r"\blayoffs?\b|laid off|छंटनी|नौकरी से निकाल",
+    re.I,
+)
+
+
 def counts_as_threat(text: str, p: float) -> bool:
+    if _BACKGROUND.search(text):
+        return False
     if p >= 0.50:
         return True
     if p < 0.30:

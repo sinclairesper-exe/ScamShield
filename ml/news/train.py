@@ -229,6 +229,66 @@ def _score_set(rows: list[dict], keep) -> dict:
     return stats
 
 
+def _pipeline_report(train_rows: list[dict], shipped, old_pred) -> dict:
+    """Full radar gate: pre-filter, then the threat rule. Compared with main."""
+    from decide import counts_as_threat
+    from pipeline_unseen import load as load_unseen
+    from split import jaccard, tokens
+    from story_filter import is_scam_story, is_scam_story_old
+
+    unseen = load_unseen()
+    known = {r["text"] for r in train_rows}
+    bags = [tokens(r["text"]) for r in train_rows]
+    leaks = []
+    for row in unseen:
+        if row["text"] in known or any(jaccard(tokens(row["text"]), other) >= 0.6 for other in bags):
+            leaks.append(row["text"])
+    if leaks:
+        print("Pipeline check collides with training:")
+        for text in leaks[:8]:
+            print("  ", text[:140])
+        return {"ok": False, "leaks": len(leaks)}
+
+    def keep_new(row):
+        text = row["text"]
+        if not is_scam_story(text):
+            return False
+        return counts_as_threat(text, shipped(text))
+
+    import decide as decide_mod
+
+    def keep_main_real(row):
+        text = row["text"]
+        if not is_scam_story_old(text):
+            return False
+        p = old_pred(text)
+        if p >= 0.50:
+            return True
+        if p < 0.30:
+            return False
+        body = decide_mod._SCAM_ARREST_NAME.sub(" ", text)
+        if decide_mod._ENFORCEMENT.search(body) or decide_mod._RECOVERY.search(body):
+            return False
+        if decide_mod._VICTIM.search(body):
+            return True
+        return bool(decide_mod._SCAM_VERB.search(body) and decide_mod._AMOUNT.search(body))
+
+    main_stats = _score_set(unseen, keep_main_real)
+    new_stats = _score_set(unseen, keep_new)
+    print(f"\nPipeline check, {len(unseen)} fresh lines ({sum(r['label'] for r in unseen)} incidents):")
+    for name, stats in (("main pipeline", main_stats), ("this branch", new_stats)):
+        print(f"  {name}: precision {stats['precision']:.3f}  recall {stats['recall']:.3f}  "
+              f"real recall {stats['real_recall']:.3f} ({stats['real_n']})  "
+              f"hindi real {stats['hindi_real_recall']:.3f} ({stats['hindi_real_n']})")
+    for row in unseen:
+        if row["label"] == 1 and keep_main_real(row) and not keep_new(row):
+            print(f"  lost vs main {shipped(row['text']):.3f} {row['text'][:110]}")
+        if row["label"] == 0 and keep_new(row):
+            print(f"  kept background {shipped(row['text']):.3f} {row['text'][:110]}")
+    ok = new_stats["real_recall"] + 1e-9 >= main_stats["real_recall"] and new_stats["precision"] >= 0.85
+    return {"ok": ok, "n": len(unseen), "main": _pack(main_stats), "new": _pack(new_stats)}
+
+
 def _unseen_report(train_rows: list[dict], shipped, old_pred) -> dict:
     from decide import counts_as_threat
     from split import jaccard, tokens
@@ -474,6 +534,11 @@ def main() -> None:
         "probes_ok": probe_ok,
     }
     unseen = _unseen_report(rows, shipped, old_pred)
+    pipeline = _pipeline_report(rows, shipped, old_pred)
+    report["pipeline_unseen"] = {k: v for k, v in pipeline.items() if k != "ok"}
+    if not pipeline.get("ok"):
+        probe_ok = False
+        print("PIPELINE TARGET MISSED")
     report["unseen"] = {k: v for k, v in unseen.items() if k != "ok"}
     if not unseen.get("ok"):
         probe_ok = False

@@ -331,6 +331,8 @@ object NewsTagger {
     private val advisory = r("advisory|warns|warning|alert issued|cautions|beware|चेतावनी|सावधान|अलर्ट")
     private val newMethod = r("new (trick|modus operandi|method|type|scam)|novel|first[- ]of[- ]its[- ]kind|नया तरीका|नए तरीके|naya tarika")
     private val scamWord = r("scam|fraud|dupe[ds]?\\b|duping|cheat|con(ned)?\\b|swindl|thug|phishing|extort|sextortion|honey ?trap|impersonat|posing as|digital(ly)? arrest|fake(?! news)|cyber ?(crime|criminal|slavery)|\\blos(e|es|t|ing)\\b.{0,30}(rs\\.?|₹|lakh|crore|money)|ठगी|धोखाधड़ी|ठग|झांसा|साइबर अपराध|डिजिटल अरेस्ट|गंवा|thagi")
+    /** Victim verbs and family stems the old list missed. Precision is the model's job, and the threat gate's. */
+    private val scamStem = r("हड़प|लूट|फँस|फंस|चूना|शिकार|डूब|उड़ा|\\btheg\\b|\\bthag\\b|ganwaye|ganvaye|hadap|vanish(?:es|ed)?|fleeced|siphon|morphed|blackmail|ओटीपी|\\botp\\b|केवाईसी|\\bkyc\\b|सिम\\s*बंद|\\bsim\\b.{0,30}\\b(?:block|band)|एनीडेस्क|\\banydesk\\b|सेक्सटॉर्शन|क्यूआर|लोन\\s*ऐप|loan\\s*app|सट्ट|\\bsatta\\b|\\bbharti\\b|मैट्रिमोनि|deepfake|डीपफेक|part[- ]?time|पार्ट\\s*टाइम|भर्ती|हैक|\\bhack(?:ed|ing)?\\b|वर्चुअल अरेस्ट|virtual arrest")
     private val foreignMoney = r("[$£€]|\\busd\\b|\\bdollars?\\b")
     private val indian = r("\\b(india|indian|rs\\.?|inr|lakh|crore)\\b|₹")
 
@@ -354,8 +356,14 @@ object NewsTagger {
     fun victims(text: String): Int = if (rescued.containsMatchIn(text)) 1 else victimsRe.findAll(text)
         .mapNotNull { it.groupValues[1].replace(",", "").toIntOrNull() }.filter { it in 1..100000 }.maxOrNull() ?: 1
 
-    /** A story about a scam, in India. Everyday words (investment, arrested, OTP…) alone do not make a scam story. */
-    fun isScamStory(text: String) = scamWord.containsMatchIn(text) && !(foreignMoney.containsMatchIn(text) && !indian.containsMatchIn(text))
+    /**
+     * A story the radar should even look at. Victim verbs and the main scam-family stems pass.
+     * A foreign-money story with no India cue still does not. Arrest, investment or OTP by
+     * themselves are not in this list; a real loss verb or a family stem is.
+     */
+    fun isScamStory(text: String) =
+        (scamWord.containsMatchIn(text) || scamStem.containsMatchIn(text)) &&
+            !(foreignMoney.containsMatchIn(text) && !indian.containsMatchIn(text))
 
     fun tag(title: String, desc: String, source: String, link: String, now: Long, fallbackCity: String, fallbackState: String): Incident {
         val text = "$title. $desc"
@@ -788,9 +796,11 @@ object TrendRepo {
     private val scamArrestName = Regex("digital(?:ly)? arrest|virtual arrest|डिजिटल अरेस्ट|वर्चुअल अरेस्ट", RegexOption.IGNORE_CASE)
     private val enforcementCue = Regex("\\barrest(?:ed|s)?\\b|\\bwere held\\b|\\bheld in\\b|\\bheld for\\b|\\bbust(?:ed|s)?\\b|\\bseiz\\w*\\b|\\battaches\\b|\\battached\\b|\\bcustody\\b|charge sheet|\\brescued?\\b|गिरफ्तार|जब्त|कुर्क|हिरासत|रिहा|बचाए|अरेस्ट", RegexOption.IGNORE_CASE)
     private val recoveryCue = Regex("\\brefund(?:ed|s)?\\b|\\brecovered\\b|\\breturned\\b|money back|paise wapas|wapas kiya|\\bgave\\b.{0,40}\\bback\\b|\\bhanded\\b.{0,30}\\bback\\b|वापस|लौटा|lautaya|lautaaya", RegexOption.IGNORE_CASE)
-    private val victimCue = Regex("\\b(?:duped|duping|loses|lost|cheated|conned|swindl\\w*|extort\\w*)\\b|ठगी|ठगे|ठगा|गंवा|चूना|झांसा|शिकार|\\b(?:thagi|thage|ganva\\w*|jhansa|shikaar|shikar)\\b|मांग|भेज|रख लि|रखे|रखा|रक्ख|\\brakh\\b|बैलेंस\\s*\\d|\\bbalance\\b.{0,20}\\d|\\b(?:kept|took|paid|pay|sent|send)\\b.{0,40}(?:rs\\.?|₹|\\d)|(?:rs\\.?|₹)\\s*\\d.{0,40}\\b(?:paid|pay|sent|send|kept|took)\\b", RegexOption.IGNORE_CASE)
+    private val victimCue = Regex("\\b(?:duped|duping|loses|lost|cheated|conned|swindl\\w*|extort\\w*)\\b|ठगी|ठगे|ठगा|गंवा|चूना|झांसा|शिकार|\\b(?:thagi|thage|ganva\\w*|jhansa|shikaar|shikar)\\b|मांग|भेज|रख लि|रखे|रखा|रक्ख|\\brakh\\b|\\bmaang\\b|\\btheg\\b|\\bthag\\b|ganwa|\\bmorphed\\b|\\bblackmail\\b|बैलेंस\\s*\\d|\\bbalance\\b.{0,20}\\d|\\b(?:kept|took|paid|pay|sent|send)\\b.{0,40}(?:rs\\.?|₹|\\d)|(?:rs\\.?|₹)\\s*\\d.{0,40}\\b(?:paid|pay|sent|send|kept|took)\\b", RegexOption.IGNORE_CASE)
     private val scamVerbCue = Regex("\\b(?:scam|fraud|cheat\\w*|fake)\\b|ठगी|थगी|फर्जी|नकली|\\bnakli\\b|\\bthagi\\b", RegexOption.IGNORE_CASE)
     private val amountCue = Regex("(?:rs\\.?|₹)\\s*\\d|\\d[\\d,]*\\s*(?:रुपये|रुपए|rupaye|rupay)\\b", RegexOption.IGNORE_CASE)
+    /** Studies, court orders, price quotes, refunds and layoffs are not a live trick. */
+    private val backgroundCue = Regex("अध्ययन|सर्वेक्षण|\\bsurvey\\b|आंकड़|उपभोक्ता\\s*(?:अदालत|फोरम|कमीशन)|consumer\\s*(?:court|forum|commission)|मुआवजा|सजा सुना|\\bsentenced\\b|\\bconvicted\\b|सोने का भाव|gold price|gold rate|\\bbullion\\b|1930.{0,50}(?:वापस|वापसी|refund|returned|मिल गए)|\\blayoffs?\\b|laid off|छंटनी|नौकरी से निकाल", RegexOption.IGNORE_CASE)
 
     /**
      * 0.50 or more is a yes. From 0.30 up to 0.50, keep a story only when it shows a victim
@@ -799,6 +809,7 @@ object TrendRepo {
      */
     /** A victim lost money, and the line is not a raid, a rescue or a refund. */
     internal fun describesVictim(text: String): Boolean {
+        if (backgroundCue.containsMatchIn(text)) return false
         val body = scamArrestName.replace(text, " ")
         if (enforcementCue.containsMatchIn(body) || recoveryCue.containsMatchIn(body)) return false
         if (victimCue.containsMatchIn(body)) return true
@@ -806,6 +817,7 @@ object TrendRepo {
     }
 
     internal fun countsAsThreat(text: String, p: Double): Boolean {
+        if (backgroundCue.containsMatchIn(text)) return false
         if (p >= 0.50) return true
         if (p < 0.30) return false
         return describesVictim(text)

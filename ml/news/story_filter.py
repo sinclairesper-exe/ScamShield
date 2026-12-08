@@ -1,0 +1,39 @@
+"""The on-phone isScamStory check, old list and the widened list.
+
+Mirrors NewsTagger in ScamTrends.kt, including the foreign-money exception.
+"""
+from __future__ import annotations
+
+import re
+
+_OLD = re.compile(
+    r"scam|fraud|dupe[ds]?\b|duping|cheat|con(ned)?\b|swindl|thug|phishing|extort|"
+    r"sextortion|honey ?trap|impersonat|posing as|digital(ly)? arrest|fake(?! news)|"
+    r"cyber ?(crime|criminal|slavery)|\blos(e|es|t|ing)\b.{0,30}(rs\.?|₹|lakh|crore|money)|"
+    r"ठगी|धोखाधड़ी|ठग|झांसा|साइबर अपराध|डिजिटल अरेस्ट|गंवा|thagi",
+    re.I,
+)
+_STEM = re.compile(
+    r"हड़प|लूट|फँस|फंस|चूना|शिकार|डूब|उड़ा|"
+    r"\btheg\b|\bthag\b|ganwaye|ganvaye|hadap|"
+    r"vanish(?:es|ed)?|fleeced|siphon|morphed|blackmail|"
+    r"ओटीपी|\botp\b|केवाईसी|\bkyc\b|सिम\s*बंद|\bsim\b.{0,30}\b(?:block|band)|"
+    r"एनीडेस्क|\banydesk\b|सेक्सटॉर्शन|क्यूआर|लोन\s*ऐप|loan\s*app|सट्टा|"
+    r"सट्ट|\bsatta\b|\bbharti\b|मैट्रिमोनि|deepfake|डीपफेक|part[- ]?time|पार्ट\s*टाइम|भर्ती|"
+    r"हैक|\bhack(?:ed|ing)?\b|वर्चुअल अरेस्ट|virtual arrest",
+    re.I,
+)
+_FOREIGN = re.compile(r"[$£€]|\busd\b|\bdollars?\b", re.I)
+_INDIAN = re.compile(r"\b(india|indian|rs\.?|inr|lakh|crore)\b|₹", re.I)
+
+
+def _india_ok(text: str) -> bool:
+    return not (_FOREIGN.search(text) and not _INDIAN.search(text))
+
+
+def is_scam_story_old(text: str) -> bool:
+    return bool(_OLD.search(text)) and _india_ok(text)
+
+
+def is_scam_story(text: str) -> bool:
+    return bool(_OLD.search(text) or _STEM.search(text)) and _india_ok(text)

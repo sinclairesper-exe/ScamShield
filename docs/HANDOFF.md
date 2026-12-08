@@ -1,5 +1,24 @@
 # Handoff — where things stand (8 Dec 2026)
 
+## Needs review — radar pre-filter
+
+**Scam-word gate was dropping real incidents** — coded by Cursor agent. Branch `cursor/radar-scamword-gate-76f6`.
+
+- **What changed.** The radar used to ignore a story, before the model saw it, unless the headline already said scam, fraud, or ठगी. Hindi and Hinglish loss verbs now pass too (हड़प, theg, ganwaye, vanishes, and the main family stems such as OTP, SIM block, भर्ती, hack). A study, a consumer-court compensation order, a sentencing report, a gold-price line, a 1930 refund, or a layoff is not kept even if the model is sure. The 50% cut stays. From 30% to 50%, a clear victim is still kept, and a raid or a refund is not.
+- **Why.** About a third of real victim stories never reached the model. Missing those is how people lose money.
+- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ml/news/` (wider stems, extra lines, a 55-line pipeline check), `trend_model.json`, `RadarFixtureTest.kt`.
+- **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (75 unit tests, 0 failures). No APK was released. The saved Pune feeds still pass, including the drug-bust and economy headlines that must stay out.
+- **Numbers, full pipeline, 55 fresh lines the trainer never saw** (34 incidents). Main is `6ae33de`. A line counts only if the pre-filter lets it through and the threat rule keeps it.
+
+  | | Precision | Real-incident recall | Hindi real-incident recall |
+  | --- | --- | --- | --- |
+  | Main | 100% | 3% (34) | 0% (12) |
+  | This branch | 100% | 100% (34) | 100% (12) |
+
+  Main's pre-filter dropped almost all of these, because they never say "scam". This branch lets them through and still drops the study, the court order, the gold quote, the 1930 refund, and the layoff.
+- **Vision.** A railway-job text, a fake SIM warning, or a hacked chat asking for money should reach the warning, in Hindi and in Hinglish, before anyone pays.
+- **Still open.** ScamShield Dev's check on private headlines.
+
 ## Needs review — radar news model (P4)
 
 **Radar news model is weak** — coded by Cursor agent. Branch `cursor/radar-news-model-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/4
