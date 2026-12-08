@@ -48,6 +48,56 @@ class TrendTipsTest {
         assertFalse("known type, not new", isNewScam(listOf(inc("kyc_otp", 5, false, now)), TrendCatalog.KYC_OTP, now))
     }
 
+    /**
+     * Regression: from 0.4 the new-scam card vanished. Unknown stories share one card, and the 0.5
+     * check used the oldest report, so one ordinary older story hid a fresh novel scam. A known
+     * type still must not show as new, and an old unknown story on its own must not either.
+     */
+    @Test fun novelScamShowsAsNewKnownTypeDoesNot() {
+        val now = 1_800_000_000_000L
+        val novel = NewsTagger.tag(
+            "Fake pension card app traps elderly couple in ₹10 lakh scam",
+            "", "The Times of India", "https://example.test/pension", now - 5 * 3_600_000L, "Pune", "Maharashtra")
+        val ordinaryOld = NewsTagger.tag(
+            "Pune lab technician loses ₹75,000 trying to buy used car online",
+            "", "The Times of India", "https://example.test/car", now - 100 * 3_600_000L, "Pune", "Maharashtra")
+        val known = NewsTagger.tag(
+            "Fake KYC calls hit Pune",
+            "", "The Times of India", "https://example.test/kyc", now - 5 * 3_600_000L, "Pune", "Maharashtra")
+        assertEquals("other", novel.kind)
+        assertEquals("other", ordinaryOld.kind)
+        assertEquals("kyc_otp", known.kind)
+        assertFalse("wording did not call it a new method, so the score must not treat it as one", novel.newMethod)
+        assertFalse(ordinaryOld.newMethod)
+        assertFalse(known.newMethod)
+        assertTrue("fresh novel scam shows as new even beside an older ordinary story",
+            isNewScam(listOf(novel, ordinaryOld), TrendCatalog.OTHER, now))
+        assertFalse("old ordinary news alone is not a new scam",
+            isNewScam(listOf(ordinaryOld), TrendCatalog.OTHER, now))
+        assertFalse("a known type is not a new scam",
+            isNewScam(listOf(known), TrendCatalog.KYC_OTP, now))
+
+        val wall = System.currentTimeMillis()
+        val fresh = NewsTagger.tag("Fake pension card app traps elderly couple in ₹10 lakh scam",
+            "", "The Times of India", "https://example.test/p2", wall - 5 * 3_600_000L, "Pune", "Maharashtra")
+        val stale = NewsTagger.tag("Pune lab technician loses ₹75,000 trying to buy used car online",
+            "", "The Times of India", "https://example.test/c2", wall - 100 * 3_600_000L, "Pune", "Maharashtra")
+        val kyc = NewsTagger.tag("Fake KYC calls hit Pune",
+            "", "The Times of India", "https://example.test/k2", wall - 5 * 3_600_000L, "Pune", "Maharashtra")
+        val novelTrend = Trend(TrendCatalog.OTHER, Scope.CITY, "Pune", listOf(fresh, stale), emptyList())
+        val oldTrend = Trend(TrendCatalog.OTHER, Scope.CITY, "Pune", listOf(stale), emptyList())
+        val knownTrend = Trend(TrendCatalog.KYC_OTP, Scope.CITY, "Pune", listOf(kyc), emptyList())
+        assertTrue(novelTrend.isNew)
+        assertFalse(oldTrend.isNew)
+        assertFalse(knownTrend.isNew)
+        assertEquals("A new online trick", ScamRadar.cardFor(TrendCatalog.OTHER, TrendCatalog.EN, novelTrend).name)
+        assertEquals("नया ऑनलाइन ठगी का तरीका", ScamRadar.cardFor(TrendCatalog.OTHER, TrendCatalog.HI, novelTrend).name)
+        assertEquals("Naya online thagi ka tarika", ScamRadar.cardFor(TrendCatalog.OTHER, TrendCatalog.HINGLISH, novelTrend).name)
+        assertEquals("messages about a new trick", ScamRadar.cardFor(TrendCatalog.OTHER, TrendCatalog.EN, novelTrend).getting)
+        assertEquals("Online fraud in the news", ScamRadar.cardFor(TrendCatalog.OTHER, TrendCatalog.EN, oldTrend).name)
+        assertEquals("Fake KYC / OTP calls", ScamRadar.cardFor(TrendCatalog.KYC_OTP, TrendCatalog.EN, knownTrend).name)
+    }
+
     // ---------------------------------------------------------------- tips for the 6 reviewed scams
     @Test fun reviewedScamsHaveTipsInAllLanguages() {
         TrendCatalog.kinds.forEach { k ->

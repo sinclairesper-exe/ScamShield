@@ -2,6 +2,17 @@
 
 The app on `main` is **v0.5-demo**, plus the MCP server in `mcp/`. That code landed at `07a9a1f`. A later docs-only commit recorded the team split.
 
+## Needs review
+
+**New-scam cards on the scam radar** — coded by Cursor agent. Branch `cursor/new-scam-radar-cards-238d`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/1
+
+- **What changed.** A scam that matches none of the six known types shows as a new-scam card again when at least one report is from the last 2 days. The card title is “A new online trick” (and the Hindi and Hinglish lines from version 0.2), with the blue NEW tag. A known type, such as fake KYC, is not marked new. An unknown story older than 2 days, on its own, stays the plain “Online fraud in the news” card.
+- **Why.** In 0.2 every unknown story was marked a new method. In 0.4 that flag became “only if the article says it is new”, which is right for the score. In 0.5 a 2-day window was added, but it looked at the oldest unknown story. One older ordinary report hid a fresh new scam, so the card stopped showing. The fix counts each report on its own. It does not turn the score flag back on, so ordinary news does not get extra points or a TV “new trick” signal.
+- **Files.** `ScamTrends.kt`, `ScamRadarActivity.kt`, `TrendTipsTest.kt`, `RadarFixtureTest.kt`.
+- **Tests.** After merging `origin/main` (`8d7d254`), `./gradlew testDebugUnitTest`, `lintDebug` and `assembleDebug` passed. No APK was released.
+- **Vision.** People in India should see a new kind of scam (for example a fake pension-card app) before they pay, in English, Hindi and Hinglish. Known scams keep the cards they already have.
+- **Still open.** ScamShield Dev’s emulator check of the radar. The news model (P4) is still weak; that was left alone.
+
 ## Done (on main)
 
 - **OTP false-alarm fix.** A normal chat that only mentions an OTP stays LOW. A real request such as “OTP bata do” stays HIGH, in English, Hindi and Hinglish. On the hand-written 216-message test set (`app/src/test/resources/scoring_testset.csv`): normal messages shown as a warning went from 22% to under 1%; scams caught at HIGH went from 73% to 99%. That set was written by the team and tuned against, so these are a check, not real-world accuracy.
@@ -16,9 +27,8 @@ The `sd13-bugfix` risk-meter and coverage work is **stopped and will not continu
 ## Free tasks, in priority order
 
 1. **P1 — Risk meter fix.** The meter display must match the computed score: consistent fill, colour and label, no stale or ratcheting values, and correct Hindi labels.
-2. **P2 — New-scam regression** in `ScamTrends.kt`. In 0.2, a story whose kind was `OTHER` was marked new. In 0.4 that became regex-only (`newMethod`). In 0.5 a 48-hour window was added for unknown kinds (`isNewScam`).
-3. **P3 — Risk-meter coverage** for about 30 scam types. Investment scams first, plus student/exam scams (paper leaks, fake admission seats, marks changes, fake scholarships), in English, Hindi and Hinglish, with benign look-alikes. Guards on `scoring_testset.csv`: false-alarm rate at MEDIUM or above **≤ 0.7%**, and recall at HIGH **≥ 98.8%**.
-4. **P4 — Weak radar news model.** It rates almost any cyber story around 60%, so keyword rules do most of the filtering. The news model file is `trend_model.json`.
+2. **P3 — Risk-meter coverage** for about 30 scam types. Investment scams first, plus student/exam scams (paper leaks, fake admission seats, marks changes, fake scholarships), in English, Hindi and Hinglish, with benign look-alikes. Guards on `scoring_testset.csv`: false-alarm rate at MEDIUM or above **≤ 0.7%**, and recall at HIGH **≥ 98.8%**.
+3. **P4 — Weak radar news model.** It rates almost any cyber story around 60%, so keyword rules do most of the filtering. The news model file is `trend_model.json`.
 
 ## Blocked — waiting on Esper
 

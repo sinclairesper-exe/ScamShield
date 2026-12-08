@@ -132,8 +132,21 @@ enum class TrendLevel(val rank: Int, val label: String, val color: Int, val text
 
 const val NEW_SCAM_WINDOW_MS = 48 * 3_600_000L
 
-fun isNewScam(incidents: List<Incident>, kind: ScamKind, now: Long) =
-    incidents.any { it.newMethod } || (kind.id == TrendCatalog.OTHER.id && incidents.isNotEmpty() && now - incidents.minOf { it.firstSeen } < NEW_SCAM_WINDOW_MS)
+/**
+ * A scam the news calls new, or an unknown kind with at least one report from the last 2 days.
+ *
+ * Every unknown story shares one card. Version 0.2 marked the whole card new by setting
+ * [Incident.newMethod] for every [TrendCatalog.OTHER] story, which also added score points and a
+ * TV signal, so ordinary fraud stayed "new" for as long as the radar kept it. Version 0.4 stopped
+ * that. Version 0.5 added this 2-day window but judged the card by its oldest report, so one older
+ * ordinary story hid a fresh new scam and the card stopped appearing. A report counts on its own:
+ * an old unknown story by itself is not new, and a known kind is not new unless the news says so.
+ */
+fun isNewScam(incidents: List<Incident>, kind: ScamKind, now: Long): Boolean {
+    if (incidents.any { it.newMethod }) return true
+    if (kind.id != TrendCatalog.OTHER.id) return false
+    return incidents.any { now - it.firstSeen < NEW_SCAM_WINDOW_MS }
+}
 
 /** One scam kind in one area (e.g. "fake KYC calls in Pune") = all its incidents + user signals. */
 class Trend(val kind: ScamKind, val scope: Scope, val area: String,
@@ -150,7 +163,7 @@ class Trend(val kind: ScamKind, val scope: Scope, val area: String,
     val lastActivity get() = maxOf(incidents.maxOfOrNull { it.lastUpdate } ?: 0, signals.maxOfOrNull { it.lastAt } ?: 0)
     val text get() = incidents.sortedByDescending { it.victims }.take(5).flatMap { it.headlines.take(2) }.joinToString(". ")
     val sample get() = incidents.all { it.sample }
-    /** A scam the news itself calls new, or one that fits none of the six known types and appeared in the last 2 days. */
+    /** A scam the news itself calls new, or an unknown kind with a report in the last 2 days. */
     val isNew get() = isNewScam(incidents, kind, System.currentTimeMillis())
     lateinit var score: TrendScore
 }
@@ -361,7 +374,7 @@ object NewsTagger {
             targetsVulnerable = vulnerable.containsMatchIn(text),
             impersonates = kind == TrendCatalog.DIGITAL_ARREST || Regex("posing as|fake (cbi|police|rbi)|खुद को .{0,25}(अधिकारी|पुलिस|सीबीआई)", RegexOption.IGNORE_CASE).containsMatchIn(text),
             famousVictim = famous.containsMatchIn(text),
-            newMethod = newMethod.containsMatchIn(text),   // only when the story says so; an unknown kind of scam is not automatically "new"
+            newMethod = newMethod.containsMatchIn(text),   // score and the TV signal only when the story says so. An unknown kind is a new-scam card via isNewScam, and only while a report is under 48 hours old.
             officialAdvisory = src.official || advisory.containsMatchIn(text),
             trick = desc.take(220).ifBlank { title },
             sources = mutableListOf(src), headlines = mutableListOf(title),
