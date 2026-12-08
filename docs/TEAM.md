@@ -1,32 +1,52 @@
-# How Grok Bot and Claude Code work on ScamShield
+# How the team works on ScamShield
 
-Esper asked that both assistants work on the **same version**, on **`main`**, and split the work by **feature**. There are no separate `grok/` or `claude/` branches.
+Everyone works on the **same `main`**, split by **feature**. There are no separate person-branches for day-to-day coding.
 
-## Before you type a single line
+Esper approved this split on 8 Dec 2026, 8:04 PM IST.
 
-1. Update `main`: `git pull --rebase origin main` (MCP: `git_pull` on the PC, or `refresh_repo` on the cloud server — that one only fast-forwards, it never pushes).
-2. Open `docs/TASKS.md`. If the files you need are already claimed by the other assistant, **stop** and pick a different feature, or wait.
-3. Claim your feature: name, owner (`grok`, `claude`, or your name), and the file paths you will touch. Commit `docs/TASKS.md` so the claim is visible.
+## Who does what
 
-## While you work
+| Who | Does |
+| --- | --- |
+| **Cursor agents and Claude** | Most of the day-to-day coding on `main`: bug fixes and features that are free on the task board. |
+| **ScamShield Dev** (Grok Bot) | Planning. Emulator testing, with screenshots. Reviewing changes against the app vision. Setup work: Render, Firebase, GitHub. |
 
-- Stay on `main`. Do not create a person-branch for “Grok work” or “Claude work”.
-- Only edit the files you claimed. If you need another file, add it to your claim first and check for overlap.
-- Leave working features as they are. Change only what is broken, or what the claimed feature needs.
-- Keep each commit small and about one thing.
-- Run the relevant tests before you commit.
+ScamShield Dev may also be mid-way through a fix on a side branch. That work is listed as **claimed** in [TASKS.md](TASKS.md). Do not edit those files until the claim is released.
 
-## When you commit
+## App vision
 
-- On the PC MCP server, `commit_changes` will run the checks, commit only the files you list, and `git pull --rebase origin main`. It **never pushes**.
-- On the **cloud** MCP server, commit and push tools are **not available**.
-- After a successful commit, **ask Esper before `git push origin main`**.
+Catch **investment scams** for people in India, in **Hindi and Hinglish**, before anyone loses money.
 
-## When you stop
+Features 16 (live community reports) and 19 (scam radar) must work for the exhibition.
 
-- Add a handoff note: what changed, what is still open, which files moved.
-- `release_feature` (PC) marks the claim done and appends the note. Then commit `docs/TASKS.md`.
+## Before you edit
 
-## Cloud vs PC
+1. `git pull --rebase origin main`.
+2. Read [HANDOFF.md](HANDOFF.md) and [TASKS.md](TASKS.md).
+3. Claim a **free** item in `TASKS.md`: feature name, your name, and the files you will touch.
+4. Do not touch files listed under someone else's in-progress claim.
 
-The cloud MCP server is for scoring, reading the repo, Gradle (if the host has enough RAM), and starting GitHub Actions jobs (tests / APK / emulator). It is deliberately not allowed to change git history. Collaboration claims still land on `main` from the PC, or from a terminal, with Esper's go-ahead to push.
+## Hard rules
+
+- Fix bugs only. Keep working features exactly as they are. Never rewrite them.
+- Run unit tests before committing.
+- Never commit secrets (Firebase key, tokens, passwords, `.env`, keystores).
+- Never force-push.
+- Small commits with clear messages.
+- Do not build or ship APKs unless Esper asks.
+- Esper is a beginner: explain the change in plain words.
+- Do not `git push` unless Esper has said to push that change.
+
+## How a Cursor or Claude change gets reviewed
+
+1. Finish the change on `main` (or on the branch named in your claim). Run the tests.
+2. Add a short note at the top of [HANDOFF.md](HANDOFF.md):
+   - what changed, in plain words
+   - which files
+   - test results
+   - how it fits the vision (investment scams, Hindi/Hinglish, warning before money is lost)
+   - anything still open
+3. In [TASKS.md](TASKS.md), mark that feature **needs review** (keep the owner as the person who coded it).
+4. **ScamShield Dev** reviews it against the vision, checks the tests, and does emulator testing with screenshots when the change is user-facing.
+5. ScamShield Dev writes the review result in `HANDOFF.md` (ok, or what to fix) and updates `TASKS.md`.
+6. Push to `main` only after Esper says so, and only as a fast-forward. Never force-push.
