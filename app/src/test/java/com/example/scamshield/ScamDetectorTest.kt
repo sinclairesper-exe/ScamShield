@@ -146,6 +146,37 @@ class ScamDetectorTest {
         "Mere chacha ne trading mein paisa ganva diya. Main sirf apna SIP jaari rakhta hoon.",
     )
 
+    @Test fun mistakeWithoutAReturnRequestStaysLow() = assertLow(
+        "Sorry, galti se galat chat mein message bhej diya. Rehne do.",
+        "Maine Rs 200 galti se bhej diye, rehne do.",
+        "गलती से गलत चैट में संदेश भेज दिया, रहने दो।",
+        "Sent the note to the wrong person by mistake. Leave it, no need to return anything.",
+    )
+
+    @Test fun newNumberWarningsStayLow() = assertLow(
+        "Beware: scammers pretend to be a relative calling from a new number and invent an emergency.",
+        "Agar koi naya number se emergency bolkar paise maange to pehle ghar par confirm karo.",
+        "सावधान: कोई नया नंबर से इमरजेंसी बताकर पैसे माँगे तो पहले परिवार से पुष्टि करें।",
+    )
+
+    @Test fun processedConfirmationsStayLow() = assertLow(
+        "Your SIP instalment of Rs 10,000 in Nifty 50 Index Fund has been processed.",
+        "Aapka monthly SIP Rs 2500 successfully debit ho chuka hai. Koi action nahi.",
+        "निफ्टी फंड की किस्त सफलतापूर्वक प्रोसेस हो चुकी है।",
+    )
+
+    @Test fun widerPitchesStayHigh() = assertHigh(
+        "For the pre-IPO allocation, wire Rs 75000 to the escrow account we opened.",
+        "Is token presale mein 10 guna milta hai, USDT bhej de aaj.",
+        "रोज़ 3 प्रतिशत मुनाफा है, अभी रकम जमा कीजिए।",
+        "The amount was credited to you in error. Please refund it today.",
+        "Galat khate mein payment chali gayi, return kar do abhi.",
+        "रकम गलत खाते में पहुँच गई है, कृपया वापस भेजिए।",
+        "Number badal gaya, emergency hai, please help.",
+        "Dusra number se bol raha hoon, accident hua hai.",
+        "नया नम्बर है, मुसीबत में हूँ, बचाओ।",
+    )
+
     @Test fun freshHighRiskVariantsStayHigh() = assertHigh(
         "Weekly stock picks have done 5x in ten days. Add funds to the pool today.",
         "Har hafte ka tip 5 guna de raha hai. Fund add karo aaj hi.",

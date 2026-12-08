@@ -2,7 +2,7 @@
 
 ## Needs review — ordinary talk is no longer a phrase list
 
-A model score that is already MEDIUM or HIGH is no longer cut down to 30 just because a phrase was missed. A score falls to LOW only with clear harmless context: a past report, a fraud warning, or a known business. An ask is recognised from the grammar (pay, send, deposit, join, invest, transfer, भेजिए, जमा करें, bhejo, UPI karo), not from one saved sentence. Mistake-refunds and “new number + emergency” use that wider grammar. New investment, task-job, loan-fee, sextortion and crypto lines stay HIGH. Benign look-alikes stay below MEDIUM.
+A model score that is already MEDIUM or HIGH is no longer cut down to 30 just because a phrase was missed. Saying you already sent something by mistake, or “rehne do”, is not a demand to pay it back. Advice such as “beware”, “savdhan”, “agar koi… confirm karo” stays low. A processed, credited or debited confirmation with no ask stays low, including a Zerodha SIP. A real return request, a new number in an emergency, a pre-IPO wire to escrow, a “10 guna, USDT bhej de” presale, and a daily-percent “जमा कीजिए” pitch reach HIGH.
 
 Branch `cursor/ordinary-talk-cap-8ab0`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/5. Files: `ScamDetector.kt` and `ScamDetectorTest.kt`. Radar files and `scam_model.json` were not changed. No APK was built.
 

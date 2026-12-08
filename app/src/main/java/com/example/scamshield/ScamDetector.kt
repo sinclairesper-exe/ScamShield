@@ -274,9 +274,9 @@ object ScamDetector {
             "(enter|type|daal|डाल).{0,16}(upi |यूपीआई )?(pin|पिन).{0,40}(receive|credit|aayega|milega|aa jay|पाने|मिल)",
             "(pin|पिन).{0,12}(daal|enter|डाल).{0,30}(receive|aa jay|milega|पैसे आ)",
             "(पैसे आने|paise aane).{0,25}(यूपीआई पिन|upi pin)",
-            "(galti|bhool|mistake|mistaken|error|wrong(ly)?|accident|गलत|गलती|भूल|त्रुटि).{0,80}(wapas|vaapas|वापस|वापसी|लौटा|refund|reverse|return|send (it )?back|bhej\\s*d|भेज\\s*द)",
-            "(wapas|वापस|वापसी|लौटा|refund|return|reverse).{0,50}(galti|bhool|mistake|error|wrong|गलत|गलती|भूल)",
-            "(wrong|गलत).{0,20}(account|खाते|खाता).{0,50}(return|refund|wapas|वापस|लौटा|bhej|भेज)",
+            "(galti|bhool|galat|mistake|mistaken|error|wrong(ly)?|गलत|गलती|भूल|त्रुटि).{0,80}(wapas\\s*(kar|bhej)|वापस\\s*(कर|भेज)|वापसी\\s*कर|लौटा\\s*(दीज|दो|कर)|please refund|kindly refund|refund it|return kar|send (it )?back)",
+            "(please refund|kindly refund|wapas kar|return kar|वापस भेज|वापस कर|लौटा दीज).{0,40}(galti|bhool|mistake|error|wrong|गलत|गलती|भूल)",
+            "(wrong|गलत).{0,25}(account|खाते|खाता).{0,50}(return kar|refund|wapas kar|वापस भेज|वापस कर|लौटा|send (it )?back)",
             "scratch ?card.{0,40}(pin|prize|इनाम)",
             "payment screenshot", "पेमेंट स्क्रीनशॉट",
             "[a-z0-9._-]{3,}@(okaxis|okhdfcbank|okicici|oksbi|paytm|ybl|ibl|axl)\\b"
@@ -339,7 +339,9 @@ object ScamDetector {
         Rule("Trading group, IPO fee, fund recovery, or a fake SEBI expert", 45, p(
             "institutional (trading )?account", "इंस्टिट्यूशनल ट्रेडिंग",
             "(ipo allotment|आईपीओ अलॉटमेंट|pre-?ipo|अलॉटमेंट).{0,40}(fee|tax|margin|फीस|टैक्स|मार्जिन|पक्का|pakka)",
-            "(\\d+x|\\d+ ?times|गुना|guna).{0,70}(paisa daal|paise daal|पैसे डाल|daal de|bhi daal|invest kar|lagao|लगाओ|add funds|fund add|जमा)",
+            "(\\d+x|\\d+ ?times|गुना|guna).{0,80}(paisa daal|paise daal|पैसे डाल|daal de|bhi daal|invest kar|lagao|लगाओ|add funds|fund add|जमा|bhej|भेज|usdt)",
+            "(रोज|रोज़|daily|har din|हर दिन).{0,40}(\\d+\\s?%|प्रतिशत).{0,60}(जमा|लगाइए|लगाओ|invest|daal|bhej|भेज)",
+            "(wire|pre-?ipo).{0,50}(escrow|rs\\.? ?\\d+)",
             "demat.{0,30}(login|password|otp|ओटीपी|लॉगिन).{0,30}(share|bhej|bata|de do|शेयर|भेज|दे दो|बता)",
             "(penny stock|elite club|nse elite).{0,50}(10x|insider|friday)",
             "(recover|वापस दिल|wapas dil).{0,60}(fee|फीस|upi|यूपीआई|lost|money)",
@@ -529,7 +531,7 @@ object ScamDetector {
         "\\b(pay|send|deposit|join|invest|transfer)\\b.{0,40}(\\d|rs\\b|rupee|account|upi|fee|fund|money|gift)|" +
             "\\badd funds\\b|\\bfund add\\b|" +
             // Hinglish imperatives
-            "\\b(bhej\\w*|daal\\w*|jama\\w*|laga\\w*)\\b|" +
+            "\\b(bhejo|bhej do|bhej dena|bhej de|bhejiye|daal do|daal de|daalo|jama karo|jama kar|lagao|laga do)\\b|" +
             "upi karo|daal ke dekh|" +
             // Hindi imperatives
             "भेजिए|भेजो|भेजें|भेज दो|भेज देना|जमा करें|जमा करो|जमा कीजिए|निवेश कीजिए|निवेश करें|लगाइए|लगाओ|डालिए|डालो|डालें|भरिए|भरें|" +
@@ -555,8 +557,10 @@ object ScamDetector {
     private fun pastReport(text: String) = PAST_REPORT.containsMatchIn(text)
 
     private val PAST_REPORT = Regex(
-        "\\b(bought|purchased|kharid\\w*|deducted|kaat li|already (sent|paid)|bhej diya|no action)\\b|" +
-            "काट ली|जमा हो गई|आ गई है|आ गया है|मैंने भेज दिया|maine bhej diya",
+        "\\b(bought|purchased|kharida|kharide|kharidi|deducted|kaat li|already (sent|paid)|bhej diya|no action)\\b|" +
+            "काट ली|जमा हो गई|आ गई है|आ गया है|मैंने भेज दिया|maine bhej diya|" +
+            "has been (processed|credited|debited)|successfully (processed|credited|debited)|" +
+            "process ho chuk|credit ho chuk|debit ho chuk|सफलतापूर्वक",
         RegexOption.IGNORE_CASE)
 
     private fun knownBusiness(text: String): Boolean {
@@ -575,7 +579,8 @@ object ScamDetector {
 
     private val READER_WARNING = Regex(
         "मत देना|मत भेज|नहीं माँग|nahi mang|mat dena|mat bhej|don't (pay|believe|fall)|do not (pay|believe)|" +
-            "never pay|काट देना|hang up|ignore the (email|call|message)|अनदेखा|यह ठगी|ye scam|ye thagi|धोखा है",
+            "never pay|काट देना|hang up|ignore the (email|call|message)|अनदेखा|यह ठगी|ye scam|ye thagi|धोखा है|" +
+            "beware|savdh?aan|सावधान|scammers?|अगर कोई|agar koi|if (someone|a stranger|koi )",
         RegexOption.IGNORE_CASE)
 
     /** The loss already happened to somebody else. There is no invitation to invest. */
