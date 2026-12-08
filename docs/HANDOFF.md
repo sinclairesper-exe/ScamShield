@@ -1,5 +1,11 @@
 # Handoff — where things stand (8 Dec 2026)
 
+## Needs review — risk meter and scam coverage (v0.5.1-demo)
+
+The scam-risk meter now shows the score of the message you just checked. The percentage, the fill bar, the colour and the word (HIGH / MEDIUM / LOW, or उच्च / मध्यम / कम in Hindi) all come from that one number. A short line such as “OTP bata do” updates the meter. The last five lines of a chat can still raise the score, and only when this line itself has a strong red flag. A hospital bill, a landlord deposit you already sent, a bank reward-points notice, a scholarship fee the university already cut, and a warning about a gift-card email stay LOW. Fresh IPO, penny-stock, UPI-PIN, sextortion, bitcoin-pool, loan-insurance, wedding-APK and lucky-draw lines reach HIGH.
+
+Branch `cursor/risk-meter-coverage-8ab0`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/2
+
 ## Needs review — Claude on GitHub
 
 **Ask Claude from an issue** — coded by Cursor agent. Branch `cursor/claude-code-action-e49c`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/3
@@ -37,9 +43,7 @@ The `sd13-bugfix` risk-meter and coverage work is **stopped and will not continu
 
 ## Free tasks, in priority order
 
-1. **P1 — Risk meter fix.** The meter display must match the computed score: consistent fill, colour and label, no stale or ratcheting values, and correct Hindi labels.
-2. **P3 — Risk-meter coverage** for about 30 scam types. Investment scams first, plus student/exam scams (paper leaks, fake admission seats, marks changes, fake scholarships), in English, Hindi and Hinglish, with benign look-alikes. Guards on `scoring_testset.csv`: false-alarm rate at MEDIUM or above **≤ 0.7%**, and recall at HIGH **≥ 98.8%**.
-3. **P4 — Weak radar news model.** It rates almost any cyber story around 60%, so keyword rules do most of the filtering. The news model file is `trend_model.json`.
+1. **P4 — Weak radar news model.** It rates almost any cyber story around 60%, so keyword rules do most of the filtering. The news model file is `trend_model.json`. P1 (risk meter) and P3 (coverage) are in review on pull request 2. P2 (new-scam cards) is in review on pull request 1.
 
 ## Blocked — waiting on Esper
 

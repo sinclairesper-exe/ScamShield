@@ -9,6 +9,7 @@ import android.provider.Settings
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.Switch
 import android.widget.Toast
 import android.widget.TextView
@@ -17,10 +18,14 @@ class MainActivity : Activity() {
 
     private lateinit var statusText: TextView
     private lateinit var riskText: TextView
+    private lateinit var riskFill: View
+    private lateinit var riskGap: View
     private lateinit var reasonsText: TextView
     private lateinit var transcriptText: TextView
     private lateinit var msgStatusText: TextView
     private lateinit var msgRiskText: TextView
+    private lateinit var msgRiskFill: View
+    private lateinit var msgRiskGap: View
     private lateinit var msgText: TextView
     private lateinit var verifyText: TextView
     private lateinit var reportNowBtn: Button
@@ -43,10 +48,14 @@ class MainActivity : Activity() {
 
         statusText = findViewById(R.id.statusText)
         riskText = findViewById(R.id.riskText)
+        riskFill = findViewById(R.id.riskFill)
+        riskGap = findViewById(R.id.riskGap)
         reasonsText = findViewById(R.id.reasonsText)
         transcriptText = findViewById(R.id.transcriptText)
         msgStatusText = findViewById(R.id.msgStatusText)
         msgRiskText = findViewById(R.id.msgRiskText)
+        msgRiskFill = findViewById(R.id.msgRiskFill)
+        msgRiskGap = findViewById(R.id.msgRiskGap)
         msgText = findViewById(R.id.msgText)
         verifyText = findViewById(R.id.verifyText)
         reportNowBtn = findViewById(R.id.reportNowBtn)
@@ -78,7 +87,9 @@ class MainActivity : Activity() {
             shownCaller = ""
             shownOfficial = emptyList()
             screenLookedUp.clear()
-            show(text, TrendAlerts.boost(this, ScamDetector.analyze(text), text))
+            val raw = ScamDetector.analyze(text)
+            val boosted = TrendAlerts.boost(this, raw, text)
+            show(text, boosted.copy(level = ScamDetector.levelFor(boosted.score, boosted.usedAi)))
             lookupForScreen(text, "")
         }
     }
@@ -209,10 +220,13 @@ class MainActivity : Activity() {
         msgStatusText.text =
             if (messageAccessGranted()) "✅ Message scanning is ON"
             else "Message scanning is OFF – tap the button and allow ScamShield"
-        if (GuardBus.lastMessage.isEmpty()) return
+        if (GuardBus.lastMessage.isEmpty()) {
+            bindMeter(msgRiskText, msgRiskFill, msgRiskGap, null, RiskMeter.Source.MESSAGE)
+            msgText.text = "No messages scanned yet."
+            return
+        }
         val r = GuardBus.messageResult
-        msgRiskText.text = "Last message risk: ${r.level} (${r.score}%)"
-        msgRiskText.setBackgroundColor(colorFor(r.level))
+        bindMeter(msgRiskText, msgRiskFill, msgRiskGap, r, RiskMeter.Source.MESSAGE)
         val checks = (if (r.level != "LOW") Verifier.check(GuardBus.lastMessage) else emptyList()) +
             GuardBus.messageOfficial
         msgText.text = GuardBus.lastMessage + "\n\n" + explain(r) +
@@ -232,27 +246,34 @@ class MainActivity : Activity() {
         else -> "Why – red flags heard:\n" + r.reasons.joinToString("\n") { "• $it" }
     }
 
-    private fun colorFor(level: String) = when (level) {
-        "HIGH" -> 0xFFD32F2F.toInt()
-        "MEDIUM" -> 0xFFF9A825.toInt()
-        else -> 0xFF388E3C.toInt()
-    }
-
     private var lastShown = ScamResult(0, "LOW", emptyList())
+    /** The text [lastShown] belongs to. A late official-register reply must not paint an older message. */
+    private var lastShownText = ""
+
+    private fun bindMeter(text: TextView, fill: View, gap: View, result: ScamResult?, source: RiskMeter.Source) {
+        val view = RiskMeter.present(result, TrendRepo.lang(this), source)
+        text.text = view.line
+        text.setBackgroundColor(view.color)
+        text.setTextColor(view.textColor)
+        val shown = view.fill.coerceIn(0, 100)
+        val f = fill.layoutParams as LinearLayout.LayoutParams
+        val g = gap.layoutParams as LinearLayout.LayoutParams
+        f.weight = shown.toFloat()
+        g.weight = (100 - shown).toFloat()
+        fill.layoutParams = f
+        gap.layoutParams = g
+        fill.setBackgroundColor(view.color)
+    }
 
     private fun show(transcript: String, r: ScamResult) {
         lastShown = r
-        riskText.text = when {
-            transcript.isBlank() -> "Scam risk: –\nNothing checked yet"
-            r.usedAi && r.level == "HIGH" -> "Scam risk: HIGH\n🚨 ${r.score}% – likely a scam"
-            r.usedAi && r.level == "MEDIUM" -> "Scam risk: MEDIUM\n⚠️ ${r.score}% – be careful"
-            r.usedAi -> "Scam risk: LOW\n✅ ${r.score}% – looks normal"
-            else -> "Scam risk: ${r.level}  (${r.score}/100, rules only)"
-        }
-        riskText.setBackgroundColor(colorFor(r.level))
-        reasonsText.text = explain(r)
-        // SEBI / RERA checks and the report button appear only for MEDIUM / HIGH risk
-        val risky = r.level != "LOW"
+        lastShownText = transcript
+        val checked = transcript.isNotBlank()
+        bindMeter(riskText, riskFill, riskGap, if (checked) r else null, RiskMeter.Source.TYPED)
+        reasonsText.text = if (checked) explain(r) else "No warning signs yet."
+        // SEBI / RERA checks and the report button appear only for MEDIUM / HIGH risk.
+        // Use the same cut-off as the meter, so a stale level word cannot open the report button.
+        val risky = checked && ScamDetector.levelFor(r.score, r.usedAi) != "LOW"
         val callerLine = if (shownCaller.isBlank()) emptyList() else
             listOf("📞 Caller: ${NumberCheck.classify(shownCaller).number} – ${NumberCheck.classify(shownCaller).label}")
         val checks = callerLine + (if (risky) Verifier.check(transcript) else emptyList()) +
@@ -364,8 +385,10 @@ class MainActivity : Activity() {
             ex.otherRera.filter { screenLookedUp.add(it) }, ex.companies.filter { screenLookedUp.add(it.uppercase()) })
         if (fresh.isEmpty) return
         background({ OfficialLookup.lookup(fresh, caller) }) { lines ->
-            shownOfficial = (shownOfficial + lines).distinct()
-            show(transcriptText.text.toString(), lastShown)
+            // The user may have checked a different message while this lookup was running.
+            if (lastShownText != text) return@background
+            shownOfficial = lines.distinct()
+            show(text, lastShown)
         }
     }
 

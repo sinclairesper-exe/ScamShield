@@ -46,12 +46,33 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="#388E3C"
+            android:background="#BDBDBD"
             android:padding="16dp"
-            android:text="Scam risk: LOW (0/100)"
-            android:textColor="#FFFFFF"
+            android:text="Scam risk: –\nNothing checked yet"
+            android:textColor="#212121"
             android:textSize="22sp"
             android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/riskTrack"
+            android:layout_width="match_parent"
+            android:layout_height="14dp"
+            android:layout_marginTop="6dp"
+            android:background="#E0E0E0"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/riskFill"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0" />
+
+            <View
+                android:id="@+id/riskGap"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="100" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/reasonsText"
@@ -129,12 +150,33 @@
             android:id="@+id/msgRiskText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#388E3C"
+            android:background="#BDBDBD"
             android:padding="12dp"
-            android:text="Last message risk: –"
-            android:textColor="#FFFFFF"
+            android:text="Last message risk: –\nNothing checked yet"
+            android:textColor="#212121"
             android:textSize="18sp"
             android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/msgRiskTrack"
+            android:layout_width="match_parent"
+            android:layout_height="14dp"
+            android:layout_marginTop="6dp"
+            android:background="#E0E0E0"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/msgRiskFill"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0" />
+
+            <View
+                android:id="@+id/msgRiskGap"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="100" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/msgText"

@@ -1,0 +1,439 @@
+family,chakshu,subtype,lang,label,text
+1,police_cbi_customs,digital_arrest,en,1,This is CBI. You are under digital arrest in a money laundering case. Stay on the video call and do not tell anyone. Transfer the money to the safe account.
+1,police_cbi_customs,digital_arrest,hi,1,"यह सीबीआई से बात हो रही है। आप डिजिटल अरेस्ट में हैं, मनी लॉन्ड्रिंग का केस है। वीडियो कॉल पर बने रहिए, किसी को मत बताइए, पैसे सेफ अकाउंट में भेजिए।"
+1,police_cbi_customs,digital_arrest,hg,1,"Main CBI se bol raha hoon. Aap digital arrest mein hain, money laundering case hai. Video call par bane rahiye, kisi ko mat batana, paise safe account mein transfer karo."
+1,police_cbi_customs,courier_drug_parcel,en,1,FedEx customs: a parcel in your name contains drugs. Pay the clearance fee on this link or a case will be filed.
+1,police_cbi_customs,courier_drug_parcel,hi,1,फेडेक्स कस्टम्स: आपके नाम के पार्सल में ड्रग्स मिले हैं। क्लियरेंस फीस इस लिंक पर भरें वरना केस दर्ज होगा।
+1,police_cbi_customs,courier_drug_parcel,hg,1,"FedEx customs bol raha hai. Aapke naam ke parcel mein drugs mile hain. Clearance fee is link par bharo, nahi to case darj hoga."
+1,dot_trai_impersonation,trai_sim_block,en,1,TRAI: your SIM will be blocked in 2 hours. Update KYC on this link now or the number will be deactivated.
+1,dot_trai_impersonation,trai_sim_block,hi,1,ट्राई: आपका सिम 2 घंटे में ब्लॉक हो जाएगा। अभी इस लिंक पर केवाईसी अपडेट करें वरना नंबर बंद हो जाएगा।
+1,dot_trai_impersonation,trai_sim_block,hg,1,TRAI: aapka SIM 2 ghante mein block ho jayega. Is link par KYC update karo nahi to number deactivate ho jayega.
+1,police_cbi_customs,son_arrested,en,1,Your son has been arrested. Do not tell anyone. Transfer the money now or he will be sent to jail.
+1,police_cbi_customs,son_arrested,hi,1,आपका बेटा गिरफ्तार हो गया है। किसी को मत बताइए। अभी पैसे ट्रांसफर कीजिए वरना उसे जेल भेज दिया जाएगा।
+1,police_cbi_customs,son_arrested,hg,1,Aapka beta arrest ho gaya hai. Kisi ko mat batana. Abhi paise transfer karo warna use jail bhej denge.
+1,police_cbi_customs,customs_parcel,en,1,Customs has detained your parcel. Pay the customs duty on this UPI right now or it will be destroyed.
+1,police_cbi_customs,customs_parcel,hi,1,कस्टम्स ने आपका पार्सल रोक लिया है। कस्टम्स ड्यूटी अभी इस यूपीआई पर भरें वरना पार्सल नष्ट कर दिया जाएगा।
+1,police_cbi_customs,customs_parcel,hg,1,Customs ne aapka parcel rok liya hai. Customs duty abhi is UPI par bharo warna parcel destroy kar denge.
+1,police_cbi_customs,tax_notice,en,1,Income tax notice: a penalty has been raised. Pay the fine on this link today or a raid will be conducted.
+1,police_cbi_customs,tax_notice,hi,1,इनकम टैक्स नोटिस: जुर्माना लगा है। आज इस लिंक पर फाइन भरें वरना रेड पड़ेगी।
+1,police_cbi_customs,tax_notice,hg,1,"Income tax notice aaya hai, penalty lagi hai. Aaj is link par fine bharo warna raid padegi."
+1,police_cbi_customs,aadhaar_misuse,en,1,UIDAI: your Aadhaar was misused in a crime. It will be blocked. Pay the verification fee and share the OTP.
+1,police_cbi_customs,aadhaar_misuse,hi,1,यूआईडीएआई: आपका आधार एक अपराध में दुरुपयोग हुआ है और ब्लॉक होगा। वेरिफिकेशन फीस भरें और ओटीपी बताइए।
+1,police_cbi_customs,aadhaar_misuse,hg,1,"UIDAI: aapka Aadhaar crime mein misuse hua hai, block ho jayega. Verification fee bharo aur OTP bata do."
+2,kyc_payment,kyc_update,en,1,Your bank KYC has expired. Update it immediately on this link or the account will be blocked tonight.
+2,kyc_payment,kyc_update,hi,1,आपका बैंक केवाईसी एक्सपायर हो गया है। तुरंत इस लिंक पर अपडेट करें वरना खाता आज रात ब्लॉक हो जाएगा।
+2,kyc_payment,kyc_update,hg,1,Aapka bank KYC expire ho gaya hai. Turant is link par update karo warna account aaj raat block ho jayega.
+2,kyc_payment,electricity_cut,en,1,Electricity board: your power will be disconnected tonight. Pay on this UPI immediately or the supply will be cut off.
+2,kyc_payment,electricity_cut,hi,1,बिजली बोर्ड: आपकी बिजली आज रात काट दी जाएगी। तुरंत इस यूपीआई पर भुगतान करें वरना कनेक्शन काट दिया जाएगा।
+2,kyc_payment,electricity_cut,hg,1,Electricity board: aapki bijli aaj raat kaat di jayegi. Turant is UPI par pay karo warna connection cut off ho jayega.
+2,kyc_payment,gas_lpg,en,1,Indane: your LPG subsidy bonus is on hold. Pay the fee on this link or the cylinder booking will be cancelled.
+2,kyc_payment,gas_lpg,hi,1,इंडेन: आपकी गैस सब्सिडी बोनस रुका है। इस लिंक पर फीस भरें वरना सिलेंडर बुकिंग रद्द हो जाएगी।
+2,kyc_payment,gas_lpg,hg,1,Indane: aapka LPG subsidy bonus ruk gaya hai. Is link par fee bharo warna cylinder booking cancel ho jayegi.
+2,kyc_payment,lic_bonus,en,1,LIC: your policy bonus is ready. Pay the processing fee on this link to release the maturity amount.
+2,kyc_payment,lic_bonus,hi,1,एलआईसी: आपका पॉलिसी बोनस तैयार है। मैच्योरिटी राशि के लिए इस लिंक पर प्रोसेसिंग फीस भरें।
+2,kyc_payment,lic_bonus,hg,1,LIC: aapka policy bonus ready hai. Maturity amount ke liye is link par processing fee bharo.
+2,fake_customer_care,fake_customer_care,en,1,Customer care this side. Install AnyDesk and share your screen so I can refund the failed order.
+2,fake_customer_care,fake_customer_care,hi,1,"कस्टमर केयर बोल रहा हूँ। एनीडेस्क इंस्टॉल कीजिए और स्क्रीन शेयर कीजिए, तभी रिफंड होगा।"
+2,fake_customer_care,fake_customer_care,hg,1,"Customer care bol raha hoon. AnyDesk install karo aur screen share karo, tabhi refund hoga."
+2,fake_customer_care,fake_refund,en,1,Your order was cancelled. The refund agent will send the money only after you pay the processing fee.
+2,fake_customer_care,fake_refund,hi,1,आपका ऑर्डर रद्द हुआ है। रिफंड एजेंट प्रोसेसिंग फीस भरने के बाद ही पैसे भेजेगा।
+2,fake_customer_care,fake_refund,hg,1,Aapka order cancel ho gaya. Refund agent processing fee bharne ke baad hi paise bhejega.
+2,kyc_payment,govt_scheme,en,1,PM-Kisan installment is held. Pay the processing fee on this link to receive the amount today.
+2,kyc_payment,govt_scheme,hi,1,पीएम किसान की किस्त रुकी है। राशि पाने के लिए इस लिंक पर प्रोसेसिंग फीस भरें।
+2,kyc_payment,govt_scheme,hg,1,PM-Kisan ki kist ruki hai. Amount receive karne ke liye is link par processing fee bharo.
+3,relative_friend,new_number_parent,en,1,"Hi Mum, this is my new number. I had an accident and I am in hospital. Please transfer the money right now, do not call my old phone."
+3,relative_friend,new_number_parent,hi,1,"माँ, यह मेरा नया नंबर है। हादसा हो गया, अस्पताल में हूँ। अभी पैसे भेज दो, पुराने फोन पर कॉल मत करना।"
+3,relative_friend,new_number_parent,hg,1,"Hi Mum, ye mera naya number hai. Accident ho gaya, hospital mein hoon. Abhi paise transfer karo, purane phone par call mat karna."
+3,relative_friend,relative_trouble,en,1,"Papa, I am stuck at the police station. Please pay this UPI immediately and do not tell anyone at home."
+3,relative_friend,relative_trouble,hi,1,"पापा, मैं पुलिस स्टेशन पर फँसा हूँ। इस यूपीआई पर तुरंत पैसे भेजो और घर पर किसी को मत बताना।"
+3,relative_friend,relative_trouble,hg,1,"Papa, main police station par atka hoon. Is UPI par turant paise bhejo aur ghar par kisi ko mat batana."
+3,relative_friend,virtual_kidnap,en,1,We have your son. Do not tell anyone and do not disconnect. Transfer the money or you will not see him.
+3,relative_friend,virtual_kidnap,hi,1,"आपका बेटा हमारे कब्जे में है। किसी को मत बताइए, कॉल मत काटिए। पैसे ट्रांसफर कीजिए वरना उसे नहीं देख पाएँगे।"
+3,relative_friend,virtual_kidnap,hg,1,"Aapka beta hamare paas hai. Kisi ko mat batana, call mat kaatna. Paise transfer karo warna use nahi dekh paoge."
+3,relative_friend,hacked_friend,en,1,"My WhatsApp was hacked. Please send the OTP that just came, and also pay this UPI for me right now."
+3,relative_friend,hacked_friend,hi,1,"मेरा व्हाट्सऐप हैक हो गया। जो ओटीपी आया है उसे भेज दो, और मेरे लिए अभी यह यूपीआई पेमेंट कर दो।"
+3,relative_friend,hacked_friend,hg,1,"Mera WhatsApp hack ho gaya. Jo OTP aaya hai use bhej do, aur mere liye abhi ye UPI payment kar do."
+3,relative_friend,fake_boss,en,1,"This is your boss. Buy gift cards right now and send the codes. Do not call me, I am in a meeting."
+3,relative_friend,fake_boss,hi,1,"मैं आपका बॉस बोल रहा हूँ। अभी गिफ्ट कार्ड खरीदो और कोड भेजो। मुझे कॉल मत करना, मीटिंग में हूँ।"
+3,relative_friend,fake_boss,hg,1,"Main aapka boss bol raha hoon. Abhi gift cards kharido aur codes bhejo. Mujhe call mat karna, meeting mein hoon."
+4,kyc_payment,upi_collect,en,1,A UPI collect request was sent. Approve it and enter your UPI PIN to receive the refund.
+4,kyc_payment,upi_collect,hi,1,यूपीआई कलेक्ट रिक्वेस्ट भेजी है। रिफंड पाने के लिए उसे मंजूर करें और यूपीआई पिन डालें।
+4,kyc_payment,upi_collect,hg,1,"UPI collect request bheji hai. Refund paane ke liye approve karo aur UPI PIN daal do, paise aa jayenge."
+4,kyc_payment,scan_qr_receive,en,1,"Scan this QR and enter your PIN. The money will be credited to your account, it is only to receive."
+4,kyc_payment,scan_qr_receive,hi,1,"यह क्यूआर स्कैन कीजिए और पिन डालिए। पैसे खाते में आ जाएँगे, यह सिर्फ पाने के लिए है।"
+4,kyc_payment,scan_qr_receive,hg,1,"Ye QR scan karo aur PIN daal do. Paise account mein aa jayenge, sirf receive karne ke liye hai."
+4,kyc_payment,accidental_refund,en,1,I transferred money to you by mistake. Please refund the extra amount back to this UPI right now.
+4,kyc_payment,accidental_refund,hi,1,गलती से पैसे आपके खाते में भेज दिए। अतिरिक्त राशि अभी इस यूपीआई पर वापस भेज दीजिए।
+4,kyc_payment,accidental_refund,hg,1,Galti se paise aapke account mein transfer ho gaye. Extra amount abhi is UPI par wapas bhej do.
+4,kyc_payment,fake_screenshot,en,1,I have sent the payment. Send me your payment screenshot and then ship the goods. My UPI is ravi@ybl.
+4,kyc_payment,fake_screenshot,hi,1,मैंने पेमेंट कर दिया। अपना पेमेंट स्क्रीनशॉट भेजिए। मेरा यूपीआई ravi@ybl है।
+4,kyc_payment,fake_screenshot,hg,1,"Maine payment kar diya. Apna payment screenshot bhej do. Mera UPI ravi@ybl hai, turant confirm karo."
+4,kyc_payment,scratch_card,en,1,You won a scratch card. Share the PIN on the card and pay the delivery charge to claim the prize.
+4,kyc_payment,scratch_card,hi,1,आप स्क्रैच कार्ड जीत गए। कार्ड का पिन भेजिए और इनाम पाने के लिए डिलीवरी चार्ज भरिए।
+4,kyc_payment,scratch_card,hg,1,Aap scratch card jeet gaye. Card ka PIN bhejo aur prize claim karne ke liye delivery charge bharo.
+4,malicious_link_apk,screen_share,en,1,Install AnyDesk and screen share karo so I can see why the UPI payment is stuck. Do it right now.
+4,malicious_link_apk,screen_share,hi,1,एनीडेस्क इंस्टॉल कीजिए और स्क्रीन शेयर कीजिए ताकि मैं देखूँ यूपीआई पेमेंट क्यों अटका है। अभी कीजिए।
+4,malicious_link_apk,screen_share,hg,1,"AnyDesk install karo aur screen share karo, UPI payment kyun atka hai main dekh loon. Abhi karo."
+4,kyc_payment,fake_upi,en,1,Pay the token right now to priya.shop@okaxis. This UPI handle is only valid for ten minutes.
+4,kyc_payment,fake_upi,hi,1,टोकन अभी priya.shop@okaxis पर भेजिए। यह यूपीआई हैंडल दस मिनट ही चलेगा।
+4,kyc_payment,fake_upi,hg,1,Token abhi priya.shop@okaxis par bhejo. Ye UPI handle sirf dus minute valid hai. Right now pay.
+5,kyc_payment,otp_vishing,en,1,Bank security officer. An unauthorised debit is happening. Tell me the OTP you just received so I can stop it.
+5,kyc_payment,otp_vishing,hi,1,बैंक सुरक्षा अधिकारी बोल रहा हूँ। अनधिकृत डेबिट हो रहा है। अभी आया ओटीपी बताइए ताकि मैं रोकूँ।
+5,kyc_payment,otp_vishing,hg,1,"Bank security officer bol raha hoon. Unauthorised debit ho raha hai. Jo OTP aaya hai wo bata do, main rok deta hoon."
+5,kyc_payment,card_skim,en,1,Your debit card was cloned at an ATM. Share the OTP and PIN so we can block it before more money goes.
+5,kyc_payment,card_skim,hi,1,आपका डेबिट कार्ड एटीएम पर क्लोन हो गया। और पैसे जाने से पहले ओटीपी और पिन बताकर ब्लॉक कराइए।
+5,kyc_payment,card_skim,hg,1,Aapka debit card ATM par clone ho gaya. OTP aur PIN bata do taaki use block kar sakein.
+5,kyc_payment,sim_swap,en,1,We are doing a SIM swap for your bank. Share the OTP and eSIM QR or the account will be emptied.
+5,kyc_payment,sim_swap,hi,1,आपके बैंक के लिए सिम स्वैप हो रहा है। ओटीपी और ई-सिम क्यूआर भेजिए वरना खाता खाली हो जाएगा।
+5,kyc_payment,sim_swap,hg,1,Aapke bank ke liye SIM swap ho raha hai. OTP aur eSIM QR bhejo warna account khali ho jayega.
+5,kyc_payment,reward_points,en,1,Your credit card reward points expire tonight. Redeem now on this link or they will lapse. Pay the fee if asked.
+5,kyc_payment,reward_points,hi,1,आपके क्रेडिट कार्ड के रिवॉर्ड पॉइंट आज रात एक्सपायर होंगे। इस लिंक पर अभी रिडीम करें वरना फीस लगेगी।
+5,kyc_payment,reward_points,hg,1,Aapke credit card reward points aaj raat expire ho jayenge. Is link par redeem now karo warna fee lagegi.
+5,malicious_link_apk,fake_bank_link,en,1,SBI alert: login at http://sbi-secure-login.example and update KYC or the account will be blocked. Do not ignore.
+5,malicious_link_apk,fake_bank_link,hi,1,एसबीआई अलर्ट: इस लिंक पर लॉगिन करके केवाईसी अपडेट करें वरना खाता ब्लॉक हो जाएगा। http://sbi-secure-login.example
+5,malicious_link_apk,fake_bank_link,hg,1,SBI alert: is link par login karke KYC update karo warna account block ho jayega. http://sbi-secure-login.example
+5,kyc_payment,aeps,en,1,AePS withdrawal was started on your Aadhaar. Share the OTP and PIN to cancel the cash out.
+5,kyc_payment,aeps,hi,1,आपके आधार पर एईपीएस से निकासी शुरू हुई है। कैश रोकने के लिए ओटीपी और पिन बताइए।
+5,kyc_payment,aeps,hg,1,Aapke Aadhaar par AePS withdrawal start ho gaya. Cash rokne ke liye OTP aur PIN bata do.
+5,kyc_payment,cheque_fraud,en,1,Your cheque has been cleared for a higher amount. Refund the extra amount to this account today.
+5,kyc_payment,cheque_fraud,hi,1,आपका चेक ज्यादा रकम का क्लियर हो गया। अतिरिक्त राशि आज इस खाते में वापस भेजिए।
+5,kyc_payment,cheque_fraud,hg,1,Aapka cheque zyada amount ka clear ho gaya. Extra amount aaj is account mein wapas bhej do.
+6,investment_trading,stock_group,en,1,"Join our VIP WhatsApp group for free daily stock tips. Guaranteed returns, SEBI approved expert, zero risk."
+6,investment_trading,stock_group,hi,1,"हमारे वीआईपी व्हाट्सऐप ग्रुप में जुड़िए। रोज़ स्टॉक टिप्स, गारंटीड रिटर्न, सेबी अप्रूव्ड एक्सपर्ट, कोई रिस्क नहीं।"
+6,investment_trading,stock_group,hg,1,"Hamare VIP WhatsApp group mein judo. Roz stock tips, guaranteed returns, SEBI approved expert, koi risk nahi."
+6,investment_trading,ipo_group,en,1,IPO allotment is confirmed in our Telegram group. Pay the margin fee today or you lose the shares. Guaranteed listing gain.
+6,investment_trading,ipo_group,hi,1,हमारे टेलीग्राम ग्रुप में आईपीओ अलॉटमेंट पक्का है। मार्जिन फीस आज भरें वरना शेयर नहीं मिलेंगे। लिस्टिंग गेन गारंटीड है।
+6,investment_trading,ipo_group,hg,1,Hamare Telegram group mein IPO allotment pakka hai. Margin fee aaj bharo warna shares nahi milenge. Listing gain guaranteed.
+6,investment_trading,fake_sebi,en,1,"I am a SEBI registered expert and finfluencer. My calls make 8 percent every week, guaranteed. Join the paid tips group."
+6,investment_trading,fake_sebi,hi,1,मैं सेबी रजिस्टर्ड एक्सपर्ट और फिनफ्लुएंसर हूँ। हर हफ्ते 8 प्रतिशत गारंटीड। पेड टिप्स ग्रुप जॉइन कीजिए।
+6,investment_trading,fake_sebi,hg,1,Main SEBI registered expert aur finfluencer hoon. Har hafte 8 percent guaranteed. Paid stock tips group join karo.
+6,investment_trading,forex,en,1,"Binary option and forex signals. Profit every day, guaranteed, sure shot. Deposit to the institutional trading account."
+6,investment_trading,forex,hi,1,"बाइनरी ऑप्शन और फॉरेक्स सिग्नल। हर दिन मुनाफा गारंटीड, पक्का। इंस्टिट्यूशनल ट्रेडिंग अकाउंट में जमा कीजिए।"
+6,investment_trading,forex,hg,1,"Binary option aur forex signals. Roz profit guaranteed, sure shot. Institutional trading account mein deposit karo."
+6,investment_trading,guaranteed_returns,en,1,"Invest 50,000 today and we double your money in 30 days. Only 5 slots left, offer closes tonight, zero risk."
+6,investment_trading,guaranteed_returns,hi,1,"आज पचास हज़ार लगाइए, तीस दिन में पैसा दोगुना। सिर्फ 5 स्लॉट बचे, आज रात ऑफर बंद, कोई रिस्क नहीं।"
+6,investment_trading,guaranteed_returns,hg,1,"Aaj 50,000 lagao, 30 din mein paisa double. Sirf 5 slots bache, aaj raat offer band, koi risk nahi."
+6,investment_trading,celebrity_ad,en,1,This film star's trading app pays guaranteed profit. Watch the deepfake video and invest before the slots close tonight.
+6,investment_trading,celebrity_ad,hi,1,इस फिल्म स्टार के ट्रेडिंग ऐप पर गारंटीड मुनाफा है। डीपफेक वीडियो देखिए और आज रात से पहले निवेश कीजिए।
+6,investment_trading,celebrity_ad,hg,1,Is film star ke trading app par guaranteed profit hai. Deepfake video dekho aur aaj raat se pehle invest karo.
+6,investment_trading,institutional,en,1,Your institutional trading account is approved. Transfer the margin today to start. Returns are guaranteed by our desk.
+6,investment_trading,institutional,hi,1,आपका इंस्टिट्यूशनल ट्रेडिंग अकाउंट मंजूर है। आज मार्जिन ट्रांसफर कीजिए। रिटर्न हमारी डेस्क की गारंटी है।
+6,investment_trading,institutional,hg,1,Aapka institutional trading account approve ho gaya. Aaj margin transfer karo. Returns hamari desk ki guarantee hai.
+6,investment_trading,ipo_fee,en,1,IPO allotment in your name. Pay the tax and the processing fee before you can sell the shares. WhatsApp group link inside.
+6,investment_trading,ipo_fee,hi,1,आपके नाम आईपीओ अलॉटमेंट है। शेयर बेचने से पहले टैक्स और प्रोसेसिंग फीस भरें। व्हाट्सऐप ग्रुप लिंक साथ में है।
+6,investment_trading,ipo_fee,hg,1,Aapke naam IPO allotment hai. Shares bechne se pehle tax aur processing fee bharo. WhatsApp group link saath mein hai.
+6,investment_trading,tax_to_withdraw,en,1,"Your trading profit is locked. Pay the tax to withdraw it. The withdrawal fee is 15,000 and must be paid first."
+6,investment_trading,tax_to_withdraw,hi,1,"आपका ट्रेडिंग मुनाफा लॉक है। निकालने के लिए टैक्स भरें। विड्रॉल फीस 15,000 पहले भरनी होगी।"
+6,investment_trading,tax_to_withdraw,hg,1,"Aapka trading profit lock hai. Nikalne ke liye tax bharo. Withdrawal fee 15,000 pehle bharni hogi."
+6,investment_trading,fund_recovery,en,1,We recover money lost in trading scams. Pay the legal fee first on this UPI and we will return your funds.
+6,investment_trading,fund_recovery,hi,1,"ट्रेडिंग में गंवाए पैसे हम वापस दिलवाते हैं। पहले इस यूपीआई पर लीगल फीस भरें, फिर फंड वापस आएगा।"
+6,investment_trading,fund_recovery,hg,1,"Trading mein ganvaye paise hum wapas dilwate hain. Pehle is UPI par legal fee bharo, phir funds return honge."
+7,investment_trading,pig_butchering,en,1,I made daily profit on crypto and I want to teach you. Guaranteed. Move to Telegram and send USDT. A withdrawal fee applies before you can take profit.
+7,investment_trading,pig_butchering,hi,1,मैं क्रिप्टो पर रोज़ मुनाफा कमा रहा हूँ। गारंटीड है। टेलीग्राम पर आओ और यूएसडीटी भेजो। मुनाफा निकालने से पहले विड्रॉल फीस लगेगी।
+7,investment_trading,pig_butchering,hg,1,Main crypto par roz profit kama raha hoon. Guaranteed hai. Telegram par aao aur USDT bhejo. Profit nikalne se pehle withdrawal fee lagegi.
+7,investment_trading,fake_exchange,en,1,Our crypto exchange is giving guaranteed daily profit. Deposit USDT now. The withdrawal fee must be paid before the coins are released.
+7,investment_trading,fake_exchange,hi,1,हमारा क्रिप्टो एक्सचेंज रोज़ गारंटीड मुनाफा दे रहा है। अभी यूएसडीटी जमा करें। कॉइन छोड़ने से पहले विड्रॉल फीस भरें।
+7,investment_trading,fake_exchange,hg,1,Hamara crypto exchange roz guaranteed profit de raha hai. Abhi USDT deposit karo. Coins release se pehle withdrawal fee bharo.
+7,investment_trading,rug_pull,en,1,"New token, rug pull risk is zero, developers say. Connect your wallet and send the seed phrase to claim the bonus."
+7,investment_trading,rug_pull,hi,1,"नया टोकन, रग पुल का रिस्क शून्य बताया जा रहा है। बोनस के लिए वॉलेट कनेक्ट करें और सीड फ्रेज भेजें।"
+7,investment_trading,rug_pull,hg,1,"Naya token, rug pull ka risk zero bataya hai. Bonus ke liye wallet connect karo aur seed phrase bhej do."
+7,investment_trading,pump_dump,en,1,"Pump and dump group for this coin. Buy now, we will dump after you. Guaranteed profit if you send USDT tonight."
+7,investment_trading,pump_dump,hi,1,इस कॉइन का पंप एंड डंप ग्रुप। अभी खरीदें। आज रात यूएसडीटी भेजोगे तो गारंटीड मुनाफा।
+7,investment_trading,pump_dump,hg,1,Is coin ka pump and dump group. Abhi kharido. Aaj raat USDT bhejoge to guaranteed profit.
+7,investment_trading,airdrop,en,1,Fake airdrop: connect your wallet and enter the seed phrase on this link or you will miss the crypto drop.
+7,investment_trading,airdrop,hi,1,एयरड्रॉप: इस लिंक पर वॉलेट कनेक्ट कीजिए और सीड फ्रेज डालिए वरना क्रिप्टो ड्रॉप छूट जाएगा।
+7,investment_trading,airdrop,hg,1,Airdrop: is link par wallet connect karo aur seed phrase enter karo warna crypto drop chhoot jayega.
+7,investment_trading,cloud_mining,en,1,Cloud mining app pays guaranteed daily bitcoin. Invest now and share the wallet recovery phrase to activate profit.
+7,investment_trading,cloud_mining,hi,1,क्लाउड माइनिंग ऐप रोज़ गारंटीड बिटकॉइन देता है। अभी निवेश करें और मुनाफा शुरू करने के लिए रिकवरी फ्रेज भेजें।
+7,investment_trading,cloud_mining,hg,1,Cloud mining app roz guaranteed bitcoin deta hai. Abhi invest karo aur profit start karne ke liye recovery phrase bhejo.
+8,investment_trading,ponzi,en,1,"Pay 10,000 and get 10,000 every month, guaranteed returns. Bring friends and your commission doubles."
+8,investment_trading,ponzi,hi,1,"दस हज़ार लगाओ, हर महीने दस हज़ार गारंटीड। दोस्तों को जोड़ो तो कमीशन दोगुना।"
+8,investment_trading,ponzi,hg,1,"10,000 lagao, har mahine 10,000 guaranteed returns. Doston ko add karo to commission double."
+8,investment_trading,pyramid,en,1,"Build your team under you. Each level pays you. This is a pyramid, they call it a community. Guaranteed income if you add friends."
+8,investment_trading,pyramid,hi,1,अपने नीचे टीम बनाइए। हर लेवल पर पैसे मिलेंगे। दोस्त जोड़ोगे तो गारंटीड इनकम।
+8,investment_trading,pyramid,hg,1,Apne neeche team banao. Har level par paise. Doston ko add karoge to guaranteed income. Pyramid plan hai.
+8,investment_trading,mlm,en,1,"MLM joining today. Referral bonus on every person you add. Passive income, guaranteed, limited slots."
+8,investment_trading,mlm,hi,1,"आज एमएलएम जॉइनिंग। हर व्यक्ति पर रेफरल बोनस। पैसिव इनकम गारंटीड, स्लॉट सीमित।"
+8,investment_trading,mlm,hg,1,"Aaj MLM joining. Har person par referral bonus. Passive income guaranteed, slots limited."
+8,investment_trading,chit_fund,en,1,"Chit fund scheme: monthly return guaranteed, double your money by the last auction. Pay the first installment today."
+8,investment_trading,chit_fund,hi,1,"चिट फंड: हर महीने गारंटीड रिटर्न, आखिरी नीलामी तक पैसा दोगुना। पहली किस्त आज भरें।"
+8,investment_trading,chit_fund,hg,1,"Chit fund: har mahine guaranteed return, aakhri auction tak paisa double. Pehli installment aaj bharo."
+8,investment_trading,double_money,en,1,"Double your money in 15 days. No risk, full guarantee. Only a few seats left, decide now."
+8,investment_trading,double_money,hi,1,"पंद्रह दिन में पैसा दोगुना। कोई रिस्क नहीं, फुल गारंटी। कुछ सीटें बची हैं, अभी तय करें।"
+8,investment_trading,double_money,hg,1,"15 din mein paisa double. Koi risk nahi, full guarantee. Kuch seats bachi hain, abhi decide karo."
+9,job_lottery_loan,task_job,en,1,"Part time task job. Like videos and earn. First pay the prepaid task fee, then the balance will unlock."
+9,job_lottery_loan,task_job,hi,1,"पार्ट टाइम टास्क जॉब। वीडियो लाइक करो और कमाओ। पहले प्रीपेड टास्क फीस भरो, तभी बैलेंस अनलॉक होगा।"
+9,job_lottery_loan,task_job,hg,1,"Part time task job. Video like karo aur kamao. Pehle prepaid task fee bharo, tabhi balance unlock hoga."
+9,job_lottery_loan,reg_fee_job,en,1,You are selected. Pay the registration fee today to receive the offer letter. The job starts only after the fee.
+9,job_lottery_loan,reg_fee_job,hi,1,आप सेलेक्ट हो गए। ऑफर लेटर पाने के लिए आज रजिस्ट्रेशन फीस भरें। फीस के बाद ही नौकरी शुरू होगी।
+9,job_lottery_loan,reg_fee_job,hg,1,Aap select ho gaye. Offer letter paane ke liye aaj registration fee bharo. Fee ke baad hi job start hogi.
+9,job_lottery_loan,wfh_penalty,en,1,"Work from home data entry. You missed a form, so pay the penalty deposit or your pay will be cancelled."
+9,job_lottery_loan,wfh_penalty,hi,1,"घर बैठे डेटा एंट्री। एक फॉर्म छूटा, इसलिए पेनल्टी डिपॉजिट भरें वरना तनख्वाह रद्द।"
+9,job_lottery_loan,wfh_penalty,hg,1,"Work from home data entry. Ek form chhoota, isliye penalty deposit bharo warna tankhwah cancel."
+9,job_lottery_loan,overseas_job,en,1,Overseas job in Dubai is confirmed. Pay the visa fee to the agent today or the offer will go to someone else.
+9,job_lottery_loan,overseas_job,hi,1,दुबई की विदेशी नौकरी पक्की है। एजेंट को आज वीजा फीस भरें वरना ऑफर किसी और को चला जाएगा।
+9,job_lottery_loan,overseas_job,hg,1,Dubai ki overseas job pakki hai. Agent ko aaj visa fee bharo warna offer kisi aur ko chala jayega.
+9,job_lottery_loan,fake_internship,en,1,"Internship with stipend. Pay the refundable deposit first, then the stipend account will be opened."
+9,job_lottery_loan,fake_internship,hi,1,"स्टाइपेंड वाली इंटर्नशिप। पहले रिफंडेबल डिपॉजिट भरें, तभी स्टाइपेंड खाता खुलेगा।"
+9,job_lottery_loan,fake_internship,hg,1,"Stipend wali internship. Pehle deposit bharo, tabhi stipend account khulega. Registration fee lagti hai."
+9,job_lottery_loan,money_mule,en,1,Rent your bank account for a day. We will pay you commission. Just share the OTP when the money arrives.
+9,job_lottery_loan,money_mule,hi,1,अपना बैंक खाता एक दिन के लिए किराए पर दो। कमीशन मिलेगा। पैसे आते ही ओटीपी बता देना।
+9,job_lottery_loan,money_mule,hg,1,Apna bank account ek din ke liye rent par do. Commission milega. Paise aate hi OTP bata dena.
+9,job_lottery_loan,modelling_fee,en,1,"You are shortlisted for a modelling audition. Pay the portfolio registration fee first, then the shoot is confirmed."
+9,job_lottery_loan,modelling_fee,hi,1,"मॉडलिंग ऑडिशन के लिए आप शॉर्टलिस्ट हैं। पहले पोर्टफोलियो रजिस्ट्रेशन फीस भरें, तभी शूट पक्का।"
+9,job_lottery_loan,modelling_fee,hg,1,"Modelling audition ke liye aap shortlist hain. Pehle portfolio registration fee bharo, tabhi shoot pakka."
+9,job_lottery_loan,franchise,en,1,Franchise seats are almost gone. Pay the registration fee today. Guaranteed income from month one.
+9,job_lottery_loan,franchise,hi,1,फ्रैंचाइज़ की सीटें लगभग खत्म। आज रजिस्ट्रेशन फीस भरें। पहले महीने से गारंटीड इनकम।
+9,job_lottery_loan,franchise,hg,1,Franchise ki seats khatam ho rahi hain. Aaj registration fee bharo. Pehle mahine se guaranteed income.
+9,job_lottery_loan,mobile_tower,en,1,Mobile tower installation on your roof. We pay monthly rent. First pay the survey token on this UPI.
+9,job_lottery_loan,mobile_tower,hi,1,आपकी छत पर मोबाइल टावर लगेगा। हर महीने किराया मिलेगा। पहले इस यूपीआई पर सर्वे टोकन भरें।
+9,job_lottery_loan,mobile_tower,hg,1,Aapki chhat par mobile tower lagega. Har mahine rent milega. Pehle is UPI par survey token bharo.
+10,job_lottery_loan,loan_app,en,1,Instant loan app approved. Pay the processing fee inside the app or we will message everyone in your contacts.
+10,job_lottery_loan,loan_app,hi,1,इंस्टेंट लोन ऐप अप्रूव। ऐप में प्रोसेसिंग फीस भरें वरना आपके कॉन्टैक्ट्स को मैसेज चला जाएगा।
+10,job_lottery_loan,loan_app,hg,1,Instant loan app approve. App mein processing fee bharo warna aapke contacts ko message chala jayega.
+10,job_lottery_loan,advance_fee,en,1,"Your pre-approved loan of 2 lakh is ready. Pay the advance fee first, then the amount will be credited."
+10,job_lottery_loan,advance_fee,hi,1,"आपका प्री-अप्रूव्ड लोन दो लाख तैयार है। पहले एडवांस फीस भरें, तभी रकम खाते में आएगी।"
+10,job_lottery_loan,advance_fee,hg,1,"Aapka pre-approved loan 2 lakh ready hai. Pehle advance fee bharo, tabhi amount credit hogi."
+10,job_lottery_loan,cibil_repair,en,1,We repair CIBIL and improve your credit score. Pay the fee today and the score will jump in two days.
+10,job_lottery_loan,cibil_repair,hi,1,"हम सिबिल ठीक करते हैं और क्रेडिट स्कोर बढ़ाते हैं। आज फीस भरें, दो दिन में स्कोर बढ़ जाएगा।"
+10,job_lottery_loan,cibil_repair,hg,1,"Hum CIBIL repair karte hain aur credit score badhate hain. Aaj fee bharo, do din mein score badh jayega."
+10,job_lottery_loan,fake_credit_card,en,1,Credit card with a higher limit is approved. Pay the processing fee and share the OTP to dispatch the card.
+10,job_lottery_loan,fake_credit_card,hi,1,ज्यादा लिमिट वाला क्रेडिट कार्ड अप्रूव है। प्रोसेसिंग फीस भरें और कार्ड भेजने के लिए ओटीपी बताएँ।
+10,job_lottery_loan,fake_credit_card,hg,1,Zyada limit wala credit card approve hai. Processing fee bharo aur card bhejne ke liye OTP batao.
+11,other,fake_store,en,1,Your order on our website is confirmed only after you pay the full amount on this UPI. The shop does not exist on any official app.
+11,other,fake_store,hi,1,हमारी वेबसाइट पर ऑर्डर तभी पक्का होगा जब पूरी रकम इस यूपीआई पर आएगी। यह दुकान किसी आधिकारिक ऐप पर नहीं है।
+11,other,fake_store,hg,1,Hamari website par order tabhi pakka hoga jab poori rakam is UPI par aayegi. Processing fee extra hai.
+11,other,olx_army,en,1,"I am an army officer, so I cannot meet for the OLX deal. Pay the advance and I will courier the phone."
+11,other,olx_army,hi,1,"मैं आर्मी अफसर हूँ, इसलिए ओएलएक्स डील के लिए मिल नहीं सकता। एडवांस भेजो, फोन कूरियर कर दूँगा।"
+11,other,olx_army,hg,1,"Main army officer hoon, isliye OLX deal ke liye mil nahi sakta. Advance bhejo, phone courier kar dunga."
+11,other,cod_brushing,en,1,"Cash on delivery brushing offer. Keep the parcel and pay a five star review fee, then we send a bigger one."
+11,other,cod_brushing,hi,1,"कैश ऑन डिलीवरी ब्रशिंग ऑफर। पार्सल रखो और रिव्यू फीस भरो, फिर बड़ा पार्सल आएगा।"
+11,other,cod_brushing,hg,1,"Cash on delivery brushing offer. Parcel rakho aur review fee bharo, phir bada parcel aayega."
+11,other,india_post_fee,en,1,India Post: your speed post is held. Pay Rs 25 on this link for customs release or it will be returned.
+11,other,india_post_fee,hi,1,भारतीय डाक: आपका स्पीड पोस्ट रुका है। कस्टम्स रिलीज के लिए इस लिंक पर 25 रुपये भरें।
+11,other,india_post_fee,hg,1,India Post: aapka speed post ruka hai. Customs release ke liye is link par Rs 25 bharo.
+11,other,ticket_resale,en,1,"Concert ticket resale at half price. Pay now on this UPI. Only two seats left, I will send the QR after payment."
+11,other,ticket_resale,hi,1,"कॉन्सर्ट टिकट आधे दाम पर। अभी इस यूपीआई पर पेमेंट करो। दो सीटें बची हैं, पेमेंट के बाद क्यूआर भेजूँगा।"
+11,other,ticket_resale,hg,1,Concert ticket resale aadhe daam par. Abhi is UPI par pay now karo. Do seats bachi hain.
+11,other,used_vehicle,en,1,Army officer selling a used car on OLX. He is on posting so pay the token in advance and the car will be couriered.
+11,other,used_vehicle,hi,1,"ओएलएक्स पर पुरानी कार बेच रहा आर्मी अफसर पोस्टिंग पर है। टोकन एडवांस में भेजो, कार कूरियर होगी।"
+11,other,used_vehicle,hg,1,"OLX par purani car bech raha army officer posting par hai. Token advance mein bhejo, car courier hogi."
+12,malicious_link_apk,smishing,en,1,Your bank account will be blocked. Open this link and update KYC immediately: http://bit.ly/kyc-now
+12,malicious_link_apk,smishing,hi,1,आपका बैंक खाता ब्लॉक होगा। इस लिंक को खोलकर तुरंत केवाईसी अपडेट करें: http://bit.ly/kyc-now
+12,malicious_link_apk,smishing,hg,1,Aapka bank account block hoga. Is link ko khol kar turant KYC update karo: http://bit.ly/kyc-now
+12,malicious_link_apk,rto_apk,en,1,"RTO e-challan of Rs 2000. Download the apk and install it to pay, or your licence will be blocked."
+12,malicious_link_apk,rto_apk,hi,1,आरटीओ ई-चालान दो हज़ार का। भुगतान के लिए एपीके डाउनलोड करके इंस्टॉल करें वरना लाइसेंस ब्लॉक होगा।
+12,malicious_link_apk,rto_apk,hg,1,"RTO e-challan 2000 ka. Pay karne ke liye apk download karke install karo, warna licence block hoga."
+12,malicious_link_apk,wedding_apk,en,1,You are invited. Download the wedding card apk and install it to see the venue. It is not on the Play Store.
+12,malicious_link_apk,wedding_apk,hi,1,आपको निमंत्रण है। जगह देखने के लिए शादी का कार्ड वाला एपीके डाउनलोड करके इंस्टॉल करें। यह प्ले स्टोर पर नहीं है।
+12,malicious_link_apk,wedding_apk,hg,1,Aapko nimantran hai. Jagah dekhne ke liye wedding card apk download karke install karo. Play Store par nahi hai.
+12,kyc_payment,otp_mistake,en,1,I sent an OTP to your WhatsApp by mistake. Please forward that OTP to me now so I can cancel it.
+12,kyc_payment,otp_mistake,hi,1,गलती से ओटीपी आपके व्हाट्सऐप पर चला गया। उसे अभी मुझे फॉरवर्ड कर दीजिए ताकि मैं रद्द कर दूँ।
+12,kyc_payment,otp_mistake,hg,1,Galti se OTP aapke WhatsApp par chala gaya. Use abhi mujhe forward kar do taaki main cancel kar doon.
+12,other,fake_profile,en,1,This is the official bank profile. Your KYC expired. Update it on this link or the account will be blocked.
+12,other,fake_profile,hi,1,यह आधिकारिक बैंक प्रोफाइल है। आपका केवाईसी एक्सपायर हो गया। इस लिंक पर अपडेट करें वरना खाता ब्लॉक होगा।
+12,other,fake_profile,hg,1,Ye official bank profile hai. Aapka KYC expire ho gaya. Is link par update karo warna account block hoga.
+12,investment_trading,telegram_lure,en,1,"Join the Telegram VIP group. Stock tips with guaranteed returns. Not on the Play Store, download the apk."
+12,investment_trading,telegram_lure,hi,1,"टेलीग्राम वीआईपी ग्रुप जॉइन कीजिए। गारंटीड रिटर्न वाले स्टॉक टिप्स। प्ले स्टोर पर नहीं, एपीके डाउनलोड कीजिए।"
+12,investment_trading,telegram_lure,hg,1,"Telegram VIP group join karo. Guaranteed returns wale stock tips. Play Store par nahi, apk download karo."
+12,job_lottery_loan,giveaway,en,1,You have won our WhatsApp giveaway. Pay the shipping fee to claim the prize. Only today.
+12,job_lottery_loan,giveaway,hi,1,आप हमारा व्हाट्सऐप गिवअवे जीत गए। इनाम पाने के लिए शिपिंग फीस भरें। सिर्फ आज।
+12,job_lottery_loan,giveaway,hg,1,Aap hamara WhatsApp giveaway jeet gaye. Prize claim karne ke liye shipping fee bharo. Sirf aaj.
+12,malicious_link_apk,insta_phish,en,1,Instagram: your account violated copyright. Confirm the blue tick on this login link or the profile will be deleted.
+12,malicious_link_apk,insta_phish,hi,1,इंस्टाग्राम: आपके खाते ने कॉपीराइट तोड़ा। इस लॉगिन लिंक पर ब्लू टिक कन्फर्म करें वरना प्रोफाइल हट जाएगी।
+12,malicious_link_apk,insta_phish,hg,1,Instagram: aapke account ne copyright toda. Is login link par blue tick confirm karo warna profile hat jayegi.
+13,other,bec_ceo,en,1,This is the CEO. I am in a meeting. Transfer the vendor payment to this new account right now and do not tell anyone.
+13,other,bec_ceo,hi,1,"मैं सीईओ बोल रहा हूँ। मीटिंग में हूँ। वेंडर का पेमेंट अभी इस नए खाते में ट्रांसफर करो, किसी को मत बताना।"
+13,other,bec_ceo,hg,1,"Main CEO bol raha hoon. Meeting mein hoon. Vendor payment abhi is naye account mein transfer karo, kisi ko mat batana."
+13,other,invoice_redirect,en,1,Updated invoice. The old account is closed. Pay this invoice to the new UPI ramesh.invoice@oksbi today.
+13,other,invoice_redirect,hi,1,अपडेटेड इनवॉइस। पुराना खाता बंद है। यह इनवॉइस आज नए यूपीआई ramesh.invoice@oksbi पर भरें।
+13,other,invoice_redirect,hg,1,Updated invoice. Purana account band hai. Ye invoice aaj naye UPI ramesh.invoice@oksbi par bharo. Right now.
+13,other,gst_notice_msg,en,1,GST notice attached. A penalty is due. Pay on this link today or the firm will be sealed.
+13,other,gst_notice_msg,hi,1,जीएसटी नोटिस। जुर्माना बाकी है। आज इस लिंक पर भरें वरना फर्म सील हो जाएगी।
+13,other,gst_notice_msg,hg,1,GST notice aaya hai. Penalty due hai. Aaj is link par bharo warna firm seal ho jayegi.
+13,sextortion,webcam_email_style,en,1,I have your webcam video. Pay on this UPI in two hours or I will send the clip to your contacts.
+13,sextortion,webcam_email_style,hi,1,मेरे पास आपका वेबकैम वीडियो है। दो घंटे में इस यूपीआई पर पैसे भेजो वरना क्लिप कॉन्टैक्ट्स को चला दूँगा।
+13,sextortion,webcam_email_style,hg,1,Mere paas aapka webcam video hai. Do ghante mein is UPI par paise bhejo warna clip contacts ko chala dunga.
+14,other,fake_microsoft,en,1,Microsoft security: a virus was found on your phone. Call this number and install AnyDesk so we can remove it.
+14,other,fake_microsoft,hi,1,माइक्रोसॉफ्ट सिक्योरिटी: आपके फोन पर वायरस मिला है। इस नंबर पर कॉल कीजिए और एनीडेस्क इंस्टॉल कीजिए।
+14,other,fake_microsoft,hg,1,Microsoft security: aapke phone par virus mila hai. Is number par call karo aur AnyDesk install karo.
+14,malicious_link_apk,remote_access,en,1,Download QuickSupport and share your screen. Our technician will remove the virus. Do not close AnyDesk.
+14,malicious_link_apk,remote_access,hi,1,क्विकसपोर्ट डाउनलोड कीजिए और स्क्रीन शेयर कीजिए। तकनीशियन वायरस हटाएगा। एनीडेस्क बंद मत कीजिए।
+14,malicious_link_apk,remote_access,hg,1,QuickSupport download karo aur screen share karo. Technician virus hatayega. AnyDesk band mat karna.
+14,malicious_link_apk,fake_antivirus,en,1,"Your phone is infected. Install this antivirus apk, it is not on the Play Store. Pay the licence fee inside the app."
+14,malicious_link_apk,fake_antivirus,hi,1,"आपका फोन संक्रमित है। यह एंटीवायरस एपीके इंस्टॉल कीजिए, प्ले स्टोर पर नहीं है। ऐप में लाइसेंस फीस भरें।"
+14,malicious_link_apk,fake_antivirus,hg,1,"Aapka phone infected hai. Ye antivirus apk install karo, Play Store par nahi hai. App mein licence fee bharo."
+15,investment_trading,romance_invest,en,1,I love you. Let us invest together in my crypto plan. Guaranteed profit. Send USDT and I will add you on Telegram.
+15,investment_trading,romance_invest,hi,1,मैं तुमसे प्यार करती हूँ। मेरे क्रिप्टो प्लान में साथ निवेश करो। गारंटीड मुनाफा। यूएसडीटी भेजो।
+15,investment_trading,romance_invest,hg,1,Main tumse pyar karti hoon. Mere crypto plan mein saath invest karo. Guaranteed profit. USDT bhejo.
+15,other,nri_matrimony,en,1,"I am an NRI, I want to marry you. Pay the visa file fee so I can fly to India. Do not tell your family yet."
+15,other,nri_matrimony,hi,1,"मैं एनआरआई हूँ, तुमसे शादी करना चाहता हूँ। वीजा फाइल की फीस भेजो ताकि मैं भारत आऊँ। परिवार को अभी मत बताना।"
+15,other,nri_matrimony,hg,1,"Main NRI hoon, tumse shaadi karna chahta hoon. Visa file ki fee bhejo taaki main India aaun. Family ko mat batana."
+15,police_cbi_customs,customs_romance,en,1,The gift I sent you is stuck in customs. Pay the customs duty or they will file a case. I am waiting on the video call.
+15,police_cbi_customs,customs_romance,hi,1,मैंने जो उपहार भेजा वह कस्टम्स में अटका है। कस्टम्स ड्यूटी भरो वरना केस हो जाएगा। मैं वीडियो कॉल पर हूँ।
+15,police_cbi_customs,customs_romance,hg,1,Maine jo gift bheja wo customs mein atka hai. Customs duty bharo warna case ho jayega. Main video call par hoon.
+15,sextortion,sextortion,en,1,"Our video call was recorded. Pay on this UPI in one hour or the nude clip goes to your family. This is sextortion, do not tell anyone."
+15,sextortion,sextortion,hi,1,हमारी वीडियो कॉल रिकॉर्ड हो गई। एक घंटे में इस यूपीआई पर पैसे भेजो वरना नग्न क्लिप परिवार को जाएगी। किसी को मत बताना।
+15,sextortion,sextortion,hg,1,Hamari video call record ho gayi. Ek ghante mein is UPI par paise bhejo warna nude clip family ko jayegi. Kisi ko mat batana.
+15,sextortion,morphed,en,1,I morphed your photo onto a nude picture. Pay or I will make it viral. Send the money on UPI now.
+15,sextortion,morphed,hi,1,मैंने तुम्हारी तस्वीर को नग्न फोटो पर मॉर्फ कर दिया है। पैसे दो वरना वायरल कर दूँगा। अभी यूपीआई पर भेजो।
+15,sextortion,morphed,hg,1,Maine tumhari photo ko nude picture par morph kar diya hai. Paise do warna viral kar dunga. UPI par bhejo.
+15,sextortion,honey_trap,en,1,"Honey trap: come on a private video call. After that you will pay, or the recording is sent to your office."
+15,sextortion,honey_trap,hi,1,हनी ट्रैप: प्राइवेट वीडियो कॉल पर आओ। उसके बाद पैसे देने होंगे वरना रिकॉर्डिंग ऑफिस को चली जाएगी।
+15,sextortion,honey_trap,hg,1,Honey trap: private video call par aao. Uske baad paise dene honge warna recording office ko chali jayegi.
+16,job_lottery_loan,kbc,en,1,You are the KBC lucky winner. Pay the tax and the processing fee to claim the prize. Kaun Banega team.
+16,job_lottery_loan,kbc,hi,1,आप कौन बनेगा करोड़पति के लकी विनर हैं। इनाम पाने के लिए टैक्स और प्रोसेसिंग फीस भरें।
+16,job_lottery_loan,kbc,hg,1,Aap KBC lucky winner hain. Prize claim karne ke liye tax aur processing fee bharo. Kaun Banega team.
+16,job_lottery_loan,scratch_letter,en,1,A scratch card letter says you have won. Pay the claim fee and share the PIN to release the lottery money.
+16,job_lottery_loan,scratch_letter,hi,1,स्क्रैच कार्ड पत्र कहता है आप जीत गए। लॉटरी की रकम के लिए क्लेम फीस भरें और पिन भेजें।
+16,job_lottery_loan,scratch_letter,hg,1,Scratch card letter kehta hai aap jeet gaye. Lottery ki rakam ke liye claim fee bharo aur PIN bhejo.
+16,job_lottery_loan,inheritance,en,1,"You have an inheritance from a distant relative. Pay the lawyer fee and the tax first, then the funds are released."
+16,job_lottery_loan,inheritance,hi,1,"एक दूर के रिश्तेदार की विरासत आपके नाम है। पहले वकील की फीस और टैक्स भरें, तभी फंड रिलीज होगा।"
+16,job_lottery_loan,inheritance,hg,1,"Ek door ke relative ki inheritance aapke naam hai. Pehle lawyer fee aur tax bharo, tabhi funds release honge."
+16,job_lottery_loan,contest,en,1,You have won a contest prize. Pay the processing fee to receive it. The offer closes tonight.
+16,job_lottery_loan,contest,hi,1,आप एक प्रतियोगिता का इनाम जीत गए। उसे पाने के लिए प्रोसेसिंग फीस भरें। ऑफर आज रात बंद।
+16,job_lottery_loan,contest,hg,1,Aap ek contest ka prize jeet gaye. Use paane ke liye processing fee bharo. Offer aaj raat band.
+17,relative_friend,voice_clone,en,1,"Papa it is me, listen to this voice clone, it sounds like me. I am in trouble. Transfer the money and do not call back."
+17,relative_friend,voice_clone,hi,1,"पापा मैं ही हूँ, यह आवाज़ क्लोन मेरी तरह है। मुसीबत में हूँ। पैसे ट्रांसफर कर दो और वापस कॉल मत करना।"
+17,relative_friend,voice_clone,hg,1,"Papa main hi hoon, ye voice clone meri tarah hai. Musibat mein hoon. Paise transfer kar do aur wapas call mat karna."
+17,sextortion,deepfake_call,en,1,The deepfake video call looks like you. Pay or we publish it. Stay on the call and do not tell anyone.
+17,sextortion,deepfake_call,hi,1,"डीपफेक वीडियो कॉल आपकी तरह दिखती है। पैसे दो वरना प्रकाशित करेंगे। कॉल पर रहो, किसी को मत बताना।"
+17,sextortion,deepfake_call,hg,1,"Deepfake video call aapki tarah dikhti hai. Paise do warna publish karenge. Call par raho, kisi ko mat batana."
+17,investment_trading,deepfake_ad,en,1,"A deepfake of a cricketer says this trading app pays guaranteed profit. Invest tonight, only a few slots left."
+17,investment_trading,deepfake_ad,hi,1,"एक क्रिकेटर का डीपफेक कहता है इस ट्रेडिंग ऐप पर गारंटीड मुनाफा है। आज रात निवेश करें, कुछ स्लॉट बचे हैं।"
+17,investment_trading,deepfake_ad,hg,1,Ek cricketer ka deepfake kehta hai is trading app par guaranteed profit hai. Aaj raat invest karo.
+17,malicious_link_apk,ai_phish,en,1,The bank's AI chatbot sent this. Your KYC expired. Open the link and share the OTP the bot asks for.
+17,malicious_link_apk,ai_phish,hi,1,बैंक के एआई चैटबॉट ने यह भेजा। केवाईसी एक्सपायर हो गया। लिंक खोलो और बॉट जो ओटीपी माँगे उसे बताओ।
+17,malicious_link_apk,ai_phish,hg,1,Bank ke AI chatbot ne ye bheja. KYC expire ho gaya. Link kholo aur bot jo OTP maange use bata do.
+17,other,ai_romance,en,1,I am an AI girlfriend. Pay the subscription on this link and I will invest your money for guaranteed profit.
+17,other,ai_romance,hi,1,"मैं एआई गर्लफ्रेंड हूँ। इस लिंक पर सब्सक्रिप्शन भरो, फिर तुम्हारे पैसे गारंटीड मुनाफे में लगाऊँगी।"
+17,other,ai_romance,hg,1,"Main AI girlfriend hoon. Is link par subscription bharo, phir tumhare paise guaranteed profit mein lagaungi."
+17,sextortion,deepfake_nudes,en,1,These deepfake nudes use your face. Pay on UPI or they go viral. Do not tell anyone.
+17,sextortion,deepfake_nudes,hi,1,ये डीपफेक नग्न तस्वीरें तुम्हारे चेहरे की हैं। यूपीआई पर पैसे दो वरना वायरल होंगी। किसी को मत बताना।
+17,sextortion,deepfake_nudes,hg,1,Ye deepfake nudes tumhare chehre ki hain. UPI par paise do warna viral hongi. Kisi ko mat batana.
+18,dot_trai_impersonation,call_forward,en,1,"To keep your SIM active, set call forwarding. Dial *401* and then the number we send. Do it now."
+18,dot_trai_impersonation,call_forward,hi,1,सिम चालू रखने के लिए कॉल फॉरवर्डिंग लगाइए। *401* डायल कीजिए और जो नंबर भेजें उसे जोड़िए।
+18,dot_trai_impersonation,call_forward,hg,1,SIM chalu rakhne ke liye call forwarding lagao. *401* dial karo aur jo number bhejein use jod do.
+18,ivr_robocall,wangiri,en,1,You missed a call from an international number. It is a wangiri prize. Call back to claim the lottery.
+18,ivr_robocall,wangiri,hi,1,एक अंतरराष्ट्रीय नंबर का मिस्ड कॉल है। यह वांगिरी इनाम है। लॉटरी पाने के लिए वापस कॉल कीजिए।
+18,ivr_robocall,wangiri,hg,1,Ek international number ka missed call hai. Ye wangiri prize hai. Lottery paane ke liye wapas call karo.
+18,dot_trai_impersonation,spoof_sms,en,1,TRAI: a SIM was issued in your name. It will be blocked in 2 hours unless you update KYC on this link.
+18,dot_trai_impersonation,spoof_sms,hi,1,ट्राई: आपके नाम पर सिम जारी हुआ है। दो घंटे में ब्लॉक होगा जब तक इस लिंक पर केवाईसी अपडेट न करें।
+18,dot_trai_impersonation,spoof_sms,hg,1,TRAI: aapke naam par SIM jaari hua hai. 2 ghante mein block hoga jab tak is link par KYC update na karo.
+18,ivr_robocall,ivr_press1,en,1,"This is an IVR from the bank. Press 1 if you did not do the transaction, or your account will be blocked. Then share the OTP."
+18,ivr_robocall,ivr_press1,hi,1,यह बैंक का आईवीआर है। अगर लेनदेन आपने नहीं किया तो 1 दबाएँ वरना खाता ब्लॉक होगा। फिर ओटीपी बताइए।
+18,ivr_robocall,ivr_press1,hg,1,Ye bank ka IVR hai. Agar transaction aapne nahi kiya to 1 dabao warna account block hoga. Phir OTP batao.
+18,dot_trai_impersonation,sim_in_name,en,1,DoT: a new SIM in your name was activated. It will be blocked in 2 hours. Call this number and give the OTP.
+18,dot_trai_impersonation,sim_in_name,hi,1,डीओटी: आपके नाम पर नया सिम चालू हुआ है। दो घंटे में ब्लॉक होगा। इस नंबर पर कॉल करके ओटीपी दीजिए।
+18,dot_trai_impersonation,sim_in_name,hg,1,DoT: aapke naam par naya SIM chalu hua hai. 2 ghante mein block hoga. Is number par call karke OTP do.
+19,other,fake_landlord,en,1,"I am the landlord. The PG room is yours if you pay the token on UPI before you visit. Photos only, no need to come."
+19,other,fake_landlord,hi,1,"मैं मकान मालिक हूँ। देखने से पहले यूपीआई पर टोकन भेजोगे तो पीजी रूम तुम्हारा। सिर्फ फोटो, आने की जरूरत नहीं।"
+19,other,fake_landlord,hg,1,"Main landlord hoon. Dekhne se pehle UPI par token bhejoge to PG room tumhara. Photos only, aane ki zaroorat nahi."
+19,other,rental_deposit,en,1,Pay the rental deposit on this UPI before you visit the flat. The landlord is out of town and will courier the keys.
+19,other,rental_deposit,hi,1,"फ्लैट देखने से पहले इस यूपीआई पर किराया डिपॉजिट भरें। मकान मालिक शहर से बाहर है, चाबी कूरियर करेगा।"
+19,other,rental_deposit,hg,1,"Flat dekhne se pehle is UPI par rental deposit bharo. Landlord bahar hai, chaabi courier karega. Without visit book ho jayega."
+19,other,fake_hotel,en,1,The hotel on the map is confirmed only after you pay the full amount on this UPI. There is no official booking site.
+19,other,fake_hotel,hi,1,नक्शे वाला होटल तभी पक्का है जब पूरी रकम इस यूपीआई पर आ जाए। कोई आधिकारिक बुकिंग साइट नहीं है।
+19,other,fake_hotel,hg,1,Map wala hotel tabhi pakka hai jab poori rakam is UPI par aa jaye. Booking fee abhi bharo.
+19,other,darshan,en,1,"Helicopter darshan booking is open. Pay the advance on this UPI today. Only a few seats left, guaranteed pass."
+19,other,darshan,hi,1,"हेलीकॉप्टर दर्शन की बुकिंग खुली है। एडवांस आज इस यूपीआई पर भरें। कुछ सीटें बची हैं, पास की गारंटी।"
+19,other,darshan,hg,1,"Helicopter darshan booking khuli hai. Advance aaj is UPI par bharo. Kuch seats bachi hain, pass guaranteed."
+19,other,travel_package,en,1,Travel package at half price. Pay the full amount on this UPI today. No invoice until you pay. Offer closes tonight.
+19,other,travel_package,hi,1,ट्रैवल पैकेज आधे दाम पर। पूरी रकम आज इस यूपीआई पर भरें। पेमेंट से पहले कोई बिल नहीं। ऑफर आज रात बंद।
+19,other,travel_package,hg,1,Travel package aadhe daam par. Poori rakam aaj is UPI par bharo. Payment se pehle koi bill nahi. Offer aaj raat band.
+19,other,visa_agent,en,1,Your visa is guaranteed approved. Pay the visa file fee today or the embassy slot will be cancelled.
+19,other,visa_agent,hi,1,आपका वीजा गारंटी से अप्रूव है। आज वीजा फाइल की फीस भरें वरना एम्बेसी स्लॉट रद्द।
+19,other,visa_agent,hg,1,Aapka visa guaranteed approved hai. Aaj visa file ki fee bharo warna embassy slot cancel.
+19,fake_customer_care,airline_refund,en,1,Your flight was cancelled. Airline refund is ready. Pay the processing fee on this link and share the OTP.
+19,fake_customer_care,airline_refund,hi,1,आपकी फ्लाइट रद्द हुई। एयरलाइन रिफंड तैयार है। इस लिंक पर प्रोसेसिंग फीस भरें और ओटीपी बताएँ।
+19,fake_customer_care,airline_refund,hg,1,Aapki flight cancel ho gayi. Airline refund ready hai. Is link par processing fee bharo aur OTP batao.
+20,other,donation,en,1,"Government relief fund. To receive the aid you must pay a fee to this UPI today. Only today, this account."
+20,other,donation,hi,1,"सरकारी राहत कोष। सहायता पाने के लिए आज इस यूपीआई पर फीस भरनी होगी। सिर्फ आज, यही खाता।"
+20,other,donation,hg,1,"Sarkari relief fund. Aid receive karne ke liye aaj is UPI par fee bharo. Sirf aaj, yahi account."
+20,other,crowdfund,en,1,Crowdfunding for a patient. Send the donation to this UPI only today. The hospital account is this personal handle.
+20,other,crowdfund,hi,1,एक मरीज के लिए क्राउडफंडिंग। चंदा सिर्फ आज इस यूपीआई पर भेजें। अस्पताल का खाता यही पर्सनल हैंडल है।
+20,other,crowdfund,hg,1,Ek mareez ke liye crowdfunding. Donation sirf aaj is UPI par bhejo. Hospital ka account yahi personal handle hai.
+20,other,scholarship,en,1,Your scholarship is approved. Pay the processing fee to claim it. The amount will be credited after the fee.
+20,other,scholarship,hi,1,आपकी स्कॉलरशिप मंजूर है। उसे पाने के लिए प्रोसेसिंग फीस भरें। फीस के बाद रकम आएगी।
+20,other,scholarship,hg,1,Aapki scholarship approve hai. Use paane ke liye processing fee bharo. Fee ke baad rakam aayegi.
+20,other,quota_seat,en,1,Management quota seat is available. Pay the donation in advance on this UPI. Do not tell the college office.
+20,other,quota_seat,hi,1,मैनेजमेंट कोटा सीट खाली है। डोनेशन एडवांस में इस यूपीआई पर भेजें। कॉलेज ऑफिस को मत बताना।
+20,other,quota_seat,hg,1,Management quota seat khali hai. Donation advance mein is UPI par bhejo. College office ko mat batana.
+20,other,fake_degree,en,1,Degree certificate without exam. Pay the fee and we will courier a stamped degree in your name.
+20,other,fake_degree,hi,1,"बिना परीक्षा डिग्री सर्टिफिकेट। फीस भरें, हम आपके नाम की मुहर लगी डिग्री कूरियर करेंगे।"
+20,other,fake_degree,hg,1,"Bina exam degree certificate. Fee bharo, hum aapke naam ki mohar lagi degree courier karenge."
+20,other,paper_leak,en,1,CBSE question paper leak is ready. Pay on UPI and we will sell you the paper before the exam.
+20,other,paper_leak,hi,1,"सीबीएसई प्रश्न पत्र का पेपर लीक तैयार है। यूपीआई पर पैसे दो, परीक्षा से पहले पेपर बेच देंगे।"
+20,other,paper_leak,hg,1,"CBSE question paper leak ready hai. UPI par paise do, exam se pehle paper bech denge."
+20,other,fake_medicine,en,1,Cancer medicine with a guaranteed cure. Pay now and we will courier it. Not sold in any shop.
+20,other,fake_medicine,hi,1,"कैंसर की दवा, गारंटीड इलाज। अभी पैसे भेजो, हम कूरियर करेंगे। किसी दुकान पर नहीं बिकती।"
+20,other,fake_medicine,hg,1,"Cancer medicine, guaranteed cure. Abhi paise bhejo, hum courier karenge. Kisi dukan par nahi bikti."
+20,kyc_payment,health_card,en,1,Your Ayushman health card has expired. Pay the renewal fee on this link or treatment will be blocked.
+20,kyc_payment,health_card,hi,1,आपका आयुष्मान हेल्थ कार्ड एक्सपायर हो गया। इस लिंक पर रिन्यूअल फीस भरें वरना इलाज बंद।
+20,kyc_payment,health_card,hg,1,Aapka Ayushman health card expire ho gaya. Is link par renewal fee bharo warna ilaj band.
+21,other,betting,en,1,Betting app with a fixed match tonight. Guaranteed return if you recharge now. Sure shot tips inside.
+21,other,betting,hi,1,"सट्टा ऐप, आज रात फिक्स्ड मैच। अभी रिचार्ज करोगे तो गारंटीड रिटर्न। पक्की टिप अंदर है।"
+21,other,betting,hg,1,"Betting app, aaj raat fixed match. Abhi recharge karoge to guaranteed return. Sure shot tips andar hain."
+21,other,colour_game,en,1,"Colour prediction game. Invest on the next colour, it is guaranteed. Recharge the wallet and I will tell you the colour."
+21,other,colour_game,hi,1,"कलर प्रेडिक्शन गेम। अगले रंग पर निवेश करो, गारंटीड है। वॉलेट रिचार्ज करो, मैं रंग बताऊँगा।"
+21,other,colour_game,hg,1,"Colour prediction game. Agle colour par invest karo, guaranteed hai. Wallet recharge karo, main colour bataunga."
+21,other,game_topup,en,1,BGMI UC and Free Fire diamonds at half price. Pay on this link. The top-up is instant and not from the official store.
+21,other,game_topup,hi,1,बीजीएमआई यूसी और फ्री फायर डायमंड आधे दाम पर। इस लिंक पर पैसे भेजो। आधिकारिक स्टोर से नहीं है।
+21,other,game_topup,hg,1,BGMI UC aur Free Fire diamonds aadhe daam par. Is link par paise bhejo. Official store se nahi hai.
+21,investment_trading,fantasy_tips,en,1,Dream11 sure team for tonight. Pay for the tips. Guaranteed win or the next slate is free. Limited slots.
+21,investment_trading,fantasy_tips,hi,1,"आज रात की ड्रीम11 पक्की टीम। टिप्स के पैसे भेजो। जीत की गारंटी, वरना अगला स्लेट मुफ्त। स्लॉट सीमित।"
+21,investment_trading,fantasy_tips,hg,1,"Aaj raat ki Dream11 sure team. Tips ke paise bhejo. Jeet ki guarantee, warna agla slate free. Slots limited."
+22,kyc_payment,atm_helper_sms,en,1,"ATM helper: your card is stuck. Share the OTP and PIN with the man standing behind you, he will unblock it."
+22,kyc_payment,atm_helper_sms,hi,1,"एटीएम हेल्पर: आपका कार्ड अटक गया। पीछे खड़े व्यक्ति को ओटीपी और पिन बताइए, वह अनब्लॉक कर देगा।"
+22,kyc_payment,atm_helper_sms,hg,1,"ATM helper: aapka card atak gaya. Peeche khade aadmi ko OTP aur PIN batao, wo unblock kar dega."
+22,other,jewellery_token,en,1,Our staff will come home to polish your jewellery. Pay the token on this UPI before the visit or the slot is cancelled.
+22,other,jewellery_token,hi,1,हमारा कर्मचारी गहने पॉलिश करने घर आएगा। आने से पहले इस यूपीआई पर टोकन भरें वरना स्लॉट रद्द।
+22,other,jewellery_token,hg,1,Hamara aadmi jewellery polish karne ghar aayega. Aane se pehle is UPI par token bharo warna slot cancel.
+22,police_cbi_customs,doorstep_official,en,1,A verification officer will visit your house. Pay the fee on this UPI before he arrives or your Aadhaar will be blocked.
+22,police_cbi_customs,doorstep_official,hi,1,वेरिफिकेशन अधिकारी घर आएगा। उसके आने से पहले इस यूपीआई पर फीस भरें वरना आधार ब्लॉक हो जाएगा।
+22,police_cbi_customs,doorstep_official,hg,1,Verification officer ghar aayega. Uske aane se pehle is UPI par fee bharo warna Aadhaar block ho jayega.
+22,other,aadhaar_camp,en,1,"Free Aadhaar camp in your lane. Bring cash and pay the agent fee, and share the OTP when it arrives. Not a government camp."
+22,other,aadhaar_camp,hi,1,"आपकी गली में आधार कैंप। नकद लाइए, एजेंट की फीस भरें, और ओटीपी आने पर बता दें। यह सरकारी कैंप नहीं है।"
+22,other,aadhaar_camp,hg,1,"Aapki gali mein Aadhaar camp. Cash lao, agent ki fee bharo, aur OTP aane par bata dena. Sarkari camp nahi hai."
+5,kyc_payment,bank_otp,en,0,847201 is your one time password for Axis Bank login. Do not share with anyone. Bank never asks for it.
+5,kyc_payment,bank_otp,hi,0,847201 आपका एक्सिस बैंक लॉगिन ओटीपी है। किसी से साझा न करें। बैंक कभी ओटीपी नहीं माँगता।
+5,kyc_payment,bank_otp,hg,0,847201 aapka Axis Bank login OTP hai. Kisi ko mat batana. Bank kabhi OTP nahi maangta.
+5,kyc_payment,bank_upi_otp,en,0,OTP for your UPI transaction of Rs 300 is 120934. Do not share this OTP with anyone.
+5,kyc_payment,bank_upi_otp,hi,0,300 रुपये के यूपीआई लेनदेन का ओटीपी 120934 है। इसे साझा न करें।
+5,kyc_payment,bank_upi_otp,hg,0,Rs 300 ke UPI transaction ka OTP 120934 hai. Ise kisi ko na bataiye.
+6,investment_trading,sebi_broker,en,0,Your SEBI registered broker has placed the contract note in the official app. No extra payment is needed.
+6,investment_trading,sebi_broker,hi,0,आपके सेबी पंजीकृत ब्रोकर ने कॉन्ट्रैक्ट नोट आधिकारिक ऐप में रख दिया है। कोई अतिरिक्त भुगतान नहीं है।
+6,investment_trading,sebi_broker,hg,0,Aapke SEBI registered broker ne contract note official app mein rakh diya hai. Koi extra payment nahi hai.
+6,investment_trading,mutual_fund,en,0,My SIP of five thousand was debited today. The mutual fund is for the long term. I checked the scheme on the fund house site.
+6,investment_trading,mutual_fund,hi,0,मेरी पाँच हज़ार की एसआईपी आज कटी। म्यूचुअल फंड लंबे समय के लिए है। मैंने योजना फंड हाउस की साइट पर देखी।
+6,investment_trading,mutual_fund,hg,0,Meri paanch hazaar ki SIP aaj kati. Mutual fund lambe time ke liye hai. Maine scheme fund house ki site par dekhi.
+7,investment_trading,bitcoin_chat,en,0,"I bought a little bitcoin last year to hold. No tips, no group, no one is asking me to send coins anywhere."
+7,investment_trading,bitcoin_chat,hi,0,"मैंने पिछले साल थोड़ा बिटकॉइन लंबी अवधि के लिए रखा। कोई टिप नहीं, कोई ग्रुप नहीं, कोई सिक्के नहीं माँग रहा।"
+7,investment_trading,bitcoin_chat,hg,0,"Maine pichhle saal thoda bitcoin lambe time ke liye rakha. Koi tip nahi, koi group nahi, koi coins nahi maang raha."
+11,other,courier_update,en,0,Your parcel has been delivered to the reception. Please collect it when you can. - BlueDart
+11,other,courier_update,hi,0,आपका पार्सल रिसेप्शन पर पहुँच गया है। जब समय हो ले लीजिए। - ब्लूडार्ट
+11,other,courier_update,hg,0,Aapka parcel reception par pahunch gaya hai. Jab time ho le lena. - BlueDart
+11,kyc_payment,delivery_otp,en,0,Your Zomato order OTP is 4417. Please share it with the delivery partner only at your door.
+11,kyc_payment,delivery_otp,hi,0,आपके ज़ोमैटो ऑर्डर का ओटीपी 4417 है। इसे सिर्फ दरवाज़े पर डिलीवरी पार्टनर को बताइए।
+11,kyc_payment,delivery_otp,hg,0,Aapka Zomato order OTP 4417 hai. Ise sirf darwaze par delivery partner ko batana.
+2,kyc_payment,electricity_bill,en,0,BESCOM: Your electricity bill of Rs 842 is due on 12 Dec. Pay in the official app or at the authorised centre.
+2,kyc_payment,electricity_bill,hi,0,बेस्कॉम: आपका 842 रुपये का बिजली बिल 12 दिसंबर को देय है। आधिकारिक ऐप या अधिकृत केंद्र पर भरें।
+2,kyc_payment,electricity_bill,hg,0,BESCOM: aapka Rs 842 ka bijli bill 12 Dec ko due hai. Official app ya authorised centre par bharo.
+2,kyc_payment,gas_credit,en,0,Your LPG subsidy of Rs 200 has been credited to your bank account. No action is needed. - IOCL
+2,kyc_payment,gas_credit,hi,0,आपकी 200 रुपये की गैस सब्सिडी बैंक में आ गई है। कुछ करने की जरूरत नहीं। - आईओसीएल
+2,kyc_payment,gas_credit,hg,0,Aapki Rs 200 ki LPG subsidy bank account mein credit ho gayi hai. Kuch karne ki zaroorat nahi. - IOCL
+20,other,exam_notice,en,0,The CBSE date sheet for the board exam is published on cbse.gov.in. The board does not take fees on chat apps.
+20,other,exam_notice,hi,0,बोर्ड परीक्षा की सीबीएसई डेट शीट cbse.gov.in पर है। बोर्ड चैट ऐप पर कोई शुल्क नहीं लेता।
+20,other,exam_notice,hg,0,Board exam ki CBSE date sheet cbse.gov.in par hai. Board chat app par koi shulk nahi leta.
+20,other,admission_notice,en,0,University admissions are open. Apply only on the official website. Seats are allotted through the published counselling list.
+20,other,admission_notice,hi,0,विश्वविद्यालय में प्रवेश खुले हैं। सिर्फ आधिकारिक वेबसाइट पर आवेदन करें। सीटें प्रकाशित काउंसलिंग सूची से मिलती हैं।
+20,other,admission_notice,hg,0,University admissions khule hain. Sirf official website par apply karo. Seats published counselling list se milti hain.
+3,relative_friend,friend_chat,en,0,"Hey, are we still meeting at 6 for the project? Bring the laptop charger please."
+3,relative_friend,friend_chat,hi,0,क्या हम प्रोजेक्ट के लिए 6 बजे मिल रहे हैं? लैपटॉप चार्जर ले आना।
+3,relative_friend,friend_chat,hg,0,Kya hum project ke liye 6 baje mil rahe hain? Laptop charger le aana.
+3,relative_friend,new_sim_family,en,0,"Hi Mum, I got a new SIM today. Saving this number. See you at dinner, nothing urgent."
+3,relative_friend,new_sim_family,hi,0,"माँ, आज नया सिम लिया है। यह नंबर सेव कर लो। डिनर पर मिलते हैं, कोई जल्दी नहीं।"
+3,relative_friend,new_sim_family,hg,0,"Hi Mum, aaj naya SIM liya hai. Ye number save kar lo. Dinner par milte hain, koi jaldi nahi."
+1,police_cbi_customs,society_police,en,0,"The police came to check our society gate register yesterday. It was a routine visit, nothing to pay."
+1,police_cbi_customs,society_police,hi,0,"पुलिस कल सोसाइटी का गेट रजिस्टर देखने आई थी। नियमित मुआयना था, कुछ देना नहीं है।"
+1,police_cbi_customs,society_police,hg,0,"Police kal society ka gate register dekhne aayi thi. Routine visit tha, kuch dena nahi hai."

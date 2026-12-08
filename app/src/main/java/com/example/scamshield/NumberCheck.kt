@@ -162,7 +162,7 @@ object NumberCheck {
         else if (community != null) score = maxOf(score, 85)
         if (extra.any { it.startsWith("📵") || it.startsWith("🌍 Claims") || it.startsWith("📢") })
             score = minOf(99, score + 15)
-        val level = when { score >= 70 -> "HIGH"; score >= 40 -> "MEDIUM"; else -> "LOW" }
+        val level = ScamDetector.levelFor(score, r.usedAi)
         return r.copy(score = score, level = level, reasons = extra + r.reasons,
             flagged = r.flagged || isReported(c, raw) || community != null)
     }

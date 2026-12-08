@@ -48,7 +48,11 @@ class NotificationScanService : NotificationListenerService() {
     }
 }
 
-/** The message check itself – used by the notification reader and by the demo buttons. */
+/**
+ * The message check itself – used by the notification reader and by the demo buttons.
+ * The last five lines of a chat are still scored together. They can raise this message only when
+ * this line has a strong red flag of its own.
+ */
 object MessageScanner {
 
     /** Last 5 messages per chat, so the AI sees the conversation, not just one line. */
@@ -87,7 +91,9 @@ object MessageScanner {
 
     @Synchronized
     fun scan(c: Context, pkg: String, sender: String, text: String, appLabel: String? = null) {
-        if (text.length < 15) return                             // too short to judge
+        // A blank notification is not a new score. A short one still is: "OTP bata do" is only 11
+        // characters, and dropping it left the previous message's percentage on the meter.
+        if (!RiskMeter.acceptsForScoring(text)) return
         val app = appLabel ?: knownApps[pkg] ?: pkg
         val chatKey = "$pkg|$sender"
         // The listener runs for days: forget old chats so memory doesn't grow without limit.
@@ -100,13 +106,11 @@ object MessageScanner {
         while (chat.size > 5) chat.removeFirst()
         val chatText = chat.joinToString(" ")
 
-        // 1. AI: the new message alone AND together with the recent chat; keep the riskier one.
+        // 1. This line, and the same line with the recent chat. Earlier lines raise the score
+        //    only when this line has a strong red flag. A harmless follow-up keeps its own score.
         val single = ScamDetector.analyze(text)
         val together = ScamDetector.analyze(chatText)
-        // The chat's earlier messages only count when THIS message carries a signal itself. Otherwise a harmless
-        // "ok thanks" after one risky message would inherit its score (a ratchet that never falls).
-        val addsSignal = single.signals > 0 || single.level != "LOW"
-        var r = if (addsSignal && together.score > single.score) together else single
+        var r = ScamDetector.withChatContext(single, together)
         // 2. Stranger check: not in contacts, first contact, money topic, group / link lure
         val who = UnknownSender.inspect(c, sender)
         val first = who.unknown && UnknownSender.firstContact(c, pkg, sender)
@@ -123,6 +127,8 @@ object MessageScanner {
             r = r.copy(score = minOf(r.score, 15), level = "LOW",
                 reasons = listOf("✅ Normal service SMS (OTP / bank alert / order update) from a business sender"))
         }
+        // One cut-off for the number the meter will show, so the colour and the word match the percentage.
+        r = r.copy(level = ScamDetector.levelFor(r.score, r.usedAi))
         lookupOnline(c, app, sender, chatText, who.number)
 
         GuardBus.lastMessage = "$app • $sender:\n$text"
