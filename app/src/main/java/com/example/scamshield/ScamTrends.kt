@@ -859,7 +859,52 @@ object TrendRepo {
             feeWord.containsMatchIn(text)
     }
 
-    /** Money that was actually handed back, not a refund call, a refund mail, or a lure. */
+    private val personWord = Regex("\\b(?:man|woman|farmer|victim|he|she|his|her|caller|person)\\b|आदमी|महिला|किसान|पीड़ित|उसने|उसकी", RegexOption.IGNORE_CASE)
+    private val payVerb = Regex("\\b(?:lost|paid|pay|sent|send|cost)\\b|भेज|गंवा|kat gaye|पैसे\\s*गए|paise gaye|paise kat", RegexOption.IGNORE_CASE)
+    /** A person's sum. "Rs 5 lakh crore" is an index total, not one victim. */
+    private val personAmount = Regex("(?:rs\\.?|₹)\\s*\\d+(?:\\.\\d+)?(?:\\s*lakh)?(?!\\s*crore)|\\d+\\s*(?:रुपये|रुपए|rupaye)(?!\\s*करोड़)|\\d+\\s*lakh(?!\\s*crore)|\\b\\d+\\s*k\\b", RegexOption.IGNORE_CASE)
+    private val indexName = Regex("sensex|nifty|निफ्टी|midcap|मिडकैप|सूचकांक|शेयर बाजार|market cap|\\bindices\\b|\\bindex\\b|\\bwealth\\b", RegexOption.IGNORE_CASE)
+    private val indexVerb = Regex("fell|slid|slipped|plunged|wiped|erased|\\bdown\\b|gira|गिरा|गिर|डूब|doob|\\blost\\b", RegexOption.IGNORE_CASE)
+    /** Findings, not a survey link or a rating task. */
+    private val findings = Regex("survey finds|survey shows|survey of|survey says|study finds|study shows|study says|study of|सर्वे में|सर्वेक्षण|अध्ययन के|अध्ययन में|report finds|report says|रिपोर्ट के अनुसार|खुलासा|data shows|\\bstatistics\\b", RegexOption.IGNORE_CASE)
+
+    /** Someone was cheated, or a person lost or paid a sum. Beats every background frame. */
+    private fun freshVictimLoss(text: String): Boolean {
+        if (personalCheat.containsMatchIn(text)) return true
+        val cleaned = Regex("nobody paid|no one paid|no fee|kisi ne nahi|कोई शुल्क नहीं", RegexOption.IGNORE_CASE).replace(text, " ")
+        val sum = personAmount.containsMatchIn(cleaned) ||
+            Regex("\\bsavings\\b|बचत|लाख", RegexOption.IGNORE_CASE).containsMatchIn(cleaned)
+        if (personWord.containsMatchIn(cleaned) && payVerb.containsMatchIn(cleaned) && sum &&
+            !Regex("lakh crore|लाख करोड़", RegexOption.IGNORE_CASE).containsMatchIn(cleaned)) return true
+        if (amountWasLost(cleaned) && !Regex("lakh crore|लाख करोड़", RegexOption.IGNORE_CASE).containsMatchIn(cleaned)) return true
+        if (Regex("हजारों|हज़ारों|\\bthousands\\b|\\bdozens\\b", RegexOption.IGNORE_CASE).containsMatchIn(cleaned) &&
+            Regex("ठगे|ठगा|\\b(?:cheated|duped|lured)\\b|पैसे\\s*गए", RegexOption.IGNORE_CASE).containsMatchIn(cleaned)) return true
+        if (Regex("\\b(?:scam|fake|fraud)\\b|ठगी|नकली|फर्जी", RegexOption.IGNORE_CASE).containsMatchIn(cleaned) &&
+            Regex("lost money|पैसे\\s*गए|paise gaye|kat gaye|paise kat", RegexOption.IGNORE_CASE).containsMatchIn(cleaned)) return true
+        // A fake app where money drowned is a victim story. An index wipe is not.
+        if (indexMove(text)) return false
+        return fraudContext.containsMatchIn(cleaned) &&
+            Regex("डूब|doob|पैसे\\s*गए|kat gaye|\\blost\\b", RegexOption.IGNORE_CASE).containsMatchIn(cleaned) &&
+            Regex("crore|lakh|रुपये|rupaye|rs\\.?|₹", RegexOption.IGNORE_CASE).containsMatchIn(cleaned) &&
+            !Regex("lakh crore|लाख करोड़", RegexOption.IGNORE_CASE).containsMatchIn(cleaned)
+    }
+
+    /** Sensex, Nifty, midcap, or wealth wiped. A gold price inside a scam story is not this. */
+    private fun indexMove(text: String): Boolean {
+        if (indexName.containsMatchIn(text) && indexVerb.containsMatchIn(text)) return true
+        return Regex("lakh crore|लाख करोड़", RegexOption.IGNORE_CASE).containsMatchIn(text) &&
+            Regex("investor|निवेशक", RegexOption.IGNORE_CASE).containsMatchIn(text) &&
+            indexVerb.containsMatchIn(text)
+    }
+
+    /** Police actually arrested someone. A threat, a warrant, or digital arrest is not this. */
+    private fun policeArrestFrame(text: String): Boolean {
+        var body = scamArrestName.replace(text, " ")
+        body = Regex("fake arrest|threatened with arrest|arrest warrant|गिरफ्तारी की धमकी|arrest ki dhamki", RegexOption.IGNORE_CASE).replace(body, " ")
+        return arrestCue.containsMatchIn(body)
+    }
+
+    /** Money that was handed back, not a refund call, a refund mail, or a lure. */
     private fun moneyGivenBack(text: String): Boolean {
         if (trapCue.containsMatchIn(text) || personalCheat.containsMatchIn(text) || refundScam.containsMatchIn(text)) return false
         if (Regex("वापस.{0,16}(?:नहीं|नही)|(?:not|never|nahi).{0,24}(?:refund|return|वापस)", RegexOption.IGNORE_CASE).containsMatchIn(text)) return false
@@ -867,24 +912,27 @@ object TrendRepo {
         return returnedCue.containsMatchIn(body) || lokAdalat.containsMatchIn(text)
     }
 
+    /** A court order to pay compensation, not a victim who also has a hearing. */
+    private fun compensationOrder(text: String): Boolean {
+        val money = Regex("मुआवज|\\bcompensation\\b", RegexOption.IGNORE_CASE).containsMatchIn(text)
+        val bench = Regex("अदालत|कोर्ट|\\bcourt\\b|forum|फोरम|आदेश|\\bordered\\b", RegexOption.IGNORE_CASE).containsMatchIn(text)
+        return money && bench
+    }
+
     /**
-     * A follow-up, not a new victim. A market line drops whenever there is no lure.
-     * A court, a study, an arrest, a rescue, or a vendor note drops unless someone
-     * was duped or lured, or a scam family sits next to a loss.
+     * Old news: an index move, a findings line, police made an arrest, a rescue,
+     * money already handed back, or a vendor note. A new victim loss is not this.
      */
     private fun followUp(text: String): Boolean {
-        if (trapCue.containsMatchIn(text) || personalCheat.containsMatchIn(text)) return false
-        val body = scamArrestName.replace(text, " ")
-        if (arrestCue.containsMatchIn(body) || rescueCue.containsMatchIn(text)) return true
-        if (studyCue.containsMatchIn(text) || cropCue.containsMatchIn(text) ||
-            missingCue.containsMatchIn(text) || priceCue.containsMatchIn(text)) return true
-        val lived = fraudContext.containsMatchIn(text) && bareLoss.containsMatchIn(text)
-        if (!lived && (courtCue.containsMatchIn(text) || verdictCue.containsMatchIn(text) ||
-                lokAdalat.containsMatchIn(text) || Regex("मुआवज|\\bcompensation\\b", RegexOption.IGNORE_CASE).containsMatchIn(text))) return true
-        if (moneyGivenBack(text)) return true
-        if (lived) return false
+        if (freshVictimLoss(text)) return false
+        if (indexMove(text) || findings.containsMatchIn(text) || policeArrestFrame(text)) return true
+        if (cropCue.containsMatchIn(text) || missingCue.containsMatchIn(text) || priceCue.containsMatchIn(text)) return true
+        if (compensationOrder(text) || verdictCue.containsMatchIn(text)) return true
+        if (courtCue.containsMatchIn(text) &&
+            Regex("remarks|observed|\\bsaid\\b|टिप्पणी|ने कहा|hearing", RegexOption.IGNORE_CASE).containsMatchIn(text)) return true
+        if (moneyGivenBack(text) || rescueCue.containsMatchIn(text)) return true
         val framed = announceActor.containsMatchIn(text) && announceAction.containsMatchIn(text)
-        val tip = Regex("\\bpatch(?:es)?\\b|safety tip|जागरूकता|\\bawareness\\b|\\bhelpline\\b|हेल्पलाइन|\\bproposal\\b|प्रस्ताव", RegexOption.IGNORE_CASE).containsMatchIn(text)
+        val tip = Regex("\\bpatch(?:es)?\\b|safety tip|\\bhelpline\\b|हेल्पलाइन|\\bproposal\\b|प्रस्ताव|alert feature", RegexOption.IGNORE_CASE).containsMatchIn(text)
         return framed || tip
     }
 
@@ -911,8 +959,8 @@ object TrendRepo {
      */
     internal fun countsAsThreat(text: String, p: Double): Boolean {
         if (p < 0.30) return false
-        // An index fall drops even at a high score, unless the line is a lure.
-        if (marketCue.containsMatchIn(text) && !trapCue.containsMatchIn(text)) return false
+        // A person who lost or paid beats an arrest, a survey, a court, or an index.
+        if (freshVictimLoss(text)) return true
         if (followUp(text)) return false
         if (victimWithFraud(text)) return true
         if (p >= 0.50) return true

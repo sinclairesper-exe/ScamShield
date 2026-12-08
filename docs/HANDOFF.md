@@ -4,18 +4,18 @@
 
 **Scam-word gate was dropping real incidents** — coded by Cursor agent. Branch `cursor/radar-scamword-gate-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/6
 
-- **What changed.** The radar used to ignore a story before the model saw it, unless the headline already said scam, fraud, or ठगी. A market or index word (Sensex, Nifty, बाजार, शेयर बाजार, market cap) now drops the line even at a high score, unless it is a lure. A court compensation order, a study or survey of fraud losses, an arrest follow-up (गिरफ्तार), money handed back (वापस, lautaye), a rescue from a scam compound, and a vendor or regulator note also drop. They stay only when someone was duped or lured, or a scam family sits next to a real loss. Lured counts as a scam. A refund call, a refund mail, and a police warning that names a victim and a loss still stay.
+- **What changed.** A drop word now has to be the news frame, not just the word. "Survey finds" or "सर्वे में खुलासा" is a study. A survey link or a rating task is a scam. Sensex, Nifty, midcap, or market cap falling is a market drop. A gold price inside a fake trading app is not. "Police arrested someone" is an arrest. A threat of arrest, a fake arrest, digital arrest, or an arrest warrant is a scam. If a person lost, paid, or was cheated of a sum, that beats every frame, even when the line also mentions an arrest, a court date, a partial refund, a rescue, or a police alert.
 - **Why.** About a third of real victim stories never reached the model. Missing those is how people lose money.
-- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ml/news/` (a new 40-line mix in `precision_check.py`), `trend_model.json`, `RadarFixtureTest.kt`.
+- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ml/news/` (a new 30-line paired set in `frame_check.py`), `trend_model.json`, `RadarFixtureTest.kt`.
 - **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (77 unit tests, 0 failures). No APK was released. The saved Pune feeds still pass, including the drug-bust and economy headlines that must stay out.
-- **Numbers, full pipeline, a new 40-line check the trainer never saw** (21 incidents). Main is `6ae33de`. A line counts only if the pre-filter lets it through and the threat rule keeps it.
+- **Numbers, full pipeline, a new 30-line check the trainer never saw** (16 incidents). Each background frame is paired with a victim line that uses the same word. Main is `6ae33de`. A line counts only if the pre-filter lets it through and the threat rule keeps it.
 
-  | | Precision | Real-incident recall | Hindi real-incident recall | Background false positives |
-  | --- | --- | --- | --- | --- |
-  | Main | 79% | 52% (21) | 50% (2) | 3 |
-  | This branch | 100% | 100% (21) | 100% (2) | 0 |
+  | | Precision | Real-incident recall | Background false positives |
+  | --- | --- | --- | --- |
+  | Main | 79% | 94% (16) | 4 |
+  | This branch | 100% | 100% (16) | 0 |
 
-  Background false positives by category on this set: market 1 on main and 0 here, notice 1 and 0, study 1 and 0. Court, arrest, money returned, and rescue were 0 and 0. The gate also drops the high-scoring ones in those categories (a market line at 95%, a study at 54%, money handed back at 55%, a rescue at 61%, a vendor patch at 56%). A lured chit fund, a refund-call screen share, a police SIM-swap warning with a loss, a fake tax-refund mail, and a KBC line stay.
+  Background false positives by category: market 2 on main and 0 here, refund 1 and 0, survey 1 and 0. Court, arrest, rescue, and alert-feature lines in the set were 0 and 0. A survey link, a threat of arrest, a gold price inside a fake app, a partial recovery, a police SIM-swap alert with a loss, and a farmer's savings stay. An index fall, a compensation order, and a rescue with no new loss drop.
 - **Vision.** A railway-job text, a fake SIM warning, or a hacked chat asking for money should reach the warning, in Hindi and in Hinglish, before anyone pays.
 - **Still open.** ScamShield Dev's check on private headlines.
 

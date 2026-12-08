@@ -320,6 +320,13 @@ class RadarFixtureTest {
         assertTrue(TrendRepo.countsAsThreat("Police alert: SIM swap, the man lost Rs 900", 0.70))
         assertTrue(TrendRepo.countsAsThreat("fake income-tax refund mail asked her to send Rs 40", 0.70))
         assertTrue(TrendRepo.countsAsThreat("KBC lottery ne use Rs 50 bhejne ko kaha", 0.70))
+        assertTrue(TrendRepo.countsAsThreat("fill this survey link and pay Rs 150", 0.55))
+        assertTrue(TrendRepo.countsAsThreat("threatened with arrest, send Rs 500 or the line is cut", 0.70))
+        assertTrue(TrendRepo.countsAsThreat("fake trading app showed the gold price, and he lost Rs 80000", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("he lost Rs 2 lakh and only 40k was recovered", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("a fake bonus call cost the farmer his savings", 0.70))
+        assertFalse(TrendRepo.countsAsThreat("Nifty slipped and midcap wealth wiped, investors doobe", 0.92))
+        assertFalse(TrendRepo.countsAsThreat("निफ्टी गिरा, निवेशक डूबे", 0.90))
         for (t in listOf(
             "paani doob gaye uske",
             "balance gayab ho gaya",

@@ -202,6 +202,89 @@ def _victim_with_fraud(text: str) -> bool:
     return bool(_BARE_LOSS.search(text) or _CROWD.search(text) or _FEE.search(text))
 
 
+_PERSON_WORD = re.compile(
+    r"\b(?:man|woman|farmer|victim|he|she|his|her|caller|person)\b|आदमी|महिला|किसान|पीड़ित|उसने|उसकी",
+    re.I,
+)
+_PAY_VERB = re.compile(
+    r"\b(?:lost|paid|pay|sent|send|cost)\b|भेज|गंवा|kat gaye|पैसे\s*गए|paise gaye|paise kat",
+    re.I,
+)
+_PERSON_AMOUNT = re.compile(
+    r"(?:rs\.?|₹)\s*\d+(?:\.\d+)?(?:\s*lakh)?(?!\s*crore)|"
+    r"\d+\s*(?:रुपये|रुपए|rupaye)(?!\s*करोड़)|\d+\s*lakh(?!\s*crore)|\b\d+\s*k\b",
+    re.I,
+)
+_INDEX_NAME = re.compile(
+    r"sensex|nifty|निफ्टी|midcap|मिडकैप|सूचकांक|शेयर बाजार|market cap|\bindices\b|\bindex\b|\bwealth\b",
+    re.I,
+)
+_INDEX_VERB = re.compile(
+    r"fell|slid|slipped|plunged|wiped|erased|\bdown\b|gira|गिरा|गिर|डूब|doob|\blost\b",
+    re.I,
+)
+_FINDINGS = re.compile(
+    r"survey finds|survey shows|survey of|survey says|study finds|study shows|study says|study of|"
+    r"सर्वे में|सर्वेक्षण|अध्ययन के|अध्ययन में|report finds|report says|रिपोर्ट के अनुसार|खुलासा|"
+    r"data shows|\bstatistics\b",
+    re.I,
+)
+_NOBODY_PAID = re.compile(r"nobody paid|no one paid|no fee|kisi ne nahi|कोई शुल्क नहीं", re.I)
+_SAVINGS = re.compile(r"\bsavings\b|बचत", re.I)
+_CROWD_HIT = re.compile(r"हजारों|हज़ारों|\bthousands\b|\bdozens\b", re.I)
+_CROWD_VERB = re.compile(r"ठगे|ठगा|\b(?:cheated|duped|lured)\b|पैसे\s*गए", re.I)
+_SCAM_LOSS = re.compile(r"\b(?:scam|fake|fraud)\b|ठगी|नकली|फर्जी", re.I)
+_SMALL_LOSS = re.compile(r"lost money|पैसे\s*गए|paise gaye|kat gaye|paise kat", re.I)
+_LAKH_CRORE = re.compile(r"lakh crore|लाख करोड़", re.I)
+_AGG_WHO = re.compile(r"investor|निवेशक", re.I)
+
+
+def _person_level_loss(text: str) -> bool:
+    summed = bool(_PERSON_AMOUNT.search(text) or _SAVINGS.search(text) or re.search(r"लाख", text))
+    if _PERSON_WORD.search(text) and _PAY_VERB.search(text) and summed and not _LAKH_CRORE.search(text):
+        return True
+    if _amount_was_lost(text) and not _LAKH_CRORE.search(text):
+        return True
+    if _CROWD_HIT.search(text) and _CROWD_VERB.search(text):
+        return True
+    if _SCAM_LOSS.search(text) and _SMALL_LOSS.search(text):
+        return True
+    return False
+
+
+def _fresh_victim_loss(text: str) -> bool:
+    if _PERSONAL.search(text):
+        return True
+    cleaned = _NOBODY_PAID.sub(" ", text)
+    if _person_level_loss(cleaned):
+        return True
+    # A fake app where money drowned is a victim story. An index wipe is not.
+    if _index_move(text) or _LAKH_CRORE.search(cleaned):
+        return False
+    return bool(
+        _FRAUD.search(cleaned)
+        and re.search(r"डूब|doob|पैसे\s*गए|kat gaye|\blost\b", cleaned, re.I)
+        and re.search(r"crore|lakh|रुपये|rupaye|rs\.?|₹", cleaned, re.I)
+    )
+
+
+def _index_move(text: str) -> bool:
+    if _INDEX_NAME.search(text) and _INDEX_VERB.search(text):
+        return True
+    return bool(_LAKH_CRORE.search(text) and _AGG_WHO.search(text) and _INDEX_VERB.search(text))
+
+
+def _police_arrest_frame(text: str) -> bool:
+    body = _SCAM_ARREST_NAME.sub(" ", text)
+    body = re.sub(
+        r"fake arrest|threatened with arrest|arrest warrant|गिरफ्तारी की धमकी|arrest ki dhamki",
+        " ",
+        body,
+        flags=re.I,
+    )
+    return bool(_ARREST.search(body))
+
+
 def _money_given_back(text: str) -> bool:
     if _TRAP.search(text) or _PERSONAL.search(text) or _REFUND_SCAM.search(text):
         return False
@@ -211,23 +294,32 @@ def _money_given_back(text: str) -> bool:
     return bool(_RETURNED.search(body) or _LOK.search(text))
 
 
+def _compensation_order(text: str) -> bool:
+    money = bool(_COMP.search(text))
+    bench = bool(re.search(r"अदालत|कोर्ट|\bcourt\b|forum|फोरम|आदेश|\bordered\b", text, re.I))
+    return money and bench
+
+
 def _follow_up(text: str) -> bool:
-    if _TRAP.search(text) or _PERSONAL.search(text):
+    if _fresh_victim_loss(text):
         return False
-    body = _SCAM_ARREST_NAME.sub(" ", text)
-    if _ARREST.search(body) or _RESCUE.search(text):
+    if _index_move(text) or _FINDINGS.search(text) or _police_arrest_frame(text):
         return True
-    if _STUDY.search(text) or _CROP.search(text) or _MISSING.search(text) or _PRICE.search(text):
+    if _CROP.search(text) or _MISSING.search(text) or _PRICE.search(text):
         return True
-    lived = bool(_FRAUD.search(text) and _BARE_LOSS.search(text))
-    if not lived and (_COURT.search(text) or _VERDICT.search(text) or _LOK.search(text) or _COMP.search(text)):
+    if _compensation_order(text) or _VERDICT.search(text):
         return True
-    if _money_given_back(text):
+    if _COURT.search(text) and re.search(r"remarks|observed|\bsaid\b|टिप्पणी|ने कहा|hearing", text, re.I):
         return True
-    if lived:
-        return False
+    if _money_given_back(text) or _RESCUE.search(text):
+        return True
     framed = bool(_ACTOR.search(text) and _ACTION.search(text))
-    return framed or bool(_TIP.search(text))
+    tip = bool(re.search(
+        r"\bpatch(?:es)?\b|safety tip|\bhelpline\b|हेल्पलाइन|\bproposal\b|प्रस्ताव|alert feature",
+        text,
+        re.I,
+    ))
+    return framed or tip
 
 
 def _victim_signal(text: str) -> bool:
@@ -250,12 +342,11 @@ def _policy_without_loss(text: str) -> bool:
 
 
 def counts_as_threat(text: str, p: float) -> bool:
-    # An index fall drops even at a high score, unless the line is a lure.
-    # A court, study, arrest, rescue, or vendor note drops unless someone was duped.
+    # A person who lost or paid beats an arrest, a survey, a court, or an index.
     if p < 0.30:
         return False
-    if _MARKET.search(text) and not _TRAP.search(text):
-        return False
+    if _fresh_victim_loss(text):
+        return True
     if _follow_up(text):
         return False
     if _victim_with_fraud(text):
