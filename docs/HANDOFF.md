@@ -4,18 +4,19 @@
 
 **Scam-word gate was dropping real incidents** — coded by Cursor agent. Branch `cursor/radar-scamword-gate-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/6
 
-- **What changed.** A drop word now has to be the news frame, not just the word. "Survey finds" or "सर्वे में खुलासा" is a study. A survey link or a rating task is a scam. Sensex, Nifty, midcap, or market cap falling is a market drop. A gold price inside a fake trading app is not. "Police arrested someone" is an arrest. A threat of arrest, a fake arrest, digital arrest, or an arrest warrant is a scam. If a person lost, paid, or was cheated of a sum, that beats every frame, even when the line also mentions an arrest, a court date, a partial refund, a rescue, or a police alert.
+- **What changed.** A drop word now has to be the news frame. "Survey finds" is a study; a survey link is a scam. An index fall (Sensex, Nifty, midcap, market cap, लाख करोड़) beats a loss cue unless a lure or a fake app is named. "Police arrested someone" is an arrest; a threat, a warrant, or digital arrest is not. A loss counts only with a scam word or a scam-family stem, so a robbery or a mill shutting down does not. A person who lost or paid a sum still beats a court date, a rescue, a partial refund, or a police alert. A gang bust that only says "duped 200 people" does not.
 - **Why.** About a third of real victim stories never reached the model. Missing those is how people lose money.
-- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ml/news/` (a new 30-line paired set in `frame_check.py`), `trend_model.json`, `RadarFixtureTest.kt`.
-- **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (77 unit tests, 0 failures). No APK was released. The saved Pune feeds still pass, including the drug-bust and economy headlines that must stay out.
-- **Numbers, full pipeline, a new 30-line check the trainer never saw** (16 incidents). Each background frame is paired with a victim line that uses the same word. Main is `6ae33de`. A line counts only if the pre-filter lets it through and the threat rule keeps it.
+- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ParaphraseIngestTest.kt` (66 lines through `TrendRepo.ingest`), `ml/news/paraphrase_check.py`, `trend_model.json`.
+- **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (78 unit tests, 0 failures). No APK was released. The saved Pune feeds still pass, including the drug-bust and economy headlines that must stay out.
+- **Ingest suite, fixed score 0.92** (the pre-filter and the gate, not the model's mood). Six or more phrasings in English, Hindi, and Hinglish for each category. Every must-keep line stayed. Every must-drop line was dropped.
+- **Real pipeline against main `6ae33de`**, same 67 lines (36 incidents). A line counts only if the pre-filter lets it through and the threat rule keeps it.
 
-  | | Precision | Real-incident recall | Background false positives |
-  | --- | --- | --- | --- |
-  | Main | 79% | 94% (16) | 4 |
-  | This branch | 100% | 100% (16) | 0 |
+  | | Precision | Real-incident recall | Hindi real-incident recall | Background false positives |
+  | --- | --- | --- | --- | --- |
+  | Main | 64% | 50% (36) | 11% (9) | 10 |
+  | This branch | 100% | 94% (36) | 89% (9) | 0 |
 
-  Background false positives by category: market 2 on main and 0 here, refund 1 and 0, survey 1 and 0. Court, arrest, rescue, and alert-feature lines in the set were 0 and 0. A survey link, a threat of arrest, a gold price inside a fake app, a partial recovery, a police SIM-swap alert with a loss, and a farmer's savings stay. An index fall, a compensation order, and a rescue with no new loss drop.
+  False positives by category: index 4 on main and 0 here, ordinary loss or robbery 3 and 0, generic warning 2 and 0, gang arrest 1 and 0. Court, rescue, and vendor-note lines in the set were 0 and 0. No incident main kept was dropped.
 - **Vision.** A railway-job text, a fake SIM warning, or a hacked chat asking for money should reach the warning, in Hindi and in Hinglish, before anyone pays.
 - **Still open.** ScamShield Dev's check on private headlines.
 

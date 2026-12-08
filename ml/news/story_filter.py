@@ -26,7 +26,9 @@ _STEM = re.compile(
     r"wedding card|शादी का कार्ड|shaadi card|\bapk\b|sim swap|सिम स्वैप|"
     r"swap(?:ped)?(?:\s+\w+){0,4}\s+sim\b|taken[- ]over chat|"
     r"\blure[ds]?\b|gawaye|kat gaye|kat gayi|swaha|\bkbc\b|lottery|sextort\w*|"
-    r"income-?tax|whatsapp|telegram|chit fund|screen[- ]?share|customs|parcel",
+    r"income-?tax|whatsapp|telegram|chit fund|screen[- ]?share|customs|parcel|"
+    r"\bnakli\b|survey link|fill(?: the)? survey|rating task|review task|trading app|ट्रेडिंग ऐप|"
+    r"bonus call|\bbima\b|customs|कस्टम्स|parcel|पार्सल",
     re.I,
 )
 _FOREIGN = re.compile(r"[$£€]|\busd\b|\bdollars?\b", re.I)

@@ -323,7 +323,7 @@ class RadarFixtureTest {
         assertTrue(TrendRepo.countsAsThreat("fill this survey link and pay Rs 150", 0.55))
         assertTrue(TrendRepo.countsAsThreat("threatened with arrest, send Rs 500 or the line is cut", 0.70))
         assertTrue(TrendRepo.countsAsThreat("fake trading app showed the gold price, and he lost Rs 80000", 0.80))
-        assertTrue(TrendRepo.countsAsThreat("he lost Rs 2 lakh and only 40k was recovered", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("he lost Rs 2 lakh to a fake app and only 40k was recovered", 0.80))
         assertTrue(TrendRepo.countsAsThreat("a fake bonus call cost the farmer his savings", 0.70))
         assertFalse(TrendRepo.countsAsThreat("Nifty slipped and midcap wealth wiped, investors doobe", 0.92))
         assertFalse(TrendRepo.countsAsThreat("निफ्टी गिरा, निवेशक डूबे", 0.90))
