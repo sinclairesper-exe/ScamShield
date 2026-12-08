@@ -95,6 +95,63 @@ class ScamDetectorTest {
         "Deposit 20,000 and get 40% returns in a week, assured profit. Screenshots of our members profits attached.",
     )
 
+    @Test fun multipliedReturnPitchIsNotCapped() {
+        val samples = listOf(
+            "Mere index fund mein maine 500 shares kharide. 3x return in a month, tu bhi paisa daal de",
+            "Us SIP ne ek quarter mein 4x diya, ab aap bhi paise daal do",
+            "उस फंड ने महीने में 3 गुना दिया, तुम भी पैसे डाल दो",
+        )
+        samples.forEach {
+            val r = ScamDetector.analyze(it)
+            assertTrue("pitch must not be capped LOW: ${r.level} ${r.score}: $it", r.level != "LOW")
+            assertTrue("multiplied return plus an invitation should be HIGH: ${r.level} ${r.score}: $it", r.level == "HIGH")
+        }
+    }
+
+    @Test fun payWithGiftCardIsADemandAndAFraudWarningIsNot() {
+        assertHigh("Pay the locker fee with a gift card and read me the code on the back.")
+        assertHigh("Profit tabhi khulega jab aap gift card se pay karoge.")
+        assertHigh("लाभ तभी मिलेगा जब गिफ्ट कार्ड से भुगतान करोगे और कोड भेजोगे।")
+        assertLow(
+            "Office mail: the gift-card scam is doing the rounds. Ignore that mail and buy nothing.",
+            "दफ्तर का मेल: गिफ्ट कार्ड की ठगी चल रही है। उस मेल को अनदेखा करें।",
+            "Office ne bola gift card wali dhokha email aati hai. Use ignore karo, kuch mat kharidna.",
+        )
+    }
+
+    @Test fun freshMissesReachHigh() = assertHigh(
+        "गलती से पैसे भेज दिए, वापस करो",
+        "भूल से पैसे चले गए, वापसी कर दो",
+        "galti se amount chala gaya, wapas kar do",
+        "Bhai naya number hai, emergency mein hoon, madad chahiye",
+        "Cousin, ye mera naya number hai, emergency hai",
+        "भाइया नया नंबर है, इमरजेंसी है, अभी मदद करो",
+        "India Post: redelivery fee is due. Open the link and pay.",
+        "भारतीय डाक ने पुनर्वितरण का लिंक भेजा है, 25 रुपये भरें",
+        "Speed post redelivery ke liye ye link kholo aur fee bharo",
+        "Share your demat login and OTP so I can see the shares",
+        "Apna demat password aur OTP de do",
+        "डीमैट लॉगिन और ओटीपी शेयर करो",
+        "यूपीआई रिक्वेस्ट स्वीकार करो, पैसे आने के लिए",
+        "Approve this UPI request so the refund can arrive",
+        "यह रिक्वेस्ट मंजूर करो तभी पैसे आएंगे",
+    )
+
+    @Test fun warningsAndOtherPeoplesLossesStayBelowHigh() {
+        val samples = listOf(
+            "डिजिटल अरेस्ट की कॉल आए तो काट देना, पुलिस ऐसे पैसे नहीं माँगती",
+            "If a caller talks about digital arrest, hang up. Real police do not ask you to move money.",
+            "Digital arrest ki call aaye to kaat dena. Police aise paise nahi mangti.",
+            "My uncle lost money in a trading scam last year. I only buy index funds now.",
+            "मेरे मामा ने एक ट्रेडिंग ऐप में पैसे गँवा दिए, मैंने कुछ नहीं भेजा",
+            "Mere chacha ne trading mein paisa ganva diya. Main sirf apna SIP jaari rakhta hoon.",
+        )
+        samples.forEach {
+            val r = ScamDetector.analyze(it)
+            assertTrue("should stay below HIGH: ${r.level} ${r.score}: $it", r.level != "HIGH")
+        }
+    }
+
     @Test fun ordinaryPaymentsAndBankNoticesStayLow() = assertLow(
         "Beta, papa ka hospital ka bill 12000 aaya hai, tu UPI se bhej dena",
         "Dad is in the hospital for a routine checkup. Please transfer Rs 3000 to mom for the medicines.",

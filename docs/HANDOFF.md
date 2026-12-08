@@ -1,5 +1,13 @@
 # Handoff — where things stand (8 Dec 2026)
 
+## Needs review — ordinary talk is no longer a phrase list
+
+A message is kept quiet only when it does not ask the reader for anything and has no strong red flag. An index-fund chat that also says “3x, you put money in too” is no longer capped. Paying with a gift card is a demand again. A warning about that fraud stays low. Mistake-refunds, a new number plus an emergency, an India Post redelivery fee, a demat login plus OTP, and a UPI request to receive money reach HIGH. A friend warning about digital arrest, and a story that an uncle already lost money, stay below HIGH.
+
+Branch `cursor/ordinary-talk-cap-8ab0`. Files: `ScamDetector.kt` and `ScamDetectorTest.kt`. Radar files and `scam_model.json` were not changed. No APK was built.
+
+`testDebugUnitTest` and `lintDebug` passed. On `scoring_testset.csv`: false alarms at MEDIUM or above **0%**, scams at HIGH **100%**.
+
 ## Needs review — risk meter and scam coverage (v0.5.1-demo)
 
 The scam-risk meter now shows the score of the message you just checked. The percentage, the fill bar, the colour and the word (HIGH / MEDIUM / LOW, or उच्च / मध्यम / कम in Hindi) all come from that one number. A short line such as “OTP bata do” updates the meter. The last five lines of a chat can still raise the score, and only when this line itself has a strong red flag. A hospital bill, a landlord deposit you already sent, a bank reward-points notice, a scholarship fee the university already cut, and a warning about a gift-card email stay LOW. Fresh IPO, penny-stock, UPI-PIN, sextortion, bitcoin-pool, loan-insurance, wedding-APK and lucky-draw lines reach HIGH.

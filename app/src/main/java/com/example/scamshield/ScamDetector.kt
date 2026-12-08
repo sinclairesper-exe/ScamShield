@@ -164,7 +164,7 @@ object ScamDetector {
             "जाँच में हैं", "investigation mein"
         )),
         Rule("Asks for money to be sent or moved", 30, p(
-            "transfer (the )?(money|amount|funds)", "transfer (all )?(your )?savings", "safe account",
+            "transfer (the )?(money|amount|funds|\\w+ payment)", "transfer (all )?(your )?savings", "safe account",
             "pay (a |the )?(\\w+ )?(fine|fee|penalty)", "(fine|penalty) (bharo|bhejo|jama)", "जुर्माना",
             "(buy|send|kharido).{0,20}gift cards?", "gift cards?.{0,25}(code|kharido|bhejo)",
             "refundable deposit", "security deposit into",
@@ -267,11 +267,15 @@ object ScamDetector {
         // ---- more Indian scam types (Chakshu families). One clear hit is enough for a loud warning. ----
         Rule("UPI collect, QR-to-receive, or a personal handle", 45, p(
             "upi collect", "collect request", "कलेक्ट रिक्वेस्ट",
+            "(यूपीआई|upi).{0,12}रिक्वेस्ट.{0,40}(स्वीकार|मंजूर|accept|approve|पैसे)",
+            "(approve|accept).{0,25}(this |the )?(upi )?request",
+            "रिक्वेस्ट.{0,20}(स्वीकार करो|स्वीकार करें|मंजूर करो|accept karo)",
             "(scan|स्कैन).{0,25}(qr|क्यूआर).{0,40}(receive|credit|refund|paise aa|पैसे आ)",
             "(enter|type|daal|डाल).{0,16}(upi |यूपीआई )?(pin|पिन).{0,40}(receive|credit|aayega|milega|aa jay|पाने|मिल)",
             "(pin|पिन).{0,12}(daal|enter|डाल).{0,30}(receive|aa jay|milega|पैसे आ)",
             "(पैसे आने|paise aane).{0,25}(यूपीआई पिन|upi pin)",
-            "(galti se|by mistake|accidentally|गलती से).{0,50}(transfer|भेज|bhej).{0,40}(refund|वापस|wapas|extra)",
+            "(galti se|bhool se|by mistake|accidentally|गलती से|भूल से).{0,50}(paise|पैसे|amount|रकम|पैसा|money).{0,40}(wapas|वापस|वापसी|refund|return|chala|चले|भेज|bhej)",
+            "by mistake.{0,40}(refund|wapas|वापस)",
             "scratch ?card.{0,40}(pin|prize|इनाम)",
             "payment screenshot", "पेमेंट स्क्रीनशॉट",
             "[a-z0-9._-]{3,}@(okaxis|okhdfcbank|okicici|oksbi|paytm|ybl|ibl|axl)\\b"
@@ -283,14 +287,15 @@ object ScamDetector {
             "rent (your |my |apna )?(bank )?account", "खाता.{0,24}किराए", "account .{0,12}rent",
             "(data entry|work from home).{0,40}(penalty|deposit)",
             "(overseas|foreign) job.{0,30}(visa fee|agent)",
+            "(विदेशी नौकरी|visa file).{0,40}(फीस|fee|एजेंट|agent)",
             "(internship|इंटर्नशिप).{0,40}(deposit|fee|स्टाइपेंड खाता)",
             "(modelling|modeling|audition).{0,30}(registration fee|portfolio)",
             "franchise.{0,30}(registration fee|guaranteed income)", "फ्रैंचाइज़",
-            "(mobile tower|मोबाइल टावर).{0,30}(rent|token|roof|छत)"
+            "(mobile tower|मोबाइल टावर|छत).{0,50}(rent|token|roof|छत|टोकन|किराया|यूपीआई|upi)"
         )),
         Rule("Utility cut-off, fake subsidy, or a fee on a government scheme", 45, p(
             "(bijli|electricity|power|बिजली).{0,50}(disconnect|cut off|kaat|काट)",
-            "(lpg|indane|इंडेन).{0,40}(subsidy|bonus).{0,30}(fee|link|hold|रुका)",
+            "(lpg|indane|इंडेन).{0,40}(subsidy|bonus|सब्सिडी|बोनस).{0,30}(fee|link|hold|रुका|फीस|लिंक)",
             "(lic|एलआईसी).{0,30}(bonus|maturity).{0,30}(fee|link|processing)",
             "(pm-?kisan|पीएम किसान).{0,40}(fee|link|held|रुकी)",
             "(customer care|कस्टमर केयर).{0,40}(anydesk|screen share|स्क्रीन शेयर)",
@@ -305,10 +310,16 @@ object ScamDetector {
         Rule("Customs parcel held, or India Post fee link", 45, p(
             "(customs|fedex|कस्टम्स).{0,40}(duty|clearance|detained|drugs|रोक|ड्यूटी)",
             "(parcel|पार्सल).{0,30}(drugs|ड्रग्स|customs duty|clearance fee)",
-            "(india post|भारतीय डाक|speed post).{0,40}(rs\\.? ?\\d+|fee|रुपये).{0,25}(link|customs|release)"
+            "(india post|भारतीय डाक|speed post).{0,70}(redeliver|पुनर्वितरण|fee|शुल्क|रुपये|rs\\.? ?\\d+|held).{0,40}(link|लिंक|click|क्लिक|pay|भर)",
+            "(india post|भारतीय डाक|speed post).{0,60}(link|लिंक).{0,40}(fee|pay|रुपये|भर|bhar|शुल्क)"
+        )),
+        Rule("Demands payment with a gift card", 45, p(
+            "(?<!not )(?<!never )pay with (a |the )?gift cards?",
+            "payment with gift cards?", "gift cards? se pay",
+            "गिफ्ट कार्ड से (pay|भुगतान|भेज)"
         )),
         Rule("Family in trouble, or a boss demanding gift cards", 45, p(
-            "(new number|naya number|नया नंबर).{0,50}(accident|hospital|हादसा|अस्पताल|transfer|भेज)",
+            "(new number|naya number|नया नंबर).{0,40}(accident|hospital|हादसा|अस्पताल|emergency|इमरजेंसी|transfer|भेज)",
             "(police station|पुलिस स्टेशन).{0,60}(do not tell|mat bat|न बता|upi|भेज|यूपीआई)",
             "(boss|बॉस).{0,40}(buy gift card|gift cards?.{0,20}(code|kharido|bhej)|गिफ्ट कार्ड खरीद)",
             "(hacked|hack हो).{0,30}(otp|pay|upi|भेज)"
@@ -324,6 +335,8 @@ object ScamDetector {
         Rule("Trading group, IPO fee, fund recovery, or a fake SEBI expert", 45, p(
             "institutional (trading )?account", "इंस्टिट्यूशनल ट्रेडिंग",
             "(ipo allotment|आईपीओ अलॉटमेंट|pre-?ipo|अलॉटमेंट).{0,40}(fee|tax|margin|फीस|टैक्स|मार्जिन|पक्का|pakka)",
+            "(\\d+x|\\d+ ?times|गुना).{0,60}(paisa daal|paise daal|पैसे डाल|daal de|bhi daal|invest kar|lagao|लगाओ)",
+            "demat.{0,30}(login|password|otp|ओटीपी|लॉगिन).{0,30}(share|bhej|bata|de do|शेयर|भेज|दे दो|बता)",
             "(penny stock|elite club|nse elite).{0,50}(10x|insider|friday)",
             "(recover|वापस दिल|wapas dil).{0,60}(fee|फीस|upi|यूपीआई|lost|money)",
             "legal fee", "लीगल फीस",
@@ -346,7 +359,8 @@ object ScamDetector {
             "(degree certificate|डिग्री).{0,30}(without exam|बिना परीक्षा|fee|फीस)"
         )),
         Rule("Loan fee, CIBIL repair, or a fake credit card", 45, p(
-            "(pre-?approved|instant) loan.{0,30}(fee|advance)",
+            "(pre-?approved|instant|प्री-?अप्रूव्ड) loan.{0,40}(fee|advance|फीस|एडवांस)",
+            "एडवांस फीस",
             "(loan|लोन).{0,40}(insurance fee|insurance fees|बीमा)",
             "(cibil|सिबिल).{0,30}(repair|ठीक|improve|fee|फीस)",
             "(loan app|लोन ऐप).{0,30}(processing fee|contacts|फीस)",
@@ -358,10 +372,10 @@ object ScamDetector {
             "(olx|ओएलएक्स).{0,30}(advance|token|एडवांस|टोकन)",
             "cash on delivery brushing", "ब्रशिंग ऑफर",
             "(concert|ticket).{0,20}(resale|half price|आधे दाम)",
-            "pay the full amount on this upi"
+            "pay the full amount on this upi", "पूरी रकम.{0,20}(यूपीआई|upi)", "booking fee"
         )),
         Rule("Malicious APK, chalans, or a social-media login phish", 45, p(
-            "(e-?challan|चालान).{0,30}(apk|download|install|डाउनलोड)",
+            "(e-?challan|चालान).{0,50}(apk|एपीके|download|install|डाउनलोड|इंस्टॉल)",
             "(wedding (card|invite)|शादी का कार्ड|शादी.{0,15}कार्ड).{0,40}(apk|install|डाउनलोड|एपीके|इंस्टॉल)",
             "(instagram|इंस्टाग्राम).{0,30}(copyright|blue tick|कॉपीराइट|ब्लू टिक)",
             "antivirus apk", "एंटीवायरस एपीके"
@@ -388,7 +402,7 @@ object ScamDetector {
             "(देखने से पहले|dekhne se pehle|before you visit|photos only|without visit).{0,40}(upi|यूपीआई|token|टोकन)",
             "(token|टोकन|deposit|डिपॉजिट).{0,30}(upi|यूपीआई).{0,40}(before|visit|photos|देख)",
             "(darshan|दर्शन|helicopter|हेलीकॉप्टर).{0,30}(booking|advance|बुकिंग|एडवांस)",
-            "(visa).{0,20}(guaranteed|file fee|फीस)", "वीजा फाइल",
+            "(visa).{0,25}(guaranteed|file|फीस|fee)", "वीजा फाइल",
             "(flight|airline|फ्लाइट).{0,25}(refund|cancelled|रद्द).{0,30}(fee|otp|फीस)"
         )),
         Rule("Fake donation, medicine, health card, betting, or game top-up", 45, p(
@@ -473,9 +487,13 @@ object ScamDetector {
         } else {
             score = (strongPts + minOf(weakPts, 20)).coerceAtMost(100)
         }
-        // Ordinary money talk (an index ETF, a bill on the official app, a subsidy already credited)
-        // is not a demand. Without a strong red flag the model must not push it into a warning.
-        if (request == null && strongPts == 0 && ordinaryMoneyTalk(text)) score = minOf(score, 30)
+        // No strong red flag and no ask aimed at the reader: narration and official notices stay quiet.
+        // A pitch that invites the reader to put money in is not capped, even if it also mentions an index fund.
+        if (request == null && strongPts == 0 && !demandsFromReader(text)) score = minOf(score, 30)
+        // A warning, or a story about someone else losing money, is not itself a demand.
+        if (request == null && !demandsFromReader(text) && (warnsTheReader(text) || someoneElseLost(text))) {
+            score = minOf(score, 69)
+        }
         val level = levelFor(score, usedAi)
         // weak flags are only worth showing next to a strong one, or when they still lead to a warning
         val reasons = strongReasons + if (strongReasons.isNotEmpty() || level != "LOW") weakReasons else emptyList()
@@ -484,24 +502,50 @@ object ScamDetector {
 
     private const val REQUEST_WEIGHT = 60
 
-    /**
-     * Personal finance and official notices that look a little like scams to the model:
-     * a real bill, a credited subsidy, a date sheet, an index fund. Not a payment demand.
-     */
-    private fun ordinaryMoneyTalk(text: String) = ORDINARY_MONEY.containsMatchIn(text)
+    /** The sender is asking the reader to pay, send money, invest, or open their link. A negated "don't pay" is not a demand. */
+    private fun demandsFromReader(text: String): Boolean {
+        val asked = READER_DEMAND.findAll(text).any { m ->
+            val from = (m.range.first - 16).coerceAtLeast(0)
+            !NEGATED_ASK.containsMatchIn(text.substring(from, m.range.first))
+        }
+        if (!asked) return false
+        // "Pay in the official app / authorised centre" is the company's own counter, not a stranger.
+        val official = Regex(
+            "official (app|website|site|portal)|authorised centre|authorized center|आधिकारिक ऐप|आधिकारिक वेबसाइट|अधिकृत केंद्र",
+            RegexOption.IGNORE_CASE).containsMatchIn(text)
+        val privateChannel = Regex(
+            "\\bupi\\b|यूपीआई|gift card|गिफ्ट कार्ड|\\botp\\b|ओटीपी|whatsapp|telegram|\\bapk\\b|paisa daal|पैसे डाल",
+            RegexOption.IGNORE_CASE).containsMatchIn(text)
+        return !official || privateChannel
+    }
 
-    private val ORDINARY_MONEY = Regex(
-        "index (fund|etf)|bought \\d+ shares|" +
-            "no action is needed|kuch karne ki zaroorat nahi|कुछ करने की जरूरत नहीं|" +
-            "hospital ka bill|routine checkup|अस्पताल का बिल|नियमित जाँच|" +
-            "maine bhej diya|मैंने भेज दिया|maine bhej diya tha|" +
-            "reward points expire|रिवॉर्ड पॉइंट|" +
-            "scholarship fee.{0,40}deducted|स्कॉलरशिप.{0,20}फीस.{0,20}कट|" +
-            "gift card fraud|गिफ्ट कार्ड वाली ठगी|" +
-            "authorised centre|अधिकृत केंद्र|" +
-            "official website|आधिकारिक वेबसाइट|" +
-            "date sheet|डेट शीट|counselling list|काउंसलिंग सूची|" +
-            "contract note|कॉन्ट्रैक्ट नोट",
+    private val READER_DEMAND = Regex(
+        "paisa daal|paise daal|पैसे डाल|daal de|daal do|" +
+            "bhej (do|dena|de|o)|भेजो|भेज (दो|देना)|send (me )?(the )?(money|cash|otp|code)|" +
+            "transfer (rs|the |money|\\d)|fee bhar|फीस भर|भरें|" +
+            "pay with (a |the )?gift cards?|payment with gift cards?|" +
+            "share (your |the )?(otp|pin|login|password|demat)|" +
+            "click (the |this )?(link|लिंक)|download|install|" +
+            "invest kar|lagao|लगाओ|wapas kar|वापस कर|वापसी कर",
+        RegexOption.IGNORE_CASE)
+
+    private val NEGATED_ASK = Regex(
+        "(don't|do not|never|mat|nahi|nahin)\\s*$|(नहीं|मत|न)\\s*$",
+        RegexOption.IGNORE_CASE)
+
+    /** Tells the reader to refuse the trick, rather than asking them to pay. */
+    private fun warnsTheReader(text: String) = READER_WARNING.containsMatchIn(text)
+
+    private val READER_WARNING = Regex(
+        "मत देना|मत भेज|नहीं माँग|nahi mang|mat dena|mat bhej|don't (pay|believe|fall)|do not (pay|believe)|" +
+            "never pay|काट देना|hang up|ignore the (email|call|message)|अनदेखा|यह ठगी|ye scam|ye thagi|धोखा है",
+        RegexOption.IGNORE_CASE)
+
+    /** The loss already happened to somebody else. There is no invitation to invest. */
+    private fun someoneElseLost(text: String) = SOMEONE_ELSE_LOST.containsMatchIn(text)
+
+    private val SOMEONE_ELSE_LOST = Regex(
+        "(uncle|चाचा|chacha|mama|mere dost|my friend|neighbour).{0,40}(lost|gava|ganva|गँवा|गवा दिए)",
         RegexOption.IGNORE_CASE)
 
     /**

@@ -33,7 +33,7 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Coded by | Pull request | Notes |
 | --- | --- | --- | --- |
-| P1 Risk meter fix + P3 coverage for 22 scam families | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/2 | Branch `cursor/risk-meter-coverage-8ab0`. Meter percentage, fill, colour and label follow one score. v0.5.1-demo. Guards on `scoring_testset.csv` hold. |
+| Ordinary-talk cap and fresh scam phrases | Cursor agent | branch `cursor/ordinary-talk-cap-8ab0` | Cap only when there is no ask and no strong flag. Gift-card payment matches again. Mistake-refund, new-number emergency, India Post fee, demat OTP and UPI request reach HIGH. Warnings and someone else's loss stay below HIGH. |
 | Claude Code GitHub Action (`@claude`) | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/3 | Branch `cursor/claude-code-action-e49c`. Workflow only. No app code. |
 | New-scam detection regression | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/1 | Branch `cursor/new-scam-radar-cards-238d`. A fresh unknown scam shows as new again. A known type does not. Old ordinary news on its own does not. |
 
@@ -41,6 +41,7 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Owner | Ended | Handoff |
 | --- | --- | --- | --- |
+| P1 risk meter + P3 coverage | Cursor agent | PR 2, `43f76d8` | Meter follows one score. 22 scam families. Guards held. |
 | OTP false-alarm fix | ScamShield Dev | v0.3 | Normal OTP mentions stay LOW; real OTP requests stay HIGH. |
 | Scam radar fixes (13) | ScamShield Dev | v0.4 | Real-news tagging, scoring, offline samples. |
 | Colour badges, NEW tag, tips | ScamShield Dev | v0.5 | Blue shade kept for new scams. |
