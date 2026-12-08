@@ -70,10 +70,31 @@ _POLICY_ACTION = re.compile(
 )
 
 
-_HURT = re.compile(
-    r"\b(?:duped|duping|loses|lost|losing|cheated|conned|swindl\w*)\b|"
+# Stems, not exact words. A bare "victims" in a helpline note is not enough.
+_LOSS = re.compile(
+    r"\b(?:duped|duping|loses|lost|losing|lose|cheated|conned|swindl\w*|sank|sunk)\b|"
+    r"\bcosts?\b.{0,24}(?:rs\.?|₹|\d)|"
+    r"ठगे|ठगा|ठगी\s*की|ठगी\s*के|गंवा|डूब|पैसे\s*गए|लूट|हड़प|"
+    r"paise gaye|doob\w*|\btheg(?:\s+li\w*)?|\bganwa\w*|\bgayab\b|"
     r"ठगी\s*का\s*शिकार|शिकार|"
     r"\b(?:thagi ka shikar|shikaar|shikar)\b",
+    re.I,
+)
+_SUM = re.compile(
+    r"(?:rs\.?|₹)\s*\d|\d[\d,]*\s*(?:रुपये|रुपए|rupaye|rupay|lakh|lakhs|crore|crores|लाख|करोड़)|"
+    r"\b(?:lakh|lakhs|crore|crores)\b|लाख|करोड़",
+    re.I,
+)
+_CROWD = re.compile(
+    r"\d+\s+(?:\S+\s+){0,4}?(?:people|persons|customers|investors|victims|users|"
+    r"लोग\w*|ग्राहक\w*|निवेशक\w*|log\w*)|"
+    r"dozens of (?:people|customers|investors|victims|users)",
+    re.I,
+)
+_TRAP = re.compile(
+    r"झांसा|\bjhansa\b|\blure\b|"
+    r"(?:फर्जी|\bfake\b).{0,40}(?:offer|ऑफर|योजना)|"
+    r"(?:offer|ऑफर).{0,40}(?:फर्जी|\bfake\b)",
     re.I,
 )
 _TAKING = re.compile(
@@ -88,8 +109,8 @@ _ACTOR = re.compile(
     re.I,
 )
 _ACTION = re.compile(
-    r"warns? users|warning users|\badvis(?:e|es|ed|ory)\b|told to|\bto add\b|"
-    r"rolls? out|rolled out|new feature|\balerts?\b|helpline|\bproposal\b|\brules?\b|\bdeadline\b|"
+    r"warns? users|warning users|\bwarnings?\b|\badvis(?:e|es|ed|ory)\b|told to|\bto add\b|"
+    r"rolls? out|rolled out|new feature|\balert(?:s|ing|ed)?\b|helpline|\bproposal\b|\brules?\b|\bdeadline\b|"
     r"चेतावनी|आगाह|सलाह|कहा गया|नया फीचर|अलर्ट|हेल्पलाइन|प्रस्ताव|नियम|समय[- ]?सीमा|"
     r"जोड़ दी|jod di",
     re.I,
@@ -116,20 +137,32 @@ def _amount_was_lost(text: str) -> bool:
     return bool(_AMOUNT.search(text) and _TAKING.search(text))
 
 
+def _crowd_lost(text: str) -> bool:
+    return bool(_SUM.search(text) and _CROWD.search(text))
+
+
+def _someone_harmed(text: str) -> bool:
+    return bool(_LOSS.search(text) or _amount_was_lost(text) or _crowd_lost(text))
+
+
+def _pure_policy(text: str) -> bool:
+    if _someone_harmed(text) or _SUM.search(text) or _AMOUNT.search(text):
+        return False
+    return bool(_ACTOR.search(text) and _ACTION.search(text))
+
+
 def _announcement_or_background(text: str) -> bool:
-    if _HURT.search(text) or _amount_was_lost(text):
+    if _someone_harmed(text):
         return False
     if _ACTOR.search(text) and _ACTION.search(text):
         return True
-    return bool(
-        _STUDY.search(text) or _RETURNED.search(text) or _RESCUE.search(text)
-        or _VERDICT.search(text) or _PRICE.search(text)
-    )
+    money_back = (not _TRAP.search(text)) and bool(_RETURNED.search(text) or _VERDICT.search(text))
+    return bool(_STUDY.search(text) or money_back or _RESCUE.search(text) or _PRICE.search(text))
 
 
 def _victim_signal(text: str) -> bool:
     body = _SCAM_ARREST_NAME.sub(" ", text)
-    if _HURT.search(body) or _amount_was_lost(body):
+    if _someone_harmed(body) or _TRAP.search(body):
         return True
     if _ENFORCEMENT.search(body) or _RECOVERY.search(body):
         return False
@@ -147,13 +180,15 @@ def _policy_without_loss(text: str) -> bool:
 
 
 def counts_as_threat(text: str, p: float) -> bool:
-    # Announcements and quiet background lines drop at any score when nobody
-    # was cheated and no sum was lost. A sure score is otherwise kept.
+    # Below 0.30 is a no. From 0.90 up, only a pure feature or policy note with
+    # no sum is dropped. Any line that describes a victim or a loss stays.
     if p < 0.30:
         return False
+    if p >= 0.90 and not _pure_policy(text):
+        return True
     if _announcement_or_background(text):
         return False
-    if p >= 0.50:
+    if p >= 0.50 or _someone_harmed(text):
         return True
     if _BACKGROUND.search(text) or _policy_without_loss(text):
         return False

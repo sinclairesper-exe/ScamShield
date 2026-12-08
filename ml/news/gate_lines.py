@@ -59,6 +59,10 @@ _INC = [
     ("nyayalay mein baitha kyunki 540 hadap liye gaye the", "other", "hg"),
     ("satta ke khate se 200 rupaye nahi nikle", "other", "hg"),
     ("wo thagi ka shikar bana, 400 rupaye hadap hue, court ke bahar khada raha", "other", "hg"),
+    ("branch alert ke baad pata chala nakli wallet ne 15 logon ke note le liye", "other", "hg"),
+    ("thana ki chetavni, nakli clerk ne 6 logon se lakh theg liye", "other", "hg"),
+    ("board ki salah, nakli exchange se crore doob gaye", "other", "hg"),
+    ("refund jhansa dekar 250 mang liye usne", "other", "hg"),
 ]
 _BG = [
     ("अध्ययन कहता है साल भर की ठगी का जोड़ बड़ा है", "hi"),

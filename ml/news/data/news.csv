@@ -402,6 +402,8 @@ account se paise gayab ho gaye raat ko,1,other,hg,real,train,36818430
 anydesk kholte hi balance gir gaya,1,remote_app,hg,real,train,30271927
 bank wale ne OTP sunwaya aur raqam nikal li,1,kyc_otp,hg,real,train,41878884
 "bharti ka packet aaya, shulk alag account mein",1,job_task,hg,real,train,78377945
+"board ki salah, nakli exchange se crore doob gaye",1,other,hg,real,train,16057377
+branch alert ke baad pata chala nakli wallet ne 15 logon ke note le liye,1,other,hg,real,train,65866870
 "chat hack hua, har dost ko udhaar ka text chala gaya",1,other,hg,real,train,12689472
 deepfake clip se baap se paise mangwaye,1,other,hg,real,train,47612889
 delivery wale ne 70 uda liye,1,other,hg,real,train,33482245
@@ -414,11 +416,13 @@ morphed photo se dhamki di loan app ne,1,other,hg,real,test,78268115
 nakli customer care ne code padhwa kar raqam nikal li,1,kyc_otp,hg,real,test,71041217
 nyayalay mein baitha kyunki 540 hadap liye gaye the,1,other,hg,real,test,35943713
 paani doob gaya aur 40 rupaye bhi,1,other,hg,real,test,66954805
+refund jhansa dekar 250 mang liye usne,1,other,hg,real,test,83619317
 satta app ne jama rok li,1,other,hg,real,test,43892102
 satta ke khate se 200 rupaye nahi nikle,1,other,hg,real,train,41412524
 shaadi ke card ki apk se paise kat gaye,1,other,hg,real,train,46450868
 "teerth yatra ke daan mein note de diye, parchi nahi mili",1,other,hg,real,test,28835914
 "telecom desk ne kaha SIM band ho jayega, yeh link kholo",1,kyc_otp,hg,real,train,16168553
+"thana ki chetavni, nakli clerk ne 6 logon se lakh theg liye",1,other,hg,real,train,66701398
 usne fee ganwaye karke phone kaat diya,1,other,hg,real,train,77975484
 usne wallet saaf kar diya ek minute mein,1,other,hg,real,train,43480762
 virtual arrest karke video par rakh diya,1,digital_arrest,hg,real,train,38434730

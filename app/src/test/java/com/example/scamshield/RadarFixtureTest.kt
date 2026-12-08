@@ -291,6 +291,14 @@ class RadarFixtureTest {
         assertFalse(TrendRepo.countsAsThreat("banks told to add a helpline for complaints", 0.70))
         assertFalse(TrendRepo.countsAsThreat("Police returned Rs 400 to the victim", 0.75))
         assertFalse(TrendRepo.countsAsThreat("the company notice pushed the SIM KYC deadline out", 0.68))
+        assertFalse(TrendRepo.countsAsThreat(rule, 0.95))
+        assertFalse(TrendRepo.countsAsThreat("the vendor warns users that trick calls are rising", 0.93))
+        assertTrue(TrendRepo.countsAsThreat("बैंक ने चेतावनी दी, नकली ऐप से दर्जनों के पैसे गए", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("पुलिस की चेतावनी: फर्जी बैंक कर्मियों ने 12 लोगों के लाख ठगे", 0.99))
+        assertTrue(TrendRepo.countsAsThreat("regulator ki advisory, nakli platform se investors ke crore doobe", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("बैंक की चेतावनी, फर्जी लोन में एक आदमी ने लाख गंवाए", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("रिफंड का झांसा देकर पैसे मांगे", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("मुआवजे का झांसा देकर ठगे", 0.80))
         for (t in listOf(
             "paani doob gaye uske",
             "balance gayab ho gaya",

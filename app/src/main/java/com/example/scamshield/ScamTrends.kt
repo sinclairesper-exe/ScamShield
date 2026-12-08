@@ -332,7 +332,7 @@ object NewsTagger {
     private val newMethod = r("new (trick|modus operandi|method|type|scam)|novel|first[- ]of[- ]its[- ]kind|नया तरीका|नए तरीके|naya tarika")
     private val scamWord = r("scam|fraud|dupe[ds]?\\b|duping|cheat|con(ned)?\\b|swindl|thug|phishing|extort|sextortion|honey ?trap|impersonat|posing as|digital(ly)? arrest|fake(?! news)|cyber ?(crime|criminal|slavery)|\\blos(e|es|t|ing)\\b.{0,30}(rs\\.?|₹|lakh|crore|money)|ठगी|धोखाधड़ी|ठग|झांसा|साइबर अपराध|डिजिटल अरेस्ट|गंवा|thagi")
     /** Victim verbs and family stems the old list missed. Precision is the model's job, and the threat gate's. */
-    private val scamStem = r("हड़प|लूट|फँस|फंस|चूना|शिकार|डूब|उड़ा|\\btheg\\b|\\bthag\\b|ganwaye|ganvaye|hadap|\\bdoob\\b|\\bgayab\\b|saaf kar|uda li|vanish(?:es|ed)?|fleeced|siphon|morphed|blackmail|ओटीपी|\\botp\\b|केवाईसी|\\bkyc\\b|सिम\\s*बंद|\\bsim\\b.{0,30}\\b(?:block|band|swap)|sim swap|सिम स्वैप|एनीडेस्क|\\banydesk\\b|सेक्सटॉर्शन|क्यूआर|लोन\\s*ऐप|loan\\s*app|सट्ट|\\bsatta\\b|\\bbharti\\b|मैट्रिमोनि|deepfake|डीपफेक|part[- ]?time|पार्ट\\s*टाइम|भर्ती|हैक|\\bhack(?:ed|ing)?\\b|वर्चुअल अरेस्ट|virtual arrest|customer care|कस्टमर केयर|\\bhelpdesk\\b|care team|wedding card|शादी का कार्ड|shaadi card|\\bapk\\b|swap(?:ped)?(?:\\s+\\w+){0,4}\\s+sim\\b|taken[- ]over chat")
+    private val scamStem = r("हड़प|लूट|फँस|फंस|चूना|शिकार|डूब|उड़ा|\\btheg\\b|\\bthag\\b|ganwaye|ganvaye|\\bganwa\\w*|hadap|doob\\w*|\\bjhansa\\b|\\blure\\b|paise gaye|\\bgayab\\b|saaf kar|uda li|vanish(?:es|ed)?|fleeced|siphon|morphed|blackmail|ओटीपी|\\botp\\b|केवाईसी|\\bkyc\\b|सिम\\s*बंद|\\bsim\\b.{0,30}\\b(?:block|band|swap)|sim swap|सिम स्वैप|एनीडेस्क|\\banydesk\\b|सेक्सटॉर्शन|क्यूआर|लोन\\s*ऐप|loan\\s*app|सट्ट|\\bsatta\\b|\\bbharti\\b|मैट्रिमोनि|deepfake|डीपफेक|part[- ]?time|पार्ट\\s*टाइम|भर्ती|हैक|\\bhack(?:ed|ing)?\\b|वर्चुअल अरेस्ट|virtual arrest|customer care|कस्टमर केयर|\\bhelpdesk\\b|care team|wedding card|शादी का कार्ड|shaadi card|\\bapk\\b|swap(?:ped)?(?:\\s+\\w+){0,4}\\s+sim\\b|taken[- ]over chat")
     private val foreignMoney = r("[$£€]|\\busd\\b|\\bdollars?\\b")
     private val indian = r("\\b(india|indian|rs\\.?|inr|lakh|crore)\\b|₹")
 
@@ -799,11 +799,19 @@ object TrendRepo {
     private val victimCue = Regex("\\b(?:duped|duping|loses|lost|cheated|conned|swindl\\w*|extort\\w*)\\b|ठगी|ठगे|ठगा|गंवा|चूना|झांसा|शिकार|\\b(?:thagi|thage|ganva\\w*|jhansa|shikaar|shikar)\\b|मांग|भेज|रख लि|रखे|रखा|रक्ख|\\brakh\\b|\\bmaang\\b|\\btheg\\b|\\bthag\\b|ganwa|\\bmorphed\\b|\\bblackmail\\b|\\bdoob\\b|\\bgayab\\b|saaf kar|uda li|सिम\\s*बंद|sim swap|सिम स्वैप|\\bsim\\b.{0,30}\\b(?:block|band|swap)|swap(?:ped)?(?:\\s+\\w+){0,4}\\s+sim\\b|customer care|कस्टमर केयर|\\bhelpdesk\\b|बैलेंस\\s*\\d|\\bbalance\\b.{0,20}\\d|\\b(?:kept|took|paid|pay|sent|send)\\b.{0,40}(?:rs\\.?|₹|\\d)|(?:rs\\.?|₹)\\s*\\d.{0,40}\\b(?:paid|pay|sent|send|kept|took)\\b", RegexOption.IGNORE_CASE)
     private val scamVerbCue = Regex("\\b(?:scam|fraud|cheat\\w*|fake)\\b|ठगी|थगी|फर्जी|नकली|\\bnakli\\b|\\bthagi\\b", RegexOption.IGNORE_CASE)
     private val amountCue = Regex("(?:rs\\.?|₹)\\s*\\d|\\d[\\d,]*\\s*(?:रुपये|रुपए|rupaye|rupay)(?!\\p{L})", RegexOption.IGNORE_CASE)
-    /** Someone was cheated. Not the word "victims" in a helpline announcement. */
-    private val hurtCue = Regex("\\b(?:duped|duping|loses|lost|losing|cheated|conned|swindl\\w*)\\b|ठगी\\s*का\\s*शिकार|शिकार|\\b(?:thagi ka shikar|shikaar|shikar)\\b", RegexOption.IGNORE_CASE)
+    /**
+     * Someone was harmed. Stems, not exact words: ठगे, गंवाए, डूबे, लूटे, हड़पे,
+     * paise gaye, doobe, theg liye, ganwaye, gayab, lose/lost, sank.
+     * A bare "victims" in a helpline note is not enough.
+     */
+    private val lossCue = Regex("\\b(?:duped|duping|loses|lost|losing|lose|cheated|conned|swindl\\w*|sank|sunk)\\b|\\bcosts?\\b.{0,24}(?:rs\\.?|₹|\\d)|ठगे|ठगा|ठगी\\s*की|ठगी\\s*के|गंवा|डूब|पैसे\\s*गए|लूट|हड़प|paise gaye|doob\\w*|\\btheg(?:\\s+li\\w*)?|\\bganwa\\w*|\\bgayab\\b|ठगी\\s*का\\s*शिकार|शिकार|\\b(?:thagi ka shikar|shikaar|shikar)\\b", RegexOption.IGNORE_CASE)
+    private val sumWord = Regex("(?:rs\\.?|₹)\\s*\\d|\\d[\\d,]*\\s*(?:रुपये|रुपए|rupaye|rupay|lakh|lakhs|crore|crores|लाख|करोड़)|\\b(?:lakh|lakhs|crore|crores)\\b|लाख|करोड़", RegexOption.IGNORE_CASE)
+    private val crowdWord = Regex("\\d+\\s+(?:\\S+\\s+){0,4}?(?:people|persons|customers|investors|victims|users|लोग\\w*|ग्राहक\\w*|निवेशक\\w*|log\\w*)|dozens of (?:people|customers|investors|victims|users)", RegexOption.IGNORE_CASE)
+    /** A refund or compensation lure is a scam, not a court order. */
+    private val trapCue = Regex("झांसा|\\bjhansa\\b|\\blure\\b|(?:फर्जी|\\bfake\\b).{0,40}(?:offer|ऑफर|योजना)|(?:offer|ऑफर).{0,40}(?:फर्जी|\\bfake\\b)", RegexOption.IGNORE_CASE)
     private val takingCue = Regex("हड़प|\\btheg\\b|\\bthag\\b|\\bdoob\\b|\\bgayab\\b|saaf kar|uda li|vanish|fleeced|siphon|भेज|मांग|गंवा|चूना|hadap|ganwa|\\b(?:paid|pay|sent|send|kept|took|add)\\b", RegexOption.IGNORE_CASE)
     private val announceActor = Regex("regulator|\\btrai\\b|\\brbi\\b|\\bsebi\\b|\\bdot\\b|\\bcompan(?:y|ies)\\b|vendor|\\bfirm\\b|\\bbanks?\\b|\\btelecom\\b|नियामक|ट्राई|सेबी|कंपनी|कम्पनी|वेंडर|बैंक|दूरसंचार", RegexOption.IGNORE_CASE)
-    private val announceAction = Regex("warns? users|warning users|\\badvis(?:e|es|ed|ory)\\b|told to|\\bto add\\b|rolls? out|rolled out|new feature|\\balerts?\\b|helpline|\\bproposal\\b|\\brules?\\b|\\bdeadline\\b|चेतावनी|आगाह|सलाह|कहा गया|नया फीचर|अलर्ट|हेल्पलाइन|प्रस्ताव|नियम|समय[- ]?सीमा|जोड़ दी|jod di", RegexOption.IGNORE_CASE)
+    private val announceAction = Regex("warns? users|warning users|\\bwarnings?\\b|\\badvis(?:e|es|ed|ory)\\b|told to|\\bto add\\b|rolls? out|rolled out|new feature|\\balert(?:s|ing|ed)?\\b|helpline|\\bproposal\\b|\\brules?\\b|\\bdeadline\\b|चेतावनी|आगाह|सलाह|कहा गया|नया फीचर|अलर्ट|हेल्पलाइन|प्रस्ताव|नियम|समय[- ]?सीमा|जोड़ दी|jod di", RegexOption.IGNORE_CASE)
     private val studyCue = Regex("अध्ययन|खुलासा|\\bkhulasa\\b|survey report|data shows|आंकड़|\\bstatistics\\b|\\bstatistical\\b|report finds|report says|रिपोर्ट के अनुसार|रिपोर्ट बता", RegexOption.IGNORE_CASE)
     private val returnedCue = Regex("\\brefund(?:ed|s)?\\b|\\brecovered\\b|\\breturned\\b|money back|\\bhanded\\b.{0,30}\\bback\\b|वापस मिल|लौटा|lautaya|lautaaya|रिफंड", RegexOption.IGNORE_CASE)
     private val rescueCue = Regex("\\brescued?\\b|बचाए|बचाया", RegexOption.IGNORE_CASE)
@@ -828,23 +836,40 @@ object TrendRepo {
     private fun amountWasLost(text: String) =
         amountCue.containsMatchIn(text) && takingCue.containsMatchIn(text)
 
+    /** A counted group and a sum: "12 people" and "lakhs", not the word victims alone. */
+    private fun crowdLostMoney(text: String) =
+        sumWord.containsMatchIn(text) && crowdWord.containsMatchIn(text)
+
+    /** A person was cheated or a sum was lost. The announcement check must not hide this. */
+    private fun someoneWasHarmed(text: String) =
+        lossCue.containsMatchIn(text) || amountWasLost(text) || crowdLostMoney(text)
+
     /**
-     * An announcement or a quiet background line. Applies at any score, but only
-     * when nobody was cheated and no sum was lost. A victim who also mentions a
-     * company, a court, or a refund attempt is not this.
+     * A feature or policy note with no sum and no victim. Still dropped at a very
+     * high score. A warning that names a loss is not this.
      */
-    private fun announcementOrBackground(text: String): Boolean {
-        if (hurtCue.containsMatchIn(text) || amountWasLost(text)) return false
-        if (announceActor.containsMatchIn(text) && announceAction.containsMatchIn(text)) return true
-        return studyCue.containsMatchIn(text) || returnedCue.containsMatchIn(text) ||
-            rescueCue.containsMatchIn(text) || verdictCue.containsMatchIn(text) ||
-            priceCue.containsMatchIn(text)
+    private fun purePolicyNote(text: String): Boolean {
+        if (someoneWasHarmed(text) || sumWord.containsMatchIn(text) || amountCue.containsMatchIn(text)) return false
+        return announceActor.containsMatchIn(text) && announceAction.containsMatchIn(text)
     }
 
-    /** A victim lost money. A refund attempt does not erase that. A raid still does. */
+    /**
+     * An announcement or a quiet background line. Never when the line describes a
+     * victim or a loss. A refund lure or a compensation lure is not a court note.
+     */
+    private fun announcementOrBackground(text: String): Boolean {
+        if (someoneWasHarmed(text)) return false
+        if (announceActor.containsMatchIn(text) && announceAction.containsMatchIn(text)) return true
+        val moneyBack = !trapCue.containsMatchIn(text) &&
+            (returnedCue.containsMatchIn(text) || verdictCue.containsMatchIn(text))
+        return studyCue.containsMatchIn(text) || moneyBack ||
+            rescueCue.containsMatchIn(text) || priceCue.containsMatchIn(text)
+    }
+
+    /** A victim lost money. A refund lure does not erase that. A raid still does. */
     internal fun describesVictim(text: String): Boolean {
         val body = scamArrestName.replace(text, " ")
-        if (hurtCue.containsMatchIn(body) || amountWasLost(body)) return true
+        if (someoneWasHarmed(body) || trapCue.containsMatchIn(body)) return true
         if (enforcementCue.containsMatchIn(body) || recoveryCue.containsMatchIn(body)) return false
         if (victimCue.containsMatchIn(body)) return true
         return scamVerbCue.containsMatchIn(body) && amountCue.containsMatchIn(body)
@@ -858,15 +883,15 @@ object TrendRepo {
     }
 
     /**
-     * Below 0.30 is a no. An announcement or quiet background line is a no at any
-     * higher score when nobody was cheated and no sum was lost. Otherwise 0.50 or
-     * more is a yes. From 0.30 up to 0.50, keep a story only when it shows a victim.
-     * Mirrors ml/news/decide.py.
+     * Below 0.30 is a no. From 0.90 up, only a pure feature or policy note with no
+     * sum is dropped. Otherwise an announcement is a no only when nobody was harmed.
+     * From 0.30 up to 0.50, keep a story when it shows a victim. Mirrors decide.py.
      */
     internal fun countsAsThreat(text: String, p: Double): Boolean {
         if (p < 0.30) return false
+        if (p >= 0.90 && !purePolicyNote(text)) return true
         if (announcementOrBackground(text)) return false
-        if (p >= 0.50) return true
+        if (p >= 0.50 || someoneWasHarmed(text)) return true
         if (backgroundCue.containsMatchIn(text) || policyWithoutLoss(text)) return false
         return describesVictim(text)
     }

@@ -4,18 +4,18 @@
 
 **Scam-word gate was dropping real incidents** — coded by Cursor agent. Branch `cursor/radar-scamword-gate-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/6
 
-- **What changed.** The radar used to ignore a story, before the model saw it, unless the headline already said scam, fraud, or ठगी. Hindi and Hinglish loss verbs now pass too (हड़प, theg, ganwaye, vanishes, doob gaye, gayab, saaf kar diya, uda liye, and the main family stems such as OTP, SIM block, SIM swap, customer care, a wedding-card APK, भर्ती, hack). An announcement is dropped at any score when nobody was cheated and no sum was lost: a company, bank, telecom firm, or regulator warning people, advising them, or rolling out a rule, a deadline, an alert, or a helpline; a study, a khulasa, or a statistics note; money returned or refunded; a rescue; a verdict. A victim story stays, even if it also names a company, a court, or a refund attempt. Survey and layoff are not exclusion words.
+- **What changed.** The radar used to ignore a story, before the model saw it, unless the headline already said scam, fraud, or ठगी. Hindi and Hinglish loss verbs now pass too (हड़प, theg, ganwaye, doobe, paise gaye, gayab, jhansa, and the main family stems). An announcement is dropped only when the line does not describe a victim or a loss. The loss cue is a stem: ठगे, ठगी की, गंवाए, डूबे, पैसे गए, लूटे, हड़पे, paise gaye, doobe, theg liye, ganwaye, gayab, lose, lost, sank, and a sum next to a counted group (12 people, investors, लाख). A refund lure or a compensation lure (झांसा, jhansa, lure, a fake offer) is a scam, not a court note. A score of 90% or more is kept unless the line is only a feature or policy note with no sum. A vendor warning, a helpline order, an OTP-tracing proposal, money handed back, and a court verdict still drop when nobody was harmed.
 - **Why.** About a third of real victim stories never reached the model. Missing those is how people lose money.
-- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ml/news/` (announcement lines as negatives, a new 56-line pipeline check in `announce_check.py`), `trend_model.json`, `RadarFixtureTest.kt`.
+- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ml/news/` (a new 54-line mix of warnings and announcements in `warn_check.py`), `trend_model.json`, `RadarFixtureTest.kt`.
 - **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (77 unit tests, 0 failures). No APK was released. The saved Pune feeds still pass, including the drug-bust and economy headlines that must stay out.
-- **Numbers, full pipeline, a new 56-line check the trainer never saw** (35 incidents). Main is `6ae33de`. A line counts only if the pre-filter lets it through and the threat rule keeps it.
+- **Numbers, full pipeline, a new 54-line check the trainer never saw** (35 incidents, warnings mixed with announcements). Main is `6ae33de`. A line counts only if the pre-filter lets it through and the threat rule keeps it.
 
   | | Precision | Real-incident recall | Hindi real-incident recall | Background false positives |
   | --- | --- | --- | --- | --- |
-  | Main | 100% | 14% (35) | 11% (9) | 0 |
-  | This branch | 100% | 100% (35) | 100% (9) | 0 |
+  | Main | 94% | 43% (35) | 63% (8) | 1 |
+  | This branch | 100% | 100% (35) | 100% (8) | 0 |
 
-  Main's pre-filter dropped almost all of the victim lines, because they never say "scam". This branch keeps them, including a loss that also mentions a company, a court, or a refund that never came. On this set the announcement lines scored under 50%, so both pipelines had no background false positive. The same lines are still dropped when the score is 70% or 85%, as long as nobody was cheated and no sum was lost.
+  A bank or police warning that names a loss stays. A refund lure and a compensation lure stay. A vendor warning, a helpline order, an OTP proposal, money handed back, and a court verdict drop when nobody was harmed.
 - **Vision.** A railway-job text, a fake SIM warning, or a hacked chat asking for money should reach the warning, in Hindi and in Hinglish, before anyone pays.
 - **Still open.** ScamShield Dev's check on private headlines.
 

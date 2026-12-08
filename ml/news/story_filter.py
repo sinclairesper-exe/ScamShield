@@ -15,7 +15,7 @@ _OLD = re.compile(
 )
 _STEM = re.compile(
     r"हड़प|लूट|फँस|फंस|चूना|शिकार|डूब|उड़ा|"
-    r"\btheg\b|\bthag\b|ganwaye|ganvaye|hadap|"
+    r"\btheg\b|\bthag\b|ganwaye|ganvaye|\bganwa\w*|hadap|doob\w*|\bjhansa\b|\blure\b|paise gaye|"
     r"vanish(?:es|ed)?|fleeced|siphon|morphed|blackmail|"
     r"ओटीपी|\botp\b|केवाईसी|\bkyc\b|सिम\s*बंद|\bsim\b.{0,30}\b(?:block|band|swap)|"
     r"एनीडेस्क|\banydesk\b|सेक्सटॉर्शन|क्यूआर|लोन\s*ऐप|loan\s*app|सट्टा|"
