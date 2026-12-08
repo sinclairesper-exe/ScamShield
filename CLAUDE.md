@@ -1,16 +1,16 @@
 # ScamShield — notes for Claude Code
 
-This is an Android (Kotlin) app plus a Python ML pipeline and a local/cloud MCP server. Esper is the owner. Grok Bot and Claude Code work on the **same `main` branch**, split by **feature**, not by separate `grok/` or `claude/` branches.
+This is an Android (Kotlin) app plus a Python ML pipeline and a local/cloud MCP server. Esper is the owner. Work is split by **feature**. Cursor agents and Claude do the day-to-day coding, including all open bugs, each on **their own branch**, and open a **pull request**. Do not push to `main`. Never force-push. ScamShield Dev (Grok Bot) reviews against the vision. Esper approves the merge.
 
 ## Workflow (read this first)
 
-1. `git pull` (or the MCP tool `git_pull`) so you have the latest `main`.
-2. Claim your work in `docs/TASKS.md` with `claim_feature` (feature name, owner, files you will touch) **before** you edit. Commit that claim so the other assistant can see it.
+1. `git fetch origin` and create your own branch from `origin/main`.
+2. Claim your work in `docs/TASKS.md` (feature name, owner, branch, files you will touch) **before** you edit.
 3. Do **not** edit files listed under someone else's in-progress feature.
 4. Run tests before you commit (`./gradlew testDebugUnitTest`, and `python mcp/test_client.py` if you changed `mcp/`).
-5. Make a **small** commit on `main`, then `git pull --rebase origin main`.
-6. **Do not `git push` unless Esper has said to push this change.** There is no force-push and no branch-delete tool.
-7. Leave a short handoff note (`release_feature` or a new section in `docs/TASKS.md`) when you stop.
+5. Make **small** commits on your branch, with clear messages.
+6. Open a **pull request**. Do **not** push to `main`. **Never force-push.**
+7. Leave a handoff note in `docs/HANDOFF.md` and mark the task **needs review** in `docs/TASKS.md`. ScamShield Dev reviews it. Esper approves the merge.
 
 Details: `docs/TEAM.md`. The live board: `docs/TASKS.md`.
 
