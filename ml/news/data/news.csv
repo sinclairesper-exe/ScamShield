@@ -1,0 +1,1335 @@
+text,label,scam_type,language,source,split
+14 students in Bhopal attend a cyber fraud awareness programme,0,none,en,authored,test
+14 students in Gurugram attend a cyber fraud awareness programme,0,none,en,authored,train
+19 students in Chennai attend a cyber fraud awareness programme,0,none,en,authored,train
+19 students in Visakhapatnam attend a cyber fraud awareness programme,0,none,en,authored,train
+23 students in Bhopal attend a cyber fraud awareness programme,0,none,en,authored,train
+31 students in Nashik attend a cyber fraud awareness programme,0,none,en,authored,train
+31 students in Noida attend a cyber fraud awareness programme,0,none,en,authored,train
+31 students in Surat attend a cyber fraud awareness programme,0,none,en,authored,test
+4 students in Ahmedabad attend a cyber fraud awareness programme,0,none,en,authored,test
+4 students in Bengaluru attend a cyber fraud awareness programme,0,none,en,authored,train
+52 students in Chennai attend a cyber fraud awareness programme,0,none,en,authored,train
+52 students in Indore attend a cyber fraud awareness programme,0,none,en,authored,test
+Ahmedabad bank branch hosts a session on credit card safety,0,none,en,authored,train
+Ahmedabad panel proposes tougher laws against recruitment scams,0,none,en,authored,train
+Ahmedabad police arrest 52 in a cyber fraud case,0,none,en,authored,test
+Ahmedabad school admissions begin for the new year,0,none,en,authored,test
+Bank in Ahmedabad refunds Rs 7 lakh after a cyber complaint is closed,0,none,en,authored,train
+Bank in Bhopal refunds Rs 64 lakh after a cyber complaint is closed,0,none,en,authored,train
+Bank in Gurugram refunds Rs 41 lakh after a cyber complaint is closed,0,none,en,authored,train
+Bank in Jaipur refunds Rs 1.4 crore after a cyber complaint is closed,0,none,en,authored,train
+Bank in Kolkata refunds Rs 64 lakh after a cyber complaint is closed,0,none,en,authored,test
+Bank in Lucknow refunds Rs 56 lakh after a cyber complaint is closed,0,none,en,authored,test
+Bank in Mumbai refunds Rs 22 lakh after a cyber complaint is closed,0,none,en,authored,test
+Bank in Nashik refunds Rs 27 lakh after a cyber complaint is closed,0,none,en,authored,train
+Bank in Noida refunds Rs 27 lakh after a cyber complaint is closed,0,none,en,authored,train
+Bank in Noida refunds Rs 64 lakh after a cyber complaint is closed,0,none,en,authored,train
+Bank in Patna refunds Rs 7 lakh after a cyber complaint is closed,0,none,en,authored,train
+Bank in Pune refunds Rs 1.4 crore after a cyber complaint is closed,0,none,en,authored,test
+Bank in Pune refunds Rs 7 lakh after a cyber complaint is closed,0,none,en,authored,train
+Bank in Surat refunds Rs 2.6 crore after a cyber complaint is closed,0,none,en,authored,test
+Bank in Visakhapatnam refunds Rs 12 lakh after a cyber complaint is closed,0,none,en,authored,train
+Bengaluru police arrest 4 in a cyber fraud case,0,none,en,authored,train
+"Bengaluru police bust a credit-card cloning lab, two arrested",0,none,en,authored,train
+Bhopal bank branch hosts a session on credit card safety,0,none,en,authored,test
+Bhopal college holds a camp on digital arrest and KYC calls,0,none,en,authored,train
+"Bhopal crime branch busts a mule-account gang, 23 arrested",0,none,en,authored,train
+Chennai bank branch hosts a session on credit card safety,0,none,en,authored,test
+Chennai civic body announces a property-tax camp,0,none,en,authored,test
+"Chennai crime branch busts a mule-account gang, 37 arrested",0,none,en,authored,train
+"Chennai crime branch busts a mule-account gang, 6 arrested",0,none,en,authored,train
+Chennai firm gets Rs 2.6 crore back months after a boss-scam transfer,0,none,en,authored,train
+Chennai metro line to open a new station next month,0,none,en,authored,train
+Chennai panel proposes tougher laws against recruitment scams,0,none,en,authored,test
+Chennai school admissions begin for the new year,0,none,en,authored,train
+Coimbatore bank branch hosts a session on credit card safety,0,none,en,authored,train
+Coimbatore police return Rs 41 lakh to fraud victims at a ceremony,0,none,en,authored,train
+Coimbatore school admissions begin for the new year,0,none,en,authored,test
+Coimbatore startup raises Rs 22 lakh to build fraud-detection software,0,none,en,authored,train
+Court in Ahmedabad convicts the accused in a 2019 cheating case,0,none,en,authored,train
+Court in Bengaluru convicts the accused in a 2019 cheating case,0,none,en,authored,train
+Court in Bhopal convicts the accused in a 2019 cheating case,0,none,en,authored,train
+Court in Chennai convicts the accused in a 2019 cheating case,0,none,en,authored,test
+Court in Coimbatore convicts the accused in a 2019 cheating case,0,none,en,authored,train
+Court in Delhi convicts the accused in a 2019 cheating case,0,none,en,authored,train
+Court in Hyderabad convicts the accused in a 2019 cheating case,0,none,en,authored,train
+Court in Jaipur convicts the accused in a 2019 cheating case,0,none,en,authored,train
+Court in Mumbai convicts the accused in a 2019 cheating case,0,none,en,authored,train
+Court in Noida convicts the accused in a 2019 cheating case,0,none,en,authored,test
+Court in Surat convicts the accused in a 2019 cheating case,0,none,en,authored,train
+Delhi bank branch hosts a session on credit card safety,0,none,en,authored,train
+Delhi college holds a camp on digital arrest and KYC calls,0,none,en,authored,train
+Delhi firm gets Rs 27 lakh back months after a boss-scam transfer,0,none,en,authored,train
+Delhi metro line to open a new station next month,0,none,en,authored,test
+"Delhi police bust a credit-card cloning lab, two arrested",0,none,en,authored,train
+Delhi school admissions begin for the new year,0,none,en,authored,train
+Government adds a feature on Sanchar Saathi to block a lost phone,0,none,en,authored,test
+Gurugram civic body announces a property-tax camp,0,none,en,authored,train
+Gurugram firm gets Rs 33 lakh back months after a boss-scam transfer,0,none,en,authored,train
+Gurugram school admissions begin for the new year,0,none,en,authored,train
+Gurugram startup raises Rs 22 lakh to build fraud-detection software,0,none,en,authored,train
+Gurugram startup raises Rs 27 lakh to build fraud-detection software,0,none,en,authored,train
+Hyderabad college holds a camp on digital arrest and KYC calls,0,none,en,authored,train
+"Hyderabad crime branch busts a mule-account gang, 14 arrested",0,none,en,authored,test
+Hyderabad metro line to open a new station next month,0,none,en,authored,train
+Hyderabad panel proposes tougher laws against recruitment scams,0,none,en,authored,test
+Hyderabad police return Rs 41 lakh to fraud victims at a ceremony,0,none,en,authored,train
+Hyderabad startup raises Rs 22 lakh to build fraud-detection software,0,none,en,authored,train
+I4C says national cyber-fraud losses fell after a publicity drive,0,none,en,authored,train
+Indore college holds a camp on digital arrest and KYC calls,0,none,en,authored,train
+Indore panel proposes tougher laws against recruitment scams,0,none,en,authored,train
+Indore school admissions begin for the new year,0,none,en,authored,train
+Indore startup raises Rs 15 lakh to build fraud-detection software,0,none,en,authored,train
+"Jaipur crime branch busts a mule-account gang, 37 arrested",0,none,en,authored,test
+Jaipur firm gets Rs 41 lakh back months after a boss-scam transfer,0,none,en,authored,train
+Jaipur police arrest 14 in a cyber fraud case,0,none,en,authored,train
+Jaipur police arrest 19 in a cyber fraud case,0,none,en,authored,train
+"Jaipur police bust a credit-card cloning lab, two arrested",0,none,en,authored,test
+Jaipur startup raises Rs 56 lakh to build fraud-detection software,0,none,en,authored,train
+"Key accused in a Ahmedabad digital-arrest case held, phones seized",0,none,en,authored,train
+"Key accused in a Bengaluru digital-arrest case held, phones seized",0,none,en,authored,train
+"Key accused in a Coimbatore digital-arrest case held, phones seized",0,none,en,authored,test
+"Key accused in a Delhi digital-arrest case held, phones seized",0,none,en,authored,train
+"Key accused in a Hyderabad digital-arrest case held, phones seized",0,none,en,authored,train
+"Key accused in a Mumbai digital-arrest case held, phones seized",0,none,en,authored,train
+"Key accused in a Nagpur digital-arrest case held, phones seized",0,none,en,authored,train
+"Key accused in a Nashik digital-arrest case held, phones seized",0,none,en,authored,train
+"Key accused in a Surat digital-arrest case held, phones seized",0,none,en,authored,test
+Kolkata college holds a camp on digital arrest and KYC calls,0,none,en,authored,train
+Kolkata metro line to open a new station next month,0,none,en,authored,test
+Kolkata police arrest 9 in a cyber fraud case,0,none,en,authored,train
+Light rain expected in Ahmedabad this weekend,0,none,en,authored,train
+Light rain expected in Delhi this weekend,0,none,en,authored,train
+Light rain expected in Indore this weekend,0,none,en,authored,train
+Light rain expected in Jaipur this weekend,0,none,en,authored,train
+Light rain expected in Nagpur this weekend,0,none,en,authored,train
+Light rain expected in Nashik this weekend,0,none,en,authored,train
+Light rain expected in Pune this weekend,0,none,en,authored,test
+Light rain expected in Surat this weekend,0,none,en,authored,test
+"Lucknow crime branch busts a mule-account gang, 11 arrested",0,none,en,authored,train
+Lucknow firm gets Rs 15 lakh back months after a boss-scam transfer,0,none,en,authored,train
+Lucknow firm gets Rs 9 lakh back months after a boss-scam transfer,0,none,en,authored,test
+Lucknow metro line to open a new station next month,0,none,en,authored,train
+Lucknow panel proposes tougher laws against recruitment scams,0,none,en,authored,train
+Lucknow police arrest 4 in a cyber fraud case,0,none,en,authored,train
+"Lucknow police bust a credit-card cloning lab, two arrested",0,none,en,authored,train
+Lucknow police return Rs 27 lakh to fraud victims at a ceremony,0,none,en,authored,train
+Lucknow startup raises Rs 33 lakh to build fraud-detection software,0,none,en,authored,train
+Mumbai bank branch hosts a session on credit card safety,0,none,en,authored,train
+Mumbai civic body announces a property-tax camp,0,none,en,authored,train
+Mumbai metro line to open a new station next month,0,none,en,authored,train
+Mumbai panel proposes tougher laws against recruitment scams,0,none,en,authored,test
+"Mumbai police bust a credit-card cloning lab, two arrested",0,none,en,authored,train
+Mumbai police return Rs 27 lakh to fraud victims at a ceremony,0,none,en,authored,test
+Nagpur bank branch hosts a session on credit card safety,0,none,en,authored,train
+Nagpur college holds a camp on digital arrest and KYC calls,0,none,en,authored,train
+"Nagpur crime branch busts a mule-account gang, 23 arrested",0,none,en,authored,train
+Nagpur firm gets Rs 1.4 crore back months after a boss-scam transfer,0,none,en,authored,train
+Nagpur metro line to open a new station next month,0,none,en,authored,train
+Nagpur police return Rs 2.6 crore to fraud victims at a ceremony,0,none,en,authored,train
+Nagpur police return Rs 56 lakh to fraud victims at a ceremony,0,none,en,authored,train
+Nagpur startup raises Rs 15 lakh to build fraud-detection software,0,none,en,authored,train
+Nagpur startup raises Rs 22 lakh to build fraud-detection software,0,none,en,authored,train
+Nagpur startup raises Rs 7 lakh to build fraud-detection software,0,none,en,authored,train
+Nashik bank branch hosts a session on credit card safety,0,none,en,authored,train
+Nashik civic body announces a property-tax camp,0,none,en,authored,test
+Nashik college holds a camp on digital arrest and KYC calls,0,none,en,authored,train
+Nashik firm gets Rs 12 lakh back months after a boss-scam transfer,0,none,en,authored,train
+Nashik panel proposes tougher laws against recruitment scams,0,none,en,authored,train
+Nashik police return Rs 15 lakh to fraud victims at a ceremony,0,none,en,authored,train
+Nashik police return Rs 41 lakh to fraud victims at a ceremony,0,none,en,authored,train
+Nashik school admissions begin for the new year,0,none,en,authored,train
+New smartphone launch in Ahmedabad draws crowds at the mall,0,none,en,authored,train
+New smartphone launch in Coimbatore draws crowds at the mall,0,none,en,authored,train
+New smartphone launch in Indore draws crowds at the mall,0,none,en,authored,train
+New smartphone launch in Mumbai draws crowds at the mall,0,none,en,authored,train
+New smartphone launch in Nashik draws crowds at the mall,0,none,en,authored,train
+New smartphone launch in Surat draws crowds at the mall,0,none,en,authored,train
+Noida bank branch hosts a session on credit card safety,0,none,en,authored,test
+Noida college holds a camp on digital arrest and KYC calls,0,none,en,authored,test
+Noida metro line to open a new station next month,0,none,en,authored,train
+Noida panel proposes tougher laws against recruitment scams,0,none,en,authored,train
+"Noida police bust a credit-card cloning lab, two arrested",0,none,en,authored,test
+"Patna crime branch busts a mule-account gang, 14 arrested",0,none,en,authored,train
+"Patna crime branch busts a mule-account gang, 4 arrested",0,none,en,authored,train
+Patna panel proposes tougher laws against recruitment scams,0,none,en,authored,train
+Patna police arrest 14 in a cyber fraud case,0,none,en,authored,train
+"Police awareness rally in Bhopal explains stock-trading scams, no one lost money",0,none,en,authored,train
+"Police awareness rally in Chennai explains stock-trading scams, no one lost money",0,none,en,authored,train
+"Police awareness rally in Coimbatore explains stock-trading scams, no one lost money",0,none,en,authored,train
+"Police awareness rally in Delhi explains stock-trading scams, no one lost money",0,none,en,authored,train
+"Police awareness rally in Hyderabad explains stock-trading scams, no one lost money",0,none,en,authored,train
+"Police awareness rally in Kolkata explains stock-trading scams, no one lost money",0,none,en,authored,train
+"Police awareness rally in Lucknow explains stock-trading scams, no one lost money",0,none,en,authored,train
+"Police awareness rally in Nashik explains stock-trading scams, no one lost money",0,none,en,authored,train
+"Police awareness rally in Noida explains stock-trading scams, no one lost money",0,none,en,authored,train
+"Police awareness rally in Surat explains stock-trading scams, no one lost money",0,none,en,authored,train
+Pune startup raises Rs 22 lakh to build fraud-detection software,0,none,en,authored,test
+Pune startup raises Rs 56 lakh to build fraud-detection software,0,none,en,authored,train
+Pune startup raises Rs 64 lakh to build fraud-detection software,0,none,en,authored,train
+"RBI keeps the repo rate unchanged, home loans in Hyderabad stay steady",0,none,en,authored,test
+"RBI keeps the repo rate unchanged, home loans in Nagpur stay steady",0,none,en,authored,train
+"RBI keeps the repo rate unchanged, home loans in Noida stay steady",0,none,en,authored,train
+"RBI keeps the repo rate unchanged, home loans in Patna stay steady",0,none,en,authored,train
+"RBI keeps the repo rate unchanged, home loans in Visakhapatnam stay steady",0,none,en,authored,test
+Rupee touches a fresh high on record foreign investment inflows,0,none,en,authored,train
+"Sensex rises as foreign investment picks up, traders in Bengaluru cheer",0,none,en,authored,test
+"Sensex rises as foreign investment picks up, traders in Chennai cheer",0,none,en,authored,train
+"Sensex rises as foreign investment picks up, traders in Indore cheer",0,none,en,authored,train
+"Sensex rises as foreign investment picks up, traders in Jaipur cheer",0,none,en,authored,train
+"Sensex rises as foreign investment picks up, traders in Lucknow cheer",0,none,en,authored,train
+"Sensex rises as foreign investment picks up, traders in Mumbai cheer",0,none,en,authored,train
+"Sensex rises as foreign investment picks up, traders in Nagpur cheer",0,none,en,authored,train
+"Sensex rises as foreign investment picks up, traders in Nashik cheer",0,none,en,authored,train
+"Sensex rises as foreign investment picks up, traders in Noida cheer",0,none,en,authored,train
+"Sensex rises as foreign investment picks up, traders in Patna cheer",0,none,en,authored,train
+Six more arrested in Chennai investment-scam probe,0,none,en,authored,train
+Six more arrested in Delhi investment-scam probe,0,none,en,authored,train
+Six more arrested in Hyderabad investment-scam probe,0,none,en,authored,test
+Six more arrested in Indore investment-scam probe,0,none,en,authored,test
+Six more arrested in Noida investment-scam probe,0,none,en,authored,test
+Six more arrested in Patna investment-scam probe,0,none,en,authored,train
+Six more arrested in Pune investment-scam probe,0,none,en,authored,train
+Surat bank branch hosts a session on credit card safety,0,none,en,authored,train
+Surat firm gets Rs 41 lakh back months after a boss-scam transfer,0,none,en,authored,test
+Surat panel proposes tougher laws against recruitment scams,0,none,en,authored,train
+Three held in Chennai for a stock-trading fraud racket,0,none,en,authored,train
+Three held in Coimbatore for a stock-trading fraud racket,0,none,en,authored,train
+Three held in Hyderabad for a stock-trading fraud racket,0,none,en,authored,train
+Three held in Kolkata for a stock-trading fraud racket,0,none,en,authored,train
+Three held in Pune for a stock-trading fraud racket,0,none,en,authored,train
+Three held in Visakhapatnam for a stock-trading fraud racket,0,none,en,authored,train
+Three killed as a truck hits a car in Ahmedabad,0,none,en,authored,test
+Three killed as a truck hits a car in Bhopal,0,none,en,authored,train
+Three killed as a truck hits a car in Indore,0,none,en,authored,test
+Three killed as a truck hits a car in Kolkata,0,none,en,authored,train
+Three killed as a truck hits a car in Nagpur,0,none,en,authored,train
+Three killed as a truck hits a car in Surat,0,none,en,authored,train
+Three killed as a truck hits a car in Visakhapatnam,0,none,en,authored,train
+"US committee debates a bill on overseas scam centres, no India victim named",0,none,en,authored,train
+Visakhapatnam civic body announces a property-tax camp,0,none,en,authored,train
+Visakhapatnam college holds a camp on digital arrest and KYC calls,0,none,en,authored,train
+Visakhapatnam metro line to open a new station next month,0,none,en,authored,train
+Visakhapatnam police arrest 31 in a cyber fraud case,0,none,en,authored,train
+Visakhapatnam police return Rs 27 lakh to fraud victims at a ceremony,0,none,en,authored,test
+11 Indore shoppers lose money to a credit card cloning racket,1,credit_card,en,authored,train
+11 people in Delhi duped of Rs 1.4 crore by a crypto trading app,1,investment,en,authored,train
+11 students in Bengaluru duped of Rs 27 lakh by a Telegram task group,1,job_task,en,authored,train
+11 students in Bengaluru duped of Rs 56 lakh by a Telegram task group,1,job_task,en,authored,train
+14 students in Chennai duped of Rs 12 lakh by a Telegram task group,1,job_task,en,authored,train
+19 Lucknow shoppers lose money to a credit card cloning racket,1,credit_card,en,authored,train
+19 people in Ahmedabad duped of Rs 56 lakh by a crypto trading app,1,investment,en,authored,test
+19 students in Mumbai duped of Rs 2.6 crore by a Telegram task group,1,job_task,en,authored,test
+23 Ahmedabad shoppers lose money to a credit card cloning racket,1,credit_card,en,authored,train
+23 students in Ahmedabad duped of Rs 12 lakh by a Telegram task group,1,job_task,en,authored,train
+23 students in Nashik duped of Rs 15 lakh by a Telegram task group,1,job_task,en,authored,train
+31 Mumbai shoppers lose money to a credit card cloning racket,1,credit_card,en,authored,train
+31 Surat shoppers lose money to a credit card cloning racket,1,credit_card,en,authored,train
+31 students in Patna duped of Rs 33 lakh by a Telegram task group,1,job_task,en,authored,train
+37 Patna shoppers lose money to a credit card cloning racket,1,credit_card,en,authored,train
+37 students in Jaipur duped of Rs 15 lakh by a Telegram task group,1,job_task,en,authored,train
+52 people in Noida duped of Rs 15 lakh by a crypto trading app,1,investment,en,authored,train
+52 people in Visakhapatnam duped of Rs 9 lakh by a crypto trading app,1,investment,en,authored,train
+52 students in Pune duped of Rs 1.4 crore by a Telegram task group,1,job_task,en,authored,train
+9 students in Visakhapatnam duped of Rs 22 lakh by a Telegram task group,1,job_task,en,authored,train
+Ahmedabad firm loses Rs 22 lakh to a fake boss message asking for an urgent transfer,1,other,en,authored,test
+Ahmedabad homemaker loses Rs 22 lakh after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,train
+Ahmedabad school teacher loses Rs 22 lakh in a fake stock-trading WhatsApp group,1,investment,en,authored,train
+Ahmedabad school teacher loses Rs 7 lakh after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,train
+Ahmedabad student loses Rs 64 lakh in a video-call sextortion scam,1,sextortion,en,authored,train
+Bengaluru couple lose Rs 27 lakh after a 'SEBI expert' group shows fake profits,1,investment,en,authored,train
+Bengaluru retired teacher loses Rs 12 lakh to a fake electricity bill SMS,1,bill_challan,en,authored,train
+Bengaluru school teacher loses Rs 2.6 crore after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,train
+Bhopal firm loses Rs 2.6 crore to a fake boss message asking for an urgent transfer,1,other,en,authored,test
+Bhopal school teacher loses Rs 1.4 crore in a fake stock-trading WhatsApp group,1,investment,en,authored,test
+Bhopal small trader loses Rs 15 lakh to a fake electricity bill SMS,1,bill_challan,en,authored,train
+Bhopal young father loses Rs 2.6 crore after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,train
+Chennai college student loses Rs 33 lakh after installing AnyDesk for a fake bank officer,1,remote_app,en,authored,test
+Chennai couple lose Rs 15 lakh after a 'SEBI expert' group shows fake profits,1,investment,en,authored,test
+Chennai couple lose Rs 33 lakh after a 'SEBI expert' group shows fake profits,1,investment,en,authored,train
+Chennai engineer loses Rs 33 lakh after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,train
+Chennai shopkeeper loses Rs 27 lakh trying to sell a used car online,1,ecommerce,en,authored,train
+Coimbatore couple lose Rs 56 lakh after a 'SEBI expert' group shows fake profits,1,investment,en,authored,train
+Coimbatore shopkeeper loses Rs 41 lakh in a fake stock-trading WhatsApp group,1,investment,en,authored,train
+Cyber police warn Ahmedabad of fake power-cut bill messages after 52 losses,1,bill_challan,en,authored,train
+Cyber police warn Coimbatore of fake power-cut bill messages after 11 losses,1,bill_challan,en,authored,train
+Cyber police warn Gurugram of fake power-cut bill messages after 4 losses,1,bill_challan,en,authored,test
+Cyber police warn Gurugram of fake power-cut bill messages after 6 losses,1,bill_challan,en,authored,train
+Cyber police warn Kolkata of fake power-cut bill messages after 52 losses,1,bill_challan,en,authored,train
+Cyber police warn Noida of fake power-cut bill messages after 37 losses,1,bill_challan,en,authored,test
+Cyber police warn Pune of fake power-cut bill messages after 23 losses,1,bill_challan,en,authored,test
+Cyber police warn Surat of fake power-cut bill messages after 23 losses,1,bill_challan,en,authored,test
+Debit card fraud in Bhopal: homemaker cheated of Rs 27 lakh after a fake bank call,1,credit_card,en,authored,train
+Debit card fraud in Chennai: engineer cheated of Rs 27 lakh after a fake bank call,1,credit_card,en,authored,train
+Debit card fraud in Chennai: engineer cheated of Rs 41 lakh after a fake bank call,1,credit_card,en,authored,train
+Debit card fraud in Coimbatore: homemaker cheated of Rs 12 lakh after a fake bank call,1,credit_card,en,authored,test
+Debit card fraud in Delhi: young father cheated of Rs 1.4 crore after a fake bank call,1,credit_card,en,authored,train
+Debit card fraud in Indore: engineer cheated of Rs 15 lakh after a fake bank call,1,credit_card,en,authored,train
+Debit card fraud in Indore: young father cheated of Rs 1.4 crore after a fake bank call,1,credit_card,en,authored,test
+Debit card fraud in Lucknow: school teacher cheated of Rs 12 lakh after a fake bank call,1,credit_card,en,authored,train
+Debit card fraud in Mumbai: small trader cheated of Rs 2.6 crore after a fake bank call,1,credit_card,en,authored,train
+Debit card fraud in Nagpur: college student cheated of Rs 41 lakh after a fake bank call,1,credit_card,en,authored,train
+Debit card fraud in Nagpur: engineer cheated of Rs 27 lakh after a fake bank call,1,credit_card,en,authored,test
+Debit card fraud in Pune: small trader cheated of Rs 56 lakh after a fake bank call,1,credit_card,en,authored,train
+"Delhi nurse kept on a video call for days in a digital arrest scam, loses Rs 22 lakh",1,digital_arrest,en,authored,train
+Delhi student loses Rs 2.6 crore in a video-call sextortion scam,1,sextortion,en,authored,train
+Delhi student loses Rs 56 lakh in a video-call sextortion scam,1,sextortion,en,authored,train
+"Digital arrest in Ahmedabad: college student threatened with arrest, transfers Rs 1.4 crore",1,digital_arrest,en,authored,train
+"Digital arrest in Ahmedabad: young father threatened with arrest, transfers Rs 56 lakh",1,digital_arrest,en,authored,train
+"Digital arrest in Delhi: small trader threatened with arrest, transfers Rs 15 lakh",1,digital_arrest,en,authored,train
+"Digital arrest in Jaipur: nurse threatened with arrest, transfers Rs 41 lakh",1,digital_arrest,en,authored,train
+"Digital arrest in Nagpur: homemaker threatened with arrest, transfers Rs 1.4 crore",1,digital_arrest,en,authored,train
+"Digital arrest in Patna: shopkeeper threatened with arrest, transfers Rs 1.4 crore",1,digital_arrest,en,authored,train
+"Digital arrest in Pune: small trader threatened with arrest, transfers Rs 41 lakh",1,digital_arrest,en,authored,train
+"Digital arrest in Surat: young father threatened with arrest, transfers Rs 64 lakh",1,digital_arrest,en,authored,train
+Fake CBI officer dupes Bengaluru young father of Rs 56 lakh in a digital arrest trap,1,digital_arrest,en,authored,train
+Fake CBI officer dupes Bhopal engineer of Rs 7 lakh in a digital arrest trap,1,digital_arrest,en,authored,test
+Fake CBI officer dupes Chennai nurse of Rs 12 lakh in a digital arrest trap,1,digital_arrest,en,authored,test
+Fake CBI officer dupes Kolkata homemaker of Rs 2.6 crore in a digital arrest trap,1,digital_arrest,en,authored,train
+Fake CBI officer dupes Nagpur engineer of Rs 15 lakh in a digital arrest trap,1,digital_arrest,en,authored,train
+Fake CBI officer dupes Nashik shopkeeper of Rs 33 lakh in a digital arrest trap,1,digital_arrest,en,authored,train
+Fake CBI officer dupes Noida engineer of Rs 64 lakh in a digital arrest trap,1,digital_arrest,en,authored,train
+Fake CBI officer dupes Surat engineer of Rs 7 lakh in a digital arrest trap,1,digital_arrest,en,authored,train
+Fake IPO allotment: Chennai homemaker cheated of Rs 22 lakh,1,investment,en,authored,train
+Fake IPO allotment: Chennai nurse cheated of Rs 12 lakh,1,investment,en,authored,test
+Fake IPO allotment: Delhi small trader cheated of Rs 1.4 crore,1,investment,en,authored,train
+Fake IPO allotment: Gurugram school teacher cheated of Rs 41 lakh,1,investment,en,authored,train
+Fake IPO allotment: Gurugram shopkeeper cheated of Rs 15 lakh,1,investment,en,authored,train
+Fake IPO allotment: Noida school teacher cheated of Rs 15 lakh,1,investment,en,authored,test
+Fake IPO allotment: Pune college student cheated of Rs 56 lakh,1,investment,en,authored,train
+Fake IPO allotment: Surat retired clerk cheated of Rs 41 lakh,1,investment,en,authored,train
+"Fake KYC update dupes 19 people in Ahmedabad, one school teacher loses Rs 12 lakh",1,kyc_otp,en,authored,train
+"Fake KYC update dupes 23 people in Bhopal, one small trader loses Rs 41 lakh",1,kyc_otp,en,authored,train
+"Fake KYC update dupes 23 people in Nashik, one college student loses Rs 12 lakh",1,kyc_otp,en,authored,test
+"Fake KYC update dupes 23 people in Visakhapatnam, one shopkeeper loses Rs 12 lakh",1,kyc_otp,en,authored,train
+"Fake KYC update dupes 6 people in Ahmedabad, one small trader loses Rs 7 lakh",1,kyc_otp,en,authored,test
+"Fake KYC update dupes 9 people in Mumbai, one nurse loses Rs 2.6 crore",1,kyc_otp,en,authored,train
+"Fake KYC update dupes 9 people in Nashik, one nurse loses Rs 1.4 crore",1,kyc_otp,en,authored,train
+Fake e-challan link dupes engineer in Mumbai of Rs 1.4 crore,1,bill_challan,en,authored,train
+Fake e-challan link dupes engineer in Nashik of Rs 2.6 crore,1,bill_challan,en,authored,test
+Fake e-challan link dupes engineer in Pune of Rs 56 lakh,1,bill_challan,en,authored,train
+Fake e-challan link dupes homemaker in Surat of Rs 56 lakh,1,bill_challan,en,authored,test
+Fake e-challan link dupes retired teacher in Lucknow of Rs 22 lakh,1,bill_challan,en,authored,test
+Fake e-challan link dupes retired teacher in Patna of Rs 64 lakh,1,bill_challan,en,authored,train
+Fake e-challan link dupes school teacher in Bengaluru of Rs 15 lakh,1,bill_challan,en,authored,train
+Fake e-challan link dupes school teacher in Chennai of Rs 27 lakh,1,bill_challan,en,authored,train
+Fake e-challan link dupes small trader in Nashik of Rs 41 lakh,1,bill_challan,en,authored,train
+Fake e-challan link dupes young father in Surat of Rs 15 lakh,1,bill_challan,en,authored,train
+Fake e-commerce customer care dupes Ahmedabad college student of Rs 15 lakh over a refund,1,ecommerce,en,authored,train
+Fake e-commerce customer care dupes Bhopal nurse of Rs 41 lakh over a refund,1,ecommerce,en,authored,train
+Fake e-commerce customer care dupes Chennai college student of Rs 22 lakh over a refund,1,ecommerce,en,authored,test
+Fake e-commerce customer care dupes Delhi homemaker of Rs 2.6 crore over a refund,1,ecommerce,en,authored,train
+Fake e-commerce customer care dupes Delhi nurse of Rs 64 lakh over a refund,1,ecommerce,en,authored,train
+Fake e-commerce customer care dupes Indore engineer of Rs 2.6 crore over a refund,1,ecommerce,en,authored,train
+Fake e-commerce customer care dupes Kolkata retired clerk of Rs 2.6 crore over a refund,1,ecommerce,en,authored,train
+Fake e-commerce customer care dupes Kolkata young father of Rs 2.6 crore over a refund,1,ecommerce,en,authored,train
+Fake e-commerce customer care dupes Mumbai shopkeeper of Rs 2.6 crore over a refund,1,ecommerce,en,authored,train
+Fake e-commerce customer care dupes Nagpur school teacher of Rs 33 lakh over a refund,1,ecommerce,en,authored,train
+Fake e-commerce customer care dupes Nashik retired teacher of Rs 12 lakh over a refund,1,ecommerce,en,authored,train
+Fake job offer asks Bhopal shopkeeper to deposit Rs 33 lakh before joining,1,job_task,en,authored,train
+Fake job offer asks Delhi engineer to deposit Rs 27 lakh before joining,1,job_task,en,authored,train
+Fake job offer asks Delhi engineer to deposit Rs 56 lakh before joining,1,job_task,en,authored,train
+Fake job offer asks Mumbai young father to deposit Rs 41 lakh before joining,1,job_task,en,authored,train
+Fake job offer asks Pune young father to deposit Rs 33 lakh before joining,1,job_task,en,authored,test
+Fake job offer asks Surat homemaker to deposit Rs 2.6 crore before joining,1,job_task,en,authored,test
+Fake job offer asks Surat nurse to deposit Rs 7 lakh before joining,1,job_task,en,authored,test
+"Fake pension-card app traps Chennai school teacher, loss Rs 1.4 crore",1,other,en,authored,train
+"Fake pension-card app traps Jaipur school teacher, loss Rs 33 lakh",1,other,en,authored,test
+"Fake pension-card app traps Nagpur retired teacher, loss Rs 9 lakh",1,other,en,authored,train
+"Fake pension-card app traps Nashik nurse, loss Rs 22 lakh",1,other,en,authored,train
+Gurugram student loses Rs 1.4 crore in a video-call sextortion scam,1,sextortion,en,authored,train
+Honey trap on a video call: Bengaluru engineer loses Rs 9 lakh,1,sextortion,en,authored,train
+Honey trap on a video call: Bengaluru small trader loses Rs 12 lakh,1,sextortion,en,authored,train
+Honey trap on a video call: Mumbai school teacher loses Rs 1.4 crore,1,sextortion,en,authored,test
+Honey trap on a video call: Nashik small trader loses Rs 9 lakh,1,sextortion,en,authored,train
+Hyderabad homemaker loses Rs 64 lakh to a fake electricity bill SMS,1,bill_challan,en,authored,train
+Hyderabad nurse loses Rs 9 lakh trying to sell a used car online,1,ecommerce,en,authored,test
+Hyderabad school teacher loses Rs 41 lakh trying to sell a used car online,1,ecommerce,en,authored,train
+Indore homemaker loses Rs 56 lakh trying to sell a used car online,1,ecommerce,en,authored,train
+Indore school teacher loses Rs 27 lakh after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,train
+Jaipur engineer loses Rs 22 lakh in a fake stock-trading WhatsApp group,1,investment,en,authored,train
+Jaipur firm loses Rs 2.6 crore to a fake boss message asking for an urgent transfer,1,other,en,authored,train
+Jaipur firm loses Rs 41 lakh to a fake boss message asking for an urgent transfer,1,other,en,authored,train
+Jaipur retired teacher loses Rs 1.4 crore after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,train
+Jaipur retired teacher loses Rs 9 lakh in a credit card scam,1,credit_card,en,authored,train
+Jaipur shopkeeper loses Rs 22 lakh after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,train
+Jaipur small trader loses Rs 1.4 crore after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,train
+Kolkata firm loses Rs 64 lakh to a fake boss message asking for an urgent transfer,1,other,en,authored,test
+Kolkata retired teacher loses Rs 9 lakh to a fake electricity bill SMS,1,bill_challan,en,authored,test
+Kolkata student loses Rs 7 lakh in a video-call sextortion scam,1,sextortion,en,authored,test
+Mumbai couple lose Rs 12 lakh after a 'SEBI expert' group shows fake profits,1,investment,en,authored,train
+Mumbai couple lose Rs 7 lakh after a 'SEBI expert' group shows fake profits,1,investment,en,authored,train
+Mumbai engineer loses Rs 9 lakh to a fake electricity bill SMS,1,bill_challan,en,authored,train
+Mumbai firm loses Rs 7 lakh to a fake boss message asking for an urgent transfer,1,other,en,authored,train
+Mumbai retired teacher loses Rs 1.4 crore after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,train
+Mumbai retired teacher loses Rs 64 lakh after installing AnyDesk for a fake bank officer,1,remote_app,en,authored,train
+Mumbai student loses Rs 56 lakh in a video-call sextortion scam,1,sextortion,en,authored,test
+Nagpur college student loses Rs 7 lakh to a fake electricity bill SMS,1,bill_challan,en,authored,train
+"Nagpur engineer kept on a video call for days in a digital arrest scam, loses Rs 15 lakh",1,digital_arrest,en,authored,test
+"Nagpur engineer kept on a video call for days in a digital arrest scam, loses Rs 56 lakh",1,digital_arrest,en,authored,train
+"Nagpur small trader kept on a video call for days in a digital arrest scam, loses Rs 7 lakh",1,digital_arrest,en,authored,train
+Nagpur student loses Rs 2.6 crore in a video-call sextortion scam,1,sextortion,en,authored,train
+Nashik firm loses Rs 15 lakh to a fake boss message asking for an urgent transfer,1,other,en,authored,train
+Nashik shopkeeper loses Rs 33 lakh in a credit card scam,1,credit_card,en,authored,train
+Noida college student loses Rs 15 lakh in a credit card scam,1,credit_card,en,authored,train
+Noida college student loses Rs 41 lakh to a fake electricity bill SMS,1,bill_challan,en,authored,train
+Noida couple lose Rs 22 lakh after a 'SEBI expert' group shows fake profits,1,investment,en,authored,train
+"Noida engineer kept on a video call for days in a digital arrest scam, loses Rs 12 lakh",1,digital_arrest,en,authored,train
+"Noida engineer kept on a video call for days in a digital arrest scam, loses Rs 22 lakh",1,digital_arrest,en,authored,train
+"Noida small trader kept on a video call for days in a digital arrest scam, loses Rs 15 lakh",1,digital_arrest,en,authored,train
+OLX buyer in Ahmedabad cheats retired teacher of Rs 7 lakh with a fake payment page,1,ecommerce,en,authored,test
+OLX buyer in Ahmedabad cheats shopkeeper of Rs 22 lakh with a fake payment page,1,ecommerce,en,authored,train
+OLX buyer in Bengaluru cheats engineer of Rs 27 lakh with a fake payment page,1,ecommerce,en,authored,train
+OLX buyer in Bengaluru cheats young father of Rs 7 lakh with a fake payment page,1,ecommerce,en,authored,test
+OLX buyer in Delhi cheats retired teacher of Rs 12 lakh with a fake payment page,1,ecommerce,en,authored,train
+OLX buyer in Kolkata cheats retired teacher of Rs 22 lakh with a fake payment page,1,ecommerce,en,authored,train
+OLX buyer in Nashik cheats college student of Rs 1.4 crore with a fake payment page,1,ecommerce,en,authored,train
+OLX buyer in Nashik cheats small trader of Rs 56 lakh with a fake payment page,1,ecommerce,en,authored,train
+OLX buyer in Noida cheats homemaker of Rs 41 lakh with a fake payment page,1,ecommerce,en,authored,test
+OLX buyer in Pune cheats nurse of Rs 33 lakh with a fake payment page,1,ecommerce,en,authored,train
+OLX buyer in Visakhapatnam cheats college student of Rs 33 lakh with a fake payment page,1,ecommerce,en,authored,test
+Online ludo scam: Bengaluru student loses Rs 7 lakh,1,other,en,authored,train
+Online ludo scam: Chennai student loses Rs 27 lakh,1,other,en,authored,train
+Online ludo scam: Coimbatore student loses Rs 1.4 crore,1,other,en,authored,train
+Online ludo scam: Coimbatore student loses Rs 22 lakh,1,other,en,authored,train
+Online ludo scam: Delhi student loses Rs 12 lakh,1,other,en,authored,test
+Online ludo scam: Kolkata student loses Rs 12 lakh,1,other,en,authored,train
+Online ludo scam: Kolkata student loses Rs 2.6 crore,1,other,en,authored,test
+Online ludo scam: Lucknow student loses Rs 64 lakh,1,other,en,authored,test
+Online ludo scam: Noida student loses Rs 12 lakh,1,other,en,authored,test
+"Part-time job scam in Ahmedabad: retired clerk pays to unlock tasks, loses Rs 7 lakh",1,job_task,en,authored,train
+"Part-time job scam in Bhopal: college student pays to unlock tasks, loses Rs 1.4 crore",1,job_task,en,authored,train
+"Part-time job scam in Chennai: engineer pays to unlock tasks, loses Rs 56 lakh",1,job_task,en,authored,test
+"Part-time job scam in Gurugram: retired clerk pays to unlock tasks, loses Rs 33 lakh",1,job_task,en,authored,train
+"Part-time job scam in Hyderabad: college student pays to unlock tasks, loses Rs 41 lakh",1,job_task,en,authored,train
+"Part-time job scam in Hyderabad: shopkeeper pays to unlock tasks, loses Rs 2.6 crore",1,job_task,en,authored,test
+"Part-time job scam in Hyderabad: young father pays to unlock tasks, loses Rs 64 lakh",1,job_task,en,authored,train
+"Part-time job scam in Indore: shopkeeper pays to unlock tasks, loses Rs 64 lakh",1,job_task,en,authored,train
+"Part-time job scam in Nashik: nurse pays to unlock tasks, loses Rs 2.6 crore",1,job_task,en,authored,train
+"Part-time job scam in Noida: retired clerk pays to unlock tasks, loses Rs 7 lakh",1,job_task,en,authored,train
+"Part-time job scam in Patna: retired clerk pays to unlock tasks, loses Rs 64 lakh",1,job_task,en,authored,test
+"Part-time job scam in Pune: shopkeeper pays to unlock tasks, loses Rs 2.6 crore",1,job_task,en,authored,train
+Patna homemaker loses Rs 41 lakh after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,train
+Patna homemaker loses Rs 41 lakh in a credit card scam,1,credit_card,en,authored,train
+Patna school teacher loses Rs 33 lakh after installing AnyDesk for a fake bank officer,1,remote_app,en,authored,train
+"Patna young father kept on a video call for days in a digital arrest scam, loses Rs 56 lakh",1,digital_arrest,en,authored,train
+Police warn Ahmedabad of KYC calls that ask for the bank OTP,1,kyc_otp,en,authored,test
+Police warn Bengaluru: do not install a remote-access app a caller names,1,remote_app,en,authored,train
+Police warn Chennai students of sextortion calls after 37 complaints,1,sextortion,en,authored,train
+Police warn Chennai: do not install a remote-access app a caller names,1,remote_app,en,authored,test
+Police warn Coimbatore of KYC calls that ask for the bank OTP,1,kyc_otp,en,authored,train
+Police warn Delhi: do not install a remote-access app a caller names,1,remote_app,en,authored,train
+Police warn Gurugram of KYC calls that ask for the bank OTP,1,kyc_otp,en,authored,train
+Police warn Gurugram students of sextortion calls after 9 complaints,1,sextortion,en,authored,train
+Police warn Gurugram: do not install a remote-access app a caller names,1,remote_app,en,authored,train
+Police warn Hyderabad students of sextortion calls after 11 complaints,1,sextortion,en,authored,train
+Police warn Hyderabad: do not install a remote-access app a caller names,1,remote_app,en,authored,train
+Police warn Indore of KYC calls that ask for the bank OTP,1,kyc_otp,en,authored,train
+Police warn Indore students of sextortion calls after 14 complaints,1,sextortion,en,authored,train
+Police warn Jaipur residents of a new guaranteed-return investment scam after 37 complaints,1,investment,en,authored,test
+Police warn Jaipur: do not install a remote-access app a caller names,1,remote_app,en,authored,train
+Police warn Kolkata students of sextortion calls after 52 complaints,1,sextortion,en,authored,test
+Police warn Mumbai students of sextortion calls after 52 complaints,1,sextortion,en,authored,train
+Police warn Nagpur of KYC calls that ask for the bank OTP,1,kyc_otp,en,authored,train
+Police warn Nagpur residents of a new guaranteed-return investment scam after 52 complaints,1,investment,en,authored,train
+Police warn Nagpur students of sextortion calls after 19 complaints,1,sextortion,en,authored,train
+Police warn Nagpur: do not install a remote-access app a caller names,1,remote_app,en,authored,train
+Police warn Nashik students of sextortion calls after 37 complaints,1,sextortion,en,authored,train
+Police warn Nashik: do not install a remote-access app a caller names,1,remote_app,en,authored,test
+Police warn Noida students of sextortion calls after 52 complaints,1,sextortion,en,authored,test
+Police warn Noida students of sextortion calls after 6 complaints,1,sextortion,en,authored,test
+Police warn Patna: do not install a remote-access app a caller names,1,remote_app,en,authored,train
+Police warn Pune of KYC calls that ask for the bank OTP,1,kyc_otp,en,authored,test
+Police warn Surat residents of a new guaranteed-return investment scam after 4 complaints,1,investment,en,authored,train
+Police warn Visakhapatnam students of sextortion calls after 9 complaints,1,sextortion,en,authored,train
+Police warn Visakhapatnam: do not install a remote-access app a caller names,1,remote_app,en,authored,train
+Police warn of fake ED video calls in Ahmedabad after 14 people lose money,1,digital_arrest,en,authored,train
+Police warn of fake ED video calls in Ahmedabad after 6 people lose money,1,digital_arrest,en,authored,train
+Police warn of fake ED video calls in Bhopal after 6 people lose money,1,digital_arrest,en,authored,train
+Police warn of fake ED video calls in Delhi after 11 people lose money,1,digital_arrest,en,authored,train
+Police warn of fake ED video calls in Lucknow after 31 people lose money,1,digital_arrest,en,authored,train
+Pune homemaker loses Rs 22 lakh to a fake electricity bill SMS,1,bill_challan,en,authored,train
+Pune nurse loses Rs 22 lakh after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,train
+Pune nurse loses Rs 64 lakh trying to sell a used car online,1,ecommerce,en,authored,train
+Pune school teacher loses Rs 12 lakh after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,test
+Pune small trader loses Rs 56 lakh trying to sell a used car online,1,ecommerce,en,authored,train
+"Pune young father kept on a video call for days in a digital arrest scam, loses Rs 7 lakh",1,digital_arrest,en,authored,test
+Pune young father loses Rs 33 lakh in a credit card scam,1,credit_card,en,authored,train
+"Screen-share app used to empty college student's account in Lucknow, loss Rs 22 lakh",1,remote_app,en,authored,train
+"Screen-share app used to empty college student's account in Surat, loss Rs 15 lakh",1,remote_app,en,authored,train
+"Screen-share app used to empty engineer's account in Nashik, loss Rs 12 lakh",1,remote_app,en,authored,test
+"Screen-share app used to empty nurse's account in Jaipur, loss Rs 12 lakh",1,remote_app,en,authored,train
+"Screen-share app used to empty nurse's account in Visakhapatnam, loss Rs 7 lakh",1,remote_app,en,authored,train
+"Screen-share app used to empty retired clerk's account in Lucknow, loss Rs 2.6 crore",1,remote_app,en,authored,train
+"Screen-share app used to empty school teacher's account in Delhi, loss Rs 64 lakh",1,remote_app,en,authored,test
+"Screen-share app used to empty small trader's account in Noida, loss Rs 33 lakh",1,remote_app,en,authored,train
+Sextortion racket dupes college student in Bhopal of Rs 12 lakh with a fake nude clip,1,sextortion,en,authored,train
+Sextortion racket dupes engineer in Gurugram of Rs 15 lakh with a fake nude clip,1,sextortion,en,authored,train
+Sextortion racket dupes nurse in Delhi of Rs 33 lakh with a fake nude clip,1,sextortion,en,authored,train
+Sextortion racket dupes nurse in Nagpur of Rs 9 lakh with a fake nude clip,1,sextortion,en,authored,train
+Sextortion racket dupes retired clerk in Delhi of Rs 33 lakh with a fake nude clip,1,sextortion,en,authored,train
+Sextortion racket dupes retired teacher in Pune of Rs 7 lakh with a fake nude clip,1,sextortion,en,authored,train
+Sextortion racket dupes school teacher in Patna of Rs 33 lakh with a fake nude clip,1,sextortion,en,authored,train
+Sextortion racket dupes shopkeeper in Coimbatore of Rs 1.4 crore with a fake nude clip,1,sextortion,en,authored,train
+Sextortion racket dupes shopkeeper in Nagpur of Rs 56 lakh with a fake nude clip,1,sextortion,en,authored,train
+Sextortion racket dupes small trader in Chennai of Rs 27 lakh with a fake nude clip,1,sextortion,en,authored,train
+Sextortion racket dupes small trader in Mumbai of Rs 7 lakh with a fake nude clip,1,sextortion,en,authored,train
+Sextortion racket dupes young father in Indore of Rs 64 lakh with a fake nude clip,1,sextortion,en,authored,train
+Sextortion racket dupes young father in Mumbai of Rs 1.4 crore with a fake nude clip,1,sextortion,en,authored,test
+"Share-trading scam in Ahmedabad: school teacher loses Rs 64 lakh, cannot withdraw",1,investment,en,authored,train
+"Share-trading scam in Bengaluru: retired teacher loses Rs 9 lakh, cannot withdraw",1,investment,en,authored,train
+"Share-trading scam in Nashik: school teacher loses Rs 33 lakh, cannot withdraw",1,investment,en,authored,test
+Surat homemaker loses Rs 12 lakh in a fake stock-trading WhatsApp group,1,investment,en,authored,train
+Surat retired clerk loses Rs 64 lakh after sharing an OTP on a fake KYC call,1,kyc_otp,en,authored,train
+Traffic challan APK steals Rs 1.4 crore from a retired teacher in Kolkata,1,bill_challan,en,authored,train
+Traffic challan APK steals Rs 12 lakh from a retired clerk in Chennai,1,bill_challan,en,authored,train
+Traffic challan APK steals Rs 15 lakh from a shopkeeper in Chennai,1,bill_challan,en,authored,train
+Traffic challan APK steals Rs 22 lakh from a shopkeeper in Surat,1,bill_challan,en,authored,train
+Traffic challan APK steals Rs 22 lakh from a young father in Coimbatore,1,bill_challan,en,authored,train
+Traffic challan APK steals Rs 33 lakh from a shopkeeper in Hyderabad,1,bill_challan,en,authored,test
+Traffic challan APK steals Rs 41 lakh from a homemaker in Delhi,1,bill_challan,en,authored,train
+Traffic challan APK steals Rs 7 lakh from a engineer in Coimbatore,1,bill_challan,en,authored,train
+Traffic challan APK steals Rs 7 lakh from a nurse in Nashik,1,bill_challan,en,authored,test
+Visakhapatnam couple lose Rs 41 lakh after a 'SEBI expert' group shows fake profits,1,investment,en,authored,test
+Visakhapatnam firm loses Rs 33 lakh to a fake boss message asking for an urgent transfer,1,other,en,authored,train
+Visakhapatnam nurse loses Rs 27 lakh trying to sell a used car online,1,ecommerce,en,authored,train
+Visakhapatnam school teacher loses Rs 15 lakh to a fake electricity bill SMS,1,bill_challan,en,authored,train
+Visakhapatnam small trader loses Rs 12 lakh after installing AnyDesk for a fake bank officer,1,remote_app,en,authored,test
+college student in Bengaluru loses Rs 7 lakh after reading a credit card number to a caller,1,credit_card,en,authored,test
+college student in Bhopal loses Rs 9 lakh to a wrong-UPI-transfer trick,1,other,en,authored,train
+"college student in Bhopal told their SIM will be blocked, shares OTP, loses Rs 56 lakh",1,kyc_otp,en,authored,test
+"college student in Chennai installs TeamViewer on a call, loses Rs 1.4 crore",1,remote_app,en,authored,train
+college student in Chennai loses Rs 7 lakh after callers pose as customs over a parcel,1,digital_arrest,en,authored,train
+college student in Gurugram loses Rs 27 lakh after reading a credit card number to a caller,1,credit_card,en,authored,test
+college student in Noida loses Rs 7 lakh on a fake hotel booking number,1,other,en,authored,train
+college student in Patna loses Rs 12 lakh to a wrong-UPI-transfer trick,1,other,en,authored,train
+engineer in Bhopal loses Rs 33 lakh on a fake hotel booking number,1,other,en,authored,train
+engineer in Delhi loses Rs 56 lakh to a plot booking that was never registered,1,investment,en,authored,train
+"engineer in Gurugram installs TeamViewer on a call, loses Rs 9 lakh",1,remote_app,en,authored,train
+engineer in Gurugram loses Rs 2.6 crore on a fake hotel booking number,1,other,en,authored,train
+engineer in Nagpur loses Rs 27 lakh after reading a credit card number to a caller,1,credit_card,en,authored,train
+engineer in Nagpur loses Rs 64 lakh to a plot booking that was never registered,1,investment,en,authored,test
+engineer in Noida loses Rs 9 lakh to a wrong-UPI-transfer trick,1,other,en,authored,train
+homemaker in Coimbatore loses Rs 64 lakh after reading a credit card number to a caller,1,credit_card,en,authored,test
+"homemaker in Indore installs TeamViewer on a call, loses Rs 12 lakh",1,remote_app,en,authored,test
+homemaker in Jaipur loses Rs 41 lakh after callers pose as customs over a parcel,1,digital_arrest,en,authored,train
+homemaker in Kolkata loses Rs 15 lakh after reading a credit card number to a caller,1,credit_card,en,authored,train
+homemaker in Noida loses Rs 9 lakh liking YouTube videos for a 'work from home' offer,1,job_task,en,authored,train
+homemaker in Pune loses Rs 12 lakh on a fake hotel booking number,1,other,en,authored,train
+homemaker in Pune loses Rs 15 lakh liking YouTube videos for a 'work from home' offer,1,job_task,en,authored,train
+nurse in Bengaluru loses Rs 33 lakh after reading a credit card number to a caller,1,credit_card,en,authored,train
+nurse in Hyderabad loses Rs 7 lakh after callers pose as customs over a parcel,1,digital_arrest,en,authored,test
+nurse in Indore loses Rs 7 lakh to a wrong-UPI-transfer trick,1,other,en,authored,train
+"nurse in Lucknow installs TeamViewer on a call, loses Rs 22 lakh",1,remote_app,en,authored,train
+"nurse in Nashik told their SIM will be blocked, shares OTP, loses Rs 41 lakh",1,kyc_otp,en,authored,train
+nurse in Patna loses Rs 2.6 crore to a plot booking that was never registered,1,investment,en,authored,test
+"nurse in Pune installs TeamViewer on a call, loses Rs 15 lakh",1,remote_app,en,authored,train
+nurse in Pune loses Rs 27 lakh on an online shopping site that never sends the order,1,ecommerce,en,authored,train
+nurse in Pune loses Rs 7 lakh after callers pose as customs over a parcel,1,digital_arrest,en,authored,train
+"nurse in Surat told their SIM will be blocked, shares OTP, loses Rs 27 lakh",1,kyc_otp,en,authored,train
+retired clerk in Lucknow loses Rs 22 lakh on an online shopping site that never sends the order,1,ecommerce,en,authored,train
+retired clerk in Noida loses Rs 9 lakh on an online shopping site that never sends the order,1,ecommerce,en,authored,train
+retired clerk in Patna loses Rs 9 lakh to a wrong-UPI-transfer trick,1,other,en,authored,test
+"retired clerk in Visakhapatnam told their SIM will be blocked, shares OTP, loses Rs 64 lakh",1,kyc_otp,en,authored,train
+"retired teacher in Coimbatore told their SIM will be blocked, shares OTP, loses Rs 33 lakh",1,kyc_otp,en,authored,train
+retired teacher in Delhi loses Rs 33 lakh liking YouTube videos for a 'work from home' offer,1,job_task,en,authored,train
+retired teacher in Gurugram loses Rs 15 lakh on a fake hotel booking number,1,other,en,authored,train
+retired teacher in Hyderabad loses Rs 33 lakh after callers pose as customs over a parcel,1,digital_arrest,en,authored,train
+"retired teacher in Nashik told their SIM will be blocked, shares OTP, loses Rs 12 lakh",1,kyc_otp,en,authored,test
+retired teacher in Patna loses Rs 56 lakh to a wrong-UPI-transfer trick,1,other,en,authored,train
+retired teacher in Surat loses Rs 1.4 crore liking YouTube videos for a 'work from home' offer,1,job_task,en,authored,train
+school teacher in Bhopal loses Rs 2.6 crore on an online shopping site that never sends the order,1,ecommerce,en,authored,train
+school teacher in Coimbatore loses Rs 27 lakh liking YouTube videos for a 'work from home' offer,1,job_task,en,authored,train
+school teacher in Delhi loses Rs 1.4 crore liking YouTube videos for a 'work from home' offer,1,job_task,en,authored,train
+school teacher in Delhi loses Rs 9 lakh to a wrong-UPI-transfer trick,1,other,en,authored,train
+"school teacher in Gurugram installs TeamViewer on a call, loses Rs 1.4 crore",1,remote_app,en,authored,train
+school teacher in Indore loses Rs 41 lakh after reading a credit card number to a caller,1,credit_card,en,authored,train
+school teacher in Mumbai loses Rs 22 lakh after reading a credit card number to a caller,1,credit_card,en,authored,train
+shopkeeper in Coimbatore loses Rs 1.4 crore on an online shopping site that never sends the order,1,ecommerce,en,authored,train
+"shopkeeper in Jaipur installs TeamViewer on a call, loses Rs 2.6 crore",1,remote_app,en,authored,train
+"shopkeeper in Lucknow installs TeamViewer on a call, loses Rs 22 lakh",1,remote_app,en,authored,train
+shopkeeper in Noida loses Rs 33 lakh liking YouTube videos for a 'work from home' offer,1,job_task,en,authored,train
+shopkeeper in Noida loses Rs 9 lakh to a plot booking that was never registered,1,investment,en,authored,test
+shopkeeper in Patna loses Rs 27 lakh to a wrong-UPI-transfer trick,1,other,en,authored,train
+shopkeeper in Pune loses Rs 56 lakh after reading a credit card number to a caller,1,credit_card,en,authored,train
+"small trader in Ahmedabad told their SIM will be blocked, shares OTP, loses Rs 41 lakh",1,kyc_otp,en,authored,train
+small trader in Hyderabad loses Rs 27 lakh after reading a credit card number to a caller,1,credit_card,en,authored,train
+small trader in Kolkata loses Rs 33 lakh after reading a credit card number to a caller,1,credit_card,en,authored,train
+small trader in Mumbai loses Rs 12 lakh on a fake hotel booking number,1,other,en,authored,train
+small trader in Pune loses Rs 7 lakh on an online shopping site that never sends the order,1,ecommerce,en,authored,train
+"small trader in Pune told their SIM will be blocked, shares OTP, loses Rs 9 lakh",1,kyc_otp,en,authored,train
+young father in Bengaluru loses Rs 33 lakh to a plot booking that was never registered,1,investment,en,authored,train
+young father in Delhi loses Rs 15 lakh on a fake hotel booking number,1,other,en,authored,train
+young father in Kolkata loses Rs 1.4 crore after callers pose as customs over a parcel,1,digital_arrest,en,authored,train
+young father in Mumbai loses Rs 22 lakh after reading a credit card number to a caller,1,credit_card,en,authored,train
+young father in Nagpur loses Rs 12 lakh after reading a credit card number to a caller,1,credit_card,en,authored,train
+"young father in Patna installs TeamViewer on a call, loses Rs 1.4 crore",1,remote_app,en,authored,train
+young father in Pune loses Rs 27 lakh on an online shopping site that never sends the order,1,ecommerce,en,authored,train
+Ahmedabad bank ne complaint ke baad Rs 41 lakh refund kar diya,0,none,hg,authored,train
+Ahmedabad bank ne complaint ke baad Rs 64 lakh refund kar diya,0,none,hg,authored,train
+"Ahmedabad mein Sensex rally, market green",0,none,hg,authored,train
+Ahmedabad mein aaj halki baarish ki sambhavna,0,none,hg,authored,train
+"Ahmedabad mein cyber fraud awareness camp, 6 students aaye",0,none,hg,authored,train
+Ahmedabad police ne cyber fraud ke 37 logon ko arrest kiya,0,none,hg,authored,train
+Bengaluru metro ka naya route shuru,0,none,hg,authored,train
+Bengaluru police ne cyber fraud ke 37 logon ko arrest kiya,0,none,hg,authored,train
+Bhopal college mein digital arrest par jaankari session,0,none,hg,authored,train
+Bhopal mein share trading scam ke accused held,0,none,hg,authored,train
+Bhopal metro ka naya route shuru,0,none,hg,authored,train
+Bhopal panel ne recruitment scam par sakht law propose kiya,0,none,hg,authored,train
+Bhopal police ne fraud victims ko Rs 15 lakh wapas dilaya,0,none,hg,authored,train
+Bhopal police ne fraud victims ko Rs 22 lakh wapas dilaya,0,none,hg,authored,train
+Chennai bank ne complaint ke baad Rs 15 lakh refund kar diya,0,none,hg,authored,train
+Chennai college mein digital arrest par jaankari session,0,none,hg,authored,train
+"Chennai mein Sensex rally, market green",0,none,hg,authored,train
+Chennai mein share trading scam ke accused held,0,none,hg,authored,train
+Chennai police ne cyber fraud ke 19 logon ko arrest kiya,0,none,hg,authored,train
+Chennai police ne fraud victims ko Rs 15 lakh wapas dilaya,0,none,hg,authored,test
+Chennai police ne fraud victims ko Rs 41 lakh wapas dilaya,0,none,hg,authored,test
+"Coimbatore mein Sensex rally, market green",0,none,hg,authored,train
+"Coimbatore mein cyber fraud awareness camp, 6 students aaye",0,none,hg,authored,train
+Coimbatore mein share trading scam ke accused held,0,none,hg,authored,train
+Coimbatore metro ka naya route shuru,0,none,hg,authored,train
+Coimbatore panel ne recruitment scam par sakht law propose kiya,0,none,hg,authored,train
+"Delhi mein Sensex rally, market green",0,none,hg,authored,train
+Delhi mein aaj halki baarish ki sambhavna,0,none,hg,authored,train
+"Delhi mein cyber fraud awareness camp, 52 students aaye",0,none,hg,authored,test
+Delhi panel ne recruitment scam par sakht law propose kiya,0,none,hg,authored,test
+Delhi police ne cyber fraud ke 11 logon ko arrest kiya,0,none,hg,authored,test
+Delhi police ne fraud victims ko Rs 1.4 crore wapas dilaya,0,none,hg,authored,train
+Delhi police ne fraud victims ko Rs 27 lakh wapas dilaya,0,none,hg,authored,train
+"Foreign investment badhne se rupee upar, Bengaluru traders khush",0,none,hg,authored,train
+"Foreign investment badhne se rupee upar, Bhopal traders khush",0,none,hg,authored,train
+"Foreign investment badhne se rupee upar, Gurugram traders khush",0,none,hg,authored,train
+"Foreign investment badhne se rupee upar, Indore traders khush",0,none,hg,authored,train
+"Foreign investment badhne se rupee upar, Jaipur traders khush",0,none,hg,authored,test
+"Foreign investment badhne se rupee upar, Noida traders khush",0,none,hg,authored,train
+"Foreign investment badhne se rupee upar, Patna traders khush",0,none,hg,authored,train
+"Foreign investment badhne se rupee upar, Pune traders khush",0,none,hg,authored,train
+"Foreign investment badhne se rupee upar, Surat traders khush",0,none,hg,authored,test
+"Foreign investment badhne se rupee upar, Visakhapatnam traders khush",0,none,hg,authored,train
+Gurugram bank ne complaint ke baad Rs 22 lakh refund kar diya,0,none,hg,authored,train
+Gurugram bank ne complaint ke baad Rs 9 lakh refund kar diya,0,none,hg,authored,train
+Gurugram college mein digital arrest par jaankari session,0,none,hg,authored,train
+"Gurugram mein Sensex rally, market green",0,none,hg,authored,train
+Gurugram mein share trading scam ke accused held,0,none,hg,authored,train
+Gurugram police ne cyber fraud ke 4 logon ko arrest kiya,0,none,hg,authored,test
+Hyderabad bank ne complaint ke baad Rs 1.4 crore refund kar diya,0,none,hg,authored,train
+"Hyderabad mein Sensex rally, market green",0,none,hg,authored,train
+Hyderabad police ne fraud victims ko Rs 15 lakh wapas dilaya,0,none,hg,authored,test
+Indore college mein digital arrest par jaankari session,0,none,hg,authored,train
+Indore mein aaj halki baarish ki sambhavna,0,none,hg,authored,train
+Indore metro ka naya route shuru,0,none,hg,authored,train
+Indore police ne cyber fraud ke 11 logon ko arrest kiya,0,none,hg,authored,train
+Indore police ne cyber fraud ke 31 logon ko arrest kiya,0,none,hg,authored,train
+Indore police ne fraud victims ko Rs 33 lakh wapas dilaya,0,none,hg,authored,test
+"Jaipur mein cyber fraud awareness camp, 52 students aaye",0,none,hg,authored,train
+Jaipur metro ka naya route shuru,0,none,hg,authored,test
+Jaipur police ne cyber fraud ke 9 logon ko arrest kiya,0,none,hg,authored,train
+Kolkata mein share trading scam ke accused held,0,none,hg,authored,train
+Lucknow college mein digital arrest par jaankari session,0,none,hg,authored,train
+"Lucknow mein cyber fraud awareness camp, 19 students aaye",0,none,hg,authored,test
+"Lucknow mein cyber fraud awareness camp, 23 students aaye",0,none,hg,authored,train
+"Lucknow mein cyber fraud awareness camp, 52 students aaye",0,none,hg,authored,train
+Lucknow metro ka naya route shuru,0,none,hg,authored,train
+Lucknow panel ne recruitment scam par sakht law propose kiya,0,none,hg,authored,train
+Lucknow police ne cyber fraud ke 6 logon ko arrest kiya,0,none,hg,authored,test
+Lucknow police ne fraud victims ko Rs 41 lakh wapas dilaya,0,none,hg,authored,train
+Lucknow police ne fraud victims ko Rs 56 lakh wapas dilaya,0,none,hg,authored,train
+"Mumbai mein cyber fraud awareness camp, 11 students aaye",0,none,hg,authored,train
+"Mumbai mein cyber fraud awareness camp, 14 students aaye",0,none,hg,authored,train
+"Mumbai mein cyber fraud awareness camp, 23 students aaye",0,none,hg,authored,train
+Mumbai police ne cyber fraud ke 6 logon ko arrest kiya,0,none,hg,authored,train
+Mumbai police ne fraud victims ko Rs 22 lakh wapas dilaya,0,none,hg,authored,test
+Nagpur mein aaj halki baarish ki sambhavna,0,none,hg,authored,test
+"Nagpur mein cyber fraud awareness camp, 6 students aaye",0,none,hg,authored,train
+Nagpur mein share trading scam ke accused held,0,none,hg,authored,train
+Nagpur panel ne recruitment scam par sakht law propose kiya,0,none,hg,authored,test
+Nagpur police ne cyber fraud ke 11 logon ko arrest kiya,0,none,hg,authored,train
+Nagpur police ne cyber fraud ke 37 logon ko arrest kiya,0,none,hg,authored,train
+Nagpur police ne cyber fraud ke 6 logon ko arrest kiya,0,none,hg,authored,train
+Nashik college mein digital arrest par jaankari session,0,none,hg,authored,train
+"Nashik mein Sensex rally, market green",0,none,hg,authored,train
+Nashik mein aaj halki baarish ki sambhavna,0,none,hg,authored,train
+"Nashik mein cyber fraud awareness camp, 23 students aaye",0,none,hg,authored,train
+Nashik metro ka naya route shuru,0,none,hg,authored,train
+Nashik panel ne recruitment scam par sakht law propose kiya,0,none,hg,authored,train
+Nashik police ne cyber fraud ke 23 logon ko arrest kiya,0,none,hg,authored,train
+Nashik police ne fraud victims ko Rs 12 lakh wapas dilaya,0,none,hg,authored,test
+Nashik police ne fraud victims ko Rs 7 lakh wapas dilaya,0,none,hg,authored,test
+Noida bank ne complaint ke baad Rs 7 lakh refund kar diya,0,none,hg,authored,train
+"Noida mein Sensex rally, market green",0,none,hg,authored,train
+"Noida mein cyber fraud awareness camp, 11 students aaye",0,none,hg,authored,test
+Noida metro ka naya route shuru,0,none,hg,authored,train
+Patna mein share trading scam ke accused held,0,none,hg,authored,train
+"Pune mein Sensex rally, market green",0,none,hg,authored,test
+Pune mein aaj halki baarish ki sambhavna,0,none,hg,authored,train
+"Pune mein cyber fraud awareness camp, 6 students aaye",0,none,hg,authored,train
+Pune police ne cyber fraud ke 23 logon ko arrest kiya,0,none,hg,authored,train
+Sanchar Saathi par lost phone block karne ka naya option,0,none,hg,authored,test
+Surat bank ne complaint ke baad Rs 41 lakh refund kar diya,0,none,hg,authored,train
+"Surat mein cyber fraud awareness camp, 23 students aaye",0,none,hg,authored,train
+Surat metro ka naya route shuru,0,none,hg,authored,test
+Visakhapatnam bank ne complaint ke baad Rs 1.4 crore refund kar diya,0,none,hg,authored,train
+Visakhapatnam bank ne complaint ke baad Rs 12 lakh refund kar diya,0,none,hg,authored,train
+Visakhapatnam college mein digital arrest par jaankari session,0,none,hg,authored,train
+"Visakhapatnam mein Sensex rally, market green",0,none,hg,authored,test
+Visakhapatnam mein aaj halki baarish ki sambhavna,0,none,hg,authored,test
+"Visakhapatnam mein cyber fraud awareness camp, 31 students aaye",0,none,hg,authored,train
+"Visakhapatnam mein cyber fraud awareness camp, 9 students aaye",0,none,hg,authored,train
+Visakhapatnam mein share trading scam ke accused held,0,none,hg,authored,train
+Visakhapatnam metro ka naya route shuru,0,none,hg,authored,train
+Visakhapatnam panel ne recruitment scam par sakht law propose kiya,0,none,hg,authored,train
+"Ahmedabad mein fake KYC call, nurse se OTP lekar Rs 41 lakh nikaale",1,kyc_otp,hg,authored,train
+"Ahmedabad mein part-time job scam, engineer ne task unlock karne Rs 1.4 crore de diye",1,job_task,hg,authored,train
+"Ahmedabad mein part-time job scam, small trader ne task unlock karne Rs 9 lakh de diye",1,job_task,hg,authored,train
+Ahmedabad mein school teacher ne fake share trading app mein Rs 2.6 crore ganvaye,1,investment,hg,authored,train
+Ahmedabad mein used car online bechte college student se Rs 7 lakh ki thagi,1,ecommerce,hg,authored,train
+Ahmedabad mein used car online bechte retired clerk se Rs 22 lakh ki thagi,1,ecommerce,hg,authored,train
+Bengaluru mein fake boss message se company ka Rs 41 lakh transfer kar diya,1,other,hg,authored,test
+"Bengaluru mein part-time job scam, nurse ne task unlock karne Rs 1.4 crore de diye",1,job_task,hg,authored,train
+"Bhopal mein fake KYC call, school teacher se OTP lekar Rs 9 lakh nikaale",1,kyc_otp,hg,authored,train
+"Bhopal mein fake bijli bill SMS, retired teacher se Rs 9 lakh ki thagi",1,bill_challan,hg,authored,train
+Bhopal mein used car online bechte small trader se Rs 12 lakh ki thagi,1,ecommerce,hg,authored,train
+"Bhopal mein video call par sextortion, retired teacher se Rs 2.6 crore thage",1,sextortion,hg,authored,train
+Bhopal mein young father ne fake share trading app mein Rs 27 lakh ganvaye,1,investment,hg,authored,train
+Chennai mein used car online bechte young father se Rs 22 lakh ki thagi,1,ecommerce,hg,authored,train
+"Chennai mein video call par sextortion, nurse se Rs 9 lakh thage",1,sextortion,hg,authored,train
+"Chennai mein video call par sextortion, small trader se Rs 2.6 crore thage",1,sextortion,hg,authored,train
+Chennai mein young father ko digital arrest karke Rs 7 lakh thage,1,digital_arrest,hg,authored,test
+"Coimbatore mein credit card fraud, shopkeeper se Rs 33 lakh ki thagi",1,credit_card,hg,authored,train
+"Coimbatore mein fake bijli bill SMS, engineer se Rs 22 lakh ki thagi",1,bill_challan,hg,authored,test
+Coimbatore mein fake boss message se company ka Rs 9 lakh transfer kar diya,1,other,hg,authored,train
+Coimbatore mein used car online bechte engineer se Rs 27 lakh ki thagi,1,ecommerce,hg,authored,test
+Coimbatore mein used car online bechte shopkeeper se Rs 33 lakh ki thagi,1,ecommerce,hg,authored,train
+"Crypto trading scam Bengaluru mein, young father ka Rs 22 lakh phas gaya",1,investment,hg,authored,train
+"Crypto trading scam Coimbatore mein, college student ka Rs 12 lakh phas gaya",1,investment,hg,authored,train
+"Crypto trading scam Coimbatore mein, retired clerk ka Rs 15 lakh phas gaya",1,investment,hg,authored,test
+"Crypto trading scam Mumbai mein, nurse ka Rs 1.4 crore phas gaya",1,investment,hg,authored,train
+"Crypto trading scam Nashik mein, young father ka Rs 2.6 crore phas gaya",1,investment,hg,authored,train
+"Crypto trading scam Surat mein, homemaker ka Rs 2.6 crore phas gaya",1,investment,hg,authored,test
+Debit card scam: Gurugram ke engineer ne caller ko number bata kar Rs 1.4 crore ganvaye,1,credit_card,hg,authored,train
+Debit card scam: Jaipur ke retired clerk ne caller ko number bata kar Rs 27 lakh ganvaye,1,credit_card,hg,authored,train
+Debit card scam: Mumbai ke shopkeeper ne caller ko number bata kar Rs 12 lakh ganvaye,1,credit_card,hg,authored,train
+Debit card scam: Visakhapatnam ke engineer ne caller ko number bata kar Rs 41 lakh ganvaye,1,credit_card,hg,authored,train
+Delhi mein AnyDesk install karwa kar college student se Rs 33 lakh thage,1,remote_app,hg,authored,test
+Delhi mein AnyDesk install karwa kar shopkeeper se Rs 33 lakh thage,1,remote_app,hg,authored,train
+"Delhi mein credit card fraud, small trader se Rs 64 lakh ki thagi",1,credit_card,hg,authored,train
+Delhi mein used car online bechte retired clerk se Rs 64 lakh ki thagi,1,ecommerce,hg,authored,train
+Delhi police ki warning: digital arrest calls se 23 logon ka paisa gaya,1,digital_arrest,hg,authored,train
+"Fake CBI ban kar Chennai ke retired teacher se Rs 22 lakh ki thagi, video call par rakha",1,digital_arrest,hg,authored,train
+"Fake CBI ban kar Gurugram ke college student se Rs 1.4 crore ki thagi, video call par rakha",1,digital_arrest,hg,authored,test
+"Fake CBI ban kar Hyderabad ke college student se Rs 9 lakh ki thagi, video call par rakha",1,digital_arrest,hg,authored,train
+"Fake CBI ban kar Hyderabad ke shopkeeper se Rs 56 lakh ki thagi, video call par rakha",1,digital_arrest,hg,authored,train
+"Fake CBI ban kar Hyderabad ke small trader se Rs 41 lakh ki thagi, video call par rakha",1,digital_arrest,hg,authored,train
+"Fake CBI ban kar Kolkata ke small trader se Rs 33 lakh ki thagi, video call par rakha",1,digital_arrest,hg,authored,train
+"Fake CBI ban kar Nashik ke nurse se Rs 27 lakh ki thagi, video call par rakha",1,digital_arrest,hg,authored,train
+"Fake CBI ban kar Pune ke nurse se Rs 41 lakh ki thagi, video call par rakha",1,digital_arrest,hg,authored,train
+Fake customer care ne Bhopal ke retired clerk se refund ke naam par Rs 41 lakh le liye,1,ecommerce,hg,authored,train
+Fake customer care ne Delhi ke young father se refund ke naam par Rs 41 lakh le liye,1,ecommerce,hg,authored,test
+Fake customer care ne Gurugram ke shopkeeper se refund ke naam par Rs 1.4 crore le liye,1,ecommerce,hg,authored,train
+Fake customer care ne Gurugram ke shopkeeper se refund ke naam par Rs 9 lakh le liye,1,ecommerce,hg,authored,test
+Fake customer care ne Nagpur ke college student se refund ke naam par Rs 1.4 crore le liye,1,ecommerce,hg,authored,test
+Fake e-challan link se Ahmedabad ke homemaker ne Rs 2.6 crore ganvaye,1,bill_challan,hg,authored,train
+Fake e-challan link se Bengaluru ke school teacher ne Rs 41 lakh ganvaye,1,bill_challan,hg,authored,train
+Fake e-challan link se Delhi ke college student ne Rs 9 lakh ganvaye,1,bill_challan,hg,authored,train
+Fake e-challan link se Kolkata ke nurse ne Rs 2.6 crore ganvaye,1,bill_challan,hg,authored,test
+Fake e-challan link se Surat ke college student ne Rs 64 lakh ganvaye,1,bill_challan,hg,authored,train
+Fake e-challan link se Surat ke retired teacher ne Rs 1.4 crore ganvaye,1,bill_challan,hg,authored,train
+Fake nude clip dikha kar Coimbatore ke retired clerk se Rs 64 lakh ki thagi,1,sextortion,hg,authored,train
+Fake nude clip dikha kar Gurugram ke college student se Rs 7 lakh ki thagi,1,sextortion,hg,authored,train
+Fake nude clip dikha kar Jaipur ke small trader se Rs 9 lakh ki thagi,1,sextortion,hg,authored,test
+Fake nude clip dikha kar Lucknow ke retired teacher se Rs 15 lakh ki thagi,1,sextortion,hg,authored,train
+Fake nude clip dikha kar Mumbai ke engineer se Rs 1.4 crore ki thagi,1,sextortion,hg,authored,test
+Fake nude clip dikha kar Surat ke engineer se Rs 33 lakh ki thagi,1,sextortion,hg,authored,test
+"Ghar baithe kamai ka jhansa, Delhi ke small trader se Rs 9 lakh ki thagi",1,job_task,hg,authored,train
+"Ghar baithe kamai ka jhansa, Hyderabad ke shopkeeper se Rs 7 lakh ki thagi",1,job_task,hg,authored,train
+"Ghar baithe kamai ka jhansa, Hyderabad ke small trader se Rs 7 lakh ki thagi",1,job_task,hg,authored,train
+"Ghar baithe kamai ka jhansa, Indore ke school teacher se Rs 9 lakh ki thagi",1,job_task,hg,authored,train
+"Ghar baithe kamai ka jhansa, Kolkata ke engineer se Rs 22 lakh ki thagi",1,job_task,hg,authored,train
+"Ghar baithe kamai ka jhansa, Kolkata ke retired clerk se Rs 33 lakh ki thagi",1,job_task,hg,authored,test
+"Ghar baithe kamai ka jhansa, Kolkata ke retired teacher se Rs 7 lakh ki thagi",1,job_task,hg,authored,train
+"Ghar baithe kamai ka jhansa, Nashik ke retired teacher se Rs 56 lakh ki thagi",1,job_task,hg,authored,test
+"Ghar baithe kamai ka jhansa, Patna ke retired teacher se Rs 2.6 crore ki thagi",1,job_task,hg,authored,train
+"Gurugram mein credit card fraud, school teacher se Rs 41 lakh ki thagi",1,credit_card,hg,authored,train
+"Gurugram mein fake KYC call, nurse se OTP lekar Rs 2.6 crore nikaale",1,kyc_otp,hg,authored,train
+Gurugram mein retired teacher ne fake share trading app mein Rs 22 lakh ganvaye,1,investment,hg,authored,train
+Hyderabad mein AnyDesk install karwa kar college student se Rs 22 lakh thage,1,remote_app,hg,authored,train
+Hyderabad mein AnyDesk install karwa kar nurse se Rs 7 lakh thage,1,remote_app,hg,authored,train
+"Hyderabad mein credit card fraud, nurse se Rs 22 lakh ki thagi",1,credit_card,hg,authored,train
+"Hyderabad mein fake bijli bill SMS, shopkeeper se Rs 56 lakh ki thagi",1,bill_challan,hg,authored,train
+Hyderabad mein retired clerk ne fake share trading app mein Rs 1.4 crore ganvaye,1,investment,hg,authored,test
+"Indore mein credit card fraud, retired teacher se Rs 9 lakh ki thagi",1,credit_card,hg,authored,train
+"Indore mein fake bijli bill SMS, young father se Rs 15 lakh ki thagi",1,bill_challan,hg,authored,train
+Indore mein shopkeeper ko digital arrest karke Rs 12 lakh thage,1,digital_arrest,hg,authored,test
+"Indore: WhatsApp group mein profit ka jhansa, 9 logon se Rs 56 lakh ki thagi",1,investment,hg,authored,train
+"Jaipur mein fake bijli bill SMS, engineer se Rs 22 lakh ki thagi",1,bill_challan,hg,authored,train
+"Jaipur mein part-time job scam, school teacher ne task unlock karne Rs 9 lakh de diye",1,job_task,hg,authored,train
+Jaipur mein retired teacher ko digital arrest karke Rs 2.6 crore thage,1,digital_arrest,hg,authored,test
+"Jaipur mein video call par sextortion, college student se Rs 2.6 crore thage",1,sextortion,hg,authored,train
+"Jaipur: WhatsApp group mein profit ka jhansa, 14 logon se Rs 12 lakh ki thagi",1,investment,hg,authored,train
+"Kolkata mein credit card fraud, nurse se Rs 12 lakh ki thagi",1,credit_card,hg,authored,train
+"Kolkata mein fake KYC call, homemaker se OTP lekar Rs 22 lakh nikaale",1,kyc_otp,hg,authored,train
+Kolkata mein nurse ne fake share trading app mein Rs 9 lakh ganvaye,1,investment,hg,authored,train
+"Kolkata mein video call par sextortion, college student se Rs 27 lakh thage",1,sextortion,hg,authored,train
+"Lucknow mein credit card fraud, college student se Rs 33 lakh ki thagi",1,credit_card,hg,authored,train
+"Lucknow mein fake bijli bill SMS, shopkeeper se Rs 12 lakh ki thagi",1,bill_challan,hg,authored,train
+"Lucknow mein fake bijli bill SMS, young father se Rs 33 lakh ki thagi",1,bill_challan,hg,authored,train
+Lucknow mein homemaker ne fake share trading app mein Rs 33 lakh ganvaye,1,investment,hg,authored,train
+Mumbai mein AnyDesk install karwa kar young father se Rs 15 lakh thage,1,remote_app,hg,authored,train
+"Mumbai mein fake KYC call, engineer se OTP lekar Rs 41 lakh nikaale",1,kyc_otp,hg,authored,test
+"Mumbai mein fake KYC call, engineer se OTP lekar Rs 7 lakh nikaale",1,kyc_otp,hg,authored,test
+"Mumbai mein fake KYC call, young father se OTP lekar Rs 41 lakh nikaale",1,kyc_otp,hg,authored,train
+"Nagpur mein credit card fraud, nurse se Rs 7 lakh ki thagi",1,credit_card,hg,authored,train
+"Nagpur mein fake KYC call, engineer se OTP lekar Rs 41 lakh nikaale",1,kyc_otp,hg,authored,train
+"Nagpur mein fake KYC call, young father se OTP lekar Rs 56 lakh nikaale",1,kyc_otp,hg,authored,train
+Nagpur mein fake boss message se company ka Rs 12 lakh transfer kar diya,1,other,hg,authored,train
+"Nagpur mein part-time job scam, nurse ne task unlock karne Rs 41 lakh de diye",1,job_task,hg,authored,train
+Nagpur police ki warning: digital arrest calls se 14 logon ka paisa gaya,1,digital_arrest,hg,authored,test
+Nagpur police ki warning: digital arrest calls se 23 logon ka paisa gaya,1,digital_arrest,hg,authored,train
+"Nashik mein credit card fraud, retired teacher se Rs 27 lakh ki thagi",1,credit_card,hg,authored,train
+"Nashik mein fake KYC call, college student se OTP lekar Rs 41 lakh nikaale",1,kyc_otp,hg,authored,train
+"Nashik mein video call par sextortion, shopkeeper se Rs 9 lakh thage",1,sextortion,hg,authored,train
+Noida mein AnyDesk install karwa kar nurse se Rs 2.6 crore thage,1,remote_app,hg,authored,train
+"Noida mein fake bijli bill SMS, nurse se Rs 41 lakh ki thagi",1,bill_challan,hg,authored,train
+Noida mein used car online bechte nurse se Rs 64 lakh ki thagi,1,ecommerce,hg,authored,train
+Noida mein used car online bechte retired clerk se Rs 41 lakh ki thagi,1,ecommerce,hg,authored,train
+"Patna mein credit card fraud, shopkeeper se Rs 56 lakh ki thagi",1,credit_card,hg,authored,train
+"Patna mein credit card fraud, small trader se Rs 1.4 crore ki thagi",1,credit_card,hg,authored,train
+"Patna mein fake bijli bill SMS, shopkeeper se Rs 7 lakh ki thagi",1,bill_challan,hg,authored,test
+Patna mein fake boss message se company ka Rs 1.4 crore transfer kar diya,1,other,hg,authored,train
+"Patna mein part-time job scam, homemaker ne task unlock karne Rs 56 lakh de diye",1,job_task,hg,authored,test
+Patna police ki warning: digital arrest calls se 23 logon ka paisa gaya,1,digital_arrest,hg,authored,train
+Pension app ke naam par Ahmedabad ke nurse se Rs 7 lakh ki thagi,1,other,hg,authored,train
+Pension app ke naam par Chennai ke college student se Rs 56 lakh ki thagi,1,other,hg,authored,train
+Pension app ke naam par Chennai ke small trader se Rs 41 lakh ki thagi,1,other,hg,authored,test
+Pension app ke naam par Coimbatore ke nurse se Rs 1.4 crore ki thagi,1,other,hg,authored,train
+Pension app ke naam par Coimbatore ke nurse se Rs 2.6 crore ki thagi,1,other,hg,authored,train
+Pension app ke naam par Delhi ke retired teacher se Rs 27 lakh ki thagi,1,other,hg,authored,train
+Pension app ke naam par Gurugram ke small trader se Rs 27 lakh ki thagi,1,other,hg,authored,train
+Pension app ke naam par Kolkata ke school teacher se Rs 12 lakh ki thagi,1,other,hg,authored,test
+Pension app ke naam par Lucknow ke small trader se Rs 41 lakh ki thagi,1,other,hg,authored,train
+Pension app ke naam par Surat ke engineer se Rs 9 lakh ki thagi,1,other,hg,authored,test
+Pension app ke naam par Surat ke nurse se Rs 9 lakh ki thagi,1,other,hg,authored,test
+Pension app ke naam par Visakhapatnam ke homemaker se Rs 22 lakh ki thagi,1,other,hg,authored,train
+"Pune mein part-time job scam, college student ne task unlock karne Rs 7 lakh de diye",1,job_task,hg,authored,train
+Pune mein used car online bechte homemaker se Rs 15 lakh ki thagi,1,ecommerce,hg,authored,train
+"Pune mein video call par sextortion, small trader se Rs 2.6 crore thage",1,sextortion,hg,authored,train
+SIM band hone ka darr dikha kar Jaipur ke retired teacher se Rs 22 lakh ki thagi,1,kyc_otp,hg,authored,train
+SIM band hone ka darr dikha kar Nagpur ke school teacher se Rs 1.4 crore ki thagi,1,kyc_otp,hg,authored,train
+SIM band hone ka darr dikha kar Nashik ke nurse se Rs 64 lakh ki thagi,1,kyc_otp,hg,authored,train
+SIM band hone ka darr dikha kar Nashik ke small trader se Rs 12 lakh ki thagi,1,kyc_otp,hg,authored,test
+SIM band hone ka darr dikha kar Noida ke nurse se Rs 27 lakh ki thagi,1,kyc_otp,hg,authored,train
+SIM band hone ka darr dikha kar Patna ke nurse se Rs 27 lakh ki thagi,1,kyc_otp,hg,authored,test
+Screen share karke Ahmedabad ke young father ka Rs 41 lakh nikal liya,1,remote_app,hg,authored,test
+Screen share karke Chennai ke homemaker ka Rs 9 lakh nikal liya,1,remote_app,hg,authored,test
+Screen share karke Delhi ke school teacher ka Rs 9 lakh nikal liya,1,remote_app,hg,authored,train
+Screen share karke Lucknow ke retired teacher ka Rs 27 lakh nikal liya,1,remote_app,hg,authored,train
+Screen share karke Nagpur ke young father ka Rs 33 lakh nikal liya,1,remote_app,hg,authored,train
+Screen share karke Patna ke retired teacher ka Rs 2.6 crore nikal liya,1,remote_app,hg,authored,train
+Screen share karke Pune ke nurse ka Rs 9 lakh nikal liya,1,remote_app,hg,authored,train
+Screen share karke Surat ke homemaker ka Rs 41 lakh nikal liya,1,remote_app,hg,authored,test
+Screen share karke Visakhapatnam ke retired clerk ka Rs 56 lakh nikal liya,1,remote_app,hg,authored,test
+Screen share karke Visakhapatnam ke shopkeeper ka Rs 41 lakh nikal liya,1,remote_app,hg,authored,test
+"Surat mein credit card fraud, young father se Rs 27 lakh ki thagi",1,credit_card,hg,authored,train
+"Surat mein fake bijli bill SMS, retired clerk se Rs 22 lakh ki thagi",1,bill_challan,hg,authored,train
+Surat mein retired clerk ne fake share trading app mein Rs 7 lakh ganvaye,1,investment,hg,authored,train
+Surat mein used car online bechte shopkeeper se Rs 2.6 crore ki thagi,1,ecommerce,hg,authored,test
+"Surat mein video call par sextortion, retired teacher se Rs 22 lakh thage",1,sextortion,hg,authored,train
+"Surat mein video call par sextortion, school teacher se Rs 1.4 crore thage",1,sextortion,hg,authored,train
+Surat mein young father ne fake share trading app mein Rs 12 lakh ganvaye,1,investment,hg,authored,train
+Visakhapatnam mein shopkeeper ko digital arrest karke Rs 22 lakh thage,1,digital_arrest,hg,authored,test
+"Visakhapatnam mein video call par sextortion, college student se Rs 22 lakh thage",1,sextortion,hg,authored,train
+इंदौर की कंपनी ने फ्रॉड पकड़ने वाला सॉफ्टवेयर बनाने के लिए पैसा जुटाया,0,none,hi,authored,train
+इंदौर पुलिस का युवाओं के लिए साइबर अपराध जागरूक अभियान,0,none,hi,authored,train
+इंदौर पुलिस ने शेयर ट्रेडिंग ठगी के आरोपी को गिरफ्तार किया,0,none,hi,authored,train
+इंदौर में क्रेडिट कार्ड धोखाधड़ी का आरोपी गिरफ्तार,0,none,hi,authored,test
+इंदौर में ट्रक की टक्कर में तीन की मौत,0,none,hi,authored,test
+"इंदौर में शेयर बाजार तेज, सेंसेक्स ऊपर बंद",0,none,hi,authored,train
+"इंदौर में साइबर ठगी के खिलाफ जागरूकता शिविर, 52 छात्र शामिल",0,none,hi,authored,train
+इंदौर में स्कूलों के दाखिले शुरू,0,none,hi,authored,train
+इंदौर साइबर पुलिस ने ठगी के 21 लाख रुपये पीड़ितों को लौटाए,0,none,hi,authored,train
+इंदौर साइबर पुलिस ने ठगी के 63 लाख रुपये पीड़ितों को लौटाए,0,none,hi,authored,test
+इंदौर साइबर पुलिस ने ठगी के 7 लाख रुपये पीड़ितों को लौटाए,0,none,hi,authored,test
+जयपुर की कंपनी ने फ्रॉड पकड़ने वाला सॉफ्टवेयर बनाने के लिए पैसा जुटाया,0,none,hi,authored,test
+जयपुर कॉलेज में डिजिटल अरेस्ट पर जागरूकता कार्यक्रम,0,none,hi,authored,train
+जयपुर पुलिस का युवाओं के लिए साइबर अपराध जागरूक अभियान,0,none,hi,authored,train
+जयपुर में क्रेडिट कार्ड धोखाधड़ी का आरोपी गिरफ्तार,0,none,hi,authored,train
+जयपुर में ट्रक की टक्कर में तीन की मौत,0,none,hi,authored,train
+जयपुर में पुराने ठगी मामले में अदालत ने सजा सुनाई,0,none,hi,authored,train
+जयपुर में मेट्रो का नया रूट मंजूर,0,none,hi,authored,train
+जयपुर में साइबर ठगी के 9 आरोपी गिरफ्तार,0,none,hi,authored,test
+"जयपुर में साइबर ठगी के खिलाफ जागरूकता शिविर, 11 छात्र शामिल",0,none,hi,authored,test
+"जयपुर में साइबर ठगी के खिलाफ जागरूकता शिविर, 6 छात्र शामिल",0,none,hi,authored,train
+जयपुर साइबर पुलिस ने ठगी के 21 लाख रुपये पीड़ितों को लौटाए,0,none,hi,authored,train
+डिजिटल अरेस्ट केस में नागपुर से 6 आरोपी अरेस्ट,0,none,hi,authored,test
+डिजिटल अरेस्ट केस में पुणे से 19 आरोपी अरेस्ट,0,none,hi,authored,train
+डिजिटल अरेस्ट केस में मुंबई से 19 आरोपी अरेस्ट,0,none,hi,authored,train
+डिजिटल अरेस्ट केस में मुंबई से 37 आरोपी अरेस्ट,0,none,hi,authored,train
+डिजिटल अरेस्ट केस में लखनऊ से 11 आरोपी अरेस्ट,0,none,hi,authored,train
+डिजिटल अरेस्ट केस में हैदराबाद से 9 आरोपी अरेस्ट,0,none,hi,authored,train
+दिल्ली की कंपनी ने फ्रॉड पकड़ने वाला सॉफ्टवेयर बनाने के लिए पैसा जुटाया,0,none,hi,authored,train
+दिल्ली कॉलेज में डिजिटल अरेस्ट पर जागरूकता कार्यक्रम,0,none,hi,authored,train
+दिल्ली पुलिस का युवाओं के लिए साइबर अपराध जागरूक अभियान,0,none,hi,authored,train
+दिल्ली में क्रेडिट कार्ड धोखाधड़ी का आरोपी गिरफ्तार,0,none,hi,authored,train
+दिल्ली में ट्रक की टक्कर में तीन की मौत,0,none,hi,authored,train
+दिल्ली में पुराने ठगी मामले में अदालत ने सजा सुनाई,0,none,hi,authored,train
+दिल्ली में बारिश को लेकर नया अपडेट,0,none,hi,authored,train
+"दिल्ली में शेयर बाजार तेज, सेंसेक्स ऊपर बंद",0,none,hi,authored,train
+दिल्ली में साइबर ठगी के 9 आरोपी गिरफ्तार,0,none,hi,authored,train
+"दिल्ली में साइबर ठगी के खिलाफ जागरूकता शिविर, 52 छात्र शामिल",0,none,hi,authored,train
+"दिल्ली में साइबर ठगी के खिलाफ जागरूकता शिविर, 6 छात्र शामिल",0,none,hi,authored,train
+दिल्ली में स्कूलों के दाखिले शुरू,0,none,hi,authored,train
+दिल्ली साइबर पुलिस ने ठगी के 48 लाख रुपये पीड़ितों को लौटाए,0,none,hi,authored,test
+दिल्ली साइबर पुलिस ने ठगी के 63 लाख रुपये पीड़ितों को लौटाए,0,none,hi,authored,train
+दिल्ली साइबर पुलिस ने ठगी के 9 लाख रुपये पीड़ितों को लौटाए,0,none,hi,authored,test
+नागपुर की कंपनी ने फ्रॉड पकड़ने वाला सॉफ्टवेयर बनाने के लिए पैसा जुटाया,0,none,hi,authored,train
+नागपुर कॉलेज में डिजिटल अरेस्ट पर जागरूकता कार्यक्रम,0,none,hi,authored,test
+नागपुर पुलिस ने शेयर ट्रेडिंग ठगी के आरोपी को गिरफ्तार किया,0,none,hi,authored,train
+नागपुर में ट्रक की टक्कर में तीन की मौत,0,none,hi,authored,train
+नागपुर में पुराने ठगी मामले में अदालत ने सजा सुनाई,0,none,hi,authored,train
+नागपुर में मेट्रो का नया रूट मंजूर,0,none,hi,authored,train
+"नागपुर में शेयर बाजार तेज, सेंसेक्स ऊपर बंद",0,none,hi,authored,test
+"नागपुर में साइबर ठगी के खिलाफ जागरूकता शिविर, 4 छात्र शामिल",0,none,hi,authored,test
+नागपुर साइबर पुलिस ने ठगी के 1.4 करोड़ रुपये पीड़ितों को लौटाए,0,none,hi,authored,train
+नोएडा पुलिस का युवाओं के लिए साइबर अपराध जागरूक अभियान,0,none,hi,authored,test
+नोएडा पुलिस ने शेयर ट्रेडिंग ठगी के आरोपी को गिरफ्तार किया,0,none,hi,authored,train
+नोएडा में क्रेडिट कार्ड धोखाधड़ी का आरोपी गिरफ्तार,0,none,hi,authored,train
+नोएडा में साइबर ठगी के 4 आरोपी गिरफ्तार,0,none,hi,authored,train
+पटना की कंपनी ने फ्रॉड पकड़ने वाला सॉफ्टवेयर बनाने के लिए पैसा जुटाया,0,none,hi,authored,train
+पटना कॉलेज में डिजिटल अरेस्ट पर जागरूकता कार्यक्रम,0,none,hi,authored,test
+पटना पुलिस का युवाओं के लिए साइबर अपराध जागरूक अभियान,0,none,hi,authored,test
+पटना में पुराने ठगी मामले में अदालत ने सजा सुनाई,0,none,hi,authored,train
+पटना में बारिश को लेकर नया अपडेट,0,none,hi,authored,train
+पटना में मेट्रो का नया रूट मंजूर,0,none,hi,authored,train
+"पटना में शेयर बाजार तेज, सेंसेक्स ऊपर बंद",0,none,hi,authored,train
+पटना में साइबर ठगी के 11 आरोपी गिरफ्तार,0,none,hi,authored,train
+पटना में स्कूलों के दाखिले शुरू,0,none,hi,authored,train
+पटना साइबर पुलिस ने ठगी के 14 लाख रुपये पीड़ितों को लौटाए,0,none,hi,authored,train
+पटना साइबर पुलिस ने ठगी के 7 लाख रुपये पीड़ितों को लौटाए,0,none,hi,authored,train
+पुणे की कंपनी ने फ्रॉड पकड़ने वाला सॉफ्टवेयर बनाने के लिए पैसा जुटाया,0,none,hi,authored,train
+पुणे पुलिस का युवाओं के लिए साइबर अपराध जागरूक अभियान,0,none,hi,authored,train
+पुणे पुलिस ने शेयर ट्रेडिंग ठगी के आरोपी को गिरफ्तार किया,0,none,hi,authored,train
+पुणे में पुराने ठगी मामले में अदालत ने सजा सुनाई,0,none,hi,authored,test
+पुणे में मेट्रो का नया रूट मंजूर,0,none,hi,authored,train
+पुणे में साइबर ठगी के 9 आरोपी गिरफ्तार,0,none,hi,authored,test
+"पुणे में साइबर ठगी के खिलाफ जागरूकता शिविर, 31 छात्र शामिल",0,none,hi,authored,train
+पुणे में स्कूलों के दाखिले शुरू,0,none,hi,authored,train
+"बैंक ने इंदौर के पीड़ित को 26 लाख वापस किए, मामला बंद",0,none,hi,authored,train
+"बैंक ने इंदौर के पीड़ित को 48 लाख वापस किए, मामला बंद",0,none,hi,authored,train
+"बैंक ने जयपुर के पीड़ित को 21 लाख वापस किए, मामला बंद",0,none,hi,authored,train
+"बैंक ने जयपुर के पीड़ित को 7 लाख वापस किए, मामला बंद",0,none,hi,authored,test
+"बैंक ने दिल्ली के पीड़ित को 1.4 करोड़ वापस किए, मामला बंद",0,none,hi,authored,test
+"बैंक ने दिल्ली के पीड़ित को 48 लाख वापस किए, मामला बंद",0,none,hi,authored,test
+"बैंक ने नोएडा के पीड़ित को 21 लाख वापस किए, मामला बंद",0,none,hi,authored,train
+"बैंक ने नोएडा के पीड़ित को 9 लाख वापस किए, मामला बंद",0,none,hi,authored,train
+"बैंक ने पटना के पीड़ित को 63 लाख वापस किए, मामला बंद",0,none,hi,authored,train
+"बैंक ने पुणे के पीड़ित को 1.4 करोड़ वापस किए, मामला बंद",0,none,hi,authored,train
+"बैंक ने पुणे के पीड़ित को 48 लाख वापस किए, मामला बंद",0,none,hi,authored,train
+"बैंक ने लखनऊ के पीड़ित को 63 लाख वापस किए, मामला बंद",0,none,hi,authored,train
+"भर्ती घोटालों पर सख्त कानून का प्रस्ताव, जयपुर में चर्चा",0,none,hi,authored,train
+"भर्ती घोटालों पर सख्त कानून का प्रस्ताव, दिल्ली में चर्चा",0,none,hi,authored,test
+"भर्ती घोटालों पर सख्त कानून का प्रस्ताव, नोएडा में चर्चा",0,none,hi,authored,train
+"भर्ती घोटालों पर सख्त कानून का प्रस्ताव, पटना में चर्चा",0,none,hi,authored,train
+"भर्ती घोटालों पर सख्त कानून का प्रस्ताव, पुणे में चर्चा",0,none,hi,authored,train
+"भर्ती घोटालों पर सख्त कानून का प्रस्ताव, मुंबई में चर्चा",0,none,hi,authored,train
+"भर्ती घोटालों पर सख्त कानून का प्रस्ताव, लखनऊ में चर्चा",0,none,hi,authored,train
+"भर्ती घोटालों पर सख्त कानून का प्रस्ताव, हैदराबाद में चर्चा",0,none,hi,authored,train
+मुंबई की कंपनी ने फ्रॉड पकड़ने वाला सॉफ्टवेयर बनाने के लिए पैसा जुटाया,0,none,hi,authored,test
+मुंबई कॉलेज में डिजिटल अरेस्ट पर जागरूकता कार्यक्रम,0,none,hi,authored,train
+मुंबई पुलिस का युवाओं के लिए साइबर अपराध जागरूक अभियान,0,none,hi,authored,test
+मुंबई पुलिस ने शेयर ट्रेडिंग ठगी के आरोपी को गिरफ्तार किया,0,none,hi,authored,train
+मुंबई में क्रेडिट कार्ड धोखाधड़ी का आरोपी गिरफ्तार,0,none,hi,authored,test
+मुंबई में ट्रक की टक्कर में तीन की मौत,0,none,hi,authored,train
+मुंबई में पुराने ठगी मामले में अदालत ने सजा सुनाई,0,none,hi,authored,train
+"मुंबई में शेयर बाजार तेज, सेंसेक्स ऊपर बंद",0,none,hi,authored,train
+मुंबई में स्कूलों के दाखिले शुरू,0,none,hi,authored,train
+रिकॉर्ड विदेशी निवेश के बीच रुपये ने उच्च स्तर छुआ,0,none,hi,authored,train
+लखनऊ पुलिस ने शेयर ट्रेडिंग ठगी के आरोपी को गिरफ्तार किया,0,none,hi,authored,train
+लखनऊ में ट्रक की टक्कर में तीन की मौत,0,none,hi,authored,train
+लखनऊ में बारिश को लेकर नया अपडेट,0,none,hi,authored,train
+"लखनऊ में शेयर बाजार तेज, सेंसेक्स ऊपर बंद",0,none,hi,authored,train
+लखनऊ में साइबर ठगी के 52 आरोपी गिरफ्तार,0,none,hi,authored,test
+लखनऊ में स्कूलों के दाखिले शुरू,0,none,hi,authored,train
+"साइबर ठगी की रकम समय पर वापस मिले, इंदौर में बैंकों को हिदायत",0,none,hi,authored,train
+"साइबर ठगी की रकम समय पर वापस मिले, जयपुर में बैंकों को हिदायत",0,none,hi,authored,test
+"साइबर ठगी की रकम समय पर वापस मिले, दिल्ली में बैंकों को हिदायत",0,none,hi,authored,train
+"साइबर ठगी की रकम समय पर वापस मिले, नागपुर में बैंकों को हिदायत",0,none,hi,authored,test
+"साइबर ठगी की रकम समय पर वापस मिले, नोएडा में बैंकों को हिदायत",0,none,hi,authored,train
+"साइबर ठगी की रकम समय पर वापस मिले, पटना में बैंकों को हिदायत",0,none,hi,authored,train
+"साइबर ठगी की रकम समय पर वापस मिले, पुणे में बैंकों को हिदायत",0,none,hi,authored,train
+"साइबर ठगी की रकम समय पर वापस मिले, मुंबई में बैंकों को हिदायत",0,none,hi,authored,test
+"साइबर ठगी की रकम समय पर वापस मिले, लखनऊ में बैंकों को हिदायत",0,none,hi,authored,train
+"साइबर ठगी की रकम समय पर वापस मिले, हैदराबाद में बैंकों को हिदायत",0,none,hi,authored,train
+हैदराबाद कॉलेज में डिजिटल अरेस्ट पर जागरूकता कार्यक्रम,0,none,hi,authored,train
+हैदराबाद पुलिस का युवाओं के लिए साइबर अपराध जागरूक अभियान,0,none,hi,authored,train
+हैदराबाद में क्रेडिट कार्ड धोखाधड़ी का आरोपी गिरफ्तार,0,none,hi,authored,train
+हैदराबाद में ट्रक की टक्कर में तीन की मौत,0,none,hi,authored,train
+हैदराबाद में पुराने ठगी मामले में अदालत ने सजा सुनाई,0,none,hi,authored,train
+हैदराबाद में बारिश को लेकर नया अपडेट,0,none,hi,authored,test
+हैदराबाद में मेट्रो का नया रूट मंजूर,0,none,hi,authored,test
+हैदराबाद में साइबर ठगी के 4 आरोपी गिरफ्तार,0,none,hi,authored,test
+"हैदराबाद में साइबर ठगी के खिलाफ जागरूकता शिविर, 4 छात्र शामिल",0,none,hi,authored,train
+हैदराबाद साइबर पुलिस ने ठगी के 9 लाख रुपये पीड़ितों को लौटाए,0,none,hi,authored,train
+अश्लील वीडियो का डर दिखाकर मुंबई में बुजुर्ग से 35 लाख वसूले,1,sextortion,hi,authored,train
+अश्लील वीडियो का डर दिखाकर हैदराबाद में इंजीनियर से 7 लाख वसूले,1,sextortion,hi,authored,train
+अश्लील वीडियो का डर दिखाकर हैदराबाद में दुकानदार से 21 लाख वसूले,1,sextortion,hi,authored,test
+अश्लील वीडियो का डर दिखाकर हैदराबाद में दुकानदार से 35 लाख वसूले,1,sextortion,hi,authored,train
+इंदौर के 4 छात्रों से टेलीग्राम टास्क में 26 लाख हड़पे,1,job_task,hi,authored,train
+"इंदौर पुलिस की चेतावनी, कॉलर के कहने पर रिमोट ऐप न लगाएं",1,remote_app,hi,authored,train
+"इंदौर पुलिस की चेतावनी, सेक्सटॉर्शन कॉल से 4 छात्रों का नुकसान",1,sextortion,hi,authored,train
+इंदौर में नर्स से फर्जी शेयर ट्रेडिंग ऐप में 63 लाख की ठगी,1,investment,hi,authored,train
+इंदौर में पेंशन ऐप के नाम पर छात्र से 7 लाख हड़पे,1,other,hi,authored,train
+"इंदौर में फर्जी आईपीओ अलॉटमेंट, व्यापारी से 9 लाख की ठगी",1,investment,hi,authored,train
+इंदौर में महिला को डिजिटल अरेस्ट में रखकर 7 लाख ठगे,1,digital_arrest,hi,authored,test
+इंदौर में महिला को डिजिटल अरेस्ट में रखकर 9 लाख ठगे,1,digital_arrest,hi,authored,train
+"इंदौर में वीडियो कॉल पर सेक्सटॉर्शन, छात्र से 14 लाख की ठगी",1,sextortion,hi,authored,train
+इंदौर: डेबिट कार्ड घोटाले में बुजुर्ग के 48 लाख उड़े,1,credit_card,hi,authored,test
+"ओटीपी बताकर जयपुर के महिला ने 26 लाख गंवाए, पुलिस ने चेताया",1,kyc_otp,hi,authored,train
+"ओटीपी बताकर नागपुर के महिला ने 1.4 करोड़ गंवाए, पुलिस ने चेताया",1,kyc_otp,hi,authored,train
+"ओटीपी बताकर नागपुर के महिला ने 7 लाख गंवाए, पुलिस ने चेताया",1,kyc_otp,hi,authored,train
+"ओटीपी बताकर नोएडा के व्यापारी ने 21 लाख गंवाए, पुलिस ने चेताया",1,kyc_otp,hi,authored,test
+"ओटीपी बताकर पुणे के इंजीनियर ने 26 लाख गंवाए, पुलिस ने चेताया",1,kyc_otp,hi,authored,test
+"ओटीपी बताकर पुणे के व्यापारी ने 63 लाख गंवाए, पुलिस ने चेताया",1,kyc_otp,hi,authored,train
+"ओटीपी बताकर मुंबई के इंजीनियर ने 9 लाख गंवाए, पुलिस ने चेताया",1,kyc_otp,hi,authored,train
+"ओटीपी बताकर हैदराबाद के इंजीनियर ने 48 लाख गंवाए, पुलिस ने चेताया",1,kyc_otp,hi,authored,train
+"ओटीपी बताकर हैदराबाद के इंजीनियर ने 7 लाख गंवाए, पुलिस ने चेताया",1,kyc_otp,hi,authored,train
+"ओटीपी बताकर हैदराबाद के बुजुर्ग ने 9 लाख गंवाए, पुलिस ने चेताया",1,kyc_otp,hi,authored,train
+क्रिप्टो ट्रेडिंग ठगी: इंदौर में 4 लोगों से 1.4 करोड़ हड़पे,1,investment,hi,authored,train
+क्रिप्टो ट्रेडिंग ठगी: इंदौर में 52 लोगों से 21 लाख हड़पे,1,investment,hi,authored,train
+क्रिप्टो ट्रेडिंग ठगी: इंदौर में 6 लोगों से 35 लाख हड़पे,1,investment,hi,authored,train
+क्रिप्टो ट्रेडिंग ठगी: जयपुर में 6 लोगों से 63 लाख हड़पे,1,investment,hi,authored,test
+क्रिप्टो ट्रेडिंग ठगी: दिल्ली में 31 लोगों से 7 लाख हड़पे,1,investment,hi,authored,train
+क्रिप्टो ट्रेडिंग ठगी: मुंबई में 11 लोगों से 48 लाख हड़पे,1,investment,hi,authored,train
+क्रिप्टो ट्रेडिंग ठगी: मुंबई में 19 लोगों से 9 लाख हड़पे,1,investment,hi,authored,train
+घर बैठे कमाई का झांसा: इंदौर में छात्र से 48 लाख की ठगी,1,job_task,hi,authored,train
+घर बैठे कमाई का झांसा: दिल्ली में बुजुर्ग से 21 लाख की ठगी,1,job_task,hi,authored,train
+घर बैठे कमाई का झांसा: नोएडा में छात्र से 9 लाख की ठगी,1,job_task,hi,authored,train
+घर बैठे कमाई का झांसा: नोएडा में महिला से 21 लाख की ठगी,1,job_task,hi,authored,train
+घर बैठे कमाई का झांसा: पुणे में इंजीनियर से 35 लाख की ठगी,1,job_task,hi,authored,train
+घर बैठे कमाई का झांसा: मुंबई में दुकानदार से 9 लाख की ठगी,1,job_task,hi,authored,test
+घर बैठे कमाई का झांसा: मुंबई में महिला से 35 लाख की ठगी,1,job_task,hi,authored,train
+घर बैठे कमाई का झांसा: लखनऊ में नर्स से 7 लाख की ठगी,1,job_task,hi,authored,test
+जयपुर के 14 छात्रों से टेलीग्राम टास्क में 1.4 करोड़ हड़पे,1,job_task,hi,authored,train
+जयपुर के 4 छात्रों से टेलीग्राम टास्क में 48 लाख हड़पे,1,job_task,hi,authored,train
+"जयपुर पुलिस की चेतावनी, कॉलर के कहने पर रिमोट ऐप न लगाएं",1,remote_app,hi,authored,test
+"जयपुर पुलिस की चेतावनी, सेक्सटॉर्शन कॉल से 31 छात्रों का नुकसान",1,sextortion,hi,authored,test
+"जयपुर पुलिस की चेतावनी, सेक्सटॉर्शन कॉल से 52 छात्रों का नुकसान",1,sextortion,hi,authored,test
+जयपुर में एनीडेस्क इंस्टॉल करवाकर इंजीनियर से 63 लाख की ठगी,1,remote_app,hi,authored,train
+जयपुर में एनीडेस्क इंस्टॉल करवाकर दुकानदार से 63 लाख की ठगी,1,remote_app,hi,authored,test
+जयपुर में ऑनलाइन पुरानी कार बेचते इंजीनियर से 48 लाख की ठगी,1,ecommerce,hi,authored,train
+"जयपुर में कंपनी मालिक बनकर 35 लाख की ठगी, छात्र निशाना बने",1,other,hi,authored,train
+"जयपुर में क्रेडिट कार्ड फ्रॉड, इंजीनियर से 63 लाख की ठगी",1,credit_card,hi,authored,train
+"जयपुर में पार्ट टाइम जॉब ठगी, छात्र से 21 लाख लिए गए",1,job_task,hi,authored,train
+"जयपुर में पार्ट टाइम जॉब ठगी, व्यापारी से 35 लाख लिए गए",1,job_task,hi,authored,train
+जयपुर में पेंशन ऐप के नाम पर बुजुर्ग से 21 लाख हड़पे,1,other,hi,authored,train
+जयपुर में पेंशन ऐप के नाम पर बुजुर्ग से 63 लाख हड़पे,1,other,hi,authored,train
+जयपुर में पेंशन ऐप के नाम पर रिटायर्ड शिक्षक से 14 लाख हड़पे,1,other,hi,authored,test
+"जयपुर में फर्जी केवाईसी कॉल, नर्स से ओटीपी लेकर 9 लाख की ठगी",1,kyc_otp,hi,authored,train
+जयपुर में फर्जी बिजली बिल पर इंजीनियर से 21 लाख की ठगी,1,bill_challan,hi,authored,train
+जयपुर में बुजुर्ग से फर्जी शेयर ट्रेडिंग ऐप में 9 लाख की ठगी,1,investment,hi,authored,train
+"जयपुर: ऑनलाइन शॉपिंग का ऑर्डर नहीं आया, बुजुर्ग के 48 लाख डूब गए",1,ecommerce,hi,authored,train
+जयपुर: डेबिट कार्ड घोटाले में रिटायर्ड शिक्षक के 9 लाख उड़े,1,credit_card,hi,authored,train
+"दिल्ली पुलिस की चेतावनी, फर्जी चालान मैसेज से 9 लोगों का नुकसान",1,bill_challan,hi,authored,train
+दिल्ली में एनीडेस्क इंस्टॉल करवाकर रिटायर्ड शिक्षक से 21 लाख की ठगी,1,remote_app,hi,authored,train
+दिल्ली में ऑनलाइन पुरानी कार बेचते इंजीनियर से 9 लाख की ठगी,1,ecommerce,hi,authored,train
+"दिल्ली में कंपनी मालिक बनकर 7 लाख की ठगी, बुजुर्ग निशाना बने",1,other,hi,authored,train
+"दिल्ली में पार्ट टाइम जॉब ठगी, इंजीनियर से 1.4 करोड़ लिए गए",1,job_task,hi,authored,train
+"दिल्ली में फर्जी केवाईसी कॉल, बुजुर्ग से ओटीपी लेकर 63 लाख की ठगी",1,kyc_otp,hi,authored,train
+"दिल्ली में वीडियो कॉल पर सेक्सटॉर्शन, दुकानदार से 48 लाख की ठगी",1,sextortion,hi,authored,train
+"दिल्ली: ऑनलाइन शॉपिंग का ऑर्डर नहीं आया, व्यापारी के 63 लाख डूब गए",1,ecommerce,hi,authored,train
+दिल्ली: डेबिट कार्ड घोटाले में दुकानदार के 1.4 करोड़ उड़े,1,credit_card,hi,authored,train
+"दिल्ली: व्हाट्सऐप ग्रुप में मुनाफे का झांसा, व्यापारी के 21 लाख गए",1,investment,hi,authored,train
+नकली ई-चालान लिंक से जयपुर के व्यापारी के 7 लाख कटे,1,bill_challan,hi,authored,train
+नकली ई-चालान लिंक से दिल्ली के रिटायर्ड शिक्षक के 9 लाख कटे,1,bill_challan,hi,authored,train
+नकली ई-चालान लिंक से नागपुर के छात्र के 63 लाख कटे,1,bill_challan,hi,authored,train
+नकली ई-चालान लिंक से नागपुर के महिला के 14 लाख कटे,1,bill_challan,hi,authored,train
+नकली ई-चालान लिंक से नागपुर के व्यापारी के 7 लाख कटे,1,bill_challan,hi,authored,train
+नकली ई-चालान लिंक से नोएडा के इंजीनियर के 21 लाख कटे,1,bill_challan,hi,authored,test
+नकली ई-चालान लिंक से पटना के छात्र के 48 लाख कटे,1,bill_challan,hi,authored,test
+नकली ई-चालान लिंक से पटना के महिला के 21 लाख कटे,1,bill_challan,hi,authored,train
+नकली ई-चालान लिंक से पुणे के दुकानदार के 48 लाख कटे,1,bill_challan,hi,authored,train
+नकली ई-चालान लिंक से मुंबई के महिला के 21 लाख कटे,1,bill_challan,hi,authored,train
+नकली ई-चालान लिंक से हैदराबाद के छात्र के 26 लाख कटे,1,bill_challan,hi,authored,train
+नागपुर के 52 छात्रों से टेलीग्राम टास्क में 48 लाख हड़पे,1,job_task,hi,authored,test
+"नागपुर पुलिस की चेतावनी, फर्जी चालान मैसेज से 11 लोगों का नुकसान",1,bill_challan,hi,authored,train
+"नागपुर पुलिस की चेतावनी, सेक्सटॉर्शन कॉल से 14 छात्रों का नुकसान",1,sextortion,hi,authored,test
+नागपुर में इंजीनियर को डिजिटल अरेस्ट में रखकर 9 लाख ठगे,1,digital_arrest,hi,authored,train
+नागपुर में एनीडेस्क इंस्टॉल करवाकर व्यापारी से 9 लाख की ठगी,1,remote_app,hi,authored,train
+नागपुर में ऑनलाइन पुरानी कार बेचते रिटायर्ड शिक्षक से 21 लाख की ठगी,1,ecommerce,hi,authored,train
+नागपुर में ऑनलाइन पुरानी कार बेचते रिटायर्ड शिक्षक से 63 लाख की ठगी,1,ecommerce,hi,authored,train
+नागपुर में ऑनलाइन पुरानी कार बेचते व्यापारी से 1.4 करोड़ की ठगी,1,ecommerce,hi,authored,train
+नागपुर में पेंशन ऐप के नाम पर नर्स से 26 लाख हड़पे,1,other,hi,authored,test
+"नागपुर में फर्जी आईपीओ अलॉटमेंट, नर्स से 35 लाख की ठगी",1,investment,hi,authored,train
+"नागपुर में फर्जी आईपीओ अलॉटमेंट, व्यापारी से 35 लाख की ठगी",1,investment,hi,authored,test
+"नागपुर में फर्जी केवाईसी कॉल, व्यापारी से ओटीपी लेकर 9 लाख की ठगी",1,kyc_otp,hi,authored,train
+नागपुर में फर्जी बिजली बिल पर रिटायर्ड शिक्षक से 21 लाख की ठगी,1,bill_challan,hi,authored,test
+"नागपुर में वीडियो कॉल पर सेक्सटॉर्शन, नर्स से 9 लाख की ठगी",1,sextortion,hi,authored,train
+"नागपुर में वीडियो कॉल पर सेक्सटॉर्शन, बुजुर्ग से 9 लाख की ठगी",1,sextortion,hi,authored,train
+"नागपुर में वीडियो कॉल पर सेक्सटॉर्शन, महिला से 48 लाख की ठगी",1,sextortion,hi,authored,train
+"नागपुर: ऑनलाइन शॉपिंग का ऑर्डर नहीं आया, नर्स के 35 लाख डूब गए",1,ecommerce,hi,authored,train
+नागपुर: डेबिट कार्ड घोटाले में रिटायर्ड शिक्षक के 7 लाख उड़े,1,credit_card,hi,authored,train
+"नागपुर: व्हाट्सऐप ग्रुप में मुनाफे का झांसा, बुजुर्ग के 14 लाख गए",1,investment,hi,authored,train
+नागपुर: सिम बंद होने का डर दिखाकर बुजुर्ग से 26 लाख हड़पे,1,kyc_otp,hi,authored,test
+"नोएडा पुलिस की चेतावनी, कॉलर के कहने पर रिमोट ऐप न लगाएं",1,remote_app,hi,authored,train
+"नोएडा पुलिस की चेतावनी, फर्जी चालान मैसेज से 14 लोगों का नुकसान",1,bill_challan,hi,authored,train
+"नोएडा पुलिस की चेतावनी, फर्जी चालान मैसेज से 37 लोगों का नुकसान",1,bill_challan,hi,authored,train
+"नोएडा पुलिस की चेतावनी, सेक्सटॉर्शन कॉल से 19 छात्रों का नुकसान",1,sextortion,hi,authored,train
+"नोएडा पुलिस की चेतावनी, सेक्सटॉर्शन कॉल से 9 छात्रों का नुकसान",1,sextortion,hi,authored,test
+"नोएडा में क्रेडिट कार्ड फ्रॉड, व्यापारी से 35 लाख की ठगी",1,credit_card,hi,authored,train
+नोएडा में पेंशन ऐप के नाम पर महिला से 63 लाख हड़पे,1,other,hi,authored,test
+नोएडा में फर्जी बिजली बिल पर बुजुर्ग से 35 लाख की ठगी,1,bill_challan,hi,authored,train
+"नोएडा: ऑनलाइन शॉपिंग का ऑर्डर नहीं आया, इंजीनियर के 63 लाख डूब गए",1,ecommerce,hi,authored,train
+"नोएडा: कस्टम्स का वास्ता देकर छात्र से 9 लाख हड़पे, वीडियो कॉल घंटों चली",1,digital_arrest,hi,authored,test
+नोएडा: डेबिट कार्ड घोटाले में बुजुर्ग के 9 लाख उड़े,1,credit_card,hi,authored,test
+पटना के 6 छात्रों से टेलीग्राम टास्क में 63 लाख हड़पे,1,job_task,hi,authored,test
+"पटना पुलिस की चेतावनी, फर्जी चालान मैसेज से 14 लोगों का नुकसान",1,bill_challan,hi,authored,train
+"पटना पुलिस की चेतावनी, सेक्सटॉर्शन कॉल से 23 छात्रों का नुकसान",1,sextortion,hi,authored,train
+"पटना पुलिस की चेतावनी, सेक्सटॉर्शन कॉल से 37 छात्रों का नुकसान",1,sextortion,hi,authored,train
+पटना में एनीडेस्क इंस्टॉल करवाकर रिटायर्ड शिक्षक से 1.4 करोड़ की ठगी,1,remote_app,hi,authored,train
+"पटना में कंपनी मालिक बनकर 1.4 करोड़ की ठगी, रिटायर्ड शिक्षक निशाना बने",1,other,hi,authored,train
+पटना में महिला से फर्जी शेयर ट्रेडिंग ऐप में 9 लाख की ठगी,1,investment,hi,authored,train
+पटना में रिटायर्ड शिक्षक को डिजिटल अरेस्ट में रखकर 1.4 करोड़ ठगे,1,digital_arrest,hi,authored,train
+"पटना: ऑनलाइन शॉपिंग का ऑर्डर नहीं आया, छात्र के 14 लाख डूब गए",1,ecommerce,hi,authored,train
+पटना: डेबिट कार्ड घोटाले में नर्स के 21 लाख उड़े,1,credit_card,hi,authored,train
+"पटना: व्हाट्सऐप ग्रुप में मुनाफे का झांसा, इंजीनियर के 14 लाख गए",1,investment,hi,authored,test
+पटना: सिम बंद होने का डर दिखाकर छात्र से 21 लाख हड़पे,1,kyc_otp,hi,authored,train
+पटना: सिम बंद होने का डर दिखाकर रिटायर्ड शिक्षक से 1.4 करोड़ हड़पे,1,kyc_otp,hi,authored,train
+पुणे के 4 छात्रों से टेलीग्राम टास्क में 21 लाख हड़पे,1,job_task,hi,authored,train
+पुणे के 9 छात्रों से टेलीग्राम टास्क में 1.4 करोड़ हड़पे,1,job_task,hi,authored,train
+"पुणे पुलिस की चेतावनी, सेक्सटॉर्शन कॉल से 14 छात्रों का नुकसान",1,sextortion,hi,authored,train
+पुणे में एनीडेस्क इंस्टॉल करवाकर छात्र से 63 लाख की ठगी,1,remote_app,hi,authored,train
+पुणे में ऑनलाइन पुरानी कार बेचते महिला से 1.4 करोड़ की ठगी,1,ecommerce,hi,authored,train
+"पुणे में कंपनी मालिक बनकर 26 लाख की ठगी, दुकानदार निशाना बने",1,other,hi,authored,train
+"पुणे में क्रेडिट कार्ड फ्रॉड, महिला से 14 लाख की ठगी",1,credit_card,hi,authored,train
+"पुणे में पार्ट टाइम जॉब ठगी, महिला से 9 लाख लिए गए",1,job_task,hi,authored,train
+पुणे में पेंशन ऐप के नाम पर बुजुर्ग से 35 लाख हड़पे,1,other,hi,authored,train
+"पुणे में वीडियो कॉल पर सेक्सटॉर्शन, इंजीनियर से 63 लाख की ठगी",1,sextortion,hi,authored,train
+"पुणे में वीडियो कॉल पर सेक्सटॉर्शन, बुजुर्ग से 48 लाख की ठगी",1,sextortion,hi,authored,train
+पुणे: डेबिट कार्ड घोटाले में बुजुर्ग के 14 लाख उड़े,1,credit_card,hi,authored,train
+फर्जी ई-कॉमर्स कस्टमर केयर ने नागपुर के महिला से 48 लाख हड़पे,1,ecommerce,hi,authored,train
+फर्जी ई-कॉमर्स कस्टमर केयर ने नोएडा के रिटायर्ड शिक्षक से 48 लाख हड़पे,1,ecommerce,hi,authored,train
+फर्जी ई-कॉमर्स कस्टमर केयर ने पटना के छात्र से 63 लाख हड़पे,1,ecommerce,hi,authored,train
+फर्जी ई-कॉमर्स कस्टमर केयर ने पुणे के महिला से 35 लाख हड़पे,1,ecommerce,hi,authored,train
+फर्जी ई-कॉमर्स कस्टमर केयर ने पुणे के व्यापारी से 1.4 करोड़ हड़पे,1,ecommerce,hi,authored,train
+फर्जी ई-कॉमर्स कस्टमर केयर ने मुंबई के छात्र से 26 लाख हड़पे,1,ecommerce,hi,authored,train
+फर्जी ई-कॉमर्स कस्टमर केयर ने लखनऊ के महिला से 48 लाख हड़पे,1,ecommerce,hi,authored,train
+फर्जी ई-कॉमर्स कस्टमर केयर ने लखनऊ के व्यापारी से 7 लाख हड़पे,1,ecommerce,hi,authored,test
+फर्जी बैंक कॉल पर क्रेडिट कार्ड नंबर बताकर दिल्ली के व्यापारी ने 35 लाख गंवाए,1,credit_card,hi,authored,train
+फर्जी बैंक कॉल पर क्रेडिट कार्ड नंबर बताकर पटना के इंजीनियर ने 14 लाख गंवाए,1,credit_card,hi,authored,train
+फर्जी बैंक कॉल पर क्रेडिट कार्ड नंबर बताकर मुंबई के इंजीनियर ने 35 लाख गंवाए,1,credit_card,hi,authored,train
+फर्जी बैंक कॉल पर क्रेडिट कार्ड नंबर बताकर मुंबई के छात्र ने 48 लाख गंवाए,1,credit_card,hi,authored,train
+फर्जी बैंक कॉल पर क्रेडिट कार्ड नंबर बताकर लखनऊ के बुजुर्ग ने 48 लाख गंवाए,1,credit_card,hi,authored,train
+फर्जी सीबीआई अधिकारी बनकर इंदौर में महिला से 7 लाख की ठगी,1,digital_arrest,hi,authored,train
+फर्जी सीबीआई अधिकारी बनकर दिल्ली में नर्स से 63 लाख की ठगी,1,digital_arrest,hi,authored,test
+फर्जी सीबीआई अधिकारी बनकर नोएडा में दुकानदार से 7 लाख की ठगी,1,digital_arrest,hi,authored,train
+फर्जी सीबीआई अधिकारी बनकर पुणे में इंजीनियर से 48 लाख की ठगी,1,digital_arrest,hi,authored,train
+फर्जी सीबीआई अधिकारी बनकर पुणे में महिला से 21 लाख की ठगी,1,digital_arrest,hi,authored,train
+फर्जी सीबीआई अधिकारी बनकर मुंबई में दुकानदार से 35 लाख की ठगी,1,digital_arrest,hi,authored,train
+फर्जी सीबीआई अधिकारी बनकर हैदराबाद में व्यापारी से 35 लाख की ठगी,1,digital_arrest,hi,authored,test
+फर्जी होटल बुकिंग नंबर पर दिल्ली के दुकानदार से 35 लाख की ठगी,1,other,hi,authored,train
+फर्जी होटल बुकिंग नंबर पर नागपुर के महिला से 7 लाख की ठगी,1,other,hi,authored,train
+फर्जी होटल बुकिंग नंबर पर नोएडा के रिटायर्ड शिक्षक से 35 लाख की ठगी,1,other,hi,authored,train
+फर्जी होटल बुकिंग नंबर पर नोएडा के रिटायर्ड शिक्षक से 7 लाख की ठगी,1,other,hi,authored,train
+फर्जी होटल बुकिंग नंबर पर पुणे के दुकानदार से 21 लाख की ठगी,1,other,hi,authored,train
+फर्जी होटल बुकिंग नंबर पर पुणे के महिला से 48 लाख की ठगी,1,other,hi,authored,train
+फर्जी होटल बुकिंग नंबर पर मुंबई के इंजीनियर से 21 लाख की ठगी,1,other,hi,authored,train
+फर्जी होटल बुकिंग नंबर पर लखनऊ के व्यापारी से 21 लाख की ठगी,1,other,hi,authored,train
+"मुंबई पुलिस की चेतावनी, कॉलर के कहने पर रिमोट ऐप न लगाएं",1,remote_app,hi,authored,train
+मुंबई में एनीडेस्क इंस्टॉल करवाकर महिला से 14 लाख की ठगी,1,remote_app,hi,authored,train
+"मुंबई में कंपनी मालिक बनकर 14 लाख की ठगी, नर्स निशाना बने",1,other,hi,authored,train
+"मुंबई में क्रेडिट कार्ड फ्रॉड, नर्स से 63 लाख की ठगी",1,credit_card,hi,authored,train
+"मुंबई में क्रेडिट कार्ड फ्रॉड, महिला से 9 लाख की ठगी",1,credit_card,hi,authored,test
+मुंबई में छात्र से फर्जी शेयर ट्रेडिंग ऐप में 48 लाख की ठगी,1,investment,hi,authored,train
+मुंबई में पेंशन ऐप के नाम पर महिला से 14 लाख हड़पे,1,other,hi,authored,train
+"मुंबई में फर्जी आईपीओ अलॉटमेंट, नर्स से 48 लाख की ठगी",1,investment,hi,authored,test
+"मुंबई में फर्जी केवाईसी कॉल, दुकानदार से ओटीपी लेकर 26 लाख की ठगी",1,kyc_otp,hi,authored,train
+मुंबई में महिला को डिजिटल अरेस्ट में रखकर 9 लाख ठगे,1,digital_arrest,hi,authored,train
+मुंबई: डेबिट कार्ड घोटाले में इंजीनियर के 48 लाख उड़े,1,credit_card,hi,authored,train
+मुंबई: डेबिट कार्ड घोटाले में बुजुर्ग के 26 लाख उड़े,1,credit_card,hi,authored,train
+मुंबई: डेबिट कार्ड घोटाले में बुजुर्ग के 63 लाख उड़े,1,credit_card,hi,authored,train
+"मुंबई: व्हाट्सऐप ग्रुप में मुनाफे का झांसा, छात्र के 63 लाख गए",1,investment,hi,authored,test
+लखनऊ के 19 छात्रों से टेलीग्राम टास्क में 7 लाख हड़पे,1,job_task,hi,authored,train
+"लखनऊ पुलिस की चेतावनी, फर्जी चालान मैसेज से 14 लोगों का नुकसान",1,bill_challan,hi,authored,train
+"लखनऊ पुलिस की चेतावनी, सेक्सटॉर्शन कॉल से 23 छात्रों का नुकसान",1,sextortion,hi,authored,train
+लखनऊ में एनीडेस्क इंस्टॉल करवाकर छात्र से 7 लाख की ठगी,1,remote_app,hi,authored,test
+लखनऊ में ऑनलाइन पुरानी कार बेचते व्यापारी से 35 लाख की ठगी,1,ecommerce,hi,authored,test
+"लखनऊ में क्रेडिट कार्ड फ्रॉड, नर्स से 63 लाख की ठगी",1,credit_card,hi,authored,train
+"लखनऊ में क्रेडिट कार्ड फ्रॉड, रिटायर्ड शिक्षक से 7 लाख की ठगी",1,credit_card,hi,authored,train
+"लखनऊ में पार्ट टाइम जॉब ठगी, व्यापारी से 1.4 करोड़ लिए गए",1,job_task,hi,authored,train
+लखनऊ में पेंशन ऐप के नाम पर इंजीनियर से 7 लाख हड़पे,1,other,hi,authored,train
+लखनऊ में पेंशन ऐप के नाम पर रिटायर्ड शिक्षक से 48 लाख हड़पे,1,other,hi,authored,train
+लखनऊ में फर्जी बिजली बिल पर इंजीनियर से 9 लाख की ठगी,1,bill_challan,hi,authored,train
+लखनऊ में फर्जी बिजली बिल पर छात्र से 14 लाख की ठगी,1,bill_challan,hi,authored,train
+लखनऊ में फर्जी बिजली बिल पर महिला से 35 लाख की ठगी,1,bill_challan,hi,authored,train
+लखनऊ में फर्जी बिजली बिल पर रिटायर्ड शिक्षक से 14 लाख की ठगी,1,bill_challan,hi,authored,train
+"लखनऊ: ऑनलाइन शॉपिंग का ऑर्डर नहीं आया, नर्स के 26 लाख डूब गए",1,ecommerce,hi,authored,train
+"लखनऊ: ऑनलाइन शॉपिंग का ऑर्डर नहीं आया, बुजुर्ग के 21 लाख डूब गए",1,ecommerce,hi,authored,test
+लखनऊ: डेबिट कार्ड घोटाले में नर्स के 14 लाख उड़े,1,credit_card,hi,authored,train
+लखनऊ: सिम बंद होने का डर दिखाकर छात्र से 21 लाख हड़पे,1,kyc_otp,hi,authored,train
+लखनऊ: सिम बंद होने का डर दिखाकर छात्र से 63 लाख हड़पे,1,kyc_otp,hi,authored,train
+लखनऊ: सिम बंद होने का डर दिखाकर रिटायर्ड शिक्षक से 63 लाख हड़पे,1,kyc_otp,hi,authored,test
+"साइबर पुलिस की चेतावनी, इंदौर में शेयर निवेश के नए मामले, 4 लोगों का नुकसान",1,investment,hi,authored,train
+"साइबर पुलिस की चेतावनी, जयपुर में शेयर निवेश के नए मामले, 11 लोगों का नुकसान",1,investment,hi,authored,train
+"साइबर पुलिस की चेतावनी, नागपुर में शेयर निवेश के नए मामले, 52 लोगों का नुकसान",1,investment,hi,authored,test
+"साइबर पुलिस की चेतावनी, नोएडा में डिजिटल अरेस्ट के 11 नए मामले",1,digital_arrest,hi,authored,test
+"साइबर पुलिस की चेतावनी, नोएडा में डिजिटल अरेस्ट के 31 नए मामले",1,digital_arrest,hi,authored,train
+"साइबर पुलिस की चेतावनी, नोएडा में डिजिटल अरेस्ट के 37 नए मामले",1,digital_arrest,hi,authored,train
+"साइबर पुलिस की चेतावनी, पटना में डिजिटल अरेस्ट के 37 नए मामले",1,digital_arrest,hi,authored,train
+"साइबर पुलिस की चेतावनी, पटना में शेयर निवेश के नए मामले, 52 लोगों का नुकसान",1,investment,hi,authored,test
+"साइबर पुलिस की चेतावनी, पुणे में डिजिटल अरेस्ट के 6 नए मामले",1,digital_arrest,hi,authored,train
+"साइबर पुलिस की चेतावनी, मुंबई में डिजिटल अरेस्ट के 6 नए मामले",1,digital_arrest,hi,authored,train
+"साइबर पुलिस की चेतावनी, हैदराबाद में डिजिटल अरेस्ट के 4 नए मामले",1,digital_arrest,hi,authored,train
+"स्क्रीन शेयर कराकर जयपुर के छात्र का खाता खाली, नुकसान 63 लाख",1,remote_app,hi,authored,train
+"स्क्रीन शेयर कराकर जयपुर के बुजुर्ग का खाता खाली, नुकसान 26 लाख",1,remote_app,hi,authored,train
+"स्क्रीन शेयर कराकर पटना के महिला का खाता खाली, नुकसान 63 लाख",1,remote_app,hi,authored,train
+"स्क्रीन शेयर कराकर पुणे के बुजुर्ग का खाता खाली, नुकसान 9 लाख",1,remote_app,hi,authored,train
+"स्क्रीन शेयर कराकर मुंबई के दुकानदार का खाता खाली, नुकसान 35 लाख",1,remote_app,hi,authored,train
+"स्क्रीन शेयर कराकर लखनऊ के दुकानदार का खाता खाली, नुकसान 21 लाख",1,remote_app,hi,authored,train
+"स्क्रीन शेयर कराकर हैदराबाद के रिटायर्ड शिक्षक का खाता खाली, नुकसान 7 लाख",1,remote_app,hi,authored,train
+"हैदराबाद पुलिस की चेतावनी, कॉलर के कहने पर रिमोट ऐप न लगाएं",1,remote_app,hi,authored,train
+हैदराबाद में एनीडेस्क इंस्टॉल करवाकर रिटायर्ड शिक्षक से 35 लाख की ठगी,1,remote_app,hi,authored,train
+हैदराबाद में छात्र को डिजिटल अरेस्ट में रखकर 9 लाख ठगे,1,digital_arrest,hi,authored,train
+"हैदराबाद में पार्ट टाइम जॉब ठगी, नर्स से 48 लाख लिए गए",1,job_task,hi,authored,train
+"हैदराबाद में पार्ट टाइम जॉब ठगी, महिला से 26 लाख लिए गए",1,job_task,hi,authored,test
+"हैदराबाद में पार्ट टाइम जॉब ठगी, रिटायर्ड शिक्षक से 26 लाख लिए गए",1,job_task,hi,authored,train
+हैदराबाद में पेंशन ऐप के नाम पर छात्र से 48 लाख हड़पे,1,other,hi,authored,train
+"हैदराबाद में फर्जी केवाईसी कॉल, नर्स से ओटीपी लेकर 21 लाख की ठगी",1,kyc_otp,hi,authored,train
+"हैदराबाद में वीडियो कॉल पर सेक्सटॉर्शन, इंजीनियर से 26 लाख की ठगी",1,sextortion,hi,authored,test
+"हैदराबाद में वीडियो कॉल पर सेक्सटॉर्शन, बुजुर्ग से 7 लाख की ठगी",1,sextortion,hi,authored,train
+"हैदराबाद: ऑनलाइन शॉपिंग का ऑर्डर नहीं आया, इंजीनियर के 7 लाख डूब गए",1,ecommerce,hi,authored,train
+"हैदराबाद: ऑनलाइन शॉपिंग का ऑर्डर नहीं आया, व्यापारी के 21 लाख डूब गए",1,ecommerce,hi,authored,train
+"हैदराबाद: कस्टम्स का वास्ता देकर दुकानदार से 7 लाख हड़पे, वीडियो कॉल घंटों चली",1,digital_arrest,hi,authored,test
+हैदराबाद: डेबिट कार्ड घोटाले में बुजुर्ग के 26 लाख उड़े,1,credit_card,hi,authored,train
+हैदराबाद: सिम बंद होने का डर दिखाकर बुजुर्ग से 35 लाख हड़पे,1,kyc_otp,hi,authored,train
+हैदराबाद: सिम बंद होने का डर दिखाकर बुजुर्ग से 48 लाख हड़पे,1,kyc_otp,hi,authored,test
+हैदराबाद: सिम बंद होने का डर दिखाकर महिला से 1.4 करोड़ हड़पे,1,kyc_otp,hi,authored,train
+"164 Indonesians, Malaysians trafficked to Noida, forced to dupe people back home",0,none,en,fixture,train
+35 Tech Teams Take on Rajasthan's Cybercrime Challenge,0,none,en,fixture,train
+"6 more held for duping Vizag senior citizen of nearly ₹2 crore in digital arrest scam, major interstate c",0,none,en,fixture,test
+7 from inter-state cyber fraud ring arrested,0,none,en,fixture,train
+Around 100 Siddipet Students Attend Bajaj Finance Cyber Fraud Awareness Programme,0,none,en,fixture,test
+Delhi Police Arrest 7 Across 5 States in ₹67.78 Lakh Investment Scam Involving Fake WhatsApp Groups,0,none,en,fixture,test
+Delhi Police rescue 164 foreigners from cyber slavery,0,none,en,fixture,train
+Delhi salon owner held over bank account linked to ₹6.99 crore in suspected cyber fraud | Hindustan Times,0,none,en,fixture,train
+Dream Jobs To Slavery: 164 Foreign Nationals Rescued From Cyber Scam Call Centre In Noida,0,none,en,fixture,train
+"FDA, cops bust illegal scented tobacco manufacturing unit in Loni Kalbhor",0,none,en,fixture,train
+Fake SIM trail leads police to Mumbai retailers,0,none,en,fixture,train
+"IAS dreams, land cases and money lost in cyber fraud: Inside the handwritten prayer slips found in donati",0,none,en,fixture,train
+India busts cyber slavery racket,0,none,en,fixture,train
+India's fight against organised cyber fraud | Hindustan Times,0,none,en,fixture,train
+Kalyan-Dombivli: Construction Projects To Disrupt Traffic; Heavy Vehicles Face Entry Restrictions; Check,0,none,en,fixture,train
+Key Accused In ₹4.48 Lakh Bank Manager Cyber Fraud Held in Gujarat; 33 Smartphones Worth ₹21.93 Lakh,0,none,en,fixture,train
+MP: Four Delhi cyber fraud accused arrested in Indore,0,none,en,fixture,train
+"Maharashtra panel proposes tougher laws, exam fee refunds to curb recruitment scams",0,none,en,fixture,train
+Minimum temperature in Pune’s Shivajinagar rises 5° in three days,0,none,en,fixture,test
+Mumbai Crime Branch Busts Alleged Cyber Fraud Bank Account Racket In Dharavi; 2 Arrested,0,none,en,fixture,test
+Mumbai Digital Arrest Fraud: Seven Held in ₹1.69 Crore Mumbai Cyber Scam.,0,none,en,fixture,train
+Mumbai firm gets Rs 1.81 crore back from Rs 2 crore lost in 'Boss Scam' within a month,0,none,en,fixture,train
+Mumbais ₹2.2 Crore Boss Scam: Maharashtra Cyber Recovers ₹1.81 Crore Within A Month,0,none,en,fixture,train
+"Murder After Dinner? Pune Techie Allegedly Kills Girlfriend, Waits Until Morning",0,none,en,fixture,train
+Online MBA admissions nearly double at SPPU as flexible learning gains popularity,0,none,en,fixture,train
+PMC Orders Staff Not To Remove Shop Name-Boards During Anti-Encroachment Drives,0,none,en,fixture,train
+"Pune Court Attack: 3 More Held in Pune, Arrests Reach 10",0,none,en,fixture,train
+"Pune Rural Police Return Stolen Valuables Worth ₹2.95 Crore, Including 218 Tolas Of Gold And 6 Kg Silver, To",0,none,en,fixture,train
+"Pune civic body continues anti-encroachment drive, reclaims 2.05 lakh sqft across city",0,none,en,fixture,train
+Pune: Persistent Employee Immigration Data May Have Been Leaked in US Law Firm Cyber Breach,0,none,en,fixture,train
+"Pune: Three Killed, Two Critically Injured In Late-Night Car-Truck Collision In Wagholi",0,none,en,fixture,train
+Rajasthan Police Launches Cybersecurity Hackathon To Develop Tools Against Online Fraud,0,none,en,fixture,train
+"Speeding car jumps divider, skids 70 metres before crashing into parked truck in Pune; 3 killed",0,none,en,fixture,test
+"Thane: Excise Department Busts Major Liquor Smuggling Bid In Mumbra, Seizes 59,280 Bottles Of Goa Whisky Worth",0,none,en,fixture,train
+"Tukaram Mundhe Warns Gyms Against Misleading Supplement Claims, Promises Faster FDA Lab Reports; Urges Youth",0,none,en,fixture,test
+"US House passes bill targeting China-Linked scam centres, citing $10 billion annual losses",0,none,en,fixture,train
+"Vizag ₹1.94 Crore Digital Arrest Scam: Six More Arrested, Cambodia Connection Emerges",0,none,en,fixture,train
+"Watch: Speeding truck hits car, ploughs into students waiting at Pune bus stop; 3 killed, 2 injured",0,none,en,fixture,train
+"‘My phone has been hacked, satellites are tracking my movements’: Pune cyber police receive rising compla",0,none,en,fixture,train
+84-Year-Old Loses ₹45.2 Lakh in Digital Arrest Trap,1,digital_arrest,en,fixture,train
+Belagavi cyber fraud: Retired officer loses Rs 15.2 lakh after installing a malicious mobile app sent by,1,other,en,fixture,train
+Coimbatore engineer loses Rs 1.44 lakh to fake traffic challan scam,1,bill_challan,en,fixture,train
+Digital Arrest Fraud Case: CBI Takes Over Probe Into ₹1.74-Crore Scam Targeting Kolkata Senior Citizen,1,digital_arrest,en,fixture,train
+Fake E-Challan Scam: Cyber Crime Warning,1,bill_challan,en,fixture,train
+Fake Pension App Traps Elderly Couple in ₹10 Lakh Scam,1,other,en,fixture,train
+Gandhinagar Teacher Loses ₹24 Lakh After Seven-Day Digital Arrest Scam; Daughter Uncovers Fraud,1,digital_arrest,en,fixture,test
+Govt contractor duped of ₹2.2 lakh by crook posing as e-commerce customer care executive,1,ecommerce,en,fixture,train
+Maharashtra: Sangli Medical Student Loses ₹12 Lakh In Online Ludo Gaming Fraud After Scammers Lure Him With,1,other,en,fixture,train
+Navy Officer Duped Of Rs 2.3 Crore In Fake Share Investment Scam,1,investment,en,fixture,train
+"Navy Officer Loses ₹2.3 Crore In Fake Share Trading Scam, Police Probe Two Women",1,investment,en,fixture,train
+Navy officer duped of Rs 2.3 crore in fake share investment scam,1,investment,en,fixture,train
+Pune Logistics Firm Loses Rs 30 Lakh In Impersonation-Based ‘Boss Scam’,1,other,en,fixture,train
+Pune Logistics Firm Loses ₹30 Lakh to Fake Boss Message,1,other,en,fixture,train
+Pune Man Loses Lakhs After Calling Fake Hotel Booking Number,1,other,en,fixture,train
+Pune Retired Government Officer Loses ₹5 Lakh in Digital Arrest Scam; Fraudsters Threatened to Kill His Family,1,digital_arrest,en,fixture,test
+"Pune lab technician loses ₹75,000 trying to buy used car online",1,ecommerce,en,fixture,train
+"Pune retired doctor, wife lose Rs 10 lakh in fake pension card app fraud",1,other,en,fixture,train
+Pune: Man Cheated Of Rs 1.61 Crore Through Trading Apps Promising 15-20% Monthly Returns,1,investment,en,fixture,train
+Telegram investment scam dupes 11 Visakhapatnam residents of over Rs 50 lakh,1,investment,en,fixture,train
+Wakad Logistics Firm Loses Rs 30 Lakh in Boss Scam,1,other,en,fixture,train
+​Bareilly Unani Doctor Kept on Overnight Video Surveillance in Rs 2.5 Crore Terror Scam,1,digital_arrest,en,fixture,train
+​Retired Bank Officer’s Wife Duped of ₹66 Lakh in Seven-Day Digital Arrest in Saharanpur,1,digital_arrest,en,fixture,test
+"‘Digital arrest’ victim made to show bedridden wife, threatened with murder",1,digital_arrest,en,fixture,test
+"₹1.61 Crore Vanishes in AI-Based Share Trading Scheme, 28 Investors Duped",1,investment,en,fixture,train
+"'बचाओ-बचाओ' चिल्लाते हुए आबूलेन स्थित होटल से बाहर भागी लड़की, पीछे से आया सलमान, अंदर खींचने लगा आरोपी और",0,none,hi,fixture,train
+"2026 की शुरुआत से अमेरिका से 1,700 भारतीय नागरिकों को वापस भेजा गया: विदेश मंत्रालय",0,none,hi,fixture,train
+"Kyiv : यूक्रेन का रूस के प्रमुख सैन्य एयरबेस पर हमले का दावा, पांच विमान क्षतिग्रस्त",0,none,hi,fixture,train
+"MP News: साइबर ठगी की रकम टाइम पर वापस मिलेगी, लापरवाह बैंकों की जवाबदेही होगी तय",0,none,hi,fixture,test
+Mumbai : पुणे में अदालत के दरवाजे पर गोलीबारी अराजकता की निशानीः हर्षवर्धन सपकाल,0,none,hi,fixture,train
+Mumbai : राजनीतिक अटकलों के बीच शरद पवार ने बुलाई बैठक,0,none,hi,fixture,train
+Mumbai : राजनीतिक अटकलों के बीच शरद पवार ने बुलायी बैठक,0,none,hi,fixture,train
+Sambhaji Nagar : संजय राउत ने पांच करोड़ रुपए रिश्वत मांगने का आरोप लगाया,0,none,hi,fixture,train
+"WATCH: ""बचाओ-बचाओ"" चिल्लाती रही युवती, बाल पकड़कर होटल में घसीटता रहा युवक; मेरठ के इस वायरल वीडियो ने खड़े...",0,none,hi,fixture,train
+"अमित शाह, राम मोहन नायडू ने कामराजर पोर्ट विस्तार और भारत-सिंगापुर विमानन एमआरओ सहयोग पर कैबिनेट के फैसलों ...",0,none,hi,fixture,train
+अमेरिका ने नए व्यापार ढांचे के तहत भारतीय वस्तुओं पर 17% शुल्क का प्रस्ताव रखा,0,none,hi,fixture,train
+"अमेरिका ने भारत पर 25% तक के नए टैरिफ लगाने का प्रस्ताव दिया, चीन पर लग सकता है 40% शुल्क",0,none,hi,fixture,train
+"अमेरिका ने भारतीय सामानों पर 25% तक टैरिफ का प्रस्ताव रखा, व्यापार समझौते पर 17% तक कम हो सकता है",0,none,hi,fixture,train
+असम के मुख्यमंत्री का बयान: 'कानून की मांग पर' डिप्टी स्पीकर पर होगी कार्रवाई,0,none,hi,fixture,train
+"असम के मुख्यमंत्री: पुलिस अधिकारियों का झगड़ा 'निजी मामला', सरकार हस्तक्षेप नहीं करेगी",0,none,hi,fixture,train
+आंध्र प्रदेश के राजस्व में चालू वित्त वर्ष के दौरान 18.7 प्रतिशत की वृद्धि,0,none,hi,fixture,train
+"आईओआरए बैठक: 23 सदस्य देश, 12 संवाद साझेदार क्षेत्रीय सहयोग, समुद्री सुरक्षा पर करेंगे चर्चा",0,none,hi,fixture,train
+एयर इंडिया के सीईओ ने परिचालन लाभ और लागत अनुशासन पर जोर दिया; बहु-हब रणनीति का अनावरण,0,none,hi,fixture,train
+कांग्रेस सत्ता पाने के लिए 'लोकतंत्र को अस्थिर' कर रही है: राजनाथ सिंह,0,none,hi,fixture,test
+केन विलियमसन SA20 2027 के लिए डरबन सुपर जायंट्स के मुख्य कोच नियुक्त,0,none,hi,fixture,train
+कोलंबो सुरक्षा कॉन्क्लेव के सदस्य हिंद महासागर क्षेत्र को सुरक्षित रखने की प्रतिबद्धता दोहराते हैं,0,none,hi,fixture,train
+"गुजरात के मुख्यमंत्री का बयान: 'आलोचना टॉनिक जैसी', मीडिया से रचनात्मक संवाद का आह्वान",0,none,hi,fixture,test
+"गौतम घोष ने नाना पाटेकर को किया याद, 'यात्रा' के जीर्णोद्धार की योजना बताई",0,none,hi,fixture,train
+झारखंड सरकार आज विधानसभा में मतदाता सूची पुनरीक्षण के खिलाफ प्रस्ताव पेश करेगी,0,none,hi,fixture,train
+दिग्विजय सिंह चौहान ने 69वीं राष्ट्रीय निशानेबाजी चैंपियनशिप में जीता स्वर्ण पदक,0,none,hi,fixture,train
+दिनदहाड़े हुए कोर्ट हमले के बाद सुप्रिया सुले ने पुणे की कानून-व्यवस्था को 'चिंताजनक' बताया,0,none,hi,fixture,test
+"दिल्ली में 5.5 लाख की ऑनलाइन ठगी के चार आरोपी इंदौर से गिरफ्तार, पुणे व अहमदाबाद तक फैला है नेटवर्क",0,none,hi,fixture,train
+"दिल्ली में 550000 की साइबर ठगी का खुलासा: 4 आरोपी अरेस्ट, लसूडिया के साथ दिल्ली पुलिस की संयुक्त कार्रवाई",0,none,hi,fixture,test
+"पुणे के बुधवार पेठ में FDA की छापेमारी, 512 किलो मिठाई मौके पर ही नष्ट, 17 नमूने लैब भेजे",0,none,hi,fixture,train
+पुणे कोर्ट पर हमला कैमरे में कैद: हत्या के आरोपी को कोर्ट परिसर के बाहर धारदार हथियार से काटा गया,0,none,hi,fixture,train
+"पुणे ग्रामीण पुलिस का युवाओं के लिए विशेष अभियान, नशे और साइबर अपराधों के प्रति करेगी जागरूक",0,none,hi,fixture,train
+"पुणे पुलिस ने 1.25 करोड़ रुपये का 250 किलोग्राम गांजा जब्त किया, दो गिरफ्तार",0,none,hi,fixture,train
+"पुणे में कानून-व्यवस्था 'खतरनाक', सीएम फडणवीस को हस्तक्षेप करना चाहिए: सुप्रिया सुले",0,none,hi,fixture,test
+पुणे में कॉलेज के पास तेज रफ्तार टेम्पो की चपेट में आने से तीन छात्रों की मौत,0,none,hi,fixture,train
+"पुणे में ट्रक की टक्कर से तीन छात्रों की मौत, दो घायल",0,none,hi,fixture,train
+बंगाल के मुख्यमंत्री ने कूचबिहार में अवैध बांग्लादेशी घुसपैठियों की पहचान के निर्देश दिए,0,none,hi,fixture,test
+"बडगाम पुलिस की नशा विरोधी मुहिम तेज, पांच तस्कर गिरफ्तार",0,none,hi,fixture,train
+बांग्लादेश में अल्पसंख्यकों पर बढ़ते हमलों पर भारत ने जताई चिंता,0,none,hi,fixture,train
+भारत और चीन के बीच पूर्वी क्षेत्र में सीमा प्रबंधन पर हुई बातचीत: विदेश मंत्रालय,0,none,hi,fixture,train
+भारत और चीन ने पूर्वी क्षेत्र में सीमा प्रबंधन पर की बातचीत,0,none,hi,fixture,train
+"भारत करेगा IORA की 25वीं मंत्रिस्तरीय परिषद बैठक की मेजबानी, नई दिल्ली में होगा आयोजन",0,none,hi,fixture,train
+"मदुरै में मद्रास उच्च न्यायालय की बेंच के बाहर अधिवक्ताओं का प्रदर्शन, दीपस्तंभ पर दीप प्रज्वलित न होने पर ...",0,none,hi,fixture,train
+मध्य प्रदेश: 42 लाख रुपये की धोखाधड़ी करने वाला फर्जी IAS अधिकारी गिरफ्तार,0,none,hi,fixture,train
+"महिला को ₹40000, 300 यूनिट बिजली फ्री, बिना कार्ड फ्री इलाज और पुरानी पेंशन योजना को लागू करने का वादा?, 26...",0,none,hi,fixture,train
+"मुंबई 26/11 से आज तक: लश्कर-ए-तैयबा कमजोर पड़ा, विकेंद्रीकृत होने और फिर से संगठित होने को मजबूर",0,none,hi,fixture,train
+"मेटा के बेंगलुरु कार्यालय के बाहर यूथ कांग्रेस का प्रदर्शन, ‘राजनीतिक एजेंट’ होने का आरोप",0,none,hi,fixture,test
+"राजस्थान यूनाइटेड की शानदार जीत, मोहम्मडन एससी रेलीगेशन जोन में धकेला",0,none,hi,fixture,train
+रिकॉर्ड विदेशी निवेश और कम तेल कीमतों के बीच रुपये ने छुआ वित्तीय वर्ष 2027 का उच्च स्तर,0,none,hi,fixture,train
+"वाईएसआरसीपी नेता पुट्टा शिवा शंकर ने कृष्णा नदी विवाद में वाईएस जगन को घसीटने के लिए बीआरएस, कांग्रेस की नि...",0,none,hi,fixture,train
+वाराणसी: पीएमएवाई लाभार्थी मोहम्मद सिराज ने बताई योजना से मिली राहत की कहानी,0,none,hi,fixture,train
+विजयवाड़ा रेलवे मंडल ने दिव्यांगजन कर्मचारियों के लिए पैरा-स्पोर्ट्स मीट का आयोजन किया,0,none,hi,fixture,train
+"वियान मुल्डर के 7 विकेट हॉल से दक्षिण अफ्रीका ने बांग्लादेश को पारी से हराया, WTC में बढ़त बनाई",0,none,hi,fixture,train
+शेख हसीना की स्वैच्छिक बांग्लादेश वापसी प्रत्यर्पण अनुरोध से अलग: विदेश मंत्रालय,0,none,hi,fixture,train
+शेख हसीना की स्वैच्छिक वापसी और प्रत्यर्पण अनुरोध अलग-अलग मामले: एमईए,0,none,hi,fixture,train
+सीजेपी नेता सौरव दास को पासपोर्ट विसंगति पर कारण बताओ नोटिस: विदेश मंत्रालय,0,none,hi,fixture,train
+"सौरव गांगुली ने 'बिग बॉस बांग्ला 3' की मेजबानी को बताया 'अच्छा अनुभव', शो की लोकप्रियता की सराहना की",0,none,hi,fixture,train
+"13 दिन डिजिटल अरेस्ट, नहाते वक्त भी वीडियो कॉल चालू: सहारनपुर में साइबर ठगों ने खुद को ATS का अधिकारी बताकर...",1,digital_arrest,hi,fixture,train
+Saharanpur News: सेवानिवृत्त बैंक अधिकारी की पत्नी को सात दिन तक डिजिटल अरेस्ट कर 66 लाख ठगे,1,digital_arrest,hi,fixture,train
+"खुद को ATS अधिकारी बताकर महिला को बनाया निशाना, सात दिन में 66 लाख की साइबर ठगी",1,other,hi,fixture,test
+घर में परिवार के बीच 13 दिन 'डिजिटल अरेस्ट' का खौफनाक सच! ठगों ने की हर पल निगरानी; 66 लाख गंवाकर कैसे बाहर निकलीं सुनीता? - saharanpur woman digital arrest for 13 days extorted rs 66 lakh,1,digital_arrest,hi,fixture,test
+"पुणे में साइबर ठगों का बड़ा खेल! कंपनी मालिक बनकर 30 लाख की ठगी, 82 साल के बुजुर्ग को लगाया 24.64 लाख का चूना",1,other,hi,fixture,test
+"राजस्थान: ऑनलाइन ट्रेडिंग में मुनाफे का झांसा देकर 61.40 लाख की ठगी, महाराष्ट्र से आरोपी गिरफ्तार",1,investment,hi,fixture,train
+रिटायर्ड बैंक अधिकारी की पत्नी से 65 लाख की ठगी; सहारनपुर में 7 दिन रखा डिजिटल अरेस्ट,1,digital_arrest,hi,fixture,test
+"सहारनपुर: सेवानिवृत्त बैंक अधिकारी की पत्नी को सात दिन तक रखा डिजिटल अरेस्ट, 66 लाख रुपये ठगे; दी थी ये धमकी",1,digital_arrest,hi,fixture,train

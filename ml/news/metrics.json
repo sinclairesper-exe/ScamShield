@@ -1,0 +1,98 @@
+{
+  "temperature": 1.15,
+  "features": 6799,
+  "dataset": {
+    "rows": 1334,
+    "train": 1051,
+    "test": 283,
+    "incidents": 779,
+    "other": 555
+  },
+  "before": {
+    "precision": 0.7407,
+    "recall": 0.9697,
+    "f1": 0.8399,
+    "accuracy": 0.7845,
+    "tp": 160,
+    "fp": 56,
+    "fn": 5,
+    "tn": 62,
+    "n": 283,
+    "mean_pos": 0.6699,
+    "mean_neg": 0.484
+  },
+  "after": {
+    "precision": 0.9939,
+    "recall": 0.9939,
+    "f1": 0.9939,
+    "accuracy": 0.9929,
+    "tp": 164,
+    "fp": 1,
+    "fn": 1,
+    "tn": 117,
+    "n": 283,
+    "mean_pos": 0.9576,
+    "mean_neg": 0.0619
+  },
+  "after_by_language": {
+    "en": {
+      "precision": 0.9873,
+      "recall": 0.9873,
+      "f1": 0.9873,
+      "accuracy": 0.985,
+      "tp": 78,
+      "fp": 1,
+      "fn": 1,
+      "tn": 53,
+      "n": 133,
+      "mean_pos": 0.9567,
+      "mean_neg": 0.0748
+    },
+    "hi": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "tp": 48,
+      "fp": 0,
+      "fn": 0,
+      "tn": 40,
+      "n": 88,
+      "mean_pos": 0.9574,
+      "mean_neg": 0.0552
+    },
+    "hg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "n": 62,
+      "mean_pos": 0.9599,
+      "mean_neg": 0.0438
+    }
+  },
+  "type_keyword_before": 0.7818,
+  "type_keyword_after": 0.8364,
+  "type_model": 0.9818,
+  "type_n": 165,
+  "fixture_held_out": {
+    "precision": 0.875,
+    "recall": 0.875,
+    "f1": 0.875,
+    "accuracy": 0.913,
+    "tp": 7,
+    "fp": 1,
+    "fn": 1,
+    "tn": 14,
+    "n": 23,
+    "mean_pos": 0.7987,
+    "mean_neg": 0.178
+  },
+  "fixture_incidents_kept": "33/33",
+  "fixture_other_rejected": "95/95",
+  "probes_ok": true
+}

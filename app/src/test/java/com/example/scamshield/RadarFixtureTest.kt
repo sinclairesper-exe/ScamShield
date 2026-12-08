@@ -228,6 +228,34 @@ class RadarFixtureTest {
         assertEquals(99, score(inc("e", "digital_arrest", "Pune", 90_000_000, victims = 500, vuln = true, new = true, imp = true), sig = sig).score)
     }
 
+    @Test fun newsModelSeparatesIncidentsFromBackground() {
+        val trading = TrendScorer.threat("Pune man loses Rs 18 lakh in fake stock trading scam")
+        val arrest = TrendScorer.threat("Pune police arrest three in cyber fraud case")
+        val market = TrendScorer.threat("Sensex rises as foreign investment picks up")
+        val hi = TrendScorer.threat("पुणे में बुजुर्ग से शेयर ट्रेडिंग में 18 लाख की ठगी")
+        val hiArrest = TrendScorer.threat("पुणे में साइबर ठगी के चार आरोपी गिरफ्तार")
+        assertTrue("trading $trading", trading >= 0.75)
+        assertTrue("arrest $arrest", arrest <= 0.40)
+        assertTrue("market $market", market <= 0.40)
+        assertTrue("hindi incident $hi", hi >= 0.75)
+        assertTrue("hindi arrest $hiArrest", hiArrest <= 0.40)
+        assertTrue(trading > arrest + 0.4 && hi > hiArrest + 0.4)
+    }
+
+    @Test fun investmentWeighsMoreThanASimilarSmallStory() {
+        val trading = score(inc("Man loses ₹50,000 in fake stock trading scam", "investment", "Pune", 50_000), kind = "investment")
+        val arrest = score(inc("Man loses ₹50,000 in digital arrest scam", "digital_arrest", "Pune", 50_000))
+        assertTrue("${trading.score} vs ${arrest.score}", trading.score > arrest.score)
+        assertTrue("one trading story stays under High: ${trading.steps}", trading.score < 70 && trading.level != TrendLevel.CRITICAL)
+        assertTrue("one small digital-arrest story stays under 55: ${arrest.steps}", arrest.score < 55)
+        assertTrue(trading.why.any { "Investment or trading" in it })
+    }
+
+    @Test fun creditAndDebitCardNewsUsesTheKycCard() {
+        assertEquals("kyc_otp", tag("Chennai man loses Rs 90,000 in a credit card scam").kind)
+        assertEquals("kyc_otp", tag("मुंबई में क्रेडिट कार्ड से 40 हजार की ठगी").kind)
+    }
+
     @Test fun scoreWithoutAiModelUsesRedFlagRules() {
         TrendScorer.setModel(null)
         val s = score(inc("Man duped in digital arrest scam by fake CBI", "digital_arrest", "Pune", 50_000))

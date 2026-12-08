@@ -425,6 +425,23 @@ object TrendScorer {
     /** Probability (0–1) that a story is an active scam threat; 0.6 if the model is missing (keep it). */
     fun threat(text: String): Double = model?.predict(text) ?: 0.6
 
+    /**
+     * Extra points for the scam kinds that cost people in India the most (I4C 2025 loss share).
+     * Investment is the top step. A single small story stays under High: the bump is at most 8,
+     * and [score] does not let this step cross 85.
+     */
+    private fun lossSharePrior(kind: String, text: String): Pair<Int, String>? = when {
+        kind == "investment" -> 8 to "Investment or trading scam — the largest share of cyber-fraud losses in India"
+        creditThreat.containsMatchIn(text) -> 4 to "Credit or debit card scam"
+        sextThreat.containsMatchIn(text) -> 2 to "Sextortion"
+        ecomThreat.containsMatchIn(text) -> 1 to "Online shopping or fake customer-care scam"
+        else -> null
+    }
+
+    private val creditThreat = Regex("credit card|debit card|क्रेडिट कार्ड|डेबिट कार्ड", RegexOption.IGNORE_CASE)
+    private val sextThreat = Regex("sextortion|honey ?trap|सेक्सटॉर्शन|अश्लील वीडियो", RegexOption.IGNORE_CASE)
+    private val ecomThreat = Regex("e-?commerce|\\bolx\\b|used car|online shopping|ऑनलाइन शॉपिंग|पुरानी कार", RegexOption.IGNORE_CASE)
+
     fun score(t: Trend): TrendScore {
         val text = t.text
         val steps = mutableListOf<String>()
@@ -438,11 +455,12 @@ object TrendScorer {
             why += "${f.label} (\"${m.value}\")"
         }
 
-        // Step 1: AI base score – same char n-gram model type as calls, trained on scam news
+        // Step 1: the news model says how likely this is a real incident people could fall for,
+        // not an arrest roundup, a market story or an awareness camp. A sure incident starts
+        // in Medium (base at most 45). High and Critical still come from the evidence below,
+        // so one headline cannot become Critical on its own.
         val ai = model
-        // The AI only says how sure it is that this is a scam story (it is 50 %+ for almost every cyber-crime story),
-        // so it sets a modest base of 10–60. What makes a scam Medium / High / Critical is the evidence added below.
-        var s = if (ai != null && text.isNotBlank()) ai.predict(text).let { p -> (10 + (p - 0.5) * 100).roundToInt().coerceIn(0, 60).also { steps += "AI news model: ${(p * 100).roundToInt()}% sure → base $it" } }
+        var s = if (ai != null && text.isNotBlank()) ai.predict(text).let { p -> (10 + (p - 0.5) * 70).roundToInt().coerceIn(0, 45).also { steps += "AI news model: ${(p * 100).roundToInt()}% sure → base $it" } }
                 else rulePoints.coerceAtMost(60).also { steps += "Red-flag rules (AI model unavailable): $it" }
         if (ai != null && rulePoints > 0) steps += "Red flags found: ${why.size} (explain the alert, not scored)"
 
@@ -491,6 +509,19 @@ object TrendScorer {
             )
         }.maxByOrNull { it.size } ?: emptyList()
         if (tvSignals.size >= 3) atLeast(85, "TV-worthy: ${tvSignals.size} of 5 signals – " + tvSignals.joinToString(", ") { it.substringBefore(" (") })
+
+        // I4C 2025: investment and trading were 77% of reported cyber-fraud losses, credit-card
+        // fraud 7%, sextortion 4%, online shopping 3%, digital arrest 8%. Digital arrest already
+        // rises when the story names the elderly or a fake officer. This prior lifts the kinds
+        // that those rules were treating like any other cyber story. It stops at 84, so it
+        // cannot by itself make the level Critical.
+        if (ai != null && s < 84) {
+            val prior = lossSharePrior(t.kind.id, text)
+            if (prior != null) {
+                val bump = minOf(prior.first, 84 - s)
+                if (bump > 0) add(bump, prior.second)
+            }
+        }
 
         s = s.coerceIn(0, 99)
         steps += "= $s / 99"
