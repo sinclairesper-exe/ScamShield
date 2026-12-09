@@ -50,6 +50,14 @@
 - **Vision.** A small job text, a fake bill, or a marriage-site trick should warn someone before they pay, in Hindi and in Hinglish. A price quote or a rescue story should not.
 - **Still open.** ScamShield Dev's emulator check, and a re-score on the reviewer's private headlines.
 
+## Needs review — ordinary talk is no longer a phrase list
+
+A past note or a finished confirmation can lower a score only when the message asks nothing. It does not apply if there is a link, an APK, an OTP or PIN, a phone or UPI id, an ask in any polite form (bhej dijiye, भेजिए, please, kindly, click here), or if the model alone is already 85 or more. “Processed successfully” and “successfully processed” are the same quiet confirmation, in English, Hindi and Hinglish. “Wapas bhej dijiye” after “I already sent it” stays HIGH. “Refund processed, click here” with a link stays HIGH.
+
+Branch `cursor/ordinary-talk-cap-8ab0`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/5. Files: `ScamDetector.kt` and `ScamDetectorTest.kt`. Radar files and `scam_model.json` were not changed. No APK was built.
+
+`testDebugUnitTest` and `lintDebug` passed. On `scoring_testset.csv`: false alarms at MEDIUM or above **0%**, scams at HIGH **100%**.
+
 ## Needs review — risk meter and scam coverage (v0.5.1-demo)
 
 The scam-risk meter now shows the score of the message you just checked. The percentage, the fill bar, the colour and the word (HIGH / MEDIUM / LOW, or उच्च / मध्यम / कम in Hindi) all come from that one number. A short line such as “OTP bata do” updates the meter. The last five lines of a chat can still raise the score, and only when this line itself has a strong red flag. A hospital bill, a landlord deposit you already sent, a bank reward-points notice, a scholarship fee the university already cut, and a warning about a gift-card email stay LOW. Fresh IPO, penny-stock, UPI-PIN, sextortion, bitcoin-pool, loan-insurance, wedding-APK and lucky-draw lines reach HIGH.

@@ -33,6 +33,7 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Coded by | Pull request | Notes |
 | --- | --- | --- | --- |
+| Ordinary-talk cap and fresh scam phrases | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/5 | Branch `cursor/ordinary-talk-cap-8ab0`. The quiet cap gives way to a link, an ask in any polite form, or a model score of 85 or more. Confirmations match in any word order. |
 | Radar pre-filter was dropping real incidents | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/6 | Branch `cursor/radar-scamword-gate-76f6`. 103 paraphrases go through ingest at the real model score. This branch 103/103, main `6ae33de` 60/103. A low score still keeps a named scam loss. An index fall and a gang arrest still drop. Esper decides. |
 | P4 Radar news model is weak | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/4 | Merged at `6ae33de`. |
 | P1 Risk meter fix + P3 coverage for 22 scam families | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/2 | Branch `cursor/risk-meter-coverage-8ab0`. Meter percentage, fill, colour and label follow one score. v0.5.1-demo. Guards on `scoring_testset.csv` hold. |
@@ -43,6 +44,7 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Owner | Ended | Handoff |
 | --- | --- | --- | --- |
+| P1 risk meter + P3 coverage | Cursor agent | PR 2, `43f76d8` | Meter follows one score. 22 scam families. Guards held. |
 | OTP false-alarm fix | ScamShield Dev | v0.3 | Normal OTP mentions stay LOW; real OTP requests stay HIGH. |
 | Scam radar fixes (13) | ScamShield Dev | v0.4 | Real-news tagging, scoring, offline samples. |
 | Colour badges, NEW tag, tips | ScamShield Dev | v0.5 | Blue shade kept for new scams. |

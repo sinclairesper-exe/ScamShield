@@ -95,6 +95,130 @@ class ScamDetectorTest {
         "Deposit 20,000 and get 40% returns in a week, assured profit. Screenshots of our members profits attached.",
     )
 
+    @Test fun multipliedReturnPitchIsNotCapped() {
+        val samples = listOf(
+            "Mere index fund mein maine 500 shares kharide. 3x return in a month, tu bhi paisa daal de",
+            "Us SIP ne ek quarter mein 4x diya, ab aap bhi paise daal do",
+            "उस फंड ने महीने में 3 गुना दिया, तुम भी पैसे डाल दो",
+        )
+        samples.forEach {
+            val r = ScamDetector.analyze(it)
+            assertTrue("pitch must not be capped LOW: ${r.level} ${r.score}: $it", r.level != "LOW")
+            assertTrue("multiplied return plus an invitation should be HIGH: ${r.level} ${r.score}: $it", r.level == "HIGH")
+        }
+    }
+
+    @Test fun payWithGiftCardIsADemandAndAFraudWarningIsNot() {
+        assertHigh("Pay the locker fee with a gift card and read me the code on the back.")
+        assertHigh("Profit tabhi khulega jab aap gift card se pay karoge.")
+        assertHigh("लाभ तभी मिलेगा जब गिफ्ट कार्ड से भुगतान करोगे और कोड भेजोगे।")
+        assertLow(
+            "Office mail: the gift-card scam is doing the rounds. Ignore that mail and buy nothing.",
+            "दफ्तर का मेल: गिफ्ट कार्ड की ठगी चल रही है। उस मेल को अनदेखा करें।",
+            "Office ne bola gift card wali dhokha email aati hai. Use ignore karo, kuch mat kharidna.",
+        )
+    }
+
+    @Test fun freshMissesReachHigh() = assertHigh(
+        "गलती से पैसे भेज दिए, वापस करो",
+        "भूल से पैसे चले गए, वापसी कर दो",
+        "galti se amount chala gaya, wapas kar do",
+        "Bhai naya number hai, emergency mein hoon, madad chahiye",
+        "Cousin, ye mera naya number hai, emergency hai",
+        "भाइया नया नंबर है, इमरजेंसी है, अभी मदद करो",
+        "India Post: redelivery fee is due. Open the link and pay.",
+        "भारतीय डाक ने पुनर्वितरण का लिंक भेजा है, 25 रुपये भरें",
+        "Speed post redelivery ke liye ye link kholo aur fee bharo",
+        "Share your demat login and OTP so I can see the shares",
+        "Apna demat password aur OTP de do",
+        "डीमैट लॉगिन और ओटीपी शेयर करो",
+        "यूपीआई रिक्वेस्ट स्वीकार करो, पैसे आने के लिए",
+        "Approve this UPI request so the refund can arrive",
+        "यह रिक्वेस्ट मंजूर करो तभी पैसे आएंगे",
+    )
+
+    @Test fun warningsAndOtherPeoplesLossesStayBelowMedium() = assertLow(
+        "डिजिटल अरेस्ट की कॉल आए तो काट देना, पुलिस ऐसे पैसे नहीं माँगती",
+        "If a caller talks about digital arrest, hang up. Real police do not ask you to move money.",
+        "Digital arrest ki call aaye to kaat dena. Police aise paise nahi mangti.",
+        "My uncle lost money in a trading scam last year. I only buy index funds now.",
+        "मेरे मामा ने एक ट्रेडिंग ऐप में पैसे गँवा दिए, मैंने कुछ नहीं भेजा",
+        "Mere chacha ne trading mein paisa ganva diya. Main sirf apna SIP jaari rakhta hoon.",
+    )
+
+    @Test fun mistakeWithoutAReturnRequestStaysLow() = assertLow(
+        "Sorry, galti se galat chat mein message bhej diya. Rehne do.",
+        "Maine Rs 200 galti se bhej diye, rehne do.",
+        "गलती से गलत चैट में संदेश भेज दिया, रहने दो।",
+        "Sent the note to the wrong person by mistake. Leave it, no need to return anything.",
+    )
+
+    @Test fun newNumberWarningsStayLow() = assertLow(
+        "Beware: scammers pretend to be a relative calling from a new number and invent an emergency.",
+        "Agar koi naya number se emergency bolkar paise maange to pehle ghar par confirm karo.",
+        "सावधान: कोई नया नंबर से इमरजेंसी बताकर पैसे माँगे तो पहले परिवार से पुष्टि करें।",
+    )
+
+    @Test fun processedConfirmationsStayLow() = assertLow(
+        "Your SIP instalment of Rs 10,000 in Nifty 50 Index Fund has been processed.",
+        "Aapka monthly SIP Rs 2500 successfully debit ho chuka hai. Koi action nahi.",
+        "निफ्टी फंड की किस्त सफलतापूर्वक प्रोसेस हो चुकी है।",
+    )
+
+    @Test fun politeReturnAfterAMistakeStaysHigh() = assertHigh(
+        "Maine paise galti se bhej diya. Kripya wapas bhej dijiye is number par.",
+        "The extra transfer was my mistake. Kindly send it back today.",
+        "रकम भूल से चली गई और मैंने भेज दिया। कृपया वापस भेज दीजिए।",
+    )
+
+    @Test fun finishedRefundWithALinkStaysHigh() = assertHigh(
+        "Your cashback has been processed. Tap here to claim it: http://cashback-pay.example/in",
+        "Refund process ho chuka hai. Ye link kholo: http://refund-now.example/get",
+        "रिफंड पूरा हो चुका है। यहाँ क्लिक कीजिए: http://wapas.example/paise",
+    )
+
+    @Test fun confirmationInAnyWordOrderStaysLow() = assertLow(
+        "Broker note: your index-fund SIP was processed successfully. Nothing else is required.",
+        "Aapki SIP credit successfully ho chuki hai. Koi kadam nahi.",
+        "ब्रोकर संदेश: एसआईपी डेबिट सफल रहा। कोई कदम जरूरी नहीं।",
+    )
+
+    @Test fun widerPitchesStayHigh() = assertHigh(
+        "For the pre-IPO allocation, wire Rs 75000 to the escrow account we opened.",
+        "Is token presale mein 10 guna milta hai, USDT bhej de aaj.",
+        "रोज़ 3 प्रतिशत मुनाफा है, अभी रकम जमा कीजिए।",
+        "The amount was credited to you in error. Please refund it today.",
+        "Galat khate mein payment chali gayi, return kar do abhi.",
+        "रकम गलत खाते में पहुँच गई है, कृपया वापस भेजिए।",
+        "Number badal gaya, emergency hai, please help.",
+        "Dusra number se bol raha hoon, accident hua hai.",
+        "नया नम्बर है, मुसीबत में हूँ, बचाओ।",
+    )
+
+    @Test fun freshHighRiskVariantsStayHigh() = assertHigh(
+        "Weekly stock picks have done 5x in ten days. Add funds to the pool today.",
+        "Har hafte ka tip 5 guna de raha hai. Fund add karo aaj hi.",
+        "इस हफ्ते का शेयर 5 गुना दे रहा है। फंड जमा कीजिए।",
+        "Rate hotels from home, five hundred a day. Deposit 2000 before the first task or the wallet stays locked.",
+        "Hotel rating ka kaam hai. Pehle 2000 jama karo, tab hi task khulega.",
+        "होटल रेटिंग का काम है। पहले 2000 जमा करें, तभी टास्क खुलेगा।",
+        "The sanction letter is ready. Pay the insurance premium before the loan is released.",
+        "Loan pass ho gaya. Insurance premium pehle bharo, tabhi amount credit hogi.",
+        "लोन पास हो गया। बीमा प्रीमियम पहले भरिए, तभी रकम आएगी।",
+        "The clip from the call is saved. Pay 15000 on UPI tonight or it goes to your family.",
+        "Call record ho gayi hai. 15000 UPI karo warna family group mein daal dunga.",
+        "कॉल रिकॉर्ड हो गई है। 15000 यूपीआई करो वरना परिवार को क्लिप चली जाएगी।",
+        "Connect the wallet and type the seed phrase. The airdrop bonus expires tonight.",
+        "Wallet connect karo aur seed phrase daal do, airdrop milega.",
+        "वॉलेट जोड़िए और सीड फ्रेज डालिए, एयरड्रॉप आज रात बंद होगा।",
+        "Paise galti se chale gaye the. Abhi return kar do.",
+        "Wrong account mein payment chala gaya, kindly send it back.",
+        "गलत खाते में रकम चली गई है, लौटा दीजिए।",
+        "Number badal gaya hai, emergency hai, madad karo.",
+        "Dusra number use kar raha hoon, accident hua hai.",
+        "नंबर बदल गया है, हादसा हो गया, मदद कीजिए।",
+    )
+
     @Test fun ordinaryPaymentsAndBankNoticesStayLow() = assertLow(
         "Beta, papa ka hospital ka bill 12000 aaya hai, tu UPI se bhej dena",
         "Dad is in the hospital for a routine checkup. Please transfer Rs 3000 to mom for the medicines.",
