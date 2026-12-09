@@ -28,7 +28,8 @@ _STEM = re.compile(
     r"\blure[ds]?\b|gawaye|kat gaye|kat gayi|swaha|\bkbc\b|lottery|sextort\w*|"
     r"income-?tax|whatsapp|telegram|chit fund|screen[- ]?share|customs|parcel|"
     r"\bnakli\b|survey link|fill(?: the)? survey|rating task|review task|trading app|ट्रेडिंग ऐप|"
-    r"bonus call|\bbima\b|customs|कस्टम्स|parcel|पार्सल",
+    r"bonus call|\bbima\b|customs|कस्टम्स|parcel|पार्सल|सर्वेक्षण|"
+    r"still out.{0,30}(?:rs\.?|₹|lakhs?|money)|अब भी बाहर|ab bhi.{0,20}bahar",
     re.I,
 )
 _FOREIGN = re.compile(r"[$£€]|\busd\b|\bdollars?\b", re.I)

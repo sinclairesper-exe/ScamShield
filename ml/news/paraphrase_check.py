@@ -1,20 +1,14 @@
-"""Same lines as ParaphraseIngestTest, for a pipeline comparison with main."""
+"""Same lines as ParaphraseIngestTest, scored the way ingest joins title and description."""
 from __future__ import annotations
-
 
 def load() -> list[dict]:
     rows = []
     for text, label, lang, bucket in _LINES:
         rows.append({
-            "text": text,
-            "label": label,
-            "language": lang,
-            "source": "unseen",
-            "scam_type": "other",
-            "bucket": bucket,
+            "text": text, "label": label, "language": lang,
+            "source": "unseen", "scam_type": "other", "bucket": bucket,
         })
     return rows
-
 
 _LINES = [
     ("Fake trading app quoted the gold price, and he lost Rs 80000", 1, "en", "keep-trading-survey"),
@@ -23,12 +17,24 @@ _LINES = [
     ("Gold rate dikha ke fake trading app ne Rs 30000 le liye", 1, "hg", "keep-trading-survey"),
     ("Fake survey link asked her to pay Rs 200", 1, "en", "keep-trading-survey"),
     ("Rating task. Fill the survey on this link and send Rs 250 to unlock the payout.", 1, "en", "keep-trading-survey"),
+    ("सर्वेक्षण का लिंक. फर्जी सर्वेक्षण खोलते ही 500 रुपये मांगे गए।", 1, "hi", "keep-trading-survey"),
+    ("Hinglish survey link. Fake survey link bheja, rating task ke liye Rs 400 maang liye.", 1, "hg", "keep-trading-survey"),
+    ("सर्वेक्षण लिंक. लिंक खोलते ही 400 रुपये मांगे गए।", 1, "hi", "keep-survey-link"),
+    ("फर्जी सर्वेक्षण. रेटिंग के नाम पर 350 रुपये भेजने पड़े।", 1, "hi", "keep-survey-link"),
+    ("Survey link in Hindi. सर्वेक्षण भरने को कहा और Rs 275 काट लिए।", 1, "hg", "keep-survey-link"),
+    ("Online सर्वेक्षण. Task complete karne ke liye Rs 320 bhejne pade.", 1, "hg", "keep-survey-link"),
+    ("Rating survey link. The सर्वेक्षण page asked her to pay Rs 180 first.", 1, "hg", "keep-survey-link"),
+    ("नया सर्वेक्षण. एक महिला से लिंक पर 600 रुपये ले लिए गए।", 1, "hi", "keep-survey-link"),
     ("Police alert: SIM swap, the man lost Rs 9000", 1, "en", "keep-alert-victim"),
     ("SEBI warns. A woman lost Rs 4 lakh after installing the fake app named in the alert.", 1, "en", "keep-alert-victim"),
     ("Bank alert: fake loan offer, and he paid Rs 15000", 1, "en", "keep-alert-victim"),
     ("पुलिस की चेतावनी. सिम स्वैप में एक आदमी के 12000 रुपये चले गए।", 1, "hi", "keep-alert-victim"),
     ("SEBI ne warn kiya. Fake app se usne Rs 60000 ganwaye, alert mein naam hai.", 1, "hg", "keep-alert-victim"),
     ("बैंक अलर्ट: फर्जी लोन. महिला ने 20000 रुपये भेज दिए, चेतावनी बाद में आई।", 1, "hi", "keep-alert-victim"),
+    ("Police alert. The shopkeeper lost Rs 2 lakh after the fake app withdrawal.", 1, "en", "keep-alert-victim"),
+    ("पुलिस अलर्ट. दुकानदार के 3 लाख रुपये फर्जी ऐप में चले गए।", 1, "hi", "keep-alert-victim"),
+    ("Police alert. A shopkeeper lost lakhs after the call.", 1, "en", "keep-alert-victim"),
+    ("Bank alert. The woman lost lakhs on the loan offer they named.", 1, "en", "keep-alert-victim"),
     ("Customs caller threatened arrest unless he paid the parcel fee of Rs 2000", 1, "en", "keep-customs-arrest"),
     ("Parcel agent ne arrest ki dhamki di. Rs 1500 maang liye, warna warrant bole.", 1, "hg", "keep-customs-arrest"),
     ("गिफ्ट पार्सल. कस्टम्स वाले ने गिरफ्तारी की धमकी दी और 3000 रुपये मांगे।", 1, "hi", "keep-customs-arrest"),
@@ -47,6 +53,14 @@ _LINES = [
     ("One suspect giraftar. Victim ne fraud mein Rs 2 lakh diye the, paise ab bhi bahar hain.", 1, "hg", "keep-rescue-or-one-arrest"),
     ("Rescued from the shed. He had paid Rs 60000 to a fake job agent before the raid.", 1, "en", "keep-rescue-or-one-arrest"),
     ("पुलिस ने एक को गिरफ्तार किया. ठगी में महिला के 4 लाख रुपये अब भी बाहर हैं।", 1, "hi", "keep-rescue-or-one-arrest"),
+    ("Money returned to a few. The couple is still out Rs 5 lakh from the fake loan.", 1, "en", "keep-rescue-or-one-arrest"),
+    ("कुछ को पैसे वापस मिले. दंपति के 6 लाख रुपये फर्जी लोन में अब भी बाहर हैं।", 1, "hi", "keep-rescue-or-one-arrest"),
+    ("Police arrest one suspect. The victim is still out lakhs.", 1, "en", "keep-still-out"),
+    ("Police alert. A shopkeeper lost lakhs, officers said.", 1, "en", "keep-still-out"),
+    ("Money returned to a few. The couple is still out lakhs.", 1, "en", "keep-still-out"),
+    ("एक आरोपी गिरफ्तार. पीड़ित के लाख अब भी बाहर हैं।", 1, "hi", "keep-still-out"),
+    ("पुलिस अलर्ट. दुकानदार ने लाख गंवाए।", 1, "hi", "keep-still-out"),
+    ("Kuch ko paise wapas mile. Couple ab bhi bahar hai, lakhs gaye.", 1, "hg", "keep-still-out"),
     ("Marriage proposal, gift parcel, customs fee of Rs 2100", 1, "en", "keep-plain"),
     ("Fake customer care number took Rs 1800", 1, "en", "keep-plain"),
     ("Fake insurance bonus call. The farmer lost Rs 7000 after the caller promised a payout.", 1, "en", "keep-plain"),
@@ -59,6 +73,8 @@ _LINES = [
     ("Market cap fell. Investors lost Rs 2 lakh crore overnight as the index slid.", 0, "en", "drop-index"),
     ("शेयर बाजार गिरा, निवेशक डूबे, लाख करोड़ स्वाहा", 0, "hi", "drop-index"),
     ("Index fell hard. Investors lost Rs 4 lakh crore in a single session, wealth wiped.", 0, "en", "drop-index"),
+    ("Investors lose Rs 4 lakh crore. The Nifty slide wiped wealth before lunch, brokers said.", 0, "en", "drop-index"),
+    ("nifty gir gaya. investors ke 5 lakh crore doob gaye, midcap bhi gir gaya.", 0, "hg", "drop-index"),
     ("The textile mill lost Rs 40 lakh after the export order was cancelled", 0, "en", "drop-ordinary"),
     ("Cash van robbery. The guards lost Rs 12 lakh when the van was stopped outside the city.", 0, "en", "drop-ordinary"),
     ("दुकान लूटी गई, 2 लाख की नकदी चली गई", 0, "hi", "drop-ordinary"),
@@ -84,4 +100,18 @@ _LINES = [
     ("The regulator filed an OTP traceability proposal and billed nobody", 0, "en", "drop-leftover"),
     ("Telecom rolled out a SIM-swap alert feature, and nobody paid", 0, "en", "drop-leftover"),
     ("Fake officer arrested. The impersonator case is closed and no fresh loss was reported.", 0, "en", "drop-leftover"),
+    ("UPI fraud cases rose 40 percent, the report says, and no person is named", 0, "en", "drop-study"),
+    ("Study of UPI fraud counts. Cases jumped, the report says, and nobody is named.", 0, "en", "drop-study"),
+    ("म्यूचुअल फंड में निवेशकों के पैसे डूबे, रिपोर्ट में आंकड़ा है", 0, "hi", "drop-study"),
+    ("Mutual fund fraud losses. A report on the industry figure, with no person named.", 0, "en", "drop-study"),
+    ("यूपीआई ठगी के मामले बढ़े. अध्ययन में आंकड़ा है, कोई पीड़ित नहीं।", 0, "hi", "drop-study"),
+    ("UPI fraud cases jump. Report mein sirf count hai, koi naam nahi.", 0, "hg", "drop-study"),
+    ("Gang arrested for duping people with fake loan offers. No fresh named loss was given, only the old total.", 0, "en", "drop-gang-arrest"),
+    ("Gang held over fake loan offers. Officers named no one person still out a sum.", 0, "en", "drop-gang-arrest"),
+    ("गिरोह पकड़ा गया. फर्जी लोन ऑफर का पुराना मामला, नया नुकसान नहीं।", 0, "hi", "drop-gang-arrest"),
+    ("Call-centre gang caught. Fake loan pitches, and no fresh named loss.", 0, "en", "drop-gang-arrest"),
+    ("Police arrested a loan-offer gang. They had duped people, the old total only.", 0, "en", "drop-gang-arrest"),
+    ("Loan app gang busted. The note gives only the old total, with no new named loss.", 0, "en", "drop-gang-arrest"),
+    ("Supreme Court report on digital arrest. The hearing noted the trend and named no new victim.", 0, "en", "drop-leftover"),
+    ("Remote-app safety tips. The vendor listed steps and nobody paid a fee.", 0, "en", "drop-leftover"),
 ]

@@ -7,9 +7,8 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Varied phrasings run through TrendRepo.ingest, so the scam-word pre-filter
- * and the threat gate both have to agree. A fixed high score is used so a
- * miss is the gate or the pre-filter, not the news model's mood.
+ * Varied phrasings run through TrendRepo.ingest with the real news-model score.
+ * A second pass at 92% checks that a high score does not keep background news.
  */
 class ParaphraseIngestTest {
     private val now = java.time.Instant.parse("2026-11-29T00:00:00Z").toEpochMilli()
@@ -20,10 +19,11 @@ class ParaphraseIngestTest {
 
     private data class Line(val category: String, val keep: Boolean, val title: String, val desc: String = "")
 
-    private fun kept(line: Line): Boolean {
+    private fun kept(line: Line, pinned: Double?): Boolean {
         val list = mutableListOf<Incident>()
-        val item = RssItem(line.title, line.desc, "Wire", "http://ex/${line.title.hashCode()}-${line.desc.hashCode()}", now)
-        TrendRepo.ingest(list, listOf(item), "Pune", "Maharashtra", now) { _ -> 0.92 }
+        val item = RssItem(line.title, line.desc, "Wire", "http://ex/${line.title.hashCode()}-${line.desc.hashCode()}-${pinned}", now)
+        if (pinned == null) TrendRepo.ingest(list, listOf(item), "Pune", "Maharashtra", now)
+        else TrendRepo.ingest(list, listOf(item), "Pune", "Maharashtra", now) { _ -> pinned }
         return list.isNotEmpty()
     }
 
@@ -32,10 +32,12 @@ class ParaphraseIngestTest {
         for (line in LINES) {
             val text = "${line.title}. ${line.desc}"
             val story = NewsTagger.isScamStory(text)
-            val stayed = kept(line)
-            if (line.keep && !story) failures += "PRE-FILTER ${line.category}: ${line.title}"
-            else if (line.keep && !stayed) failures += "DROPPED ${line.category}: ${line.title}"
-            else if (!line.keep && stayed) failures += "KEPT ${line.category}: ${line.title}"
+            val p = TrendScorer.threat(text)
+            val real = kept(line, null)
+            val high = kept(line, 0.92)
+            if (line.keep && !story) failures += "PRE-FILTER p=$p ${line.category}: ${line.title}"
+            else if (line.keep && !real) failures += "DROPPED real p=$p ${line.category}: ${line.title}"
+            else if (!line.keep && (real || high)) failures += "KEPT real=$real high=$high p=$p ${line.category}: ${line.title}"
         }
         assertTrue(failures.joinToString("\n"), failures.isEmpty())
         for (cat in LINES.map { it.category }.distinct()) {
@@ -53,6 +55,14 @@ class ParaphraseIngestTest {
             Line("keep-trading-survey", true, "Gold rate dikha ke fake trading app ne Rs 30000 le liye"),
             Line("keep-trading-survey", true, "Fake survey link asked her to pay Rs 200"),
             Line("keep-trading-survey", true, "Rating task", "Fill the survey on this link and send Rs 250 to unlock the payout."),
+            Line("keep-trading-survey", true, "सर्वेक्षण का लिंक", "फर्जी सर्वेक्षण खोलते ही 500 रुपये मांगे गए।"),
+            Line("keep-trading-survey", true, "Hinglish survey link", "Fake survey link bheja, rating task ke liye Rs 400 maang liye."),
+            Line("keep-survey-link", true, "सर्वेक्षण लिंक", "लिंक खोलते ही 400 रुपये मांगे गए।"),
+            Line("keep-survey-link", true, "फर्जी सर्वेक्षण", "रेटिंग के नाम पर 350 रुपये भेजने पड़े।"),
+            Line("keep-survey-link", true, "Survey link in Hindi", "सर्वेक्षण भरने को कहा और Rs 275 काट लिए।"),
+            Line("keep-survey-link", true, "Online सर्वेक्षण", "Task complete karne ke liye Rs 320 bhejne pade."),
+            Line("keep-survey-link", true, "Rating survey link", "The सर्वेक्षण page asked her to pay Rs 180 first."),
+            Line("keep-survey-link", true, "नया सर्वेक्षण", "एक महिला से लिंक पर 600 रुपये ले लिए गए।"),
 
             // 2. Alert frames that name a victim who lost money.
             Line("keep-alert-victim", true, "Police alert: SIM swap, the man lost Rs 9000"),
@@ -61,6 +71,10 @@ class ParaphraseIngestTest {
             Line("keep-alert-victim", true, "पुलिस की चेतावनी", "सिम स्वैप में एक आदमी के 12000 रुपये चले गए।"),
             Line("keep-alert-victim", true, "SEBI ne warn kiya", "Fake app se usne Rs 60000 ganwaye, alert mein naam hai."),
             Line("keep-alert-victim", true, "बैंक अलर्ट: फर्जी लोन", "महिला ने 20000 रुपये भेज दिए, चेतावनी बाद में आई।"),
+            Line("keep-alert-victim", true, "Police alert", "The shopkeeper lost Rs 2 lakh after the fake app withdrawal."),
+            Line("keep-alert-victim", true, "पुलिस अलर्ट", "दुकानदार के 3 लाख रुपये फर्जी ऐप में चले गए।"),
+            Line("keep-alert-victim", true, "Police alert", "A shopkeeper lost lakhs after the call."),
+            Line("keep-alert-victim", true, "Bank alert", "The woman lost lakhs on the loan offer they named."),
 
             // 3. Customs or parcel caller threatening arrest.
             Line("keep-customs-arrest", true, "Customs caller threatened arrest unless he paid the parcel fee of Rs 2000"),
@@ -85,6 +99,14 @@ class ParaphraseIngestTest {
             Line("keep-rescue-or-one-arrest", true, "One suspect giraftar", "Victim ne fraud mein Rs 2 lakh diye the, paise ab bhi bahar hain."),
             Line("keep-rescue-or-one-arrest", true, "Rescued from the shed", "He had paid Rs 60000 to a fake job agent before the raid."),
             Line("keep-rescue-or-one-arrest", true, "पुलिस ने एक को गिरफ्तार किया", "ठगी में महिला के 4 लाख रुपये अब भी बाहर हैं।"),
+            Line("keep-rescue-or-one-arrest", true, "Money returned to a few", "The couple is still out Rs 5 lakh from the fake loan."),
+            Line("keep-rescue-or-one-arrest", true, "कुछ को पैसे वापस मिले", "दंपति के 6 लाख रुपये फर्जी लोन में अब भी बाहर हैं।"),
+            Line("keep-still-out", true, "Police arrest one suspect", "The victim is still out lakhs."),
+            Line("keep-still-out", true, "Police alert", "A shopkeeper lost lakhs, officers said."),
+            Line("keep-still-out", true, "Money returned to a few", "The couple is still out lakhs."),
+            Line("keep-still-out", true, "एक आरोपी गिरफ्तार", "पीड़ित के लाख अब भी बाहर हैं।"),
+            Line("keep-still-out", true, "पुलिस अलर्ट", "दुकानदार ने लाख गंवाए।"),
+            Line("keep-still-out", true, "Kuch ko paise wapas mile", "Couple ab bhi bahar hai, lakhs gaye."),
 
             // 6. Plain scam headlines.
             Line("keep-plain", true, "Marriage proposal, gift parcel, customs fee of Rs 2100"),
@@ -101,6 +123,8 @@ class ParaphraseIngestTest {
             Line("drop-index", false, "Market cap fell", "Investors lost Rs 2 lakh crore overnight as the index slid."),
             Line("drop-index", false, "शेयर बाजार गिरा, निवेशक डूबे, लाख करोड़ स्वाहा"),
             Line("drop-index", false, "Index fell hard", "Investors lost Rs 4 lakh crore in a single session, wealth wiped."),
+            Line("drop-index", false, "Investors lose Rs 4 lakh crore", "The Nifty slide wiped wealth before lunch, brokers said."),
+            Line("drop-index", false, "nifty gir gaya", "investors ke 5 lakh crore doob gaye, midcap bhi gir gaya."),
 
             // 8. Ordinary business losses, and robberies. A loss needs a scam word.
             Line("drop-ordinary", false, "The textile mill lost Rs 40 lakh after the export order was cancelled"),
@@ -134,6 +158,20 @@ class ParaphraseIngestTest {
             Line("drop-leftover", false, "The regulator filed an OTP traceability proposal and billed nobody"),
             Line("drop-leftover", false, "Telecom rolled out a SIM-swap alert feature, and nobody paid"),
             Line("drop-leftover", false, "Fake officer arrested", "The impersonator case is closed and no fresh loss was reported."),
+            Line("drop-study", false, "UPI fraud cases rose 40 percent, the report says, and no person is named"),
+            Line("drop-study", false, "Study of UPI fraud counts", "Cases jumped, the report says, and nobody is named."),
+            Line("drop-study", false, "म्यूचुअल फंड में निवेशकों के पैसे डूबे, रिपोर्ट में आंकड़ा है"),
+            Line("drop-study", false, "Mutual fund fraud losses", "A report on the industry figure, with no person named."),
+            Line("drop-study", false, "यूपीआई ठगी के मामले बढ़े", "अध्ययन में आंकड़ा है, कोई पीड़ित नहीं।"),
+            Line("drop-study", false, "UPI fraud cases jump", "Report mein sirf count hai, koi naam nahi."),
+            Line("drop-gang-arrest", false, "Gang arrested for duping people with fake loan offers", "No fresh named loss was given, only the old total."),
+            Line("drop-gang-arrest", false, "Gang held over fake loan offers", "Officers named no one person still out a sum."),
+            Line("drop-gang-arrest", false, "गिरोह पकड़ा गया", "फर्जी लोन ऑफर का पुराना मामला, नया नुकसान नहीं।"),
+            Line("drop-gang-arrest", false, "Call-centre gang caught", "Fake loan pitches, and no fresh named loss."),
+            Line("drop-gang-arrest", false, "Police arrested a loan-offer gang", "They had duped people, the old total only."),
+            Line("drop-gang-arrest", false, "Loan app gang busted", "The note gives only the old total, with no new named loss."),
+            Line("drop-leftover", false, "Supreme Court report on digital arrest", "The hearing noted the trend and named no new victim."),
+            Line("drop-leftover", false, "Remote-app safety tips", "The vendor listed steps and nobody paid a fee."),
         )
     }
 }

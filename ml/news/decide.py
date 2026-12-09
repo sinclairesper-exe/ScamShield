@@ -81,7 +81,7 @@ _FRAUD = re.compile(
     r"part[- ]?time|पार्ट\s*टाइम|\bsim\b|सिम|"
     r"whatsapp|telegram|\bkbc\b|lottery|sextort\w*|income-?tax|chit fund|\bchit\b|"
     r"customs|कस्टम्स|parcel|पार्सल|ट्रेडिंग ऐप|screen[- ]?share|double return|"
-    r"survey link|fill(?: the)? survey|rating task|review task|trading app|bonus call|\bbima\b",
+    r"survey link|fill(?: the)? survey|rating task|review task|trading app|bonus call|\bbima\b|सर्वेक्षण",
     re.I,
 )
 _CHEAT = re.compile(
@@ -131,13 +131,12 @@ _MISSING = re.compile(
     re.I,
 )
 _LOK = re.compile(r"लोक\s*अदालत|lok adalat|\bcompensation\b", re.I)
-_TRAP = re.compile(
-    r"झांसा|\bjhansa\b|\blure[ds]?\b|"
-    r"(?:फर्जी|\bfake\b).{0,40}(?:offer|ऑफर|योजना)|"
-    r"(?:offer|ऑफर).{0,40}(?:फर्जी|\bfake\b)",
+_TRAP = re.compile(r"झांसा|\bjhansa\b|\blure[ds]?\b", re.I)
+_ARREST = re.compile(
+    r"गिरफ्तार|giraftaar|giraftar|\barrest(?:ed|s)?\b|\bbusted\b|"
+    r"(?:gang|गिरोह).{0,30}(?:held|caught|nabbed|पकड़)",
     re.I,
 )
-_ARREST = re.compile(r"गिरफ्तार|giraftaar|giraftar|\barrest(?:ed|s)?\b|\bbusted\b", re.I)
 _COURT = re.compile(r"अदालत|कोर्ट|सुप्रीम|supreme court|\bcourt\b", re.I)
 _REFUND_SCAM = re.compile(
     r"income-?tax.{0,40}refund|refund.{0,24}(?:mail|email|e-mail|call|message|sms)|"
@@ -204,11 +203,13 @@ def _victim_with_fraud(text: str) -> bool:
 
 
 _PERSON_WORD = re.compile(
-    r"\b(?:man|woman|farmer|victim|he|she|his|her|caller|person)\b|आदमी|महिला|किसान|पीड़ित|उसने|उसकी",
+    r"\b(?:man|woman|farmer|victim|he|she|his|her|caller|person|shopkeeper|couple)\b|"
+    r"आदमी|महिला|किसान|पीड़ित|उसने|उसकी|दुकानदार|दंपति|दम्पति",
     re.I,
 )
 _PAY_VERB = re.compile(
-    r"\b(?:lost|paid|pay|sent|send|cost)\b|भेज|गंवा|kat gaye|पैसे\s*गए|paise gaye|paise kat",
+    r"\b(?:lost|paid|pay|sent|send|cost)\b|भेज|गंवा|kat gaye|पैसे\s*गए|paise gaye|paise kat|"
+    r"still out|अब भी बाहर|ab bhi",
     re.I,
 )
 _PERSON_AMOUNT = re.compile(
@@ -221,13 +222,16 @@ _INDEX_NAME = re.compile(
     re.I,
 )
 _INDEX_VERB = re.compile(
-    r"fell|slid|slipped|plunged|wiped|erased|\bdown\b|gira|गिरा|गिर|डूब|doob|\blost\b",
+    r"fell|slid|slipped|plunged|wiped|erased|\bdown\b|gira|गिरा|गिर|gir gaya|girne|"
+    r"डूब|doob|\blos(?:e|es|t|ing)\b",
     re.I,
 )
 _FINDINGS = re.compile(
     r"survey finds|survey shows|survey of|survey says|study finds|study shows|study says|study of|"
-    r"सर्वे में|सर्वेक्षण|अध्ययन के|अध्ययन में|report finds|report says|रिपोर्ट के अनुसार|खुलासा|"
-    r"data shows|\bstatistics\b",
+    r"सर्वे में|सर्वेक्षण में|अध्ययन के|अध्ययन में|report finds|report says|report on|"
+    r"रिपोर्ट के अनुसार|रिपोर्ट में|खुलासा|data shows|\bstatistics\b|"
+    r"upi fraud.{0,40}(?:cases|rose|up|jump|बढ़)|mutual fund.{0,40}(?:loss|lost|गिरा)|म्यूचुअल फंड|"
+    r"यूपीआई.{0,40}(?:ठगी|बढ़|मामले|आंकड़)",
     re.I,
 )
 _NOBODY_PAID = re.compile(r"nobody paid|no one paid|no fee|kisi ne nahi|कोई शुल्क नहीं", re.I)
@@ -259,18 +263,27 @@ def _has_fraud(text: str) -> bool:
     return bool(_FRAUD.search(text) or _PERSONAL.search(text) or _TRAP.search(text))
 
 
+_NAMED_SUM = re.compile(r"\blakhs?\b|लाख", re.I)
+_STILL_OUT = re.compile(r"still out|अब भी बाहर|ab bhi", re.I)
+
+
 def _fresh_victim_loss(text: str) -> bool:
     if _index_move(text) and not _LURE_APP.search(text):
         return False
-    if _money_given_back(text) and not re.search(r"\blost\b|\bpaid\b|\bduped\b|ठगे|गंवा|kat gaye", text, re.I):
+    if _money_given_back(text) and not re.search(r"\blost\b|\bpaid\b|\bduped\b|ठगे|गंवा|kat gaye|still out|अब भी बाहर|ab bhi", text, re.I):
         return False
-    single = bool(_PERSON_WORD.search(text) and _PERSON_AMOUNT.search(text) and not _LAKH_CRORE.search(text))
-    if _police_arrest_frame(text) and not single:
+    named = bool(_PERSON_AMOUNT.search(text) or _NAMED_SUM.search(text))
+    if _police_arrest_frame(text) and not (_PERSON_WORD.search(text) and named and not _LAKH_CRORE.search(text)):
         return False
+    if (_WARNER.search(text) and _WARN_WORD.search(text) and _PERSON_WORD.search(text)
+            and _PAY_VERB.search(text) and named and not _LAKH_CRORE.search(text)):
+        return True
+    if (_PERSON_WORD.search(text) and _STILL_OUT.search(text) and named and not _LAKH_CRORE.search(text)):
+        return True
     cleaned = _NOBODY_PAID.sub(" ", text)
     if not _has_fraud(cleaned):
         return False
-    summed = bool(_PERSON_AMOUNT.search(cleaned) or _SAVINGS.search(cleaned) or re.search(r"लाख", cleaned))
+    summed = bool(_PERSON_AMOUNT.search(cleaned) or _SAVINGS.search(cleaned) or _NAMED_SUM.search(cleaned))
     if _PERSONAL.search(cleaned) and _PERSON_AMOUNT.search(cleaned) and not _LAKH_CRORE.search(cleaned):
         return True
     if _PERSON_WORD.search(cleaned) and _PAY_VERB.search(cleaned) and summed and not _LAKH_CRORE.search(cleaned):
@@ -378,12 +391,12 @@ def _policy_without_loss(text: str) -> bool:
 
 def counts_as_threat(text: str, p: float) -> bool:
     # A person who lost or paid beats an arrest, a survey, a court, or an index.
-    if p < 0.30:
-        return False
     if _index_move(text) and not _LURE_APP.search(text):
         return False
     if _fresh_victim_loss(text):
         return True
+    if p < 0.30:
+        return False
     if _follow_up(text):
         return False
     if _victim_with_fraud(text):

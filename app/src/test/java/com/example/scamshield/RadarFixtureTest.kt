@@ -350,7 +350,8 @@ class RadarFixtureTest {
         assertFalse(TrendRepo.countsAsThreat("Police arrested five in a Rs 400 scam", 0.42))
         assertFalse(TrendRepo.countsAsThreat("Police returned Rs 400 to the victim", 0.42))
         assertFalse(TrendRepo.countsAsThreat("Gold price moved by Rs 400", 0.42))
-        assertFalse(TrendRepo.countsAsThreat("Woman duped of Rs 400 by a caller", 0.22))
+        assertTrue(TrendRepo.countsAsThreat("Woman duped of Rs 400 by a caller", 0.22))
+        assertFalse(TrendRepo.countsAsThreat("Any quiet headline", 0.22))
         assertTrue(TrendRepo.countsAsThreat("Any headline the model is sure about", 0.62))
     }
 

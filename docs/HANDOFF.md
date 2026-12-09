@@ -1,24 +1,35 @@
-# Handoff — where things stand (8 Dec 2026)
+# Handoff — where things stand (9 Dec 2026)
 
 ## Needs review — radar pre-filter
 
 **Scam-word gate was dropping real incidents** — coded by Cursor agent. Branch `cursor/radar-scamword-gate-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/6
 
-- **What changed.** A drop word now has to be the news frame. "Survey finds" is a study; a survey link is a scam. An index fall (Sensex, Nifty, midcap, market cap, लाख करोड़) beats a loss cue unless a lure or a fake app is named. "Police arrested someone" is an arrest; a threat, a warrant, or digital arrest is not. A loss counts only with a scam word or a scam-family stem, so a robbery or a mill shutting down does not. A person who lost or paid a sum still beats a court date, a rescue, a partial refund, or a police alert. A gang bust that only says "duped 200 people" does not.
-- **Why.** About a third of real victim stories never reached the model. Missing those is how people lose money.
-- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ParaphraseIngestTest.kt` (66 lines through `TrendRepo.ingest`), `ml/news/paraphrase_check.py`, `trend_model.json`.
-- **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (78 unit tests, 0 failures). No APK was released. The saved Pune feeds still pass, including the drug-bust and economy headlines that must stay out.
-- **Ingest suite, fixed score 0.92** (the pre-filter and the gate, not the model's mood). Six or more phrasings in English, Hindi, and Hinglish for each category. Every must-keep line stayed. Every must-drop line was dropped.
-- **Real pipeline against main `6ae33de`**, same 67 lines (36 incidents). A line counts only if the pre-filter lets it through and the threat rule keeps it.
+- **What changed.** Every paraphrase now goes through `TrendRepo.ingest` with the real news-model score, and again at 92% so a high score cannot sneak background news back in. A clear scam loss stays even when the model scores it under 30%. That covers a shopkeeper who lost lakhs after a police or bank alert, a couple still out lakhs after a partial refund, and one arrest while the victim is still out money. The Hindi stem सर्वेक्षण is in the pre-filter, so a survey-link scam is not only the word सर्वे. "Investors lose X lakh crore" and a Nifty or midcap fall are an index move even when the verb is "lose" rather than "lost", and that frame wins at a high score unless a lure or a fake app is named. A study of UPI fraud counts or mutual-fund losses, with no named person, stays out. A gang held or caught for fake loan offers, with no new named loss, stays out.
+- **Why.** The earlier suite pinned every line at 92%, so it could not see a real incident the model scores low, or a false alarm the model scores high. Missing a real victim story is how people lose money.
+- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ParaphraseIngestTest.kt` (103 lines through ingest), `ml/news/decide.py`, `ml/news/story_filter.py`, `ml/news/paraphrase_check.py`. The message model and the meter were not touched. `trend_model.json` was not retrained in this round.
+- **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (78 unit tests, 0 failures). No APK was released. The saved Pune feeds still pass.
+- **Real scores through ingest, against main `6ae33de`.** 103 paraphrases. A pass means a must-keep line stayed, or a must-drop line was dropped. This branch is 103/103. Main is 60/103.
 
-  | | Precision | Real-incident recall | Hindi real-incident recall | Background false positives |
-  | --- | --- | --- | --- | --- |
-  | Main | 64% | 50% (36) | 11% (9) | 10 |
-  | This branch | 100% | 94% (36) | 89% (9) | 0 |
+  | Category | Lines | This branch | Main |
+  | --- | --- | --- | --- |
+  | Fake trading app around a gold or commodity price, and a survey link | 8 | 8 | 5 |
+  | Hindi survey-link scam using सर्वेक्षण | 6 | 6 | 0 |
+  | Bank, SEBI, or police alert that names a victim who lost money | 10 | 10 | 7 |
+  | Customs or parcel caller threatening arrest | 6 | 6 | 1 |
+  | Study that then names a person who lost money | 6 | 6 | 4 |
+  | One arrest, a rescue, or a partial refund, and the victim is still out money | 8 | 8 | 4 |
+  | Shopkeeper lost lakhs, couple still out lakhs, one suspect and the victim still out | 6 | 6 | 2 |
+  | Plain scam headlines (parcel fee, fake care number, bonus call) | 6 | 6 | 2 |
+  | Investors lose lakh crore as an index falls | 8 | 8 | 3 |
+  | Mill loss or a robbery, no scam | 6 | 6 | 3 |
+  | Generic lottery or OTP warning, no victim | 6 | 6 | 4 |
+  | Gang arrest for fake loan offers, no new named loss | 12 | 12 | 10 |
+  | UPI fraud counts or mutual-fund loss reports, no person named | 6 | 6 | 6 |
+  | Court, rescue, vendor tip, OTP proposal, SIM-swap feature, fake-officer follow-up | 9 | 9 | 9 |
 
-  False positives by category: index 4 on main and 0 here, ordinary loss or robbery 3 and 0, generic warning 2 and 0, gang arrest 1 and 0. Court, rescue, and vendor-note lines in the set were 0 and 0. No incident main kept was dropped.
-- **Vision.** A railway-job text, a fake SIM warning, or a hacked chat asking for money should reach the warning, in Hindi and in Hinglish, before anyone pays.
-- **Still open.** ScamShield Dev's check on private headlines.
+  Four must-keep lines score under 0.30 on the real model and still stay. Eighteen must-drop lines score 0.50 or higher, including "investors lose Rs 4 lakh crore" at about 0.90, and still drop. No incident in this set that main keeps is dropped here.
+- **Vision.** A fake trading app, a survey link, or a customs caller should warn someone in Hindi and Hinglish before they pay. A market fall or a study total should stay quiet.
+- **Still open.** Esper decides. This was the last fix round.
 
 ## Needs review — radar news model (P4)
 
