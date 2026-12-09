@@ -228,6 +228,154 @@ class RadarFixtureTest {
         assertEquals(99, score(inc("e", "digital_arrest", "Pune", 90_000_000, victims = 500, vuln = true, new = true, imp = true), sig = sig).score)
     }
 
+    @Test fun newsModelSeparatesIncidentsFromBackground() {
+        val trading = TrendScorer.threat("Pune man loses Rs 18 lakh in fake stock trading scam")
+        val arrest = TrendScorer.threat("Pune police arrest three in cyber fraud case")
+        val market = TrendScorer.threat("Sensex rises as foreign investment picks up")
+        val hi = TrendScorer.threat("पुणे में बुजुर्ग से शेयर ट्रेडिंग में 18 लाख की ठगी")
+        val hiArrest = TrendScorer.threat("पुणे में साइबर ठगी के चार आरोपी गिरफ्तार")
+        assertTrue("trading $trading", trading >= 0.75)
+        assertTrue("arrest $arrest", arrest <= 0.40)
+        assertTrue("market $market", market <= 0.40)
+        assertTrue("hindi incident $hi", hi >= 0.75)
+        assertTrue("hindi arrest $hiArrest", hiArrest <= 0.40)
+        assertTrue(trading > arrest + 0.4 && hi > hiArrest + 0.4)
+    }
+
+    @Test fun investmentWeighsMoreThanASimilarSmallStory() {
+        val trading = score(inc("Man loses ₹50,000 in fake stock trading scam", "investment", "Pune", 50_000), kind = "investment")
+        val arrest = score(inc("Man loses ₹50,000 in digital arrest scam", "digital_arrest", "Pune", 50_000))
+        assertTrue("${trading.score} vs ${arrest.score}", trading.score > arrest.score)
+        assertTrue("one trading story stays under High: ${trading.steps}", trading.score < 70 && trading.level != TrendLevel.CRITICAL)
+        assertTrue("one small digital-arrest story stays under 55: ${arrest.steps}", arrest.score < 55)
+        assertTrue(trading.why.any { "Investment or trading" in it })
+    }
+
+    @Test fun victimVerbsAndFamilyStemsReachTheModel() {
+        for (t in listOf(
+            "हलवाई से नब्बे हड़प लिए",
+            "usne kiraya theg liya",
+            "she ganwaye the fee",
+            "the courier vanishes with the cash",
+            "the desk said the SIM will be blocked tonight",
+            "staff asked her to read the OTP",
+            "रेलवे भर्ती का शुल्क भेजो",
+            "WhatsApp hack ho gaya, doston se paise maang raha",
+        )) assertTrue(t, NewsTagger.isScamStory(t))
+    }
+
+    @Test fun sureScoreIsKeptEvenWithAForumASurveyOrALayoff() {
+        assertTrue(TrendRepo.countsAsThreat("lost money after layoff to a fake placement scam", 0.85))
+        assertTrue(TrendRepo.countsAsThreat("survey task scam duped of Rs 500", 0.85))
+        assertTrue(TrendRepo.countsAsThreat("gold-loan fraud victim went to a consumer forum", 0.85))
+        assertTrue(TrendRepo.countsAsThreat("she lost Rs 750 to the fake firm and the refund never came", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("duped of Rs 640, he sat in court the next morning", 0.80))
+        assertFalse(TrendRepo.countsAsThreat("अध्ययन के मुताबिक साइबर ठगी 50 करोड़", 0.85))
+    }
+
+    @Test fun uncertainBandDropsStudiesCourtsPricesAndRefunds() {
+        assertFalse(TrendRepo.countsAsThreat("अध्ययन के मुताबिक साइबर ठगी 50 करोड़", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("उपभोक्ता अदालत ने मुआवजे का जिक्र किया", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("कोर्ट ने डिजिटल अरेस्ट मामले में सजा सुनाई", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("सोने का भाव आज बढ़ा", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("1930 पर शिकायत की और पैसे वापस मिल गए", 0.42))
+        assertTrue(TrendRepo.countsAsThreat("lost money after layoff to a fake placement scam", 0.42))
+        assertTrue(TrendRepo.countsAsThreat("survey task scam duped of Rs 400", 0.42))
+    }
+
+    @Test fun announcementsDropAtAnyScoreUnlessSomeoneLostMoney() {
+        val rule = "TRAI published an OTP traceability rule for companies"
+        assertFalse(TrendRepo.countsAsThreat(rule, 0.42))
+        assertFalse(TrendRepo.countsAsThreat(rule, 0.72))
+        assertFalse(TrendRepo.countsAsThreat("the vendor warns users that trick calls are rising", 0.80))
+        assertFalse(TrendRepo.countsAsThreat("banks told to add a helpline for complaints", 0.70))
+        assertFalse(TrendRepo.countsAsThreat("Police returned Rs 400 to the victim", 0.75))
+        assertFalse(TrendRepo.countsAsThreat("the company notice pushed the SIM KYC deadline out", 0.68))
+        assertFalse(TrendRepo.countsAsThreat(rule, 0.95))
+        assertFalse(TrendRepo.countsAsThreat("the vendor warns users that trick calls are rising", 0.93))
+        assertTrue(TrendRepo.countsAsThreat("बैंक ने चेतावनी दी, नकली ऐप से दर्जनों के पैसे गए", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("पुलिस की चेतावनी: फर्जी बैंक कर्मियों ने 12 लोगों के लाख ठगे", 0.99))
+        assertTrue(TrendRepo.countsAsThreat("regulator ki advisory, nakli platform se investors ke crore doobe", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("बैंक की चेतावनी, फर्जी लोन में एक आदमी ने लाख गंवाए", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("रिफंड का झांसा देकर पैसे मांगे", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("मुआवजे का झांसा देकर ठगे", 0.80))
+        assertFalse(TrendRepo.countsAsThreat("investors lost Rs 5 lakh crore as Sensex fell", 0.95))
+        assertFalse(TrendRepo.countsAsThreat("Sensex gira aur crore rupaye doobe", 0.92))
+        assertFalse(TrendRepo.countsAsThreat("बाढ़ में फसल डूबी, किसानों के लाख गए", 0.88))
+        assertFalse(TrendRepo.countsAsThreat("युवक घर से गायब, परिवार परेशान है", 0.80))
+        assertFalse(TrendRepo.countsAsThreat("Lok Adalat ne paise ka refund dilaya", 0.85))
+        assertTrue(TrendRepo.countsAsThreat("Fake e-commerce job offer asked for a registration fee of Rs 200", 0.70))
+        assertTrue(TrendRepo.countsAsThreat("नियामक की चेतावनी: फर्जी ऐप से हजारों लोग ठगे गए", 0.70))
+        assertTrue(TrendRepo.countsAsThreat("bhai ki AI voice clone se usne behen ko cheat kar Rs 800 nikal liye", 0.70))
+        assertFalse(TrendRepo.countsAsThreat("investors lost Rs 2 lakh crore as the market cap fell", 0.92))
+        assertFalse(TrendRepo.countsAsThreat("शेयर बाजार गिरा, निवेशक डूबे", 0.92))
+        assertFalse(TrendRepo.countsAsThreat("survey of fraud losses put the yearly total higher", 0.90))
+        assertFalse(TrendRepo.countsAsThreat("Supreme Court remarks on digital arrest cases", 0.80))
+        assertFalse(TrendRepo.countsAsThreat("call centre gang giraftar ho gayi", 0.80))
+        assertFalse(TrendRepo.countsAsThreat("fraud victims ko paise lautaye gaye", 0.85))
+        assertFalse(TrendRepo.countsAsThreat("compound se log bachaye, cyber shed abroad", 0.80))
+        assertFalse(TrendRepo.countsAsThreat("vendor ne remote app ka safety patch bheja", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("victims were lured into a high-return chit fund, lost Rs 3 lakh, and the organiser fled", 0.70))
+        assertTrue(TrendRepo.countsAsThreat("refund call, screen share kholte hi paise kat gaye", 0.70))
+        assertTrue(TrendRepo.countsAsThreat("Police alert: SIM swap, the man lost Rs 900", 0.70))
+        assertTrue(TrendRepo.countsAsThreat("fake income-tax refund mail asked her to send Rs 40", 0.70))
+        assertTrue(TrendRepo.countsAsThreat("KBC lottery ne use Rs 50 bhejne ko kaha", 0.70))
+        assertTrue(TrendRepo.countsAsThreat("fill this survey link and pay Rs 150", 0.55))
+        assertTrue(TrendRepo.countsAsThreat("threatened with arrest, send Rs 500 or the line is cut", 0.70))
+        assertTrue(TrendRepo.countsAsThreat("fake trading app showed the gold price, and he lost Rs 80000", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("he lost Rs 2 lakh to a fake app and only 40k was recovered", 0.80))
+        assertTrue(TrendRepo.countsAsThreat("a fake bonus call cost the farmer his savings", 0.70))
+        assertFalse(TrendRepo.countsAsThreat("Nifty slipped and midcap wealth wiped, investors doobe", 0.92))
+        assertFalse(TrendRepo.countsAsThreat("निफ्टी गिरा, निवेशक डूबे", 0.90))
+        for (t in listOf(
+            "paani doob gaye uske",
+            "balance gayab ho gaya",
+            "usne paise saaf kar diye",
+            "uda liye usne 80 rupaye",
+            "fake customer care ne OTP manga",
+            "wedding card apk install mat karo",
+            "SIM swap karke code le liya",
+            "helpdesk bola main care team hoon, code padho",
+            "they swapped the SIM overnight and read the code",
+            "taken-over chat asked each saved name for Rs 25",
+        )) assertTrue(t, NewsTagger.isScamStory(t))
+        assertTrue(TrendRepo.countsAsThreat("The booth said your SIM band starts at dusk unless you open the sheet", 0.42))
+        assertTrue(TrendRepo.countsAsThreat("रात को सिम स्वैप हुआ, सुबह कोड उनके पास था", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("the company notice pushed the SIM KYC deadline out", 0.42))
+    }
+
+    @Test fun uncertainScoreKeepsAVictimAndDropsARaid() {
+        assertTrue(TrendRepo.countsAsThreat("Woman duped of Rs 400 by a caller", 0.42))
+        assertTrue(TrendRepo.countsAsThreat("डिजिटल अरेस्ट की कॉल पर 300 रुपये भेजने पड़े", 0.36))
+        assertFalse(TrendRepo.countsAsThreat("Police arrested five in a Rs 400 scam", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("Police returned Rs 400 to the victim", 0.42))
+        assertFalse(TrendRepo.countsAsThreat("Gold price moved by Rs 400", 0.42))
+        assertTrue(TrendRepo.countsAsThreat("Woman duped of Rs 400 by a caller", 0.22))
+        assertFalse(TrendRepo.countsAsThreat("Any quiet headline", 0.22))
+        assertTrue(TrendRepo.countsAsThreat("Any headline the model is sure about", 0.62))
+    }
+
+    @Test fun arrestAndSeizureNewsIsNotALiveThreat() {
+        val ed = "ED attaches Rs 90 crore of operators of illegal trading app"
+        val ias = "Fake IAS officer arrested for cheating job aspirants"
+        assertTrue(TrendScorer.threat(ed) < 0.50)
+        assertTrue(TrendScorer.threat(ias) < 0.50)
+        assertFalse(TrendRepo.countsAsThreat(ed, TrendScorer.threat(ed)))
+        assertFalse(TrendRepo.countsAsThreat(ias, TrendScorer.threat(ias)))
+    }
+
+    @Test fun everydayVictimScamsStayAboveTheCut() {
+        assertTrue(TrendScorer.threat("KBC lottery call asked her to send Rs 320 before the prize cheque") >= 0.55)
+        assertTrue(TrendScorer.threat("A fake QR code pasted at the tea stall took Rs 65") >= 0.55)
+        assertTrue(TrendScorer.threat("फर्जी रेलवे नौकरी: मेडिकल टेस्ट के 480 रुपये गूगल पे पर मांगे") >= 0.55)
+        assertTrue(TrendScorer.threat("Railway naukri ka message, form ke 280 rupaye abhi bhejo warna cancel") >= 0.55)
+    }
+
+    @Test fun creditAndDebitCardNewsUsesTheKycCard() {
+        assertEquals("kyc_otp", tag("Chennai man loses Rs 90,000 in a credit card scam").kind)
+        assertEquals("kyc_otp", tag("मुंबई में क्रेडिट कार्ड से 40 हजार की ठगी").kind)
+    }
+
     @Test fun scoreWithoutAiModelUsesRedFlagRules() {
         TrendScorer.setModel(null)
         val s = score(inc("Man duped in digital arrest scam by fake CBI", "digital_arrest", "Pune", 50_000))

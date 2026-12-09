@@ -1,4 +1,54 @@
-# Handoff — where things stand (8 Dec 2026)
+# Handoff — where things stand (9 Dec 2026)
+
+## Needs review — radar pre-filter
+
+**Scam-word gate was dropping real incidents** — coded by Cursor agent. Branch `cursor/radar-scamword-gate-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/6
+
+- **What changed.** Every paraphrase now goes through `TrendRepo.ingest` with the real news-model score, and again at 92% so a high score cannot sneak background news back in. A clear scam loss stays even when the model scores it under 30%. That covers a shopkeeper who lost lakhs after a police or bank alert, a couple still out lakhs after a partial refund, and one arrest while the victim is still out money. The Hindi stem सर्वेक्षण is in the pre-filter, so a survey-link scam is not only the word सर्वे. "Investors lose X lakh crore" and a Nifty or midcap fall are an index move even when the verb is "lose" rather than "lost", and that frame wins at a high score unless a lure or a fake app is named. A study of UPI fraud counts or mutual-fund losses, with no named person, stays out. A gang held or caught for fake loan offers, with no new named loss, stays out.
+- **Why.** The earlier suite pinned every line at 92%, so it could not see a real incident the model scores low, or a false alarm the model scores high. Missing a real victim story is how people lose money.
+- **Files.** `ScamTrends.kt` (`isScamStory`, `countsAsThreat`), `ParaphraseIngestTest.kt` (103 lines through ingest), `ml/news/decide.py`, `ml/news/story_filter.py`, `ml/news/paraphrase_check.py`. The message model and the meter were not touched. `trend_model.json` was not retrained in this round.
+- **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (78 unit tests, 0 failures). No APK was released. The saved Pune feeds still pass.
+- **Real scores through ingest, against main `6ae33de`.** 103 paraphrases. A pass means a must-keep line stayed, or a must-drop line was dropped. This branch is 103/103. Main is 60/103.
+
+  | Category | Lines | This branch | Main |
+  | --- | --- | --- | --- |
+  | Fake trading app around a gold or commodity price, and a survey link | 8 | 8 | 5 |
+  | Hindi survey-link scam using सर्वेक्षण | 6 | 6 | 0 |
+  | Bank, SEBI, or police alert that names a victim who lost money | 10 | 10 | 7 |
+  | Customs or parcel caller threatening arrest | 6 | 6 | 1 |
+  | Study that then names a person who lost money | 6 | 6 | 4 |
+  | One arrest, a rescue, or a partial refund, and the victim is still out money | 8 | 8 | 4 |
+  | Shopkeeper lost lakhs, couple still out lakhs, one suspect and the victim still out | 6 | 6 | 2 |
+  | Plain scam headlines (parcel fee, fake care number, bonus call) | 6 | 6 | 2 |
+  | Investors lose lakh crore as an index falls | 8 | 8 | 3 |
+  | Mill loss or a robbery, no scam | 6 | 6 | 3 |
+  | Generic lottery or OTP warning, no victim | 6 | 6 | 4 |
+  | Gang arrest for fake loan offers, no new named loss | 12 | 12 | 10 |
+  | UPI fraud counts or mutual-fund loss reports, no person named | 6 | 6 | 6 |
+  | Court, rescue, vendor tip, OTP proposal, SIM-swap feature, fake-officer follow-up | 9 | 9 | 9 |
+
+  Four must-keep lines score under 0.30 on the real model and still stay. Eighteen must-drop lines score 0.50 or higher, including "investors lose Rs 4 lakh crore" at about 0.90, and still drop. No incident in this set that main keeps is dropped here.
+- **Vision.** A fake trading app, a survey link, or a customs caller should warn someone in Hindi and Hinglish before they pay. A market fall or a study total should stay quiet.
+- **Still open.** Esper decides. This was the last fix round.
+
+## Needs review — radar news model (P4)
+
+**Radar news model is weak** — coded by Cursor agent. Branch `cursor/radar-news-model-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/4
+
+- **What changed.** More hand-written victim lines, across the scam families (jobs, a rented flat, a telecom SIM warning, a fake-police video call, a hacked chat asking friends for money, marriage sites, a service jacket on a marketplace, betting apps, a loan app that twists a photo). Background lines cover gold and share prices, money handed back, people brought home from a scam compound, a lending draft, and spam-rule notes. A story at 50% or more is kept. From 30% up to 50%, it is kept only when the words show a victim and money, and not a raid, a rescue or a refund. Near-copy headlines still share a fold. Investment scams still get the top extra step. Level colours, the NEW tag, new-scam cards, Tricks & tips, tip of the day, and the Hindi and Hinglish cards are unchanged. The message model and the meter were not touched.
+- **Why.** Missing a real victim scam is the costly error. A raid, a refund, or a market line should still stay quiet.
+- **Files.** `trend_model.json`, `ml/news/` (including `decide.py` and a 75-line unseen check), `countsAsThreat` in `ScamTrends.kt`, `RadarFixtureTest.kt`.
+- **Tests.** `./gradlew testDebugUnitTest lintDebug assembleDebug` passed (73 unit tests, 0 failures). No APK was released. The saved Pune feeds still keep the same shape of list, including Saharanpur and the Pune boss-message case, and they still never show Critical from the news alone.
+- **Numbers on 75 fresh headlines the trainer never saw** (54 incidents, none within a 0.6 word-overlap of a training line). Main is the model on `main`, at a 50% cut. This branch uses the same cut. On this set the 30–50% victim rule did not change the count.
+
+  | | Precision | Real-incident recall | Hindi real-incident recall |
+  | --- | --- | --- | --- |
+  | Main | 72% | 76% (54) | 100% (18) |
+  | This branch | 100% | 98% (54) | 100% (18) |
+
+  One incident on that fresh set still sits under 50%. An ED attachment scores about 40% and is not kept, because it is a seizure. A fake IAS officer who was arrested scores about 8%.
+- **Vision.** A small job text, a fake bill, or a marriage-site trick should warn someone before they pay, in Hindi and in Hinglish. A price quote or a rescue story should not.
+- **Still open.** ScamShield Dev's emulator check, and a re-score on the reviewer's private headlines.
 
 ## Needs review — ordinary talk is no longer a phrase list
 
@@ -36,7 +86,7 @@ The app on `main` is **v0.5-demo**, plus the MCP server in `mcp/`. That code lan
 - **Files.** `ScamTrends.kt`, `ScamRadarActivity.kt`, `TrendTipsTest.kt`, `RadarFixtureTest.kt`.
 - **Tests.** After merging `origin/main` (`8d7d254`), `./gradlew testDebugUnitTest`, `lintDebug` and `assembleDebug` passed. No APK was released.
 - **Vision.** People in India should see a new kind of scam (for example a fake pension-card app) before they pay, in English, Hindi and Hinglish. Known scams keep the cards they already have.
-- **Still open.** ScamShield Dev’s emulator check of the radar. The news model (P4) is still weak; that was left alone.
+- **Still open.** ScamShield Dev’s emulator check of the radar. The news model is in review on pull request 4.
 
 ## Done (on main)
 
@@ -51,7 +101,7 @@ The `sd13-bugfix` risk-meter and coverage work is **stopped and will not continu
 
 ## Free tasks, in priority order
 
-1. **P4 — Weak radar news model.** It rates almost any cyber story around 60%, so keyword rules do most of the filtering. The news model file is `trend_model.json`. P1 (risk meter) and P3 (coverage) are in review on pull request 2. P2 (new-scam cards) is in review on pull request 1.
+Nothing is free. P4 (radar news model) is in review on pull request 4. P1 (risk meter) and P3 (coverage) are in review on pull request 2. P2 (new-scam cards) is in review on pull request 1.
 
 ## Blocked — waiting on Esper
 
