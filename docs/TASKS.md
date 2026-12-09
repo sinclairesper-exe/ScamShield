@@ -33,7 +33,8 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Coded by | Pull request | Notes |
 | --- | --- | --- | --- |
-| P4 Radar news model is weak | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/4 | Branch `cursor/radar-news-model-76f6`. On 75 fresh lines, recall 98% vs 76% on main, precision 100%. A 30–50% score is kept only for a clear victim, not a raid or a refund. |
+| Radar pre-filter was dropping real incidents | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/6 | Branch `cursor/radar-scamword-gate-76f6`. 103 paraphrases go through ingest at the real model score. This branch 103/103, main `6ae33de` 60/103. A low score still keeps a named scam loss. An index fall and a gang arrest still drop. Esper decides. |
+| P4 Radar news model is weak | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/4 | Merged at `6ae33de`. |
 | P1 Risk meter fix + P3 coverage for 22 scam families | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/2 | Branch `cursor/risk-meter-coverage-8ab0`. Meter percentage, fill, colour and label follow one score. v0.5.1-demo. Guards on `scoring_testset.csv` hold. |
 | Claude Code GitHub Action (`@claude`) | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/3 | Branch `cursor/claude-code-action-e49c`. Workflow only. No app code. |
 | New-scam detection regression | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/1 | Branch `cursor/new-scam-radar-cards-238d`. A fresh unknown scam shows as new again. A known type does not. Old ordinary news on its own does not. |
