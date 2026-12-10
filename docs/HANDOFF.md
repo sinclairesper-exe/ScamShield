@@ -1,4 +1,14 @@
-# Handoff — where things stand (9 Dec 2026)
+# Handoff — where things stand (10 Dec 2026)
+
+## Reported — MuRIL vs the current meter (no app change)
+
+**Fine-tuned `google/muril-base-cased` against the on-device meter.** Branch `cursor/muril-scam-compare-74b7`. No pull request: the app was not changed, and the ask was to report the comparison.
+
+- **What was measured.** The meter is `scam_model.json` plus the rules in `ScamDetector` (the Python port in `mcp/scorer.py`). A red catch is HIGH, score 70 or more. MuRIL was fine-tuned for 3 epochs on the train split only (`training_calls` in `common.py`, 8,400 examples from 849 train sentences). Both were scored on the same 208 frozen test messages.
+- **Result.** The meter catches 66.7% of scam messages with 0 false alarms (precision 100%, F1 0.800). MuRIL catches 87.7% with a 2.4% false-alarm rate (precision 95.9%, F1 0.916). Hindi is the only language where MuRIL catches more and still has no false alarms (14 scam messages). English and Hinglish catch more and add false alarms. MuRIL misses three English "share the OTP" lines the meter marks HIGH, and it flags the safe line "Kisi ko OTP mat batana kabhi…".
+- **Size.** Meter file 0.34 MB, about 0.24 ms per message. MuRIL 237.6 million parameters, about 950 MB, about 18 ms per message. Measured on a 4-core Intel Xeon, no GPU.
+- **Recommendation.** Do not replace the meter. Full tables: `ml/muril_comparison.md`.
+- **Files.** `ml/muril_compare.py`, `ml/muril_comparison.md`, `ml/muril_comparison.json`. No app code.
 
 ## Needs review — radar pre-filter
 

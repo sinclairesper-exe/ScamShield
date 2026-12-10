@@ -14,7 +14,6 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Owner | Branch | Files | Notes |
 | --- | --- | --- | --- | --- |
-|  |  |  |  |  |
 
 ## Free to claim (priority order)
 
@@ -44,6 +43,7 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Owner | Ended | Handoff |
 | --- | --- | --- | --- |
+| MuRIL vs the current meter | Cursor agent | 10 Dec 2026, branch `cursor/muril-scam-compare-74b7`, not merged | Comparison only. The app was not changed. No pull request. See HANDOFF. |
 | P1 risk meter + P3 coverage | Cursor agent | PR 2, `43f76d8` | Meter follows one score. 22 scam families. Guards held. |
 | OTP false-alarm fix | ScamShield Dev | v0.3 | Normal OTP mentions stay LOW; real OTP requests stay HIGH. |
 | Scam radar fixes (13) | ScamShield Dev | v0.4 | Real-news tagging, scoring, offline samples. |

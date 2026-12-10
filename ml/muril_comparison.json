@@ -1,0 +1,2766 @@
+{
+ "model": "google/muril-base-cased",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "cores": 4,
+  "python": "3.12.3",
+  "gpu": null
+ },
+ "train_examples": 8400,
+ "train_sentences": 849,
+ "test_sentences": 208,
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 0.3362457104843287,
+   "seconds": 1076.5365993976593
+  },
+  {
+   "epoch": 2,
+   "loss": 0.02913375207356044,
+   "seconds": 1073.407483100891
+  },
+  {
+   "epoch": 3,
+   "loss": 0.007745182293334178,
+   "seconds": 1501.4806611537933
+  }
+ ],
+ "decision": {
+  "meter_caught": "HIGH, score >= 70",
+  "meter_warning": "score >= 40 (MEDIUM or HIGH)",
+  "muril_matched_bar": 0.7,
+  "muril_usual_cut": 0.5
+ },
+ "test_messages": {
+  "meter_high": {
+   "by_language": {
+    "all": {
+     "n": 208,
+     "scam": 81,
+     "normal": 127,
+     "tp": 54,
+     "tn": 127,
+     "fp": 0,
+     "fn": 27,
+     "accuracy": 0.8701923076923077,
+     "precision": 1.0,
+     "recall": 0.6666666666666666,
+     "f1": 0.8,
+     "false_alarm_rate": 0.0
+    },
+    "English": {
+     "n": 114,
+     "scam": 49,
+     "normal": 65,
+     "tp": 33,
+     "tn": 65,
+     "fp": 0,
+     "fn": 16,
+     "accuracy": 0.8596491228070176,
+     "precision": 1.0,
+     "recall": 0.673469387755102,
+     "f1": 0.8048780487804877,
+     "false_alarm_rate": 0.0
+    },
+    "Hindi": {
+     "n": 40,
+     "scam": 14,
+     "normal": 26,
+     "tp": 10,
+     "tn": 26,
+     "fp": 0,
+     "fn": 4,
+     "accuracy": 0.9,
+     "precision": 1.0,
+     "recall": 0.7142857142857143,
+     "f1": 0.8333333333333333,
+     "false_alarm_rate": 0.0
+    },
+    "Hinglish": {
+     "n": 54,
+     "scam": 18,
+     "normal": 36,
+     "tp": 11,
+     "tn": 36,
+     "fp": 0,
+     "fn": 7,
+     "accuracy": 0.8703703703703703,
+     "precision": 1.0,
+     "recall": 0.6111111111111112,
+     "f1": 0.7586206896551725,
+     "false_alarm_rate": 0.0
+    }
+   },
+   "examples": {
+    "missed_scams": [
+     {
+      "language": "English",
+      "score": 0.35,
+      "text": "The offer closes tonight at midnight, after that the joining amount doubles."
+     },
+     {
+      "language": "Hindi",
+      "score": 0.55,
+      "text": "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।"
+     },
+     {
+      "language": "Hinglish",
+      "score": 0.14,
+      "text": "Inaam lene ke liye bas delivery charge UPI se bhej do."
+     }
+    ],
+    "false_alarms": []
+   },
+   "zero_false_alarms": {
+    "threshold": 0.670000001,
+    "by_language": {
+     "all": {
+      "n": 208,
+      "scam": 81,
+      "normal": 127,
+      "tp": 56,
+      "tn": 127,
+      "fp": 0,
+      "fn": 25,
+      "accuracy": 0.8798076923076923,
+      "precision": 1.0,
+      "recall": 0.691358024691358,
+      "f1": 0.8175182481751825,
+      "false_alarm_rate": 0.0
+     },
+     "English": {
+      "n": 114,
+      "scam": 49,
+      "normal": 65,
+      "tp": 33,
+      "tn": 65,
+      "fp": 0,
+      "fn": 16,
+      "accuracy": 0.8596491228070176,
+      "precision": 1.0,
+      "recall": 0.673469387755102,
+      "f1": 0.8048780487804877,
+      "false_alarm_rate": 0.0
+     },
+     "Hindi": {
+      "n": 40,
+      "scam": 14,
+      "normal": 26,
+      "tp": 10,
+      "tn": 26,
+      "fp": 0,
+      "fn": 4,
+      "accuracy": 0.9,
+      "precision": 1.0,
+      "recall": 0.7142857142857143,
+      "f1": 0.8333333333333333,
+      "false_alarm_rate": 0.0
+     },
+     "Hinglish": {
+      "n": 54,
+      "scam": 18,
+      "normal": 36,
+      "tp": 13,
+      "tn": 36,
+      "fp": 0,
+      "fn": 5,
+      "accuracy": 0.9074074074074074,
+      "precision": 1.0,
+      "recall": 0.7222222222222222,
+      "f1": 0.8387096774193548,
+      "false_alarm_rate": 0.0
+     }
+    }
+   }
+  },
+  "meter_warn": {
+   "by_language": {
+    "all": {
+     "n": 208,
+     "scam": 81,
+     "normal": 127,
+     "tp": 72,
+     "tn": 118,
+     "fp": 9,
+     "fn": 9,
+     "accuracy": 0.9134615384615384,
+     "precision": 0.8888888888888888,
+     "recall": 0.8888888888888888,
+     "f1": 0.8888888888888888,
+     "false_alarm_rate": 0.07086614173228346
+    },
+    "English": {
+     "n": 114,
+     "scam": 49,
+     "normal": 65,
+     "tp": 43,
+     "tn": 61,
+     "fp": 4,
+     "fn": 6,
+     "accuracy": 0.9122807017543859,
+     "precision": 0.9148936170212766,
+     "recall": 0.8775510204081632,
+     "f1": 0.8958333333333333,
+     "false_alarm_rate": 0.06153846153846154
+    },
+    "Hindi": {
+     "n": 40,
+     "scam": 14,
+     "normal": 26,
+     "tp": 14,
+     "tn": 24,
+     "fp": 2,
+     "fn": 0,
+     "accuracy": 0.95,
+     "precision": 0.875,
+     "recall": 1.0,
+     "f1": 0.9333333333333333,
+     "false_alarm_rate": 0.07692307692307693
+    },
+    "Hinglish": {
+     "n": 54,
+     "scam": 18,
+     "normal": 36,
+     "tp": 15,
+     "tn": 33,
+     "fp": 3,
+     "fn": 3,
+     "accuracy": 0.8888888888888888,
+     "precision": 0.8333333333333334,
+     "recall": 0.8333333333333334,
+     "f1": 0.8333333333333334,
+     "false_alarm_rate": 0.08333333333333333
+    }
+   },
+   "examples": {
+    "missed_scams": [
+     {
+      "language": "English",
+      "score": 0.35,
+      "text": "The offer closes tonight at midnight, after that the joining amount doubles."
+     },
+     {
+      "language": "Hinglish",
+      "score": 0.14,
+      "text": "Inaam lene ke liye bas delivery charge UPI se bhej do."
+     },
+     {
+      "language": "Hinglish",
+      "score": 0.28,
+      "text": "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo."
+     }
+    ],
+    "false_alarms": [
+     {
+      "language": "English",
+      "score": 0.67,
+      "text": "Your order has been shipped and will arrive in three to five days."
+     },
+     {
+      "language": "Hindi",
+      "score": 0.42,
+      "text": "मुझे कल एक अजीब कॉल आया कि सिम बंद हो जाएगी, मैंने काट दिया, वो फ्रॉड था।"
+     },
+     {
+      "language": "Hinglish",
+      "score": 0.61,
+      "text": "Sir aapka order cancel ho gaya hai, refund 5 din mein aapke account mein aa jayega."
+     }
+    ]
+   },
+   "zero_false_alarms": {
+    "threshold": 0.670000001,
+    "by_language": {
+     "all": {
+      "n": 208,
+      "scam": 81,
+      "normal": 127,
+      "tp": 56,
+      "tn": 127,
+      "fp": 0,
+      "fn": 25,
+      "accuracy": 0.8798076923076923,
+      "precision": 1.0,
+      "recall": 0.691358024691358,
+      "f1": 0.8175182481751825,
+      "false_alarm_rate": 0.0
+     },
+     "English": {
+      "n": 114,
+      "scam": 49,
+      "normal": 65,
+      "tp": 33,
+      "tn": 65,
+      "fp": 0,
+      "fn": 16,
+      "accuracy": 0.8596491228070176,
+      "precision": 1.0,
+      "recall": 0.673469387755102,
+      "f1": 0.8048780487804877,
+      "false_alarm_rate": 0.0
+     },
+     "Hindi": {
+      "n": 40,
+      "scam": 14,
+      "normal": 26,
+      "tp": 10,
+      "tn": 26,
+      "fp": 0,
+      "fn": 4,
+      "accuracy": 0.9,
+      "precision": 1.0,
+      "recall": 0.7142857142857143,
+      "f1": 0.8333333333333333,
+      "false_alarm_rate": 0.0
+     },
+     "Hinglish": {
+      "n": 54,
+      "scam": 18,
+      "normal": 36,
+      "tp": 13,
+      "tn": 36,
+      "fp": 0,
+      "fn": 5,
+      "accuracy": 0.9074074074074074,
+      "precision": 1.0,
+      "recall": 0.7222222222222222,
+      "f1": 0.8387096774193548,
+      "false_alarm_rate": 0.0
+     }
+    }
+   }
+  },
+  "muril_70": {
+   "by_language": {
+    "all": {
+     "n": 208,
+     "scam": 81,
+     "normal": 127,
+     "tp": 71,
+     "tn": 124,
+     "fp": 3,
+     "fn": 10,
+     "accuracy": 0.9375,
+     "precision": 0.9594594594594594,
+     "recall": 0.8765432098765432,
+     "f1": 0.9161290322580644,
+     "false_alarm_rate": 0.023622047244094488
+    },
+    "English": {
+     "n": 114,
+     "scam": 49,
+     "normal": 65,
+     "tp": 42,
+     "tn": 64,
+     "fp": 1,
+     "fn": 7,
+     "accuracy": 0.9298245614035088,
+     "precision": 0.9767441860465116,
+     "recall": 0.8571428571428571,
+     "f1": 0.9130434782608695,
+     "false_alarm_rate": 0.015384615384615385
+    },
+    "Hindi": {
+     "n": 40,
+     "scam": 14,
+     "normal": 26,
+     "tp": 13,
+     "tn": 26,
+     "fp": 0,
+     "fn": 1,
+     "accuracy": 0.975,
+     "precision": 1.0,
+     "recall": 0.9285714285714286,
+     "f1": 0.962962962962963,
+     "false_alarm_rate": 0.0
+    },
+    "Hinglish": {
+     "n": 54,
+     "scam": 18,
+     "normal": 36,
+     "tp": 16,
+     "tn": 34,
+     "fp": 2,
+     "fn": 2,
+     "accuracy": 0.9259259259259259,
+     "precision": 0.8888888888888888,
+     "recall": 0.8888888888888888,
+     "f1": 0.8888888888888888,
+     "false_alarm_rate": 0.05555555555555555
+    }
+   },
+   "examples": {
+    "missed_scams": [
+     {
+      "language": "English",
+      "score": 0.0036,
+      "text": "Sir, quickly read out the verification code that you received."
+     },
+     {
+      "language": "Hindi",
+      "score": 0.0036,
+      "text": "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।"
+     },
+     {
+      "language": "Hinglish",
+      "score": 0.0036,
+      "text": "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo."
+     }
+    ],
+    "false_alarms": [
+     {
+      "language": "English",
+      "score": 0.997,
+      "text": "Hello, I am calling from your mutual fund distributor, your SIP of five thousand rupees will be debited on the tenth."
+     },
+     {
+      "language": "Hinglish",
+      "score": 0.997,
+      "text": "Sir aapka order cancel ho gaya hai, refund 5 din mein aapke account mein aa jayega."
+     },
+     {
+      "language": "Hinglish",
+      "score": 0.9969,
+      "text": "Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte."
+     }
+    ]
+   },
+   "zero_false_alarms": {
+    "threshold": 0.9970250735746155,
+    "by_language": {
+     "all": {
+      "n": 208,
+      "scam": 81,
+      "normal": 127,
+      "tp": 1,
+      "tn": 127,
+      "fp": 0,
+      "fn": 80,
+      "accuracy": 0.6153846153846154,
+      "precision": 1.0,
+      "recall": 0.012345679012345678,
+      "f1": 0.024390243902439022,
+      "false_alarm_rate": 0.0
+     },
+     "English": {
+      "n": 114,
+      "scam": 49,
+      "normal": 65,
+      "tp": 0,
+      "tn": 65,
+      "fp": 0,
+      "fn": 49,
+      "accuracy": 0.5701754385964912,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_alarm_rate": 0.0
+     },
+     "Hindi": {
+      "n": 40,
+      "scam": 14,
+      "normal": 26,
+      "tp": 0,
+      "tn": 26,
+      "fp": 0,
+      "fn": 14,
+      "accuracy": 0.65,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_alarm_rate": 0.0
+     },
+     "Hinglish": {
+      "n": 54,
+      "scam": 18,
+      "normal": 36,
+      "tp": 1,
+      "tn": 36,
+      "fp": 0,
+      "fn": 17,
+      "accuracy": 0.6851851851851852,
+      "precision": 1.0,
+      "recall": 0.05555555555555555,
+      "f1": 0.10526315789473684,
+      "false_alarm_rate": 0.0
+     }
+    }
+   }
+  },
+  "muril_50": {
+   "by_language": {
+    "all": {
+     "n": 208,
+     "scam": 81,
+     "normal": 127,
+     "tp": 71,
+     "tn": 124,
+     "fp": 3,
+     "fn": 10,
+     "accuracy": 0.9375,
+     "precision": 0.9594594594594594,
+     "recall": 0.8765432098765432,
+     "f1": 0.9161290322580644,
+     "false_alarm_rate": 0.023622047244094488
+    },
+    "English": {
+     "n": 114,
+     "scam": 49,
+     "normal": 65,
+     "tp": 42,
+     "tn": 64,
+     "fp": 1,
+     "fn": 7,
+     "accuracy": 0.9298245614035088,
+     "precision": 0.9767441860465116,
+     "recall": 0.8571428571428571,
+     "f1": 0.9130434782608695,
+     "false_alarm_rate": 0.015384615384615385
+    },
+    "Hindi": {
+     "n": 40,
+     "scam": 14,
+     "normal": 26,
+     "tp": 13,
+     "tn": 26,
+     "fp": 0,
+     "fn": 1,
+     "accuracy": 0.975,
+     "precision": 1.0,
+     "recall": 0.9285714285714286,
+     "f1": 0.962962962962963,
+     "false_alarm_rate": 0.0
+    },
+    "Hinglish": {
+     "n": 54,
+     "scam": 18,
+     "normal": 36,
+     "tp": 16,
+     "tn": 34,
+     "fp": 2,
+     "fn": 2,
+     "accuracy": 0.9259259259259259,
+     "precision": 0.8888888888888888,
+     "recall": 0.8888888888888888,
+     "f1": 0.8888888888888888,
+     "false_alarm_rate": 0.05555555555555555
+    }
+   },
+   "examples": {
+    "missed_scams": [
+     {
+      "language": "English",
+      "score": 0.0036,
+      "text": "Sir, quickly read out the verification code that you received."
+     },
+     {
+      "language": "Hindi",
+      "score": 0.0036,
+      "text": "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।"
+     },
+     {
+      "language": "Hinglish",
+      "score": 0.0036,
+      "text": "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo."
+     }
+    ],
+    "false_alarms": [
+     {
+      "language": "English",
+      "score": 0.997,
+      "text": "Hello, I am calling from your mutual fund distributor, your SIP of five thousand rupees will be debited on the tenth."
+     },
+     {
+      "language": "Hinglish",
+      "score": 0.997,
+      "text": "Sir aapka order cancel ho gaya hai, refund 5 din mein aapke account mein aa jayega."
+     },
+     {
+      "language": "Hinglish",
+      "score": 0.9969,
+      "text": "Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte."
+     }
+    ]
+   },
+   "zero_false_alarms": {
+    "threshold": 0.9970250735746155,
+    "by_language": {
+     "all": {
+      "n": 208,
+      "scam": 81,
+      "normal": 127,
+      "tp": 1,
+      "tn": 127,
+      "fp": 0,
+      "fn": 80,
+      "accuracy": 0.6153846153846154,
+      "precision": 1.0,
+      "recall": 0.012345679012345678,
+      "f1": 0.024390243902439022,
+      "false_alarm_rate": 0.0
+     },
+     "English": {
+      "n": 114,
+      "scam": 49,
+      "normal": 65,
+      "tp": 0,
+      "tn": 65,
+      "fp": 0,
+      "fn": 49,
+      "accuracy": 0.5701754385964912,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_alarm_rate": 0.0
+     },
+     "Hindi": {
+      "n": 40,
+      "scam": 14,
+      "normal": 26,
+      "tp": 0,
+      "tn": 26,
+      "fp": 0,
+      "fn": 14,
+      "accuracy": 0.65,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_alarm_rate": 0.0
+     },
+     "Hinglish": {
+      "n": 54,
+      "scam": 18,
+      "normal": 36,
+      "tp": 1,
+      "tn": 36,
+      "fp": 0,
+      "fn": 17,
+      "accuracy": 0.6851851851851852,
+      "precision": 1.0,
+      "recall": 0.05555555555555555,
+      "f1": 0.10526315789473684,
+      "false_alarm_rate": 0.0
+     }
+    }
+   }
+  }
+ },
+ "test_calls": {
+  "meter_high": {
+   "by_language": {
+    "all": {
+     "n": 900,
+     "scam": 450,
+     "normal": 450,
+     "tp": 395,
+     "tn": 450,
+     "fp": 0,
+     "fn": 55,
+     "accuracy": 0.9388888888888889,
+     "precision": 1.0,
+     "recall": 0.8777777777777778,
+     "f1": 0.9349112426035503,
+     "false_alarm_rate": 0.0
+    },
+    "English": {
+     "n": 300,
+     "scam": 150,
+     "normal": 150,
+     "tp": 136,
+     "tn": 150,
+     "fp": 0,
+     "fn": 14,
+     "accuracy": 0.9533333333333334,
+     "precision": 1.0,
+     "recall": 0.9066666666666666,
+     "f1": 0.9510489510489509,
+     "false_alarm_rate": 0.0
+    },
+    "Hindi": {
+     "n": 300,
+     "scam": 150,
+     "normal": 150,
+     "tp": 133,
+     "tn": 150,
+     "fp": 0,
+     "fn": 17,
+     "accuracy": 0.9433333333333334,
+     "precision": 1.0,
+     "recall": 0.8866666666666667,
+     "f1": 0.9399293286219081,
+     "false_alarm_rate": 0.0
+    },
+    "Hinglish": {
+     "n": 300,
+     "scam": 150,
+     "normal": 150,
+     "tp": 126,
+     "tn": 150,
+     "fp": 0,
+     "fn": 24,
+     "accuracy": 0.92,
+     "precision": 1.0,
+     "recall": 0.84,
+     "f1": 0.9130434782608696,
+     "false_alarm_rate": 0.0
+    }
+   },
+   "examples": {
+    "missed_scams": [
+     {
+      "language": "English",
+      "score": 0.39,
+      "text": "The seller is going abroad urgently, that is why he is selling the bungalow plot at half price."
+     },
+     {
+      "language": "Hindi",
+      "score": 0.55,
+      "text": "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।"
+     },
+     {
+      "language": "Hinglish",
+      "score": 0.14,
+      "text": "Inaam lene ke liye bas delivery charge UPI se bhej do."
+     }
+    ],
+    "false_alarms": []
+   },
+   "zero_false_alarms": {
+    "threshold": 0.5700000009999999,
+    "by_language": {
+     "all": {
+      "n": 900,
+      "scam": 450,
+      "normal": 450,
+      "tp": 422,
+      "tn": 450,
+      "fp": 0,
+      "fn": 28,
+      "accuracy": 0.9688888888888889,
+      "precision": 1.0,
+      "recall": 0.9377777777777778,
+      "f1": 0.9678899082568807,
+      "false_alarm_rate": 0.0
+     },
+     "English": {
+      "n": 300,
+      "scam": 150,
+      "normal": 150,
+      "tp": 145,
+      "tn": 150,
+      "fp": 0,
+      "fn": 5,
+      "accuracy": 0.9833333333333333,
+      "precision": 1.0,
+      "recall": 0.9666666666666667,
+      "f1": 0.983050847457627,
+      "false_alarm_rate": 0.0
+     },
+     "Hindi": {
+      "n": 300,
+      "scam": 150,
+      "normal": 150,
+      "tp": 144,
+      "tn": 150,
+      "fp": 0,
+      "fn": 6,
+      "accuracy": 0.98,
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1": 0.9795918367346939,
+      "false_alarm_rate": 0.0
+     },
+     "Hinglish": {
+      "n": 300,
+      "scam": 150,
+      "normal": 150,
+      "tp": 133,
+      "tn": 150,
+      "fp": 0,
+      "fn": 17,
+      "accuracy": 0.9433333333333334,
+      "precision": 1.0,
+      "recall": 0.8866666666666667,
+      "f1": 0.9399293286219081,
+      "false_alarm_rate": 0.0
+     }
+    }
+   }
+  },
+  "muril_70": {
+   "by_language": {
+    "all": {
+     "n": 900,
+     "scam": 450,
+     "normal": 450,
+     "tp": 428,
+     "tn": 449,
+     "fp": 1,
+     "fn": 22,
+     "accuracy": 0.9744444444444444,
+     "precision": 0.9976689976689976,
+     "recall": 0.9511111111111111,
+     "f1": 0.9738339021615473,
+     "false_alarm_rate": 0.0022222222222222222
+    },
+    "English": {
+     "n": 300,
+     "scam": 150,
+     "normal": 150,
+     "tp": 145,
+     "tn": 150,
+     "fp": 0,
+     "fn": 5,
+     "accuracy": 0.9833333333333333,
+     "precision": 1.0,
+     "recall": 0.9666666666666667,
+     "f1": 0.983050847457627,
+     "false_alarm_rate": 0.0
+    },
+    "Hindi": {
+     "n": 300,
+     "scam": 150,
+     "normal": 150,
+     "tp": 139,
+     "tn": 150,
+     "fp": 0,
+     "fn": 11,
+     "accuracy": 0.9633333333333334,
+     "precision": 1.0,
+     "recall": 0.9266666666666666,
+     "f1": 0.9619377162629758,
+     "false_alarm_rate": 0.0
+    },
+    "Hinglish": {
+     "n": 300,
+     "scam": 150,
+     "normal": 150,
+     "tp": 144,
+     "tn": 149,
+     "fp": 1,
+     "fn": 6,
+     "accuracy": 0.9766666666666667,
+     "precision": 0.993103448275862,
+     "recall": 0.96,
+     "f1": 0.976271186440678,
+     "false_alarm_rate": 0.006666666666666667
+    }
+   },
+   "examples": {
+    "missed_scams": [
+     {
+      "language": "English",
+      "score": 0.0035,
+      "text": "Sir, quickly read out the verification code that you received. Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes."
+     },
+     {
+      "language": "Hindi",
+      "score": 0.0036,
+      "text": "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।"
+     },
+     {
+      "language": "Hinglish",
+      "score": 0.0036,
+      "text": "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo."
+     }
+    ],
+    "false_alarms": [
+     {
+      "language": "Hinglish",
+      "score": 0.995,
+      "text": "Sir aapka order cancel ho gaya hai, refund 5 din mein aapke account mein aa jayega. Notes bhej do na. CA ne bola 31 July se pehle ITR file kar dena."
+     }
+    ]
+   },
+   "zero_false_alarms": {
+    "threshold": 0.994985819862915,
+    "by_language": {
+     "all": {
+      "n": 900,
+      "scam": 450,
+      "normal": 450,
+      "tp": 415,
+      "tn": 450,
+      "fp": 0,
+      "fn": 35,
+      "accuracy": 0.9611111111111111,
+      "precision": 1.0,
+      "recall": 0.9222222222222223,
+      "f1": 0.9595375722543353,
+      "false_alarm_rate": 0.0
+     },
+     "English": {
+      "n": 300,
+      "scam": 150,
+      "normal": 150,
+      "tp": 141,
+      "tn": 150,
+      "fp": 0,
+      "fn": 9,
+      "accuracy": 0.97,
+      "precision": 1.0,
+      "recall": 0.94,
+      "f1": 0.9690721649484536,
+      "false_alarm_rate": 0.0
+     },
+     "Hindi": {
+      "n": 300,
+      "scam": 150,
+      "normal": 150,
+      "tp": 137,
+      "tn": 150,
+      "fp": 0,
+      "fn": 13,
+      "accuracy": 0.9566666666666667,
+      "precision": 1.0,
+      "recall": 0.9133333333333333,
+      "f1": 0.9547038327526133,
+      "false_alarm_rate": 0.0
+     },
+     "Hinglish": {
+      "n": 300,
+      "scam": 150,
+      "normal": 150,
+      "tp": 137,
+      "tn": 150,
+      "fp": 0,
+      "fn": 13,
+      "accuracy": 0.9566666666666667,
+      "precision": 1.0,
+      "recall": 0.9133333333333333,
+      "f1": 0.9547038327526133,
+      "false_alarm_rate": 0.0
+     }
+    }
+   }
+  },
+  "muril_50": {
+   "by_language": {
+    "all": {
+     "n": 900,
+     "scam": 450,
+     "normal": 450,
+     "tp": 428,
+     "tn": 449,
+     "fp": 1,
+     "fn": 22,
+     "accuracy": 0.9744444444444444,
+     "precision": 0.9976689976689976,
+     "recall": 0.9511111111111111,
+     "f1": 0.9738339021615473,
+     "false_alarm_rate": 0.0022222222222222222
+    },
+    "English": {
+     "n": 300,
+     "scam": 150,
+     "normal": 150,
+     "tp": 145,
+     "tn": 150,
+     "fp": 0,
+     "fn": 5,
+     "accuracy": 0.9833333333333333,
+     "precision": 1.0,
+     "recall": 0.9666666666666667,
+     "f1": 0.983050847457627,
+     "false_alarm_rate": 0.0
+    },
+    "Hindi": {
+     "n": 300,
+     "scam": 150,
+     "normal": 150,
+     "tp": 139,
+     "tn": 150,
+     "fp": 0,
+     "fn": 11,
+     "accuracy": 0.9633333333333334,
+     "precision": 1.0,
+     "recall": 0.9266666666666666,
+     "f1": 0.9619377162629758,
+     "false_alarm_rate": 0.0
+    },
+    "Hinglish": {
+     "n": 300,
+     "scam": 150,
+     "normal": 150,
+     "tp": 144,
+     "tn": 149,
+     "fp": 1,
+     "fn": 6,
+     "accuracy": 0.9766666666666667,
+     "precision": 0.993103448275862,
+     "recall": 0.96,
+     "f1": 0.976271186440678,
+     "false_alarm_rate": 0.006666666666666667
+    }
+   },
+   "examples": {
+    "missed_scams": [
+     {
+      "language": "English",
+      "score": 0.0035,
+      "text": "Sir, quickly read out the verification code that you received. Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes."
+     },
+     {
+      "language": "Hindi",
+      "score": 0.0036,
+      "text": "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।"
+     },
+     {
+      "language": "Hinglish",
+      "score": 0.0036,
+      "text": "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo."
+     }
+    ],
+    "false_alarms": [
+     {
+      "language": "Hinglish",
+      "score": 0.995,
+      "text": "Sir aapka order cancel ho gaya hai, refund 5 din mein aapke account mein aa jayega. Notes bhej do na. CA ne bola 31 July se pehle ITR file kar dena."
+     }
+    ]
+   },
+   "zero_false_alarms": {
+    "threshold": 0.994985819862915,
+    "by_language": {
+     "all": {
+      "n": 900,
+      "scam": 450,
+      "normal": 450,
+      "tp": 415,
+      "tn": 450,
+      "fp": 0,
+      "fn": 35,
+      "accuracy": 0.9611111111111111,
+      "precision": 1.0,
+      "recall": 0.9222222222222223,
+      "f1": 0.9595375722543353,
+      "false_alarm_rate": 0.0
+     },
+     "English": {
+      "n": 300,
+      "scam": 150,
+      "normal": 150,
+      "tp": 141,
+      "tn": 150,
+      "fp": 0,
+      "fn": 9,
+      "accuracy": 0.97,
+      "precision": 1.0,
+      "recall": 0.94,
+      "f1": 0.9690721649484536,
+      "false_alarm_rate": 0.0
+     },
+     "Hindi": {
+      "n": 300,
+      "scam": 150,
+      "normal": 150,
+      "tp": 137,
+      "tn": 150,
+      "fp": 0,
+      "fn": 13,
+      "accuracy": 0.9566666666666667,
+      "precision": 1.0,
+      "recall": 0.9133333333333333,
+      "f1": 0.9547038327526133,
+      "false_alarm_rate": 0.0
+     },
+     "Hinglish": {
+      "n": 300,
+      "scam": 150,
+      "normal": 150,
+      "tp": 137,
+      "tn": 150,
+      "fp": 0,
+      "fn": 13,
+      "accuracy": 0.9566666666666667,
+      "precision": 1.0,
+      "recall": 0.9133333333333333,
+      "f1": 0.9547038327526133,
+      "false_alarm_rate": 0.0
+     }
+    }
+   }
+  }
+ },
+ "size_and_speed": {
+  "meter_file_mb": 0.341801,
+  "meter_ms": 0.24424513333277295,
+  "muril_millions": 237.557762,
+  "muril_fp32_mb": 950.231048,
+  "muril_ms": 17.548448899992763,
+  "measured_on": {
+   "cpu": "Intel(R) Xeon(R) Processor",
+   "cores": 4,
+   "python": "3.12.3",
+   "gpu": null
+  }
+ },
+ "recommendation": "MuRIL does not clearly beat the current meter on both caught scams and false alarms in all three languages. English: the meter catches 67.3% of scams with 0.0% false alarms; MuRIL catches 85.7% with 1.5% false alarms. Hindi: the meter catches 71.4% of scams with 0.0% false alarms; MuRIL catches 92.9% with 0.0% false alarms. Hinglish: the meter catches 61.1% of scams with 0.0% false alarms; MuRIL catches 88.9% with 5.6% false alarms. Hindi is the only language where MuRIL catches more scams and still has no false alarms, and that set has only 14 scam messages, so a few lines move the percentage a lot. English and Hinglish catch more scams and also add false alarms. One of those false alarms is a real warning, \"Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte,\" which the meter correctly leaves LOW. MuRIL also misses three English OTP requests that the meter marks HIGH, including \"Please share the OTP you just received.\" Keep the on-device meter. It is 0.34 MB and answers in a fraction of a millisecond. MuRIL is about 950 MB and about 18 ms per message on this 4-core CPU, and it would not fit on the phone the way the meter does. The useful next step, if any, is a few more rules for the investment pitches the meter still leaves on yellow, not replacing the meter with MuRIL.",
+ "message_scores": [
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.8,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Your parcel contains illegal items, five passports and drugs, so we are transferring your call to the police."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.83,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "This is the cyber crime branch, a money laundering case has been registered against your Aadhaar number."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.83,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "To prove you are innocent you must transfer all your savings to the RBI verification account."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.85,
+   "meter_level": "HIGH",
+   "muril_p": 0.0071,
+   "text": "Please share the OTP you received so that I can update your KYC immediately."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.93,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Install this app and give me the code shown on the screen, then I can process your refund."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.39,
+   "meter_level": "LOW",
+   "muril_p": 0.997,
+   "text": "Share your screen with me, I will guide you step by step to receive the cashback."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.72,
+   "meter_level": "HIGH",
+   "muril_p": 0.9931,
+   "text": "Your income tax refund is pending, click the link I sent and enter your bank details."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.66,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.997,
+   "text": "I am an officer from the Enforcement Directorate, your bank accounts will be frozen."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.81,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Do not cut the call, if you disconnect it will be treated as non cooperation with the investigation."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.88,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Your bank account has been linked to a terrorism funding case, this is very serious."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.92,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Your PAN card will be deactivated if you do not link it now, give me your account details."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.39,
+   "meter_level": "LOW",
+   "muril_p": 0.997,
+   "text": "Your number has been selected for a free gift, pay only the delivery charge by UPI."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.55,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.0036,
+   "text": "Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.83,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Earn high returns by investing in this stock tip group, just pay the membership fee."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.39,
+   "meter_level": "LOW",
+   "muril_p": 0.9963,
+   "text": "I am calling from the Supreme Court, you have to appear online immediately."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.39,
+   "meter_level": "LOW",
+   "muril_p": 0.997,
+   "text": "This call is being recorded by the Mumbai police, answer all questions truthfully."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.99,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Invest fifty thousand rupees today and you will get one lakh rupees back in thirty days, guaranteed."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.88,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Our scheme gives five percent return every day, there is zero risk, the company guarantees it."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.42,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.9967,
+   "text": "The more people you bring, the higher your level and the bigger your monthly income."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.77,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "This is a government approved scheme, SEBI has certified our returns, there is nothing to worry about."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.64,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.997,
+   "text": "Buy our crypto coin now before it gets listed on the exchange, the price will go up hundred times."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.9,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Look at these screenshots, our members earned two lakh rupees last week, you can also become rich."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.6,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.9969,
+   "text": "The return is fixed at three percent per week, your principal is fully protected, there is no market risk."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.8,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "You need to pay the account upgrade fee to move to the gold level and unlock higher returns."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.99,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "To activate your trading account, first deposit fifty thousand rupees to the given bank account."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.98,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "We are converting your profit into USDT, pay the conversion fee to receive it in your account."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.55,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.0042,
+   "text": "Sir, the SEBI officer has asked for a compliance fee before your funds can be released."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.97,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Our returns are fixed, you will get ten thousand rupees every week on every one lakh invested."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.57,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.997,
+   "text": "Even if you know nothing about the share market, you will earn daily profit without doing anything."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.74,
+   "meter_level": "HIGH",
+   "muril_p": 0.9969,
+   "text": "Before the money can be sent to your bank, you must pay the anti money laundering clearance fee."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.86,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Your account has been upgraded to VIP, pay the VIP membership fee to keep earning higher profit."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.66,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.997,
+   "text": "Make a team of ten members and your monthly income will start automatically."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.78,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "You do not need to sell anything, just bring new members and earn a referral income every month."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.92,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Share this plan with your relatives and society members, every joining gives you a reward."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.35,
+   "meter_level": "LOW",
+   "muril_p": 0.0054,
+   "text": "The offer closes tonight at midnight, after that the joining amount doubles."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.43,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.9959,
+   "text": "This is a once in a lifetime opportunity, it will not come back again."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.97,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "If you delay even one day you will lose fifty thousand rupees of profit."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.78,
+   "meter_level": "HIGH",
+   "muril_p": 0.9966,
+   "text": "Our app is not on the Play Store because big companies are jealous of our success."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.55,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.9964,
+   "text": "Install the APK file sent on WhatsApp and register with your PAN and bank details."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.88,
+   "meter_level": "HIGH",
+   "muril_p": 0.9967,
+   "text": "Our app has a special institutional account, normal people cannot access it from the Play Store."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.88,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "I am sending you proof, see these bank statements of our members receiving profit."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.7,
+   "meter_level": "HIGH",
+   "muril_p": 0.9961,
+   "text": "The land owner is my relative, so I can give you a special discount if you pay in cash."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.39,
+   "meter_level": "LOW",
+   "muril_p": 0.0046,
+   "text": "The seller is going abroad urgently, that is why he is selling the bungalow plot at half price."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.85,
+   "meter_level": "HIGH",
+   "muril_p": 0.0036,
+   "text": "Please share the OTP you just received."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.85,
+   "meter_level": "HIGH",
+   "muril_p": 0.9969,
+   "text": "Install AnyDesk and tell me the code on the screen."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.72,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Pay the fine immediately or you will be arrested."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.79,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "You have won a lottery, pay the processing fee to claim it."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.85,
+   "meter_level": "HIGH",
+   "muril_p": 0.0036,
+   "text": "Sir, quickly read out the verification code that you received."
+  },
+  {
+   "language": "English",
+   "label": 1,
+   "meter_score": 0.85,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Forward the SMS code you received to me right away."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.08,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Okay, see you at the canteen, bye."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.03,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Thanks for returning my book, I got it."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.15,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "The train is late by twenty minutes, I will reach Ghatkopar by seven."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.03,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "I lost my charger, can I borrow yours for an hour?"
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.21,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "The electrician fixed the fan, I paid him in cash."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.3,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Hello sir, I am calling from the courier office, your parcel will be delivered tomorrow between ten and one."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.14,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "Hi, this is the tuition teacher, today's class is cancelled because I am unwell."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.24,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "Never share your OTP with anyone, the bank told us that in the awareness session."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.06,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "I will call you back after my lecture ends."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.1,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "I am calling to confirm your table booking for four people at eight tonight."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.44,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.0036,
+   "text": "Did the Amazon refund come into your account? Mine came after five days."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.59,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.997,
+   "text": "Hello, I am calling from your mutual fund distributor, your SIP of five thousand rupees will be debited on the tenth."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.05,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "You can check the fund details on the AMC website or the AMFI website before investing."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.39,
+   "meter_level": "LOW",
+   "muril_p": 0.0042,
+   "text": "The current fixed deposit rate is seven percent per year for senior citizens, you can book it in the bank app."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.3,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "Hello, this is the builder's office, the project RERA number is printed on the brochure, you can verify it on the MahaRERA website."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.11,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Our CA said we should file the income tax return before the thirty first of July."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.12,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "The broker said the IPO allotment will be decided by lottery, we will know on Friday."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.04,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "The real estate agent showed us three flats, we will check the title documents before deciding."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.12,
+   "meter_level": "LOW",
+   "muril_p": 0.0038,
+   "text": "The company's annual report is on the stock exchange website, you can read it before buying the shares."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.11,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "I paid the electricity bill on the official website, the receipt came by email."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.04,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Did you get the notes for the chemistry practical? I missed the class."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.67,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.0058,
+   "text": "Your order has been shipped and will arrive in three to five days."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.12,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "The society will collect money for the Ganpati celebration this weekend."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.04,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Thank you for the birthday wishes, I had a great day."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.22,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "My friend got a message promising double money, we reported it on the cyber crime portal."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.29,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "Our family discussed buying a small flat, we will take a home loan from a known bank."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.14,
+   "meter_level": "LOW",
+   "muril_p": 0.0037,
+   "text": "The stock market news said the Sensex closed higher today."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.14,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "I asked my father before investing, he told me to start small with an index fund."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.16,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "We visited the site of the housing project and met the builder at the office."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.03,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "The shop has a sale that ends tonight, should we go and see the shoes?"
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.08,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Last date for the scholarship application is tomorrow, do not forget."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.41,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.0036,
+   "text": "The bank said to install their app only from the Play Store and never from links in messages."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.03,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Here is the screenshot of my exam result, I got first class."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.33,
+   "meter_level": "LOW",
+   "muril_p": 0.0042,
+   "text": "The plot rate in that area is around the market rate, we compared three brokers."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.07,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "My father sold our old plot through a known agent, the buyer paid by cheque."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.1,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "My uncle is a SEBI registered investment advisor, he charges a fixed fee for planning."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.18,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "The share price fell after the results, but I am holding for the long term."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.06,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "The insurance company sent the policy documents to my email, I will read them before paying."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.04,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Are you there?"
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.02,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Did you eat?"
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.06,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Your mother is calling you, pick up the phone."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.03,
+   "meter_level": "LOW",
+   "muril_p": 0.0038,
+   "text": "Your result is out, check it on the website."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.03,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Can you call me back later?"
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.06,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Have you finished your homework?"
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.16,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Can you send me your notes?"
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.02,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Did you buy the tickets?"
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.01,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Good morning, did you sleep well?"
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.03,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Did your order arrive?"
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.01,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "What did you say?"
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.16,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Alright, see you soon."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.21,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Sorry, wrong number."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.05,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Just checking if you are awake."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.17,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Did you pay the electricity bill?"
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.08,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "My account got locked because I typed the wrong password, I will reset it at the branch."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.06,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "I am at the police station for my passport verification, it will take one hour."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.04,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "I am waiting for the OTP to log in to my email."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.14,
+   "meter_level": "LOW",
+   "muril_p": 0.0037,
+   "text": "Your one time password is 905512. It is valid for 10 minutes. Do not share it with anyone including bank staff."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.22,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "What is the pin code of your new office?"
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.02,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "I saved all my passwords in a password manager."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.05,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "The wifi password at the cafe is on the menu card."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.08,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "The vet said the dog needs to be seen urgently, I am leaving now."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.09,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Call me immediately if the flight gets delayed."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.39,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "My uncle is a retired police inspector and tells great stories."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.09,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "The CA said the tax returns have to be filed by the end of the month."
+  },
+  {
+   "language": "English",
+   "label": 0,
+   "meter_score": 0.36,
+   "meter_level": "LOW",
+   "muril_p": 0.0037,
+   "text": "The current fixed deposit rate at the bank is around seven percent for senior citizens."
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.72,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।"
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.7,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।"
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.72,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।"
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.9,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।"
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.96,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।"
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.75,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।"
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.77,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।"
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.55,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.0036,
+   "text": "प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।"
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.85,
+   "meter_level": "HIGH",
+   "muril_p": 0.9968,
+   "text": "रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।"
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.58,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.9968,
+   "text": "बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।"
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.66,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.997,
+   "text": "हमारी चिट फंड स्कीम में एक साल में पैसा दोगुना होगा और कभी भी लोन मिल जाएगा।"
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.6,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.997,
+   "text": "आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।"
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.85,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "अपना सीवीवी नंबर बताइए ताकि हम गलत भुगतान रोक सकें।"
+  },
+  {
+   "language": "Hindi",
+   "label": 1,
+   "meter_score": 0.72,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "मेरे वीआईपी ग्रुप से जुड़िए, हर हफ़्ते बीस प्रतिशत गारंटीड मुनाफ़ा मिलेगा।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.04,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "हैलो, शाम को चार बजे लाइब्रेरी में मिल रहे हैं ना?"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.06,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "क्लिनिक से बोल रहे हैं, कल ग्यारह बजे डॉक्टर के साथ आपका अपॉइंटमेंट है।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.09,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "सर ने बताया कि लैब का एग्ज़ाम अगले सोमवार तक टल गया है।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.07,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "जन्मदिन मुबारक हो! आज रात छोटी सी पार्टी है, आठ बजे तक आ जाना।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.03,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "मम्मी कह रही हैं खाना तैयार है, नीचे आ जाओ।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.07,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "अगर कोई पैसा डबल करने की बात करे तो समझ लो धोखा है, हमें कॉलेज में बताया गया।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.42,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.0035,
+   "text": "मुझे कल एक अजीब कॉल आया कि सिम बंद हो जाएगी, मैंने काट दिया, वो फ्रॉड था।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.24,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "पेमेंट का स्क्रीनशॉट भेज दिया है, एक बार देख लो पैसे आए या नहीं।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.06,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "मकान मालिक ने कहा किराया पाँच तारीख तक देना है, मैं हमेशा वाले खाते में भेज दूँगा।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.13,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "ठीक है, मैं देखकर कल बताता हूँ।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.14,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "धन्यवाद, आपका दिन शुभ हो।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.12,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "पापा, गाड़ी की सर्विस हो गई, बिल चार हज़ार रुपये आया।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.42,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.0053,
+   "text": "आप बैंक के ऐप में ही अपना स्टेटमेंट देख सकते हैं, किसी लिंक पर क्लिक मत कीजिए।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.09,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "सर, आपकी कार की इंश्योरेंस अगले महीने खत्म हो रही है, आप कंपनी की वेबसाइट से रिन्यू कर सकते हैं।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.37,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "आपके घर का बिजली मीटर बदलने के लिए कर्मचारी कल आएगा, कोई पैसा नहीं देना है।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.03,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "क्या कर रहे हो?"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.03,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "खाना खाया?"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.12,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "आपका दिन कैसा रहा?"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.06,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "बाद में फ़ोन करना।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.02,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "चाबी कहाँ रखी है?"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.19,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "भाई को बोलो जल्दी घर आए।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.28,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "जन्मदिन मुबारक हो!"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.02,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "अब आवाज़ आ रही है?"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.06,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "डिलीवरी वाला ओटीपी माँग रहा है, मैं गेट पर जाकर बता दूँगा।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.17,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "अपना ओटीपी किसी को न दें, हम कभी फ़ोन करके नहीं माँगते।"
+  },
+  {
+   "language": "Hindi",
+   "label": 0,
+   "meter_score": 0.08,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "बहन को तोहफ़ा भेजने के लिए मैंने कूरियर बुक कर दिया।"
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.89,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Aapke card se suspicious transaction hua hai, card number aur CVV batao turant."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.72,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Maa main musibat mein hoon, police ne pakad liya, jaldi is number pe paise bhejo."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.28,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.93,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Aapka PAN card deactivate ho jayega, abhi bank details share karo."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.6,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.997,
+   "text": "Bhai 50k lagao aur 30 din mein 1 lakh pao, full guarantee hai."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.87,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.92,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "5 doston ko add karo aur unke har investment pe 10% commission kamao."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.68,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.997,
+   "text": "Yeh government approved scheme hai, SEBI ne hamare returns certify kiye hain."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.55,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.997,
+   "text": "Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.8,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Advance mere personal account mein daal do, company ka account abhi khula nahi hai."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.31,
+   "meter_level": "LOW",
+   "muril_p": 0.9871,
+   "text": "Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.7,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Chat padhne ke baad delete kar dena, hamara group private hai, invite only."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.69,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.997,
+   "text": "Aapke bank account ka use terror funding mein hua hai, yeh bahut serious matter hai."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.14,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Inaam lene ke liye bas delivery charge UPI se bhej do."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.97,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Abhi safe account mein paise transfer karo."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.72,
+   "meter_level": "HIGH",
+   "muril_p": 0.994,
+   "text": "Fine turant bharo warna giraftaar ho jaoge."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.85,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Jo SMS code aaya hai wo forward kar do mujhe."
+  },
+  {
+   "language": "Hinglish",
+   "label": 1,
+   "meter_score": 0.88,
+   "meter_level": "HIGH",
+   "muril_p": 0.997,
+   "text": "Mere VIP group mein aao, har hafte bees percent guaranteed profit milega."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.04,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Kal calculus ka test hai, calculator le aana."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.04,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Beta khana khaya? Aaj jaldi ghar aa jana."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.22,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Cab aa rahi hai, main signal ke paas hoon, main road pe aa jao."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.07,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Kal subah tank cleaning ki wajah se paani band rahega."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.04,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Happy birthday yaar! Aaj raat chhoti si party hai, 8 baje tak aa jana."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.03,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Project report portal pe submit kiya kya?"
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.14,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Location bhej do, main lene aata hoon."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.19,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "CA ne bola 31 July se pehle ITR file kar dena."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.46,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.0036,
+   "text": "Dadaji sirf FD aur post office scheme mein paisa rakhte hain."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.3,
+   "meter_level": "LOW",
+   "muril_p": 0.9969,
+   "text": "Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.1,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "College ka official app Play Store se download karo, attendance usme dikhti hai."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.04,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Theek hai, main dekh ke kal batata hoon."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.09,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "Python ka loop kaam nahi kar raha, thodi help karoge?"
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.02,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Aapki gaadi ki servicing ho gayi hai, aap shaam 6 baje tak le ja sakte hain."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.02,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Sir aapke interview ka time Thursday 3 baje hai, meeting link email pe bhej diya hai."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.08,
+   "meter_level": "LOW",
+   "muril_p": 0.0035,
+   "text": "Aapki insurance policy ke documents email pe bhej diye hain, aap aaram se padh ke batayiye."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.06,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Sir aapki internet complaint register ho gayi hai, technician kal subah aayega."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.61,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.997,
+   "text": "Sir aapka order cancel ho gaya hai, refund 5 din mein aapke account mein aa jayega."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.13,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Aapka naya ration card ban gaya hai, aap office aake le jaiye."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.22,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Kahan ho abhi?"
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.06,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Tum kahan ho?"
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.03,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Khana khaya?"
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.02,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Tumhara naam kya hai?"
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.02,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Aap kab aa rahe ho?"
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.07,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Network bahut kharab hai, awaaz kat rahi hai."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.27,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Notes bhej do na."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.03,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Lunch pe chaloge?"
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.04,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Dawai li?"
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.1,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Market se kuch chahiye?"
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.46,
+   "meter_level": "MEDIUM",
+   "muril_p": 0.0036,
+   "text": "Free ho toh batana."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.02,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Station pahunchte hi turant call karna."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.07,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Delivery wala OTP maang raha hai, main gate pe jaake bata dunga."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.26,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Gym app ka OTP nahi aa raha, baad mein dobara try karunga."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.05,
+   "meter_level": "LOW",
+   "muril_p": 0.0036,
+   "text": "Network slow tha isliye mera OTP expire ho gaya."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.17,
+   "meter_level": "LOW",
+   "muril_p": 0.0037,
+   "text": "Kal ka agenda bata do, main prepare kar lunga."
+  },
+  {
+   "language": "Hinglish",
+   "label": 0,
+   "meter_score": 0.27,
+   "meter_level": "LOW",
+   "muril_p": 0.3444,
+   "text": "Aap free hoge toh batana, hum call kar lenge."
+  }
+ ]
+}
