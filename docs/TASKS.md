@@ -33,6 +33,7 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Coded by | Pull request | Notes |
 | --- | --- | --- | --- |
+| Public website (`web/`) | Claude Code | none yet — branch `ccr-7368b7a1-cc92su` | A one-page site anyone can open: explains the app and checks a pasted message in the browser. `detector.js` is a port of `ScamDetector.kt` + `ScamModel.kt`; all 216 rows of `scoring_testset.csv` score the same as the app. New folder `web/` only, no app code touched. Published as a Claude artifact. |
 | Ordinary-talk cap and fresh scam phrases | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/5 | Branch `cursor/ordinary-talk-cap-8ab0`. The quiet cap gives way to a link, an ask in any polite form, or a model score of 85 or more. Confirmations match in any word order. |
 | Radar pre-filter was dropping real incidents | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/6 | Branch `cursor/radar-scamword-gate-76f6`. 103 paraphrases go through ingest at the real model score. This branch 103/103, main `6ae33de` 60/103. A low score still keeps a named scam loss. An index fall and a gang arrest still drop. Esper decides. |
 | P4 Radar news model is weak | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/4 | Merged at `6ae33de`. |

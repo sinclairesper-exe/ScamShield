@@ -1,5 +1,26 @@
 # Handoff — where things stand (9 Dec 2026)
 
+## Needs review — public website (`web/`)
+
+**A page anyone can open from a link** — coded by Claude Code. Branch `ccr-7368b7a1-cc92su`. No pull request yet.
+
+- **What it is.** `web/` holds a single-page site: what ScamShield does, how a message gets its score, the six
+  reviewed tricks with their safety advice, the model and its honest limits, and what to do in the first hour
+  after losing money. The top of the page is a working checker: paste a message, get the score, the level and
+  the red flags, with the matched words highlighted in the message.
+- **How it scores.** `web/detector.js` is a port of `ScamModel.kt` and `ScamDetector.kt` to JavaScript; the
+  regular expressions are copied from `ScamDetector.kt` as they are. `web/scam_model.json` is a copy of the
+  app's asset. Everything runs in the visitor's browser: no server, no upload, nothing stored.
+- **Checked.** All 216 rows of `app/src/test/resources/scoring_testset.csv` get the same verdict as the app
+  (82 scams flagged, 134 normal messages clean, no false alarms). `web/README.md` has the command to re-run it.
+- **Files.** New folder `web/` only (`index.html`, `site.js`, `detector.js`, `scam_model.json`, `README.md`).
+  No Kotlin, Python or Gradle file was touched, so no app test was affected.
+- **Watch out.** `detector.js` is a copy and can drift. Any change to the rules, the scoring or the trained
+  model has to be mirrored there, and the 216-row check re-run.
+- **Published.** As a Claude artifact, so it has a claude.ai link and needs no hosting. It starts private: the
+  owner has to share it for anyone with the link to open it. The page carries no repository link, because the
+  repository is private.
+
 ## Needs review — radar pre-filter
 
 **Scam-word gate was dropping real incidents** — coded by Cursor agent. Branch `cursor/radar-scamword-gate-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/6
