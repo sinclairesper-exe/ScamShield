@@ -33,7 +33,7 @@ The `sd13-bugfix` work is stopped. It does not reserve any files.
 
 | Feature | Coded by | Pull request | Notes |
 | --- | --- | --- | --- |
-| MuRIL v4 OTP handover + Hindi false-alarm rules | Cursor agent | (PR opened with this branch) | Branch `cursor/muril-v4-otp-rules-1efc`. Delivery/first-person OTP handover is not a scam. Three Hindi notices are cleared. Frozen test Hindi FA 1/26 → 0/26. No scam previously caught is missed. |
+| MuRIL v4 OTP handover + Hindi false-alarm rules | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/7 | Branch `cursor/muril-v4-otp-rules-1efc`. Delivery/first-person OTP handover is not a scam. Three Hindi notices are cleared. Frozen test Hindi FA 1/26 → 0/26. No scam previously caught is missed. |
 | Ordinary-talk cap and fresh scam phrases | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/5 | Branch `cursor/ordinary-talk-cap-8ab0`. The quiet cap gives way to a link, an ask in any polite form, or a model score of 85 or more. Confirmations match in any word order. |
 | Radar pre-filter was dropping real incidents | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/6 | Branch `cursor/radar-scamword-gate-76f6`. 103 paraphrases go through ingest at the real model score. This branch 103/103, main `6ae33de` 60/103. A low score still keeps a named scam loss. An index fall and a gang arrest still drop. Esper decides. |
 | P4 Radar news model is weak | Cursor agent | https://github.com/sinclairesper-exe/ScamShield/pull/4 | Merged at `6ae33de`. |

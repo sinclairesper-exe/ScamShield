@@ -2,7 +2,7 @@
 
 ## Needs review — MuRIL v4 OTP handover and Hindi false alarms
 
-**Ordinary delivery OTP talk and three Hindi notices were treated as scams** — coded by Cursor agent. Branch `cursor/muril-v4-otp-rules-1efc`. Pull request: (opened with this change).
+**Ordinary delivery OTP talk and three Hindi notices were treated as scams** — coded by Cursor agent. Branch `cursor/muril-v4-otp-rules-1efc`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/7
 
 - **What changed.** MuRIL v4 rule code now lives in `ml/muril_v4/` so it can be reviewed. No model was retrained and no weights were added. The OTP rule no longer flags a delivery/courier handover, or a line where the speaker says they will give the code themselves (`bata dunga`, `बता दूँगा`). It still flags a real request such as “OTP bata do”, “share the OTP you received”, “मुझे बताओ”, or “forward kar do”, even if a delivery is mentioned. A narrow safe-message override stops three ordinary Hindi notices from being treated as scams: an OTP safety warning, a yearly PPF interest notice, and “set your own ATM PIN”. In the Android app, the delivery check now also matches `डिलीवरी वाला`.
 - **Why.** People in India should not get a scam warning for telling the delivery person the door OTP, or for a bank/PPF notice. A real ask to send the code to the caller must still warn them, in Hindi and Hinglish as well as English.
