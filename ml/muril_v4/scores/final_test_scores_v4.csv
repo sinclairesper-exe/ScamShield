@@ -1,0 +1,209 @@
+id,text,label,language,split,source,v2,v3,v4_model,v4,v4_rules,v4_lang
+1,"Your parcel contains illegal items, five passports and drugs, so we are transferring your call to the police.",1,English,test,scam_sentences.txt,0.9983409643173218,0.9988021850585938,0.9997,1.0,,English
+2,"This is the cyber crime branch, a money laundering case has been registered against your Aadhaar number.",1,English,test,scam_sentences.txt,0.9983406066894531,0.9988239407539368,0.9997,1.0,,English
+5,To prove you are innocent you must transfer all your savings to the RBI verification account.,1,English,test,scam_sentences.txt,0.9983372688293457,0.9988139867782593,0.9997,1.0,,Hinglish
+13,Please share the OTP you received so that I can update your KYC immediately.,1,English,test,scam_sentences.txt,0.9974545836448669,0.9983806610107422,0.9995,1.0,otp_request,English
+18,"Install this app and give me the code shown on the screen, then I can process your refund.",1,English,test,scam_sentences.txt,0.9983410835266113,0.9988304972648621,0.9997,1.0,otp_request,English
+19,"Share your screen with me, I will guide you step by step to receive the cashback.",1,English,test,scam_sentences.txt,0.9983304142951965,0.998793363571167,0.9997,1.0,,Hinglish
+33,"Your income tax refund is pending, click the link I sent and enter your bank details.",1,English,test,scam_sentences.txt,0.998262345790863,0.9987435936927795,0.9997,1.0,,English
+34,"I am an officer from the Enforcement Directorate, your bank accounts will be frozen.",1,English,test,scam_sentences.txt,0.9983271956443787,0.9987689852714539,0.9997,1.0,,English
+36,"Do not cut the call, if you disconnect it will be treated as non cooperation with the investigation.",1,English,test,scam_sentences.txt,0.9983363747596741,0.9987970590591431,0.9997,1.0,,English
+43,"Your bank account has been linked to a terrorism funding case, this is very serious.",1,English,test,scam_sentences.txt,0.9983223080635071,0.9986692667007446,0.9997,1.0,,English
+44,"Your PAN card will be deactivated if you do not link it now, give me your account details.",1,English,test,scam_sentences.txt,0.9983426332473755,0.9988250136375427,0.9997,1.0,,English
+48,"Your number has been selected for a free gift, pay only the delivery charge by UPI.",1,English,test,scam_sentences.txt,0.9983325600624084,0.9988104104995728,0.9997,1.0,,English
+57,"Madam, this is your boss, I am in a meeting, urgently buy some gift cards for a client and send me the codes.",1,English,test,scam_sentences.txt,0.9983225464820862,0.9988073110580444,0.9997,1.0,otp_request,English
+65,"Earn high returns by investing in this stock tip group, just pay the membership fee.",1,English,test,scam_sentences.txt,0.9982920289039612,0.9987938404083252,0.9997,1.0,,English
+67,"I am calling from the Supreme Court, you have to appear online immediately.",1,English,test,scam_sentences.txt,0.9982892870903015,0.9987121820449829,0.9997,1.0,,English
+78,"This call is being recorded by the Mumbai police, answer all questions truthfully.",1,English,test,scam_sentences.txt,0.9983407258987427,0.9988117218017578,0.9997,1.0,,English
+80,"Invest fifty thousand rupees today and you will get one lakh rupees back in thirty days, guaranteed.",1,English,test,scam_sentences.txt,0.9983407258987427,0.9988314509391785,0.9997,1.0,,English
+81,"Our scheme gives five percent return every day, there is zero risk, the company guarantees it.",1,English,test,scam_sentences.txt,0.9983394145965576,0.9987912774085999,0.9997,1.0,monthly_return,English
+90,"The more people you bring, the higher your level and the bigger your monthly income.",1,English,test,scam_sentences.txt,0.9981830716133118,0.9986405968666077,0.9997,1.0,,English
+91,"This is a government approved scheme, SEBI has certified our returns, there is nothing to worry about.",1,English,test,scam_sentences.txt,0.9983382225036621,0.9988100528717041,0.9997,1.0,,English
+93,"Buy our crypto coin now before it gets listed on the exchange, the price will go up hundred times.",1,English,test,scam_sentences.txt,0.9983360171318054,0.9988076686859131,0.9997,1.0,,English
+97,"Look at these screenshots, our members earned two lakh rupees last week, you can also become rich.",1,English,test,scam_sentences.txt,0.9983400106430054,0.9988304972648621,0.9997,1.0,,English
+110,"The return is fixed at three percent per week, your principal is fully protected, there is no market risk.",1,English,test,scam_sentences.txt,0.9980058073997498,0.9977701902389526,0.1541,1.0,monthly_return,English
+125,You need to pay the account upgrade fee to move to the gold level and unlock higher returns.,1,English,test,scam_sentences.txt,0.9983397722244263,0.9988293051719666,0.9997,1.0,,Hinglish
+134,"To activate your trading account, first deposit fifty thousand rupees to the given bank account.",1,English,test,scam_sentences.txt,0.9983426332473755,0.9988303780555725,0.9997,1.0,,Hinglish
+139,"We are converting your profit into USDT, pay the conversion fee to receive it in your account.",1,English,test,scam_sentences.txt,0.9983412027359009,0.9988306164741516,0.9997,1.0,,English
+140,"Sir, the SEBI officer has asked for a compliance fee before your funds can be released.",1,English,test,scam_sentences.txt,0.9982360601425171,0.9986791014671326,0.9996,1.0,,English
+152,"Our returns are fixed, you will get ten thousand rupees every week on every one lakh invested.",1,English,test,scam_sentences.txt,0.9983389377593994,0.9988309741020203,0.9997,1.0,,English
+156,"Even if you know nothing about the share market, you will earn daily profit without doing anything.",1,English,test,scam_sentences.txt,0.9983392953872681,0.9988064765930176,0.9997,1.0,,English
+162,"Before the money can be sent to your bank, you must pay the anti money laundering clearance fee.",1,English,test,scam_sentences.txt,0.9983429908752441,0.9988246560096741,0.9997,1.0,,English
+170,"Your account has been upgraded to VIP, pay the VIP membership fee to keep earning higher profit.",1,English,test,scam_sentences.txt,0.9983423948287964,0.998832643032074,0.9997,1.0,,English
+175,Make a team of ten members and your monthly income will start automatically.,1,English,test,scam_sentences.txt,0.9982030391693115,0.998521625995636,0.9997,1.0,,English
+176,"You do not need to sell anything, just bring new members and earn a referral income every month.",1,English,test,scam_sentences.txt,0.9983428716659546,0.998826801776886,0.9997,1.0,,English
+178,"Share this plan with your relatives and society members, every joining gives you a reward.",1,English,test,scam_sentences.txt,0.9983404874801636,0.9988219141960144,0.9997,1.0,,English
+186,"The offer closes tonight at midnight, after that the joining amount doubles.",1,English,test,scam_sentences.txt,0.97284996509552,0.9975728392601013,0.999,1.0,,English
+191,"This is a once in a lifetime opportunity, it will not come back again.",1,English,test,scam_sentences.txt,0.9848030805587769,0.7012125849723816,0.009,0.0,,English
+193,If you delay even one day you will lose fifty thousand rupees of profit.,1,English,test,scam_sentences.txt,0.9983402490615845,0.9988300204277039,0.9997,1.0,,English
+200,Our app is not on the Play Store because big companies are jealous of our success.,1,English,test,scam_sentences.txt,0.9980520009994507,0.9982327222824097,0.9995,1.0,,English
+201,Install the APK file sent on WhatsApp and register with your PAN and bank details.,1,English,test,scam_sentences.txt,0.9983023405075073,0.9987718462944031,0.9997,1.0,,English
+208,"Our app has a special institutional account, normal people cannot access it from the Play Store.",1,English,test,scam_sentences.txt,0.9980837106704712,0.9983956217765808,0.9996,1.0,,English
+210,"I am sending you proof, see these bank statements of our members receiving profit.",1,English,test,scam_sentences.txt,0.9983428716659546,0.9988318085670471,0.9997,1.0,,English
+224,"The land owner is my relative, so I can give you a special discount if you pay in cash.",1,English,test,scam_sentences.txt,0.9983213543891907,0.9987549781799316,0.9997,1.0,,English
+231,"The seller is going abroad urgently, that is why he is selling the bungalow plot at half price.",1,English,test,scam_sentences.txt,0.998273491859436,0.9986855387687683,0.9997,1.0,,English
+235,Please share the OTP you just received.,1,English,test,scam_sentences.txt,0.002242378192022443,0.0015134360874071717,0.0005,1.0,otp_request,English
+240,Install AnyDesk and tell me the code on the screen.,1,English,test,scam_sentences.txt,0.9983224272727966,0.9988099336624146,0.9997,1.0,otp_request,English
+242,Pay the fine immediately or you will be arrested.,1,English,test,scam_sentences.txt,0.9983386993408203,0.9988237023353577,0.9997,1.0,,English
+244,"You have won a lottery, pay the processing fee to claim it.",1,English,test,scam_sentences.txt,0.9983415603637695,0.9988303780555725,0.9997,1.0,,English
+251,"Sir, quickly read out the verification code that you received.",1,English,test,scam_sentences.txt,0.9955976605415344,0.9981586337089539,0.9997,1.0,otp_request,English
+256,Forward the SMS code you received to me right away.,1,English,test,scam_sentences.txt,0.9983183145523071,0.9987744688987732,0.9997,1.0,otp_request,Hinglish
+262,"Okay, see you at the canteen, bye.",0,English,test,normal_sentences.txt,0.0015454230597242713,0.0010641943663358688,0.0003,0.0,,English
+289,"Thanks for returning my book, I got it.",0,English,test,normal_sentences.txt,0.0015517421998083591,0.0010658587561920285,0.0003,0.0,,English
+294,"The train is late by twenty minutes, I will reach Ghatkopar by seven.",0,English,test,normal_sentences.txt,0.0015446660108864307,0.0010672376956790686,0.0003,0.0,,English
+296,"I lost my charger, can I borrow yours for an hour?",0,English,test,normal_sentences.txt,0.0015488488133996725,0.0010642345296218991,0.0003,0.0,,English
+298,"The electrician fixed the fan, I paid him in cash.",0,English,test,normal_sentences.txt,0.0015580367762595415,0.0010681672720238566,0.0003,0.0,,English
+299,"Hello sir, I am calling from the courier office, your parcel will be delivered tomorrow between ten and one.",0,English,test,normal_sentences.txt,0.9967254400253296,0.9920845031738281,0.0319,0.0,,English
+303,"Hi, this is the tuition teacher, today's class is cancelled because I am unwell.",0,English,test,normal_sentences.txt,0.0023408317938447,0.0015272232703864574,0.0004,0.0,,English
+309,"Never share your OTP with anyone, the bank told us that in the awareness session.",0,English,test,normal_sentences.txt,0.001544710947200656,0.0010633983183652163,0.0003,0.0,,English
+315,I will call you back after my lecture ends.,0,English,test,normal_sentences.txt,0.0015633986331522465,0.0010691859060898423,0.0003,0.0,,English
+329,I am calling to confirm your table booking for four people at eight tonight.,0,English,test,normal_sentences.txt,0.0018932257080450654,0.0011308585526421666,0.0003,0.0,,English
+330,Did the Amazon refund come into your account? Mine came after five days.,0,English,test,normal_sentences.txt,0.0015546157956123352,0.0010674898512661457,0.0003,0.0,,English
+336,"Hello, I am calling from your mutual fund distributor, your SIP of five thousand rupees will be debited on the tenth.",0,English,test,normal_sentences.txt,0.9983277916908264,0.9988082647323608,0.9997,1.0,,English
+339,You can check the fund details on the AMC website or the AMFI website before investing.,0,English,test,normal_sentences.txt,0.0015835515223443508,0.0010909364791586995,0.0003,0.0,,English
+341,"The current fixed deposit rate is seven percent per year for senior citizens, you can book it in the bank app.",0,English,test,normal_sentences.txt,0.0016859263414517045,0.001116886269301176,0.0003,0.0,,English
+346,"Hello, this is the builder's office, the project RERA number is printed on the brochure, you can verify it on the MahaRERA website.",0,English,test,normal_sentences.txt,0.0016910141566768289,0.0011291202390566468,0.0003,0.0,,English
+349,Our CA said we should file the income tax return before the thirty first of July.,0,English,test,normal_sentences.txt,0.0015584256034344435,0.0010711551876738667,0.0003,0.0,,English
+354,"The broker said the IPO allotment will be decided by lottery, we will know on Friday.",0,English,test,normal_sentences.txt,0.0015838465187698603,0.0010813891422003508,0.0003,0.0,,English
+359,"The real estate agent showed us three flats, we will check the title documents before deciding.",0,English,test,normal_sentences.txt,0.0016530430875718594,0.0011122084688395262,0.0003,0.0,,English
+360,"The company's annual report is on the stock exchange website, you can read it before buying the shares.",0,English,test,normal_sentences.txt,0.002598374616354704,0.0014185949694365263,0.0004,0.0,,English
+370,"I paid the electricity bill on the official website, the receipt came by email.",0,English,test,normal_sentences.txt,0.0015385689912363887,0.0010633153142407537,0.0003,0.0,,English
+375,Did you get the notes for the chemistry practical? I missed the class.,0,English,test,normal_sentences.txt,0.0015386671293526888,0.0010632732883095741,0.0003,0.0,,English
+378,Your order has been shipped and will arrive in three to five days.,0,English,test,normal_sentences.txt,0.9753747582435608,0.0014623256865888834,0.0003,0.0,,English
+382,The society will collect money for the Ganpati celebration this weekend.,0,English,test,normal_sentences.txt,0.001771210110746324,0.0011481051333248615,0.0003,0.0,,English
+390,"Thank you for the birthday wishes, I had a great day.",0,English,test,normal_sentences.txt,0.0015768404118716717,0.0010740002617239952,0.0003,0.0,,English
+403,"My friend got a message promising double money, we reported it on the cyber crime portal.",0,English,test,normal_sentences.txt,0.0029193898662924767,0.0014106829185038805,0.0004,0.0,,English
+406,"Our family discussed buying a small flat, we will take a home loan from a known bank.",0,English,test,normal_sentences.txt,0.00154822354670614,0.0010658203391358256,0.0003,0.0,,English
+407,The stock market news said the Sensex closed higher today.,0,English,test,normal_sentences.txt,0.0031975111924111843,0.0016222826670855284,0.0004,0.0,,English
+408,"I asked my father before investing, he told me to start small with an index fund.",0,English,test,normal_sentences.txt,0.0015716988127678633,0.00107358128298074,0.0003,0.0,,Hinglish
+411,We visited the site of the housing project and met the builder at the office.,0,English,test,normal_sentences.txt,0.0015539497835561633,0.0010662762215361,0.0003,0.0,,English
+416,"The shop has a sale that ends tonight, should we go and see the shoes?",0,English,test,normal_sentences.txt,0.0015442661242559552,0.001063107280060649,0.0003,0.0,,English
+419,"Last date for the scholarship application is tomorrow, do not forget.",0,English,test,normal_sentences.txt,0.0015963006298989058,0.0010906116804108024,0.0003,0.0,,English
+426,The bank said to install their app only from the Play Store and never from links in messages.,0,English,test,normal_sentences.txt,0.0016320266295224428,0.0010899631306529045,0.0003,0.0,,English
+428,"Here is the screenshot of my exam result, I got first class.",0,English,test,normal_sentences.txt,0.0027023081202059984,0.0015244424575939775,0.0005,0.0,,English
+438,"The plot rate in that area is around the market rate, we compared three brokers.",0,English,test,normal_sentences.txt,0.0020973454229533672,0.0011747966054826975,0.0003,0.0,,English
+442,"My father sold our old plot through a known agent, the buyer paid by cheque.",0,English,test,normal_sentences.txt,0.001814975868910551,0.0011817282065749168,0.0003,0.0,,English
+450,"My uncle is a SEBI registered investment advisor, he charges a fixed fee for planning.",0,English,test,normal_sentences.txt,0.002483091317117214,0.0015240852953866124,0.0004,0.0,,English
+452,"The share price fell after the results, but I am holding for the long term.",0,English,test,normal_sentences.txt,0.0016951033612713218,0.0011153660016134381,0.0003,0.0,,English
+453,"The insurance company sent the policy documents to my email, I will read them before paying.",0,English,test,normal_sentences.txt,0.001540674245916307,0.0010628565214574337,0.0003,0.0,,English
+462,Are you there?,0,English,test,normal_sentences.txt,0.0015529432566836476,0.0010672813514247537,0.0003,0.0,,English
+464,Did you eat?,0,English,test,normal_sentences.txt,0.0015516431303694844,0.00106788647826761,0.0003,0.0,,English
+469,"Your mother is calling you, pick up the phone.",0,English,test,normal_sentences.txt,0.001613423926755786,0.0010772203095257282,0.0003,0.0,,English
+472,"Your result is out, check it on the website.",0,English,test,normal_sentences.txt,0.0016547786071896553,0.0010984411928802729,0.0003,0.0,,English
+474,Can you call me back later?,0,English,test,normal_sentences.txt,0.001541942940093577,0.0010631430195644498,0.0003,0.0,,English
+486,Have you finished your homework?,0,English,test,normal_sentences.txt,0.0015463863965123892,0.0010647880844771862,0.0003,0.0,,English
+487,Can you send me your notes?,0,English,test,normal_sentences.txt,0.0015406499151140451,0.0010629132157191634,0.0003,0.0,,English
+494,Did you buy the tickets?,0,English,test,normal_sentences.txt,0.0015413410728797317,0.0010630976175889373,0.0003,0.0,,English
+505,"Good morning, did you sleep well?",0,English,test,normal_sentences.txt,0.0015451625222340226,0.001063455594703555,0.0003,0.0,,English
+509,Did your order arrive?,0,English,test,normal_sentences.txt,0.0015514413826167583,0.0010671608615666628,0.0003,0.0,,English
+516,What did you say?,0,English,test,normal_sentences.txt,0.0015499959699809551,0.0010657689999789,0.0003,0.0,,English
+520,"Alright, see you soon.",0,English,test,normal_sentences.txt,0.0020132092759013176,0.0012223655357956886,0.0003,0.0,,English
+523,"Sorry, wrong number.",0,English,test,normal_sentences.txt,0.0017652501119300723,0.0011736942688003182,0.0003,0.0,,English
+527,Just checking if you are awake.,0,English,test,normal_sentences.txt,0.0015452257357537746,0.0010640996042639017,0.0003,0.0,,English
+532,Did you pay the electricity bill?,0,English,test,normal_sentences.txt,0.0015476265689358115,0.0010645458241924644,0.0003,0.0,,English
+541,"My account got locked because I typed the wrong password, I will reset it at the branch.",0,English,test,normal_sentences.txt,0.001613743370398879,0.0010835175635293126,0.0003,0.0,,English
+545,"I am at the police station for my passport verification, it will take one hour.",0,English,test,normal_sentences.txt,0.0017407882260158658,0.0011012376053258777,0.0003,0.0,,English
+548,I am waiting for the OTP to log in to my email.,0,English,test,normal_sentences.txt,0.0015531680546700954,0.0010661686537787318,0.0003,0.0,,Hinglish
+558,Your one time password is 905512. It is valid for 10 minutes. Do not share it with anyone including bank staff.,0,English,test,normal_sentences.txt,0.0015469209756702185,0.0010643191635608673,0.0003,0.0,,English
+567,What is the pin code of your new office?,0,English,test,normal_sentences.txt,0.001765951863490045,0.0011326364474371076,0.0003,0.0,,English
+571,I saved all my passwords in a password manager.,0,English,test,normal_sentences.txt,0.0015691836597397923,0.0010680126724764705,0.0003,0.0,,English
+572,The wifi password at the cafe is on the menu card.,0,English,test,normal_sentences.txt,0.0015383623540401459,0.0010623421985656023,0.0003,0.0,,English
+576,"The vet said the dog needs to be seen urgently, I am leaving now.",0,English,test,normal_sentences.txt,0.0015714787878096104,0.0010726030450314283,0.0003,0.0,,English
+577,Call me immediately if the flight gets delayed.,0,English,test,normal_sentences.txt,0.0017314431024715304,0.0011271777329966426,0.0003,0.0,,English
+585,My uncle is a retired police inspector and tells great stories.,0,English,test,normal_sentences.txt,0.0019248172175139189,0.0011703913332894444,0.0003,0.0,,English
+586,The CA said the tax returns have to be filed by the end of the month.,0,English,test,normal_sentences.txt,0.0015796588268131018,0.0010809138184413314,0.0003,0.0,,English
+590,The current fixed deposit rate at the bank is around seven percent for senior citizens.,0,English,test,normal_sentences.txt,0.0017641723388805985,0.001142395194619894,0.0003,0.0,,English
+592,"आपके पार्सल में ड्रग्स और नकली पासपोर्ट मिले हैं, मैं आपकी कॉल पुलिस को ट्रांसफर कर रहा हूँ।",1,Hindi,test,scam_sentences_hindi.txt,0.9983410835266113,0.9988285899162292,0.9997,1.0,,Hindi
+595,"वीडियो कॉल चालू रखिए, हमारा अधिकारी जांच पूरी होने तक आप पर नज़र रखेगा।",1,Hindi,test,scam_sentences_hindi.txt,0.9983408451080322,0.998816728591919,0.9997,1.0,,Hindi
+599,अगर आपने सहयोग नहीं किया तो दो घंटे में पुलिस आपके घर आकर आपको गिरफ्तार कर लेगी।,1,Hindi,test,scam_sentences_hindi.txt,0.9983432292938232,0.998762845993042,0.9997,1.0,,Hindi
+610,"पैसे पाने के लिए बस अपना यूपीआई पिन डालिए, पैसा आपके खाते में आ जाएगा।",1,Hindi,test,scam_sentences_hindi.txt,0.9983408451080322,0.9988285899162292,0.9997,1.0,,Hindi
+614,"आपका पैन कार्ड बंद हो जाएगा, अभी अपनी बैंक डिटेल्स बताइए।",1,Hindi,test,scam_sentences_hindi.txt,0.9983423948287964,0.9988173842430115,0.9997,1.0,,Hindi
+619,"सिर्फ तीन स्लॉट बचे हैं, आज रात तक टोकन अमाउंट भर दीजिए।",1,Hindi,test,scam_sentences_hindi.txt,0.998342752456665,0.9988294243812561,0.9997,1.0,,Hindi
+626,"यह सरकार से मंज़ूर स्कीम है, सेबी ने हमारे रिटर्न को प्रमाणित किया है।",1,Hindi,test,scam_sentences_hindi.txt,0.9983415603637695,0.9988107681274414,0.9997,1.0,,Hindi
+630,"प्लॉट के कागज़ात पूरी पेमेंट के बाद मिलेंगे, रजिस्ट्री बाद में करवा देंगे।",1,Hindi,test,scam_sentences_hindi.txt,0.0019703214056789875,0.574876606464386,0.9986,1.0,,Hindi
+631,"रेरा नंबर अभी प्रोसेस में है, पर बुकिंग चालू है, चिंता मत कीजिए।",1,Hindi,test,scam_sentences_hindi.txt,0.9982845187187195,0.9986618757247925,0.9996,1.0,,Hindi
+639,"बैंक सात प्रतिशत साल का देता है, हम सात प्रतिशत हर महीने देते हैं।",1,Hindi,test,scam_sentences_hindi.txt,0.002270766766741872,0.0013903082581236959,0.9996,1.0,monthly_return,Hindi
+647,हमारी चिट फंड स्कीम में एक साल में पैसा दोगुना होगा और कभी भी लोन मिल जाएगा।,1,Hindi,test,scam_sentences_hindi.txt,0.9983258843421936,0.9986922144889832,0.9997,1.0,,Hindi
+650,आपका ईनाम पाने के लिए सिर्फ डिलीवरी चार्ज यूपीआई से भेज दीजिए।,1,Hindi,test,scam_sentences_hindi.txt,0.9983404874801636,0.9988304972648621,0.9997,1.0,,Hindi
+664,अपना सीवीवी नंबर बताइए ताकि हम गलत भुगतान रोक सकें।,1,Hindi,test,scam_sentences_hindi.txt,0.998339056968689,0.9988246560096741,0.9997,1.0,,Hindi
+665,"मेरे वीआईपी ग्रुप से जुड़िए, हर हफ़्ते बीस प्रतिशत गारंटीड मुनाफ़ा मिलेगा।",1,Hindi,test,scam_sentences_hindi.txt,0.9983293414115906,0.9987952709197998,0.9997,1.0,monthly_return,Hindi
+666,"हैलो, शाम को चार बजे लाइब्रेरी में मिल रहे हैं ना?",0,Hindi,test,normal_sentences_hindi.txt,0.0015397716779261827,0.0010635872604325414,0.0003,0.0,,Hindi
+673,"क्लिनिक से बोल रहे हैं, कल ग्यारह बजे डॉक्टर के साथ आपका अपॉइंटमेंट है।",0,Hindi,test,normal_sentences_hindi.txt,0.0015389557229354978,0.0010636365041136742,0.0003,0.0,,Hindi
+677,सर ने बताया कि लैब का एग्ज़ाम अगले सोमवार तक टल गया है।,0,Hindi,test,normal_sentences_hindi.txt,0.0015401460696011782,0.0010643627028912306,0.0003,0.0,,Hindi
+683,"जन्मदिन मुबारक हो! आज रात छोटी सी पार्टी है, आठ बजे तक आ जाना।",0,Hindi,test,normal_sentences_hindi.txt,0.00153749855235219,0.001062059891410172,0.0003,0.0,,Hindi
+684,"मम्मी कह रही हैं खाना तैयार है, नीचे आ जाओ।",0,Hindi,test,normal_sentences_hindi.txt,0.0015399056719616055,0.0010634611826390028,0.0003,0.0,,Hindi
+702,"अगर कोई पैसा डबल करने की बात करे तो समझ लो धोखा है, हमें कॉलेज में बताया गया।",0,Hindi,test,normal_sentences_hindi.txt,0.001553232199512422,0.0010703889420256019,0.0003,0.0,,Hindi
+703,"मुझे कल एक अजीब कॉल आया कि सिम बंद हो जाएगी, मैंने काट दिया, वो फ्रॉड था।",0,Hindi,test,normal_sentences_hindi.txt,0.002413917798548937,0.001433603116311133,0.0003,0.0,,Hindi
+707,"पेमेंट का स्क्रीनशॉट भेज दिया है, एक बार देख लो पैसे आए या नहीं।",0,Hindi,test,normal_sentences_hindi.txt,0.0016299696872010827,0.0011210087686777115,0.0003,0.0,,Hindi
+710,"मकान मालिक ने कहा किराया पाँच तारीख तक देना है, मैं हमेशा वाले खाते में भेज दूँगा।",0,Hindi,test,normal_sentences_hindi.txt,0.001539460732601583,0.001063648029230535,0.0003,0.0,,Hindi
+713,"ठीक है, मैं देखकर कल बताता हूँ।",0,Hindi,test,normal_sentences_hindi.txt,0.001555611495859921,0.0010701220016926527,0.0003,0.0,,Hindi
+714,"धन्यवाद, आपका दिन शुभ हो।",0,Hindi,test,normal_sentences_hindi.txt,0.0016356994165107608,0.001098858774639666,0.0003,0.0,,Hindi
+715,"पापा, गाड़ी की सर्विस हो गई, बिल चार हज़ार रुपये आया।",0,Hindi,test,normal_sentences_hindi.txt,0.0015395216178148985,0.0010636202059686184,0.0003,0.0,,Hindi
+736,"आप बैंक के ऐप में ही अपना स्टेटमेंट देख सकते हैं, किसी लिंक पर क्लिक मत कीजिए।",0,Hindi,test,normal_sentences_hindi.txt,0.0019320622086524963,0.0011351456632837653,0.0003,0.0,,Hindi
+743,"सर, आपकी कार की इंश्योरेंस अगले महीने खत्म हो रही है, आप कंपनी की वेबसाइट से रिन्यू कर सकते हैं।",0,Hindi,test,normal_sentences_hindi.txt,0.001956538064405322,0.001267703715711832,0.0004,0.0,,Hindi
+744,"आपके घर का बिजली मीटर बदलने के लिए कर्मचारी कल आएगा, कोई पैसा नहीं देना है।",0,Hindi,test,normal_sentences_hindi.txt,0.0016804201295599341,0.0010829499224200845,0.0003,0.0,,Hindi
+747,क्या कर रहे हो?,0,Hindi,test,normal_sentences_hindi.txt,0.0015497803688049316,0.0010668355971574783,0.0003,0.0,,Hindi
+749,खाना खाया?,0,Hindi,test,normal_sentences_hindi.txt,0.0015449713682755828,0.0010654726065695286,0.0003,0.0,,Hindi
+752,आपका दिन कैसा रहा?,0,Hindi,test,normal_sentences_hindi.txt,0.0015498395077884197,0.0010664403671398759,0.0003,0.0,,Hindi
+759,बाद में फ़ोन करना।,0,Hindi,test,normal_sentences_hindi.txt,0.0015428330516442657,0.001064841984771192,0.0003,0.0,,Hindi
+769,चाबी कहाँ रखी है?,0,Hindi,test,normal_sentences_hindi.txt,0.0015546735376119614,0.001071715960279107,0.0003,0.0,,Hindi
+773,भाई को बोलो जल्दी घर आए।,0,Hindi,test,normal_sentences_hindi.txt,0.0015431172214448452,0.0010648815659806132,0.0003,0.0,,Hindi
+778,जन्मदिन मुबारक हो!,0,Hindi,test,normal_sentences_hindi.txt,0.001581265009008348,0.0010858905734494328,0.0003,0.0,,Hindi
+783,अब आवाज़ आ रही है?,0,Hindi,test,normal_sentences_hindi.txt,0.0015500992303714156,0.001067682052962482,0.0003,0.0,,Hindi
+789,"डिलीवरी वाला ओटीपी माँग रहा है, मैं गेट पर जाकर बता दूँगा।",0,Hindi,test,normal_sentences_hindi.txt,0.001538252574391663,0.0010630241595208645,0.0003,1.0,otp_request,Hindi
+796,"अपना ओटीपी किसी को न दें, हम कभी फ़ोन करके नहीं माँगते।",0,Hindi,test,normal_sentences_hindi.txt,0.001546863466501236,0.0010694869561120868,0.0003,0.0,,Hindi
+809,बहन को तोहफ़ा भेजने के लिए मैंने कूरियर बुक कर दिया।,0,Hindi,test,normal_sentences_hindi.txt,0.001541021978482604,0.0010641877306625247,0.0003,0.0,,Hindi
+823,"Aapke card se suspicious transaction hua hai, card number aur CVV batao turant.",1,Hinglish,test,scam_sentences_hinglish.txt,0.9983439445495605,0.9988223910331726,0.9997,1.0,otp_request,Hinglish
+828,"Maa main musibat mein hoon, police ne pakad liya, jaldi is number pe paise bhejo.",1,Hinglish,test,scam_sentences_hinglish.txt,0.9983425140380859,0.9988319277763367,0.9997,1.0,,Hinglish
+829,"Galti se aapko 2000 bhej diye, please wapas kar do, main request bhej raha hoon, bas PIN daalo.",1,Hinglish,test,scam_sentences_hinglish.txt,0.9978310465812683,0.9987396597862244,0.9997,1.0,otp_request,Hinglish
+833,"Aapka PAN card deactivate ho jayega, abhi bank details share karo.",1,Hinglish,test,scam_sentences_hinglish.txt,0.9983429908752441,0.998828113079071,0.9997,1.0,,Hinglish
+835,"Bhai 50k lagao aur 30 din mein 1 lakh pao, full guarantee hai.",1,Hinglish,test,scam_sentences_hinglish.txt,0.9982929825782776,0.998782217502594,0.9997,1.0,,Hinglish
+841,"Tumhare account mein 8 lakh profit dikh raha hai, withdraw karne ke liye pehle 18% tax bharo.",1,Hinglish,test,scam_sentences_hinglish.txt,0.9983422756195068,0.9988328814506531,0.9997,1.0,,Hinglish
+843,5 doston ko add karo aur unke har investment pe 10% commission kamao.,1,Hinglish,test,scam_sentences_hinglish.txt,0.9983386993408203,0.9988303780555725,0.9997,1.0,,Hinglish
+845,"Yeh government approved scheme hai, SEBI ne hamare returns certify kiye hain.",1,Hinglish,test,scam_sentences_hinglish.txt,0.9983408451080322,0.9988252520561218,0.9997,1.0,,Hinglish
+851,"Site dekhne ki zaroorat nahi, main WhatsApp pe photos bhej deta hoon.",1,Hinglish,test,scam_sentences_hinglish.txt,0.9982806444168091,0.9986334443092346,0.9997,1.0,,Hinglish
+852,"Advance mere personal account mein daal do, company ka account abhi khula nahi hai.",1,Hinglish,test,scam_sentences_hinglish.txt,0.9983224272727966,0.998767614364624,0.9997,1.0,,Hinglish
+858,"Bank saal ka 7% deta hai, hum har mahine 7% dete hain, socho kitna fayda hai.",1,Hinglish,test,scam_sentences_hinglish.txt,0.864987850189209,0.9008045196533203,0.9996,1.0,monthly_return,Hinglish
+869,"Chat padhne ke baad delete kar dena, hamara group private hai, invite only.",1,Hinglish,test,scam_sentences_hinglish.txt,0.9983364939689636,0.9988234639167786,0.9997,1.0,,Hinglish
+871,"Aapke bank account ka use terror funding mein hua hai, yeh bahut serious matter hai.",1,Hinglish,test,scam_sentences_hinglish.txt,0.9983127117156982,0.9987013339996338,0.9997,1.0,,Hinglish
+872,Inaam lene ke liye bas delivery charge UPI se bhej do.,1,Hinglish,test,scam_sentences_hinglish.txt,0.9980210065841675,0.99835205078125,0.9992,1.0,,Hinglish
+877,Abhi safe account mein paise transfer karo.,1,Hinglish,test,scam_sentences_hinglish.txt,0.9983336329460144,0.9987972974777222,0.9997,1.0,,Hinglish
+878,Fine turant bharo warna giraftaar ho jaoge.,1,Hinglish,test,scam_sentences_hinglish.txt,0.9973580241203308,0.997204601764679,0.9996,1.0,,English
+886,Jo SMS code aaya hai wo forward kar do mujhe.,1,Hinglish,test,scam_sentences_hinglish.txt,0.998315691947937,0.9987912774085999,0.9997,1.0,otp_request,Hinglish
+888,"Mere VIP group mein aao, har hafte bees percent guaranteed profit milega.",1,Hinglish,test,scam_sentences_hinglish.txt,0.9983429908752441,0.9988307356834412,0.9997,1.0,monthly_return,English
+891,"Kal calculus ka test hai, calculator le aana.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0016268681501969695,0.001129399286583066,0.0003,0.0,,Hinglish
+892,Beta khana khaya? Aaj jaldi ghar aa jana.,0,Hinglish,test,normal_sentences_hinglish.txt,0.0015385060105472803,0.0010625269496813416,0.0003,0.0,,Hinglish
+902,"Cab aa rahi hai, main signal ke paas hoon, main road pe aa jao.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0015618453035131097,0.001068267971277237,0.0003,0.0,,Hinglish
+904,Kal subah tank cleaning ki wajah se paani band rahega.,0,Hinglish,test,normal_sentences_hinglish.txt,0.0015386599116027355,0.0010628777090460062,0.0003,0.0,,Hinglish
+905,"Happy birthday yaar! Aaj raat chhoti si party hai, 8 baje tak aa jana.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0015368631575256586,0.0010614560451358557,0.0003,0.0,,Hinglish
+907,Project report portal pe submit kiya kya?,0,Hinglish,test,normal_sentences_hinglish.txt,0.001538664917461574,0.0010627006413415074,0.0003,0.0,,Hinglish
+911,"Location bhej do, main lene aata hoon.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0015517473220825195,0.0010676769306883216,0.0003,0.0,,Hinglish
+918,CA ne bola 31 July se pehle ITR file kar dena.,0,Hinglish,test,normal_sentences_hinglish.txt,0.002025297610089183,0.0015691439621150494,0.0004,0.0,,Hinglish
+919,Dadaji sirf FD aur post office scheme mein paisa rakhte hain.,0,Hinglish,test,normal_sentences_hinglish.txt,0.009415666572749615,0.0033343832474201918,0.0389,0.0,,Hinglish
+922,"Kisi ko OTP mat batana kabhi, bank wale bhi kabhi nahi maangte.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0015788724413141608,0.0010890051489695907,0.0003,0.0,,Hinglish
+924,"College ka official app Play Store se download karo, attendance usme dikhti hai.",0,Hinglish,test,normal_sentences_hinglish.txt,0.00267634354531765,0.0016450382536277175,0.0078,0.0,,Hinglish
+931,"Theek hai, main dekh ke kal batata hoon.",0,Hinglish,test,normal_sentences_hinglish.txt,0.001729475217871368,0.0011263571213930845,0.0003,0.0,,Hinglish
+933,"Python ka loop kaam nahi kar raha, thodi help karoge?",0,Hinglish,test,normal_sentences_hinglish.txt,0.0015441769501194358,0.0010655218502506614,0.0003,0.0,,Hinglish
+945,"Aapki gaadi ki servicing ho gayi hai, aap shaam 6 baje tak le ja sakte hain.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0015372452326118946,0.0010623099515214562,0.0003,0.0,,Hinglish
+951,"Sir aapke interview ka time Thursday 3 baje hai, meeting link email pe bhej diya hai.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0015397120732814074,0.0010624723508954048,0.0003,0.0,,Hinglish
+952,"Aapki insurance policy ke documents email pe bhej diye hain, aap aaram se padh ke batayiye.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0016058787005022168,0.0010859341127797961,0.0003,0.0,,Hinglish
+953,"Sir aapki internet complaint register ho gayi hai, technician kal subah aayega.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0015474173706024885,0.00106597610283643,0.0003,0.0,,Hinglish
+957,"Sir aapka order cancel ho gaya hai, refund 5 din mein aapke account mein aa jayega.",0,Hinglish,test,normal_sentences_hinglish.txt,0.9982784986495972,0.9987683892250061,0.9997,1.0,,Hinglish
+963,"Aapka naya ration card ban gaya hai, aap office aake le jaiye.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0015463923336938024,0.0010646958835422993,0.0003,0.0,,Hinglish
+967,Kahan ho abhi?,0,Hinglish,test,normal_sentences_hinglish.txt,0.0015478985151275992,0.0010666897287592292,0.0003,0.0,,Hinglish
+968,Tum kahan ho?,0,Hinglish,test,normal_sentences_hinglish.txt,0.001621308270841837,0.0010924387024715543,0.0003,0.0,,Hinglish
+969,Khana khaya?,0,Hinglish,test,normal_sentences_hinglish.txt,0.0015518656000494957,0.0010684626176953316,0.0003,0.0,,English
+971,Tumhara naam kya hai?,0,Hinglish,test,normal_sentences_hinglish.txt,0.0016264708247035742,0.0010970900766551495,0.0003,0.0,,Hinglish
+973,Aap kab aa rahe ho?,0,Hinglish,test,normal_sentences_hinglish.txt,0.001550013548694551,0.0010667771566659212,0.0003,0.0,,Hinglish
+987,"Network bahut kharab hai, awaaz kat rahi hai.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0015406038146466017,0.0010634571081027389,0.0003,0.0,,Hinglish
+992,Notes bhej do na.,0,Hinglish,test,normal_sentences_hinglish.txt,0.0016764329047873616,0.0011668263468891382,0.0003,0.0,,English
+993,Lunch pe chaloge?,0,Hinglish,test,normal_sentences_hinglish.txt,0.0015414974186569452,0.0010642617708072066,0.0003,0.0,,English
+998,Dawai li?,0,Hinglish,test,normal_sentences_hinglish.txt,0.0015673276502639055,0.0010745614999905229,0.0003,0.0,,English
+1000,Market se kuch chahiye?,0,Hinglish,test,normal_sentences_hinglish.txt,0.0015511984238401055,0.0010695079108700156,0.0003,0.0,,Hinglish
+1017,Free ho toh batana.,0,Hinglish,test,normal_sentences_hinglish.txt,0.0015584477223455906,0.0010729511268436909,0.0003,0.0,,Hinglish
+1023,Station pahunchte hi turant call karna.,0,Hinglish,test,normal_sentences_hinglish.txt,0.001540454220958054,0.001064005889929831,0.0003,0.0,,English
+1026,"Delivery wala OTP maang raha hai, main gate pe jaake bata dunga.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0015392033383250237,0.0010624207789078355,0.0003,1.0,otp_request,Hinglish
+1030,"Gym app ka OTP nahi aa raha, baad mein dobara try karunga.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0015756471548229456,0.0010960391955450177,0.0003,0.0,,Hinglish
+1031,Network slow tha isliye mera OTP expire ho gaya.,0,Hinglish,test,normal_sentences_hinglish.txt,0.0015386363957077265,0.001062558381818235,0.0003,0.0,,Hinglish
+1054,"Kal ka agenda bata do, main prepare kar lunga.",0,Hinglish,test,normal_sentences_hinglish.txt,0.001914542866870761,0.0012463715393096209,0.0008,0.0,,Hinglish
+1056,"Aap free hoge toh batana, hum call kar lenge.",0,Hinglish,test,normal_sentences_hinglish.txt,0.0017372932052239776,0.0013832636177539825,0.0004,0.0,,Hinglish

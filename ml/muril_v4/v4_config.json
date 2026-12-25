@@ -1,0 +1,20 @@
+{
+  "model": "scamshield-muril-v4 (epoch 2, continued from v3)",
+  "normalize_model_input": false,
+  "normalize_note": "Training used normalized text; on validation, feeding raw text at inference was slightly better, so model input is raw. The rules always use normalized text.",
+  "thresholds": {
+    "English": 0.8,
+    "Hindi": 0.95,
+    "Hinglish": 0.95
+  },
+  "rules": [
+    "otp_request",
+    "monthly_return"
+  ],
+  "safe_overrides": [
+    "safe_normal"
+  ],
+  "rule_score": 0.99,
+  "suspicious": 0.4,
+  "rule_note": "otp_request skips a delivery/courier handover and a first-person 'I will tell the code' line, unless the reader is asked to send the code to the caller. safe_normal clears three ordinary Hindi notices that the model itself scores high: an OTP safety warning, a yearly PPF interest notice, and a 'set your own ATM PIN' instruction."
+}
