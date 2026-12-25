@@ -280,6 +280,11 @@ class ScamDetectorTest {
         assertNull(OtpRequest.find("Please share the code for the project"))   // not an SMS code
         assertNull(OtpRequest.find("drop a pin and send me the location"))      // map pin
         assertNull(OtpRequest.find("Can you share the notes from today's class?"))
+        // "डिलीवरी वाला" is the same door-step handover as "डिलीवरी वाले".
+        assertNull(OtpRequest.find("डिलीवरी वाला को ओटीपी बता दो"))
+        assertNull(OtpRequest.find("ओटीपी डिलीवरी वाला को बता देना"))
+        assertNotNull(OtpRequest.find("OTP bata do"))
+        assertNotNull(OtpRequest.find("डिलीवरी वाला बोल रहा हूँ, ओटीपी मुझे बताओ"))
     }
 
     // ---------------------------------------------------------------- rules-only fallback (model file missing)
