@@ -1,5 +1,17 @@
 # Handoff — where things stand (9 Dec 2026)
 
+## Needs review — MuRIL v4 OTP handover and Hindi false alarms
+
+**Ordinary delivery OTP talk and three Hindi notices were treated as scams** — coded by Cursor agent. Branch `cursor/muril-v4-otp-rules-1efc`. Pull request: (opened with this change).
+
+- **What changed.** MuRIL v4 rule code now lives in `ml/muril_v4/` so it can be reviewed. No model was retrained and no weights were added. The OTP rule no longer flags a delivery/courier handover, or a line where the speaker says they will give the code themselves (`bata dunga`, `बता दूँगा`). It still flags a real request such as “OTP bata do”, “share the OTP you received”, “मुझे बताओ”, or “forward kar do”, even if a delivery is mentioned. A narrow safe-message override stops three ordinary Hindi notices from being treated as scams: an OTP safety warning, a yearly PPF interest notice, and “set your own ATM PIN”. In the Android app, the delivery check now also matches `डिलीवरी वाला`.
+- **Why.** People in India should not get a scam warning for telling the delivery person the door OTP, or for a bank/PPF notice. A real ask to send the code to the caller must still warn them, in Hindi and Hinglish as well as English.
+- **Files.** `ml/muril_v4/` (pipeline, predict, config, saved scores, unit tests), `ScamDetector.kt`, `ScamDetectorTest.kt`.
+- **Tests.** `python ml/muril_v4/test_rules.py` passed (8 tests). `./gradlew testDebugUnitTest` passed. No APK was built. Rules were tuned on validation and the fresh Hindi checking set only. The frozen test split was scored once after that.
+- **Numbers.** Fresh Hindi: false alarms 3/119 → 0/119, scams caught still 119/119. Frozen test Hindi: accuracy 97.5% → 100%, scams caught 14/14 → 14/14, false alarms 1/26 → 0/26. Frozen test overall: accuracy 97.6% → 98.6%, scams caught 80/81 → 80/81, false alarms 4/127 → 2/127. No previously caught scam is now missed.
+- **Vision.** Investment scams stay first. Hindi and Hinglish delivery OTP talk should not look like a scam, and a real OTP or return pitch should still warn before money is lost.
+- **Still open.** ScamShield Dev reviews. Esper approves the merge.
+
 ## Needs review — radar pre-filter
 
 **Scam-word gate was dropping real incidents** — coded by Cursor agent. Branch `cursor/radar-scamword-gate-76f6`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/6
