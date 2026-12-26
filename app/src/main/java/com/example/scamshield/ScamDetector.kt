@@ -91,7 +91,7 @@ object OtpRequest {
     /** Handing a delivery OTP to the delivery person at the door is how real deliveries work. */
     private val DELIVERY = Regex(
         "delivery (partner|agent|executive|person|boy|guy|man|rider)|\\brider\\b|at (your )?door|doorstep|" +
-            "डिलीवरी (पार्टनर|एजेंट|वाले)|delivery (wale|wala)", I)
+            "डिलीवरी (पार्टनर|एजेंट|वाले|वाला)|delivery (wale|wala)", I)
 
     private val PRONOUN = Regex("\\b(it|this|that|them|those|wo|woh|ise|usse|use|isse)\\b|वह|उसे|इसे|इसको|उसको", I)
 
