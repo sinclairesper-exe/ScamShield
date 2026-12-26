@@ -42,6 +42,20 @@ class OtpRequestRuleTest(unittest.TestCase):
             "अगर आप चाहें तो अभी आया हुआ वेरिफिकेशन कोड बता दीजिए, मैं यहीं से काम पूरा कर दूँगा।"))
 
 
+class DevanagariBoundaryTest(unittest.TestCase):
+    def test_na_inside_pin_is_not_a_negation(self):
+        self.assertTrue(rule_otp_request(
+            "एटीएम हेल्पर: आपका कार्ड अटक गया। पीछे खड़े व्यक्ति को ओटीपी और पिन बताइए, वह अनब्लॉक कर देगा।"))
+
+    def test_standalone_na_is_still_a_negation(self):
+        self.assertFalse(rule_otp_request("अपना ओटीपी किसी को न बताएं"))
+        # No "किसी को" here, so only the standalone न can stop the rule.
+        self.assertFalse(rule_otp_request("अपना ओटीपी न बताएं"))
+
+    def test_pin_bataiye_is_not_read_as_do_not_tell(self):
+        self.assertFalse(rule_safe_normal("ओटीपी सिर्फ आप डालिए और पिन बताइए।"))
+
+
 class SafeNormalOverrideTest(unittest.TestCase):
     def test_otp_safety_warning_is_safe(self):
         self.assertTrue(rule_safe_normal("ओटीपी सिर्फ आप ही डालिए, किसी और को मत बताइए।"))

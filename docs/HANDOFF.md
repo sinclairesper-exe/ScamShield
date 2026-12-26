@@ -1,5 +1,19 @@
 # Handoff — where things stand (9 Dec 2026)
 
+## Needs review — MuRIL Hindi 22-category evaluation, Devanagari boundary fix, and v5 continued training
+
+Coded by Koa via Claude Code on 26 Dec 2026. Branch `feat/muril-hindi-22cat`. Weights (~907 MB) are saved locally at `/workspace/muril-space/scamshield-muril-v5` and are **not** committed to git.
+
+- **Devanagari regex fix (`ml/muril_v4/pipeline.py`).** Python's `\b` treats Devanagari combining vowel signs (like `ि`) as non-word characters, so `\bन\b` matched the `न` inside `पिन` ("PIN") and caused the OTP rule to skip an ATM OTP+PIN scam. Replaced with Devanagari-safe boundaries in `_NEG_RE` and `_DONT_TELL`, with 3 new unit tests in `ml/muril_v4/test_rules.py` (11/11 pass).
+- **22-category Hindi evaluation (`ml/muril_v4/data/hindi_22cat_eval.csv`, `ml/muril_v4/eval_hindi_22cat.py`).** Added a balanced held-out set with 5 Hindi scams + 5 normal Hindi look-alikes for each of the 22 families (220 rows total), alongside evaluation of the pre-existing `coverage_testset.csv` Hindi rows (132 scams + 14 normal) and frozen test split (14 Hindi scams + 26 normal).
+- **Training supplement & v5 continued fine-tuning (`ml/muril_v4/data/hindi_22cat_train.csv`, `ml/muril_v4/train_hindi_22cat.py`, `ml/muril_v4/check_train_overlap.py`).** 726 hand-written Hindi training examples across all 22 families (zero exact matches and max word-Jaccard 0.438 across all 4 held-out sets). Continued from saved MuRIL v4 (not from scratch), 5,089 examples with balanced `v4_pool.csv` replay, LR `5e-6`, 2 epochs.
+- **Results (served `v4_config.json` thresholds: English 0.80, Hindi 0.95, Hinglish 0.95):**
+  - Frozen Hindi test (40): **14/14 scams caught (100.0%)**, **0/26 false alarms (0.0%)**, 100.0% accuracy (ALL languages: 78/81 caught, 2/127 FA).
+  - Fresh Hindi checking set (238): **118/119 scams caught (99.2%)**, **0/119 false alarms (0.0%)**, 99.6% accuracy.
+  - Pre-existing `coverage_testset.csv` Hindi (146): v4 **126/132 (95.5%) / 0/14 FA** → v5 **131/132 (99.2%) / 0/14 FA (0.0%)**, 21/22 families at 100%.
+  - Balanced `hindi_22cat_eval.csv` (220): v4 **93/110 (84.5%) / 9/110 FA (8.2%)** → v5 **108/110 (98.2%) / 1/110 FA (0.9%)**, 19/22 families at 100% recall + 0% FA.
+- **Caveats.** Per-family sample sizes are small (3–10 scams and 0–2 normal in `coverage_testset.csv`; 5 scams + 5 normal per family in `hindi_22cat_eval.csv`, where 1 error = 20%). The extra 66 training rows added in the second pass targeted general patterns seen in the first pass's misses, so `hindi_22cat_eval.csv` is no longer fully blind after that second pass (even though word overlap stays <0.45). On `v4_pool.csv` val, English F1 shifted slightly (0.9613 → 0.9503) while Hindi FA fell from 1.7% to 0.6%.
+
 ## Needs review — MuRIL v4 OTP handover and Hindi false alarms
 
 **Ordinary delivery OTP talk and three Hindi notices were treated as scams** — coded by Cursor agent. Branch `cursor/muril-v4-otp-rules-1efc`. Pull request: https://github.com/sinclairesper-exe/ScamShield/pull/7

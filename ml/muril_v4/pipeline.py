@@ -53,10 +53,14 @@ def detect_language(text):
     return "Hinglish" if cues >= 2 and cues / len(words) >= 0.12 else "English"
 
 # ---------------- narrow rules ----------------
+# Do not use \b next to Devanagari: Python does not count vowel signs (ि, ी) or the
+# virama as word characters, so \bन\b matched the न inside पिन. Use these instead.
+_DEV_START = r"(?<![\u0900-\u097F\w])"
+_DEV_END = r"(?![\u0900-\u097F\w])"
 _SECRET = r"(?:otp|o\.t\.p|one[\s-]*time[\s-]*password|pin|mpin|upi\s*pin|atm\s*pin|password|passcode|cvv|verification\s*code|code|ओटीपी|वन टाइम पासवर्ड|पिन|पासवर्ड|सीवीवी|कोड|ओ टी पी)"
 _REQ = (r"(?:(?<![a-z])(?:share|tell|give|send|forward|read\s*out|read\s*it|say|provide|repeat|bata|batao|bataiye|batayiye|bata\s*do|bata\s*dijiye|bata\s*de|bolo|bol\s*do|"
         r"bol\s*dijiye|bhej|bhejo|bhej\s*do|de\s*do|dijiye|sunao)(?![a-z])|बताइए|बताइये|बताएं|बताएँ|बता|बताना|बोल|बोलिए|भेज|भेजिए|दीजिए|दे दो|दे दीजिए|सुना|सुनाइए|पढ़कर|पढकर)")
-_NEG = (r"(?:\bmat\b|\bnever\b|don'?t|do\s+not|\bnot\b|\bno\s+one\b|anyone|\bnahi\b|\bnahin\b|\bna\b|kisi\s+ko|kabhi|मत|नहीं|\bन\b|कभी|किसी को|किसी के|"
+_NEG = (r"(?:\bmat\b|\bnever\b|don'?t|do\s+not|\bnot\b|\bno\s+one\b|anyone|\bnahi\b|\bnahin\b|\bna\b|kisi\s+ko|kabhi|मत|नहीं|" + _DEV_START + "न" + _DEV_END + r"|कभी|किसी को|किसी के|"
         r"साझा न|share\s+mat|khud|yourself|खुद|सिर्फ|\bsirf\b|\bonly\b|beware|सावधान|savdhan|\bI\s*(?:'ll|will)\b|give\s+me\s+a\s+(?:minute|second|moment))")
 _OTP_RE = re.compile(r"(" + _SECRET + r")[^.?!।\n]{0,60}?" + _REQ + "|" + _REQ + r"[^.?!।\n]{0,40}?" + _SECRET, re.IGNORECASE)
 _NEG_RE = re.compile(_NEG, re.IGNORECASE)
@@ -154,7 +158,7 @@ _ONLY_YOU_ENTER = re.compile(
     re.IGNORECASE,
 )
 _DONT_TELL = re.compile(
-    r"(?:मत बता|न बता|mat bata|do not (?:tell|share)|don't (?:tell|share)|"
+    r"(?:मत बता|" + _DEV_START + r"न बता|mat bata|do not (?:tell|share)|don't (?:tell|share)|"
     r"kisi (?:aur|ko).{0,12}mat)",
     re.IGNORECASE,
 )
